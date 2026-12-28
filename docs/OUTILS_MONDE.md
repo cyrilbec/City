@@ -85,3 +85,15 @@ Mesures du 27/12 (3440x1440, préréglage Qualité, `out/vieux_carre/unreal/perf
 - Vues lointaines de la ville posée (calque HLOD d'origine refusé dans la copie) : de haut, la ville est incomplète.
 - Mémoire vidéo de la ville (déjà vrai sans la carte) : à réduire avant d'ajouter des habitants et des objets.
 - Remplacer les formes provisoires ; textures et végétation au sol ; reconstruction partielle avec une fiche de hameau (essayée à blanc : 4 blocs sur 1120 changent).
+
+## Plantes et bâtiments : des maillages des quartiers à la place des formes provisoires (28/12)
+
+`monde/commun/maillages_unreal.json`, lu par `unreal/scripts/socle.py` : pour chaque modèle du catalogue, les maillages déjà importés par les quartiers qui le remplacent.
+Ni nouveau maillage, ni téléchargement ; un modèle absent de la table garde sa forme provisoire, avec une photo de planches, de briques ou de tôle (`PROV_PHOTOS`).
+- **`plantes`** (32 modèles : arbres, fleurs, roseaux, rochers) : variante, échelle, cap et teinte tirés d'après la position (même carte, mêmes arbres). On heurte le tronc (cylindre invisible), pas le feuillage.
+- **`batiments`** (36 modèles) : shotguns, cottages et maisons du Garden District, cases, magasin, sucrerie et maison de planteur du fleuve, cabanes en rondins et chapelle des monts.
+  La façade est tournée vers la rue la plus proche (`rue_proche`) ; au nord de `nord_y`, les cabanes sont en rondins. Un cube invisible arrête le marcheur : ces maisons ne s'ouvrent pas.
+- La table entre dans la version de pose : la changer repose tous les blocs (environ 3 min 30), puis il faut **reconstruire les vues lointaines** (sinon les anciennes formes restent à l'horizon,
+  et même de près) : `WorldPartitionHLODsBuilder` sur `/Game/Monde/L_Monde`, comme pour la ville (`docs/UNREAL.md`, « HLOD »).
+
+Restent provisoires : voie ferrée, wagons, ponts et quais, véhicules, phare, grues, petits objets. Les maisons d'un faubourg se répètent (trois modèles, une couleur chacun).

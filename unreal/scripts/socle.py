@@ -36,7 +36,7 @@ T0 = time.time()
 ETAPES = [e for e in (ENV.get("VC_SOCLE") or "materiaux,formes,maillages,ville,niveau,controles").split(",") if e]
 CASE_CM, PORTEE_CM = 12800.0, 38400.0            # grille de streaming de la ville (le Vieux Carré instancié la garde telle quelle)
 HLOD_CASE_CM, HLOD_PORTEE_CM = 51200.0, float(ENV.get("VC_HLOD_PORTEE") or 250000.0)     # vues lointaines : cases et distance
-POSE_VERSION = 2            # à augmenter quand la pose d'un bloc change (tous les blocs sont alors reposés). 2 : copies statiques (HLOD), petits objets hors HLOD, eau par genre
+POSE_VERSION = 3            # à augmenter quand la pose d'un bloc change (tous les blocs sont alors reposés). 2 : copies statiques (HLOD), petits objets hors HLOD, eau par genre. 3 : plantes et bâtiments des quartiers (maillages_unreal.json)
 EXPO_CAMPAGNE = float(ENV.get("VC_EXPO_CAMPAGNE") or 10.2)  # exposition manuelle en rase campagne (la ville : 11,05, réglée pour des rues étroites)
 CHOIX = [b for b in (ENV.get("VC_SOCLE_BLOCS") or "").split(",") if b]
 ECHECS = []
@@ -54,6 +54,8 @@ def lire(f, defaut=None):
 MAN = lire(SOCLE / "manifeste.json")
 CAT = catalogue.modeles()
 CFG = donnees.socle()
+REMPLACE = lire(RACINE / "monde" / "commun" / "maillages_unreal.json", {})            # maillages des quartiers à la place des formes provisoires
+PLANTES, BATIS = REMPLACE.get("plantes", {}), REMPLACE.get("batiments", {})
 ETAT = lire(SOCLE / "ue_etat.json", {"maillages": {}, "formes": {}, "blocs": {}})
 R = MAN["repere"]
 
@@ -81,6 +83,39 @@ SOL = [(0.055, 0.095, 0.022), (0.05, 0.038, 0.018), (0.12, 0.082, 0.047), (0.11,
 PROV = {"bois": (0.28, 0.17, 0.08), "brique": (0.32, 0.09, 0.05), "pierre": (0.3, 0.29, 0.27), "metal": (0.16, 0.17, 0.18),
         "tole": (0.05, 0.06, 0.08), "verre": (0.45, 0.6, 0.62), "ceramique": (0.55, 0.3, 0.16), "tissu": (0.55, 0.5, 0.38),
         "vegetal": (0.07, 0.17, 0.04), "caoutchouc": (0.02, 0.02, 0.02), "aucune": (1.0, 0.0, 1.0)}
+
+
+# photos (assets/, facultatives) des matières provisoires : fichier, taille en m, teinte
+PROV_PHOTOS = {"bois": ("montagne/textures/wood_planks_grey", 2.0, (1.0, 0.9, 0.78)), "brique": ("textures/red_brick_03", 1.8, (1, 1, 1)),
+               "pierre": ("montagne/textures/rustic_stone_wall", 2.4, (1, 1, 1)), "tole": ("montagne/textures/rusty_corrugated_iron", 2.0, (0.75, 0.75, 0.75)),
+               "metal": ("montagne/textures/rusty_corrugated_iron", 2.0, (0.5, 0.5, 0.5)), "tissu": ("montagne/textures/hessian_230", 0.8, (1.2, 1.15, 1.0))}
+
+
+def photo_prov(nom, dossier, taille, teinte):
+    """M_prov_<nom> : la photo projetée sur la face dominante, en mètres du monde. -> faux si la photo n'est pas là."""
+    f = RACINE / "assets" / dossier / "diff.jpg"
+    if not f.exists():
+        return False
+    m = maitre("M_prov_" + nom, used_with_nanite=True, used_with_instanced_static_meshes=True)
+    if m is None:
+        return True
+    tex = "T_prov_" + nom
+    t = unreal.AssetImportTask()
+    for k, v in dict(filename=str(f), destination_path=MAT, destination_name=tex, automated=True, save=False, replace_existing=True).items():
+        t.set_editor_property(k, v)
+    AT.import_asset_tasks([t])
+    EAL.save_loaded_asset(unreal.load_asset(f"{MAT}/{tex}"))
+    sys.path.insert(0, str(RACINE / "unreal" / "scripts"))
+    from graphe_mat import Graphe, X
+    g = Graphe(m)
+    uv = g.custom("float3 a=abs(N); return (a.z>.6 ? P.xy : a.x>a.y ? P.yz*float2(1,-1) : P.xz*float2(1,-1))/S;",
+                  dict(P=g.poswm(), N=X(g, g.n(unreal.MaterialExpressionVertexNormalWS)), S=g.k_(100.0 * taille)), 2, "projection")
+    g.sortie("base", g.tex("Photo", f"{MAT}/{tex}", "color", uv) * teinte)
+    g.sortie("rug", .85)
+    g.sortie("specular", .25)
+    MEL.recompile_material(m)
+    EAL.save_loaded_asset(m)
+    return True
 
 
 def expr(m, classe, x, y, **props):
@@ -262,7 +297,8 @@ def materiaux():
     for nom, v in EAUX.items():
         eau(nom, *v)
     for nom, c in PROV.items():
-        uni("M_prov_" + nom, c)
+        if nom not in PROV_PHOTOS or not photo_prov(nom, *PROV_PHOTOS[nom]):
+            uni("M_prov_" + nom, c)
     log("matériaux prêts")
 
 
@@ -532,8 +568,9 @@ def etiquette(a, ident, nom):
     a.set_folder_path(f"Socle/{ident}")
 
 
-def instances(ident, nom, mesh, transforms, collision=True, visible=True, pietons_seuls=False, lointain=False):
-    """transforms : liste de (position Unreal, rotation, échelle). lointain : entre dans les vues lointaines (HLOD)."""
+def instances(ident, nom, mesh, transforms, collision=True, visible=True, pietons_seuls=False, lointain=False, donnees=None, loin_cm=0):
+    """transforms : liste de (position Unreal, rotation, échelle). lointain : entre dans les vues lointaines (HLOD).
+    donnees : une valeur par copie (donnée n° 0) ; loin_cm : non affiché au-delà."""
     cx = sum(t[0].x for t in transforms) / len(transforms)
     cy = sum(t[0].y for t in transforms) / len(transforms)
     cz = sum(t[0].z for t in transforms) / len(transforms)
@@ -561,8 +598,15 @@ def instances(ident, nom, mesh, transforms, collision=True, visible=True, pieton
     if not visible:
         c.set_visibility(False)
         c.set_hidden_in_game(True)
+    if loin_cm:
+        a.get_component_by_class(classe).set_editor_property("instance_end_cull_distance", int(loin_cm))
+        a.get_component_by_class(classe).set_editor_property("world_position_offset_disable_distance", 6000)
+    if donnees:
+        a.get_component_by_class(classe).set_editor_property("num_custom_data_floats", 1)
     c = a.get_component_by_class(classe)
     c.add_instances([unreal.Transform(location=unreal.Vector(p.x - cx, p.y - cy, p.z - cz), rotation=r, scale=s) for p, r, s in transforms], False, False)
+    for k, v in enumerate(donnees or []):
+        c.set_custom_data_value(k, 0, v, False)
     relu = a.get_component_by_class(classe).get_instance_count()
     if relu != len(transforms):
         ECHECS.append(f"{ident} {nom} : {relu} copies au lieu de {len(transforms)}")
@@ -623,6 +667,113 @@ def remplace(zones, modele, x, y):
     return any(modele in z["modeles"] and z["boite"][0] <= x <= z["boite"][2] and z["boite"][1] <= y <= z["boite"][3] for z in zones)
 
 
+def hasard(x, y, k):
+    """Nombre de 0 à 1 fixé par la position (même carte, mêmes arbres)."""
+    v = math.sin(round(x, 2) * 12.9898 + round(y, 2) * 78.233 + k * 37.719) * 43758.5453
+    return v - math.floor(v)
+
+
+def plantes(ident, nom, modele, e, grp, nature, collision, loin, troncs):
+    """Les copies d'une plante ou d'un rocher provisoire, avec les maillages des quartiers. -> nombre d'acteurs, ou None si un maillage manque."""
+    P = PLANTES[modele]
+    M = [unreal.load_asset(c) for c in P["mailles"]]
+    if any(m is None for m in M):
+        return None
+    H = [max(0.05, m.get_bounding_box().max.z / 100.0) for m in M]
+    bas, haut = P["echelle"]
+    nt, rayon = P.get("touffe", (1, 0.0))
+    lots = {k: ([], []) for k in range(len(M))}
+    for x, y, z, cap, a_, b_, c_ in grp["poses"]:
+        if remplace(nature, modele, x, y):
+            continue
+        voulue = c_ if grp["mode"] == "dim" else a_ * e["dim"][2]
+        for j in range(nt):
+            r, t = rayon * math.sqrt(hasard(x, y, 9 + 7 * j)), 2 * math.pi * hasard(x, y, 10 + 7 * j)
+            k = int(hasard(x, y, 1 + 7 * j) * len(M)) % len(M)
+            if P.get("taille") == "echelle":
+                ech = bas + (haut - bas) * hasard(x, y, 2 + 7 * j)
+            else:
+                ech = min(haut, max(bas, voulue / H[k] * (0.88 + 0.24 * hasard(x, y, 2 + 7 * j))))
+            lots[k][0].append((ue(x + r * math.cos(t), y + r * math.sin(t), z - P.get("enfonce", 0.0) * H[k] * ech), cap_ue(cap + 360.0 * hasard(x, y, 3 + 7 * j)),
+                               unreal.Vector(ech, ech, ech)))
+            if "teinte" in P:
+                lots[k][1].append(P["teinte"][0] + (P["teinte"][1] - P["teinte"][0]) * hasard(x, y, 4 + 7 * j))
+            if collision and "tronc" in P and j == 0:       # cylindre du moteur : 1 m de haut et de diamètre
+                h = min(4.0, 0.9 * H[k] * ech)
+                troncs.append((ue(x, y, z + h / 2 - 0.3), cap_ue(0.0), unreal.Vector(2 * P["tronc"] * ech, 2 * P["tronc"] * ech, h)))
+    n = 0
+    for k, (T, D) in lots.items():
+        if T:
+            instances(ident, f"{nom}_v{k}", M[k], T, collision=False, lointain=loin, donnees=D, loin_cm=0 if loin else 100 * P.get("loin_m", 0))
+            n += 1
+    return n
+
+
+RUES = {}
+
+
+def rue_proche(x, y):
+    """Direction (radians, carte) de la rue ou du chemin le plus proche à moins de 60 m, sinon None."""
+    if not RUES:
+        m = lire(RACINE / "out" / "carte" / "monde.json")
+        for cle in ("routes", "rues", "chemins", "reseau", "rues_villages", "sentiers"):
+            for ligne in m.get(cle, []):
+                pts = ligne.get("pts", []) if isinstance(ligne, dict) else ligne
+                for a, b in zip(pts[:-1], pts[1:]):
+                    n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 4))
+                    for k in range(n):
+                        px, py = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+                        RUES.setdefault((int(px // 30), int(py // 30)), []).append((px, py))
+    i, j = int(x // 30), int(y // 30)
+    pres = [p for u in range(i - 2, i + 3) for v in range(j - 2, j + 3) for p in RUES.get((u, v), ())]
+    if not pres:
+        return None
+    px, py = min(pres, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2)
+    return math.atan2(py - y, px - x)
+
+
+def batiments(ident, nom, modele, grp, loin):
+    """Les bâtiments provisoires d'un modèle, remplacés par ceux des quartiers, la façade vers la rue. -> nombre d'acteurs, ou None s'il manque un maillage."""
+    B, lots, murs = BATIS[modele], {}, []
+    fiches = [(q, [unreal.load_asset(c) for c in q["parties"]]) for q in B["variantes"]]
+    nord = [(q, [unreal.load_asset(c) for c in q["parties"]]) for q in B.get("nord", [])] or fiches
+    if any(m is None for _, ms in fiches + nord for m in ms):
+        return None
+    for x, y, z, cap, a_, b_, c_ in grp["poses"]:
+        choix = nord if y > REMPLACE.get("nord_y", 1e9) else fiches
+        t, k = hasard(x, y, 1) * sum(q.get("poids", 1) for q, _ in choix), 0
+        while k < len(choix) - 1 and t >= choix[k][0].get("poids", 1):
+            t -= choix[k][0].get("poids", 1)
+            k += 1
+        q, ms = choix[k]
+        ech = q["echelle"]
+        boite = ms[0].get_bounding_box()
+        large, creux = (boite.max.x - boite.min.x) / 100 * ech, (boite.max.y - boite.min.y) / 100 * ech
+        if B.get("libre"):
+            c = cap
+        else:
+            rue = rue_proche(x, y)
+            rue = cap - math.pi / 2 if rue is None else rue
+            # façades possibles : dans l'axe du terrain provisoire, sans le mettre en travers
+            angles = (0, 2) if large < 0.8 * creux and a_ > 1.2 * b_ else (1, 3) if large > 1.25 * creux and a_ > 1.2 * b_ else (0, 1, 2, 3)
+            c = max((cap + i * math.pi / 2 for i in angles), key=lambda f: math.cos(f - rue)) + math.pi / 2
+        mir = -1.0 if q.get("miroir") and hasard(x, y, 5) < 0.5 else 1.0
+        # le milieu de l'emprise va sur le milieu du modèle provisoire (y du maillage = -y de la carte)
+        mx, my = mir * ech * (boite.max.x + boite.min.x) / 200, -ech * (boite.max.y + boite.min.y) / 200
+        px, py = x - (mx * math.cos(c) - my * math.sin(c)), y - (mx * math.sin(c) + my * math.cos(c))
+        T = (ue(px, py, z + q.get("hausse", 0.0)), cap_ue(c), unreal.Vector(mir * ech, ech, ech))
+        for m in ms:
+            lots.setdefault(m, []).append(T)
+        haut = boite.max.z / 100 * ech
+        murs.append((ue(x, y, z + haut / 2), cap_ue(c), unreal.Vector(0.94 * large, 0.94 * creux, haut)))
+    for k, (m, T) in enumerate(lots.items()):
+        instances(ident, f"{nom}_{m.get_name()[3:]}", m, T, collision=False,
+                  lointain=loin and not any(q in m.get_name() for q in ("__verre", "_int", "vegetation")))        # de loin : les murs et les toits seulement
+    if murs:
+        instances(ident, nom + "_murs", unreal.load_asset("/Engine/BasicShapes/Cube"), murs, visible=False)
+    return len(lots) + bool(murs)
+
+
 def pose_bloc(ident):
     b = MAN["blocs"][ident]
     nature = nature_du_bloc(ident)
@@ -651,9 +802,22 @@ def pose_bloc(ident):
     poses = lire(d / "poses.json", {})
     for modele, l in lire(d / "vegetation.json", {}).items():
         poses["sous_etage_" + modele] = {"mode": "echelle", "modele": modele, "poses": [[x, y, z, cap, e, e, e] for x, y, z, cap, e in l]}
+    troncs = []
     for nom, grp in poses.items():
         modele = grp.get("modele", nom)
         e = CAT.get(modele)
+        # vues lointaines : bâtiments, ouvrages et arbres d'au moins 6 m ; le reste disparaît à la distance de chargement
+        loin = bool(e) and (e["categorie"] in ("bati", "ouvrage", "public") and e["dim"][2] >= 2.0 or e["categorie"] == "vegetation" and e["dim"][2] >= 6.0)
+        if e and modele in PLANTES:
+            faits = plantes(ident, nom, modele, e, grp, nature, e["collision"] and not nom.startswith("sous_etage"), loin, troncs)
+            if faits is not None:
+                n += faits
+                continue
+        if e and modele in BATIS:
+            faits = batiments(ident, nom, modele, grp, loin)
+            if faits is not None:
+                n += faits
+                continue
         mesh = unreal.load_asset(f"{SM}/Modeles/SM_{modele}")
         if e is None or mesh is None:
             ECHECS.append(f"{ident} : pas de maillage pour {modele}")
@@ -669,9 +833,10 @@ def pose_bloc(ident):
             T.append((ue(x, y, z), cap_ue(cap), ech))
         if not T:
             continue
-        # vues lointaines : bâtiments, ouvrages et arbres d'au moins 6 m ; le reste disparaît à la distance de chargement
-        loin = e["categorie"] in ("bati", "ouvrage", "public") and e["dim"][2] >= 2.0 or e["categorie"] == "vegetation" and e["dim"][2] >= 6.0
         instances(ident, nom, mesh, T, collision=e["collision"] and not nom.startswith("sous_etage"), lointain=loin)
+        n += 1
+    if troncs:                     # les arbres se heurtent par leur tronc, pas par leur feuillage
+        instances(ident, "troncs", unreal.load_asset("/Engine/BasicShapes/Cylinder"), troncs, visible=False)
         n += 1
     lim = lire(d / "limites.json", [])
     if lim:                        # murs invisibles de profondeur : arrêtent le marcheur, laissent passer les bateaux
@@ -861,11 +1026,12 @@ def niveau():
         les.save_current_level()
         ETAT["niveau_commence"] = True
         note_etat()
-    if ETAT.get("pose_version") != POSE_VERSION and ETAT["blocs"]:
+    version = [POSE_VERSION, hashlib.sha1(json.dumps(REMPLACE, sort_keys=True).encode()).hexdigest()[:12]]
+    if ETAT.get("pose_version") != version and ETAT["blocs"]:
         anciens = list(ETAT["blocs"])
         log("pose changée : blocs à reposer :", len(anciens))
         ETAT["blocs"] = {i: None for i in anciens}
-    ETAT["pose_version"] = POSE_VERSION
+    ETAT["pose_version"] = version
     a_faire = [i for i in sorted(MAN["blocs"], key=priorite) if (not CHOIX or i in CHOIX) and ETAT["blocs"].get(i) != empreintes_de(i)]
     attente = [i for i in a_faire if not maillages_prets(i)]
     if attente:

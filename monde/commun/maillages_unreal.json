@@ -1,0 +1,655 @@
+{
+ "_": [
+  "Plantes, rochers et bâtiments provisoires de la grande carte remplacés dans Unreal par des maillages déjà importés par les quartiers (lu par unreal/scripts/socle.py).",
+  "mailles : variantes, tirées d'après la position ; echelle : bornes de l'échelle calculée pour atteindre la hauteur du modèle provisoire ; tronc : rayon (m, à l'échelle 1) du cylindre invisible qu'on heurte ;",
+  "teinte : bornes de la donnée par copie n° 0 (couleur d'automne des arbres des monts) ; touffe : [copies, rayon en m] au lieu d'une ; loin_m : non affiché au-delà ; enfonce : part de la hauteur sous le sol ; taille = echelle : tirée dans les bornes, sans viser une hauteur.",
+  "batiments : variantes {parties (la première donne l'emprise), echelle, poids du tirage, miroir, hausse en m} ; façade des maillages vers -y ; la maison est tournée vers la rue la plus proche ; nord : variantes au-dessus de y = nord_y ; libre : garde le cap du modèle."
+ ],
+ "nord_y": -200,
+ "plantes": {
+  "epicea": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_sapin_a", "/Game/Montagne/Maillages/SM_mt_sapin_b", "/Game/Montagne/Maillages/SM_mt_sapin_c"],
+   "echelle": [0.55, 1.5],
+   "tronc": 0.28,
+   "teinte": [0.05, 0.95]
+  },
+  "sequoia": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_sapin_a"],
+   "echelle": [1, 3.2],
+   "tronc": 0.3,
+   "teinte": [0.0, 0.3]
+  },
+  "pin_haut": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_pin"],
+   "echelle": [0.6, 1.6],
+   "tronc": 0.25,
+   "teinte": [0.05, 0.95]
+  },
+  "pin_parasol": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_pin"],
+   "echelle": [0.5, 1.3],
+   "tronc": 0.25,
+   "teinte": [0.05, 0.95]
+  },
+  "pin_vent": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_jeune_pin", "/Game/Montagne/Maillages/SM_mt_sapin_c"],
+   "echelle": [0.4, 1.6],
+   "tronc": 0.16,
+   "teinte": [0.05, 0.95]
+  },
+  "genevrier": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_jeune_pin", "/Game/Montagne/Maillages/SM_mt_jeune_sapin"],
+   "echelle": [0.35, 1.1],
+   "tronc": 0.14,
+   "teinte": [0.4, 0.95]
+  },
+  "bouleau": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_feuillu_b"],
+   "echelle": [0.55, 1.3],
+   "tronc": 0.18,
+   "teinte": [0.1, 0.9]
+  },
+  "erable": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_feuillu_a", "/Game/Montagne/Maillages/SM_mt_jeune_feuillu"],
+   "echelle": [0.55, 1.4],
+   "tronc": 0.26,
+   "teinte": [0.1, 0.95]
+  },
+  "chene_dore": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_feuillu_c", "/Game/Montagne/Maillages/SM_mt_feuillu_a"],
+   "echelle": [0.55, 1.4],
+   "tronc": 0.28,
+   "teinte": [0.1, 0.9]
+  },
+  "chene": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_chene_prairie_a_loin", "/Game/Nature/Maillages/SM_nat_chene_prairie_b_loin"],
+   "echelle": [0.55, 1.4],
+   "tronc": 0.38
+  },
+  "chene_vert": {
+   "mailles": ["/Game/Bayou/Maillages/SM_chene5", "/Game/Bayou/Maillages/SM_chene6"],
+   "echelle": [0.7, 1.4],
+   "tronc": 0.68
+  },
+  "cypres": {
+   "mailles": ["/Game/Bayou/Maillages/SM_cypres1", "/Game/Bayou/Maillages/SM_cypres2", "/Game/Bayou/Maillages/SM_cypres3", "/Game/Bayou/Maillages/SM_cypres5", "/Game/Bayou/Maillages/SM_cypres7", "/Game/Bayou/Maillages/SM_cypres8"],
+   "echelle": [0.6, 1.4],
+   "tronc": 0.6
+  },
+  "saule": {
+   "mailles": ["/Game/Ville/Modules/SM_tree0", "/Game/Ville/Modules/SM_tree1"],
+   "echelle": [0.6, 1.4],
+   "tronc": 0.25
+  },
+  "magnolia": {
+   "mailles": ["/Game/Ville/Modules/SM_tree2", "/Game/Ville/Modules/SM_tree0"],
+   "echelle": [0.6, 1.3],
+   "tronc": 0.25
+  },
+  "arbre_mort": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_feuillu_nu", "/Game/Montagne/Maillages/SM_mt_feuillu_nu_b", "/Game/Montagne/Maillages/SM_mt_chandelle"],
+   "echelle": [0.45, 1.1],
+   "tronc": 0.22
+  },
+  "bananier": {
+   "mailles": ["/Game/Ville/Modules/SM_banana0", "/Game/Ville/Modules/SM_banana1", "/Game/Ville/Modules/SM_banana2"],
+   "echelle": [0.6, 1.3]
+  },
+  "palmette": {
+   "mailles": ["/Game/Bayou/Maillages/SM_palmetto0", "/Game/Bayou/Maillages/SM_palmetto1", "/Game/Bayou/Maillages/SM_palmetto2"],
+   "echelle": [0.8, 1.6],
+   "loin_m": 150
+  },
+  "yucca": {
+   "mailles": ["/Game/Bayou/Maillages/SM_palmetto0", "/Game/Bayou/Maillages/SM_palmetto1"],
+   "echelle": [0.8, 1.5],
+   "loin_m": 150
+  },
+  "azalee": {
+   "mailles": ["/Game/Bayou/Maillages/SM_buisson0", "/Game/Bayou/Maillages/SM_buisson1", "/Game/Bayou/Maillages/SM_buisson2"],
+   "echelle": [0.6, 1.3],
+   "loin_m": 180
+  },
+  "sauge": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_arbuste_a", "/Game/Montagne/Maillages/SM_mt_arbuste_b"],
+   "echelle": [0.45, 1.2],
+   "loin_m": 180
+  },
+  "rose": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_eglantier_a_loin"],
+   "echelle": [0.6, 1.3],
+   "loin_m": 180
+  },
+  "fougere": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_fougere_a", "/Game/Montagne/Maillages/SM_mt_fougere_b"],
+   "echelle": [1.1, 2.0],
+   "touffe": [2, 0.5],
+   "loin_m": 110
+  },
+  "roseau": {
+   "mailles": ["/Game/Bayou/Maillages/SM_roseaux0", "/Game/Bayou/Maillages/SM_roseaux1", "/Game/Bayou/Maillages/SM_roseaux2"],
+   "echelle": [0.8, 1.3],
+   "touffe": [3, 0.55],
+   "loin_m": 150
+  },
+  "sarracenie": {
+   "mailles": ["/Game/Bayou/Maillages/SM_roseaux1", "/Game/Bayou/Maillages/SM_iris0", "/Game/Bayou/Maillages/SM_iris1"],
+   "echelle": [0.55, 1.0],
+   "loin_m": 110
+  },
+  "nenuphar": {
+   "mailles": ["/Game/Bayou/Maillages/SM_nenuphar0", "/Game/Bayou/Maillages/SM_nenuphar1", "/Game/Bayou/Maillages/SM_nenuphar2", "/Game/Bayou/Maillages/SM_nenuphar3"],
+   "echelle": [1.2, 1.6],
+   "touffe": [9, 0.8],
+   "loin_m": 110,
+   "taille": "echelle"
+  },
+  "lupin": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_lupin_a", "/Game/Nature/Maillages/SM_nat_lupin_b", "/Game/Nature/Maillages/SM_nat_lupin_c"],
+   "echelle": [0.9, 1.6],
+   "touffe": [3, 0.55],
+   "loin_m": 120
+  },
+  "lupin_alpin": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_lupin_a", "/Game/Nature/Maillages/SM_nat_lupin_b"],
+   "echelle": [0.8, 1.3],
+   "touffe": [3, 0.5],
+   "loin_m": 120
+  },
+  "coreopsis": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_coreopsis_a", "/Game/Nature/Maillages/SM_nat_coreopsis_b"],
+   "echelle": [0.8, 1.2],
+   "touffe": [3, 0.6],
+   "loin_m": 120
+  },
+  "rudbeckie": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_rudbeckie_a", "/Game/Nature/Maillages/SM_nat_rudbeckie_b"],
+   "echelle": [0.8, 1.2],
+   "touffe": [3, 0.6],
+   "loin_m": 120
+  },
+  "marguerite": {
+   "mailles": ["/Game/Nature/Maillages/SM_nat_marguerite_a"],
+   "echelle": [0.8, 1.3],
+   "touffe": [3, 0.5],
+   "loin_m": 120
+  },
+  "rocher": {
+   "mailles": ["/Game/Montagne/Maillages/SM_mt_roc_a", "/Game/Montagne/Maillages/SM_mt_roc_b", "/Game/Montagne/Maillages/SM_mt_roc_c", "/Game/Montagne/Maillages/SM_mt_caillou_b"],
+   "echelle": [0.6, 3.4],
+   "tronc": 0.38,
+   "enfonce": 0.12,
+   "loin_m": 300
+  }
+ },
+ "batiments": {
+  "shotgun": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_villa_shotgun_bati", "/Game/Bayou/Maillages/SM_gd_villa_shotgun_vegetation"],
+     "echelle": 0.9,
+     "poids": 6,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_villa_double_bati", "/Game/Bayou/Maillages/SM_gd_villa_double_vegetation"],
+     "echelle": 0.88,
+     "poids": 2,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cottage", "/Game/Bayou/Maillages/SM_gd_vitre_cottage__verre", "/Game/Bayou/Maillages/SM_gd_int_cottage"],
+     "echelle": 0.9,
+     "poids": 2,
+     "miroir": true
+    }
+   ]
+  },
+  "brique": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_maison_fonte", "/Game/Bayou/Maillages/SM_gd_vitre_fonte__verre", "/Game/Bayou/Maillages/SM_gd_int_fonte"],
+     "echelle": 0.88,
+     "poids": 1,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_maison_tourelle", "/Game/Bayou/Maillages/SM_gd_vitre_tourelle__verre", "/Game/Bayou/Maillages/SM_gd_int_tourelle"],
+     "echelle": 0.85,
+     "poids": 1,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_maison_colonnes", "/Game/Bayou/Maillages/SM_gd_vitre_colonnes__verre", "/Game/Bayou/Maillages/SM_gd_int_colonnes"],
+     "echelle": 0.8,
+     "poids": 1,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_villa_double_bati", "/Game/Bayou/Maillages/SM_gd_villa_double_vegetation"],
+     "echelle": 0.88,
+     "poids": 2,
+     "miroir": true
+    }
+   ]
+  },
+  "maison": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cottage", "/Game/Bayou/Maillages/SM_gd_vitre_cottage__verre", "/Game/Bayou/Maillages/SM_gd_int_cottage"],
+     "echelle": 1.0,
+     "poids": 2,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_case0"],
+     "echelle": 1.25,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_case1"],
+     "echelle": 1.25,
+     "poids": 1
+    }
+   ],
+   "nord": [
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_cabane_b"],
+     "echelle": 1.3,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_cabane_c"],
+     "echelle": 1.3,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cottage", "/Game/Bayou/Maillages/SM_gd_vitre_cottage__verre", "/Game/Bayou/Maillages/SM_gd_int_cottage"],
+     "echelle": 1.0,
+     "poids": 1,
+     "miroir": true
+    }
+   ]
+  },
+  "cabane": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_case0"],
+     "echelle": 1.15,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_case1"],
+     "echelle": 1.15,
+     "poids": 1
+    }
+   ],
+   "nord": [
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_cabane_b"],
+     "echelle": 1.2,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_cabane_c"],
+     "echelle": 1.2,
+     "poids": 1
+    }
+   ]
+  },
+  "pilotis": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_cabane"],
+     "echelle": 1.0,
+     "poids": 1,
+     "hausse": 0.3
+    }
+   ]
+  },
+  "manoir": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_maison", "/Game/Fleuve/Maillages/SM_fv_maison_vitres__verre", "/Game/Fleuve/Maillages/SM_fv_maison_interieur"],
+     "echelle": 1.0,
+     "poids": 3
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_manoir_italien", "/Game/Bayou/Maillages/SM_gd_vitrage_italien__verre", "/Game/Bayou/Maillages/SM_gd_int_manoir_italien"],
+     "echelle": 1.15,
+     "poids": 1,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_manoir_dentelle", "/Game/Bayou/Maillages/SM_gd_vitrage_dentelle__verre", "/Game/Bayou/Maillages/SM_gd_int_manoir_dentelle"],
+     "echelle": 1.15,
+     "poids": 1,
+     "miroir": true
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_manoir_paon", "/Game/Bayou/Maillages/SM_gd_vitrage_paon__verre", "/Game/Bayou/Maillages/SM_gd_int_manoir_paon"],
+     "echelle": 1.15,
+     "poids": 1,
+     "miroir": true
+    }
+   ]
+  },
+  "grange": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.6,
+     "poids": 1
+    }
+   ]
+  },
+  "entrepot": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "hangar": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.75,
+     "poids": 1
+    }
+   ]
+  },
+  "usine": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 1.25,
+     "poids": 1
+    }
+   ]
+  },
+  "commerce": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    },
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cafe_bati", "/Game/Bayou/Maillages/SM_gd_cafe__verre", "/Game/Bayou/Maillages/SM_gd_cafe_vegetation"],
+     "echelle": 0.9,
+     "poids": 1
+    }
+   ]
+  },
+  "public_banque": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cafe_bati", "/Game/Bayou/Maillages/SM_gd_cafe__verre", "/Game/Bayou/Maillages/SM_gd_cafe_vegetation"],
+     "echelle": 0.9,
+     "poids": 1
+    }
+   ]
+  },
+  "eglise_bois": {
+   "variantes": [
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_chapelle"],
+     "echelle": 1.4,
+     "poids": 1
+    }
+   ]
+  },
+  "public_eglise": {
+   "variantes": [
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_chapelle"],
+     "echelle": 1.5,
+     "poids": 1
+    }
+   ]
+  },
+  "public_chapelle": {
+   "variantes": [
+    {
+     "parties": ["/Game/Montagne/Maillages/SM_mt_chapelle"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "ecole": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cottage", "/Game/Bayou/Maillages/SM_gd_vitre_cottage__verre", "/Game/Bayou/Maillages/SM_gd_int_cottage"],
+     "echelle": 1.2,
+     "poids": 1,
+     "miroir": true
+    }
+   ]
+  },
+  "public_ecole": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_gd_cottage", "/Game/Bayou/Maillages/SM_gd_vitre_cottage__verre", "/Game/Bayou/Maillages/SM_gd_int_cottage"],
+     "echelle": 1.2,
+     "poids": 1,
+     "miroir": true
+    }
+   ]
+  },
+  "public_scierie": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 1.25,
+     "poids": 1
+    }
+   ]
+  },
+  "public_halle": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.8,
+     "poids": 1
+    }
+   ]
+  },
+  "public_bocard": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.65,
+     "poids": 1
+    }
+   ]
+  },
+  "public_glaciere": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.65,
+     "poids": 1
+    }
+   ]
+  },
+  "public_abri_de_tonte": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.7,
+     "poids": 1
+    }
+   ]
+  },
+  "public_moulin": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_sucrerie"],
+     "echelle": 0.5,
+     "poids": 1
+    }
+   ]
+  },
+  "cheminee": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_cheminee"],
+     "echelle": 1.15,
+     "poids": 1
+    }
+   ],
+   "libre": true
+  },
+  "public_chaudieres": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_cheminee"],
+     "echelle": 0.5,
+     "poids": 1
+    }
+   ],
+   "libre": true
+  },
+  "barque": {
+   "variantes": [
+    {
+     "parties": ["/Game/Bayou/Maillages/SM_barque"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ],
+   "libre": true
+  },
+  "charrette": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_charrette"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ],
+   "libre": true
+  },
+  "public_magasin": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_magasin_de": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_magasin_general": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_bureau_de_poste": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_assurance": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_comptoir": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_buvette": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_armurier": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_cantine": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_relais": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_salle": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_atelier": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  },
+  "public_forge": {
+   "variantes": [
+    {
+     "parties": ["/Game/Fleuve/Maillages/SM_fv_magasin", "/Game/Fleuve/Maillages/SM_fv_magasin_vitres__verre"],
+     "echelle": 1.0,
+     "poids": 1
+    }
+   ]
+  }
+ }
+}
