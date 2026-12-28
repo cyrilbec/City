@@ -1,0 +1,84 @@
+{
+ "format": 1,
+ "id": "ihm.choix_parole",
+ "niveau": "fiche",
+ "sorte": "interface",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les choix de parole",
+ "resume": "Comment le joueur choisit ce qu'Abel dit, ou qu'il se taise, sans arrêter le jeu.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "ihm_choix_parole"
+ ],
+ "sources": [
+  "bible, sections 2 et 12"
+ ],
+ "a_produire": [
+  {
+   "metier": "interface",
+   "quoi": "Les lignes de choix.",
+   "fait_quand": "Chaque ligne affichée est mot pour mot la réplique dite.",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le défaut.",
+   "fait_quand": "Sans choix dans le délai, le silence est pris ; manette en main, s'éloigner vaut le choix marqué d'un geste."
+  }
+ ],
+ "contenu": {
+  "but": "Que parler soit un geste parmi d'autres, et que se taire en soit toujours un.",
+  "elements": [
+   {
+    "id": "choix",
+    "quoi": "Deux ou trois lignes courtes, les mots exacts qu'il dira ; la ligne du silence est un tiret.",
+    "quand_visible": "Quand une réplique du dialogue porte des « choix ». Six secondes dans une séquence filmée ; tant que l'autre attend, manette en main.",
+    "contenu": "Le champ « texte » de chaque choix ; vide : « — ».",
+    "place": "bas de l'écran, à gauche",
+    "production": "ihm_choix_parole"
+   },
+   {
+    "id": "geste",
+    "quoi": "Rien : un choix qui est un geste (avancer, sortir, prendre le crayon) se fait en le faisant.",
+    "quand_visible": "Jamais.",
+    "contenu": "—"
+   }
+  ],
+  "jamais": [
+   "un résumé de l'intention (« menacer », « rassurer »)",
+   "une couleur qui juge un choix",
+   "un minuteur visible",
+   "plus de trois lignes"
+  ],
+  "textes": [
+   {
+    "id": "silence",
+    "texte": "—"
+   }
+  ],
+  "accessibilite": [
+   "Le délai de six secondes peut être ôté dans les réglages.",
+   "Les lignes sont lues par la synthèse vocale si elle est activée."
+  ]
+ }
+}

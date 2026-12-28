@@ -1,0 +1,146 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « sequences »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "numero",
+     "chapitre",
+     "ordre",
+     "titre",
+     "lieux",
+     "objectif",
+     "obligation",
+     "personnages",
+     "prepare",
+     "paie",
+     "duree"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "numero": {
+      "type": "string",
+      "minLength": 1
+     },
+     "chapitre": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "ordre": {
+      "type": "integer"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lieux": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/lieu"
+      }
+     },
+     "objectif": {
+      "type": "string",
+      "minLength": 1
+     },
+     "obligation": {
+      "enum": [
+       "obligé",
+       "à l'arrivée",
+       "libre"
+      ]
+     },
+     "personnages": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/perso"
+      }
+     },
+     "prepare": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/prep"
+      }
+     },
+     "paie": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/prep"
+      }
+     },
+     "duree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "min",
+       "max"
+      ],
+      "properties": {
+       "min": {
+        "type": "integer",
+        "description": "minutes de jeu, bas de la fourchette"
+       },
+       "max": {
+        "type": "integer",
+        "description": "minutes de jeu, haut de la fourchette"
+       },
+       "trajet_pct": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "part de cette durée passée en trajet (à pied, en barque), quand elle compte"
+       },
+       "trajet": {
+        "type": "string",
+        "minLength": 1,
+        "description": "par où et comment : à pied, raquettes, pirogue…"
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "description": "Durée de jeu visée. Sur une quête : le total, étapes comprises. Le contrôle additionne les quêtes, pas les étapes."
+     },
+     "noeud": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ecrit": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/variable"
+      },
+      "description": "variables que la séquence écrira"
+     },
+     "violence_possible": {
+      "type": "boolean"
+     },
+     "filme": {
+      "type": "string",
+      "minLength": 1
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

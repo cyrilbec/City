@@ -1,0 +1,153 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e6.m1",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.2.e6",
+ "enfants": [],
+ "titre": "« Où t'as appris ça ? »",
+ "resume": "Toby demande. Abel répond « En bas. », puis « Si tu veux. »",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P31"
+ ],
+ "paie": [],
+ "production": [],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Sept répliques, dont les quatre de la bible mot pour mot.",
+   "fait_quand": "« En bas. » et « Si tu veux. » sont dits sans aucune intention : ni menace, ni regret.",
+   "production": [
+    "voix_abel",
+    "voix_toby"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Les deux entrées selon l'issue.",
+   "fait_quand": "Les quatre dernières répliques sont celles de la bible, section 2, réplique 13."
+  }
+ ],
+ "contenu": {
+  "filme": true,
+  "langue": "anglais, rendu en français neutre et raide",
+  "qui_sait_quoi": [
+   "Toby vient de voir un vieux prendre un fusil à un homme de trente ans.",
+   "Abel sait où il a appris, et ne le dira pas.",
+   "Le joueur ne sait pas encore ce qu'« en bas » veut dire."
+  ],
+  "mise_en_place": "Le traîneau entre eux. Toby a les paquets dans les mains.",
+  "debut": [
+   "fusil_rendu",
+   "douze",
+   "ou"
+  ],
+  "repliques": [
+   {
+    "id": "fusil_rendu",
+    "qui": "toby_harlan",
+    "texte": "Tu leur as rendu le fusil.",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "moitie"
+    },
+    "ton": "ce n'est pas une question",
+    "duree_s": 2,
+    "vers": [
+     "vide"
+    ]
+   },
+   {
+    "id": "vide",
+    "qui": "abel",
+    "texte": "Il était vide.",
+    "ton": "plat",
+    "jeu": "Il sort la cartouche de sa poche, la regarde, la remet.",
+    "duree_s": 2,
+    "vers": [
+     "ou"
+    ]
+   },
+   {
+    "id": "douze",
+    "qui": "toby_harlan",
+    "texte": "Douze. Elles y sont toutes.",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "repris"
+    },
+    "ton": "bas",
+    "jeu": "Il regarde la gaffe restée sur la glace.",
+    "duree_s": 2,
+    "vers": [
+     "ou"
+    ]
+   },
+   {
+    "id": "ou",
+    "qui": "toby_harlan",
+    "texte": "Où t'as appris ça ?",
+    "ton": "bas, vite",
+    "jeu": "Il regarde les mains d'Abel, pas sa figure.",
+    "duree_s": 2,
+    "suppose": [
+     {
+      "qui": "toby_harlan",
+      "quoi": "mains_d_en_bas"
+     }
+    ],
+    "vers": [
+     "en_bas"
+    ]
+   },
+   {
+    "id": "en_bas",
+    "qui": "abel",
+    "texte": "En bas.",
+    "ton": "sans appuyer",
+    "duree_s": 1,
+    "vers": [
+     "chasse"
+    ]
+   },
+   {
+    "id": "chasse",
+    "qui": "toby_harlan",
+    "texte": "À la chasse ?",
+    "ton": "il voudrait que ce soit oui",
+    "duree_s": 1,
+    "vers": [
+     "si_tu_veux"
+    ]
+   },
+   {
+    "id": "si_tu_veux",
+    "qui": "abel",
+    "texte": "Si tu veux.",
+    "ton": "plat",
+    "jeu": "Il regarde la rive est.",
+    "duree_s": 2
+   }
+  ],
+  "apres": "Toby charge les paquets sans rien ajouter. Abel marche devant."
+ }
+}

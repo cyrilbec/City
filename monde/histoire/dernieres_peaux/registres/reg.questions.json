@@ -1,0 +1,350 @@
+{
+ "format": 1,
+ "id": "reg.questions",
+ "niveau": "registre",
+ "sorte": "registre_questions",
+ "parent": null,
+ "enfants": [],
+ "titre": "Questions pour l'auteur",
+ "resume": "Ce que la mise en données a trouvé de troué ou de contradictoire dans la bible, et les questions que la bible posait déjà. Personne ne tranche à la place de l'auteur.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Ajouter toute question qu'un lot fait remonter par une demande."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "contenu": {
+  "note": "« en_attendant » dit ce que font les données tant que la question est ouverte. Lire : python tools/histoire_controle.py questions",
+  "entrees": [
+   {
+    "id": "Q01",
+    "sujet": "« Je regarde le pays » à Mossback",
+    "constat": "La colonne « prépare / paie » de la section 7 cite P20 en 3.11 ; le tableau de la section 8 ne pose P20 qu'en 1.1, puis « toutes les côtes ». C'est le seul désaccord entre les deux tableaux.",
+    "ou": [
+     "reg.preparations",
+     "dp.c3.11"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "L'écart est gardé au registre des préparations, des deux côtés.",
+    "origine": "mise en données",
+    "options": [
+     "Ajouter 3.11 aux poses de P20 en section 8.",
+     "Laisser : 3.11 est une des « côtes »."
+    ]
+   },
+   {
+    "id": "Q02",
+    "sujet": "Si Toby est tué avant N1",
+    "constat": "La bible donne à Toby un remplaçant (Ruth et Dale) à partir du chapitre 3, mais N1 se joue en P3, face à lui. S'il meurt en P2, personne n'attend dans la cabane et le nœud n'a plus d'objet.",
+    "ou": [
+     "dp.p.2",
+     "dp.p.3"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "P2 traite la mort de Toby (variantes écrites) ; pour P3, n1_lignes vaut « reprendre » et la cabane est chaude et vide.",
+    "origine": "mise en données",
+    "options": [
+     "N1 vaut « reprendre » : personne ne piège la combe, sauf les Sligh s'ils vivent.",
+     "Ruth monte à la cabane et le nœud se joue avec elle.",
+     "Toby ne peut pas mourir avant la fin de P3."
+    ]
+   },
+   {
+    "id": "Q03",
+    "sujet": "Ce qui retient le joueur là-haut avant le ballot",
+    "constat": "La bible dit le prologue linéaire et le haut pays ouvert entre P4 et P5, sans dire ce qui empêche de descendre avant d'avoir fait le ballot. Il faut une raison dans la fiction, pas un mur.",
+    "ou": [
+     "reg.contraintes",
+     "dp.p"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "La contrainte « pas_les_mains_vides » applique la première proposition.",
+    "origine": "mise en données",
+    "options": [
+     "Abel s'arrête et dit : « Pas les mains vides. » (écho de la section 2 : il n'est jamais redescendu les mains vides)",
+     "La neige du col ne porte pas sans les raquettes, qui sont à la cabane."
+    ]
+   },
+   {
+    "id": "Q04",
+    "sujet": "La carabine et Kittredge en P1",
+    "constat": "La carabine est posée (P24) en P2. La bible ne dit pas où elle est pendant P1, ni si Kittredge peut être tué avant qu'Abel l'ait reprise.",
+    "ou": [
+     "reg.personnages",
+     "dp.p.1"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Première proposition : Kittredge est tuable à partir de P2.",
+    "origine": "mise en données",
+    "options": [
+     "Elle pend au clou du refuge ; Abel la reprend en sortant, au début de P2 : Kittredge peut mourir à partir de là.",
+     "Elle est restée à la cabane ; le prologue ne permet aucune violence avant P3."
+    ]
+   },
+   {
+    "id": "Q05",
+    "sujet": "À qui vont les douze peaux des Sligh",
+    "constat": "Les douze peaux reprises aux Sligh ont été prises par Toby sur les pièges d'Abel. Le compte du ballot (section 11) ne prévoit aucune entrée au prologue hors N1 « louer ».",
+    "ou": [
+     "dp.p.2",
+     "reg.economie"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Première proposition.",
+    "origine": "mise en données",
+    "options": [
+     "Elles sont à Toby, comptées à part en P3 ; rien n'entre au ballot.",
+     "Elles sont à Abel : le ballot part à 42 et le compte de la section 11 est à refaire."
+    ]
+   },
+   {
+    "id": "Q06",
+    "sujet": "Carte : la ligne, le lac, la tour",
+    "constat": "Trois points de carte. La ligne de pièges va de Krummholz Den (à l'ouest du refuge) à la cabane d'Abel, que la bible place près de Smoking Spring, à 1,8 km à l'est : elle longe donc toute la rive sud du lac. Le lac gelé et Crow Lake n'ont pas de point à leur nom. L'Iron Fire Tower, citée avec Fiddler's Mill en 1.8, est dans les Pinèdes (zone 8) sur la carte.",
+    "ou": [
+     "reg.lieux",
+     "dp.p.2",
+     "dp.c1.8"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Le lac gelé est un lieu « à créer » ; Crow Lake renvoie au secteur lac_aux_corbeaux ; 1.8 garde la tour.",
+    "origine": "mise en données",
+    "options": [
+     "Valider le tracé de la ligne le long de la rive sud ; créer les points « lac gelé » et « Crow Lake ».",
+     "Remplacer l'Iron Fire Tower de 1.8 par un repère des Monts de la Brume, ou confirmer qu'elle se voit de Fiddler's Mill."
+    ]
+   },
+   {
+    "id": "Q07",
+    "sujet": "Combien de séquences obligées",
+    "constat": "La section 11 annonce « une vingtaine » de séquences obligées. En suivant chapitre par chapitre les paragraphes « Ordre » de la section 7, le registre en compte 36.",
+    "ou": [
+     "reg.sequences"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Le registre suit la section 7.",
+    "origine": "mise en données",
+    "options": [
+     "Garder le compte de la section 7.",
+     "Rendre « à l'arrivée » une partie des séquences de trajet (1.1, 1.8, 2.6, 2.10, 5.7, 5.9)."
+    ]
+   },
+   {
+    "id": "Q08",
+    "sujet": "Manuel est-il un enfant",
+    "constat": "La bible nomme « le garçon d'écurie, Manuel » comme remplaçant de doña Chona, et parle ailleurs de son petit-neveu qui doit apprendre à lire. Si c'est le même, c'est un enfant : il ne peut ni mourir ni voir une violence, et le relais devient un lieu où l'on doit écarter les enfants.",
+    "ou": [
+     "reg.personnages",
+     "dp.c4.4"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Deux personnes ; Manuel est adulte.",
+    "origine": "mise en données",
+    "options": [
+     "Deux personnes : Manuel est un adulte, le petit-neveu un enfant.",
+     "Une seule : un enfant, intouchable ; N4 « reprendre sans bruit » (le relais dévalisé) se joue alors sans lui."
+    ]
+   },
+   {
+    "id": "Q09",
+    "sujet": "La quête d'échantillon « Le relevé »",
+    "constat": "Elle invente un personnage (Lowell Finch, observateur de la Snow Station) et propose une suite en 1.4 : selon ce qu'Abel a fait des chiffres de neige, le meunier a monté ses sacs à temps ou non. La suite touche une séquence de la bible.",
+    "ou": [
+     "dp.z01.releve",
+     "dp.c1.4"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "La suite est une demande ouverte du lot zone_01 au lot ch1 ; rien n'est changé dans 1.4.",
+    "origine": "mise en données",
+    "options": [
+     "Accepter la quête et sa suite en 1.4 (une réplique du meunier, un portage plus court).",
+     "Garder la quête sans suite dans le fil.",
+     "L'écarter."
+    ]
+   },
+   {
+    "id": "Q10",
+    "sujet": "Le budget de cinquante heures",
+    "constat": "Les 81 séquences donnent environ 24,7 heures de jeu, et 30 avec les trajets de liaison et les camps. Le reste vient du hors-fil : 45 quêtes secondaires, 50 mauvaises rencontres, découvertes, trocs, et les activités libres.",
+    "ou": [
+     "reg.budget"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Le registre du budget porte la proposition ; le contrôle signale ce qui est sous le budget.",
+    "origine": "mise en données",
+    "options": [
+     "Valider la répartition du registre du budget.",
+     "Déplacer des heures vers les zones que le fil traverse peu."
+    ]
+   },
+   {
+    "id": "Q11",
+    "sujet": "Les deux doigts d'Abel",
+    "constat": "La bible dit « le bout de deux doigts de la main gauche, perdu au gel » sans dire lesquels. La fiche propose l'annulaire et le petit doigt ; la planche à peaux de « Le relevé » en dépend.",
+    "ou": [
+     "perso.abel",
+     "dp.z01.releve.e3.m1"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Annulaire et petit doigt : il garde la pince pour nouer.",
+    "origine": "mise en données",
+    "options": [
+     "Annulaire et petit doigt.",
+     "Majeur et annulaire.",
+     "Autres."
+    ]
+   },
+   {
+    "id": "Q12",
+    "sujet": "Une seule ligne de sauvegarde",
+    "constat": "Pour que les nœuds soient définitifs, la fiche du système propose qu'on ne puisse pas recharger un nœud tranché. La bible ne dit rien de la sauvegarde.",
+    "ou": [
+     "sys.sauvegarde"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Une seule ligne, avec retour au début du chapitre depuis le menu.",
+    "origine": "mise en données",
+    "options": [
+     "Une seule ligne, pas de retour.",
+     "Retour possible au début du chapitre seulement.",
+     "Sauvegardes libres."
+    ]
+   },
+   {
+    "id": "Q13",
+    "sujet": "Le seuil du pays qui se ferme",
+    "constat": "La bible dit « une tuerie sans raison » pour la variante de la fin D. Il faut un nombre, ou une règle, pour la variable pays.ferme.",
+    "ou": [
+     "sys.mains",
+     "reg.variables"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "À trancher par l'auteur ; le format porte les deux premières solutions.",
+    "origine": "mise en données",
+    "options": [
+     "Un nombre de morts sans raison.",
+     "Une liste de morts qui ferment chacune une porte.",
+     "Le jugement, séquence par séquence."
+    ]
+   },
+   {
+    "id": "Q14",
+    "sujet": "Silas Crane habite un lieu que la carte dit désert",
+    "constat": "La bible place Crane à l'Ore Tramway ; la carte y écrit que personne n'y vit. L'histoire ne modifie pas monde/ : la fiche du lieu, côté histoire, dira qu'il y vit jusqu'à sa mort.",
+    "ou": [
+     "dp.z01.crane"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Laisser la carte.",
+    "origine": "mise en données",
+    "options": [
+     "Laisser la carte, l'histoire ajoute Crane.",
+     "Corriger la carte."
+    ]
+   },
+   {
+    "id": "Q15",
+    "sujet": "Tuer hors de toute scène",
+    "constat": "Le joueur peut tuer tout adulte. L'échantillon écrit l'issue « tué » là où une scène la rend probable (Toby, les Sligh, Finch, Crane). Faut-il l'écrire pour chaque personnage de chaque séquence, ou une règle générale suffit-elle (la nouvelle descend, la séquence qui dépend de lui ne se joue pas) ?",
+    "ou": [
+     "perso.toby_harlan",
+     "reg.personnages"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "La règle générale : le contrôle exige déjà une variante ou un remplaçant partout où un mort possible est cité.",
+    "origine": "mise en données",
+    "options": [
+     "Une règle générale, et des issues écrites seulement là où la scène y mène.",
+     "Une issue écrite partout."
+    ]
+   },
+   {
+    "id": "Q20",
+    "sujet": "Abel cadien et francophone",
+    "constat": "Question 1 de la section 14 de la bible.",
+    "ou": [
+     "perso.abel"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Cadien, de langue française ; l'anglais est rendu en français neutre et raide.",
+    "origine": "bible"
+   },
+   {
+    "id": "Q21",
+    "sujet": "Odile ne dit jamais « papa »",
+    "constat": "Question 2 de la section 14.",
+    "ou": [
+     "dp.c6.16"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Jamais.",
+    "origine": "bible"
+   },
+   {
+    "id": "Q22",
+    "sujet": "Cobb tué devant sa fille, Cobb jeté dans un puits",
+    "constat": "Question 3 de la section 14 : limites de la violence. Rien n'est montré de près.",
+    "ou": [
+     "dp.c4.7"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Suit la bible.",
+    "origine": "bible"
+   },
+   {
+    "id": "Q23",
+    "sujet": "Un méchant secondaire qui revienne tout au long du jeu",
+    "constat": "Question 4 de la section 14.",
+    "ou": [
+     "reg.personnages"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Aucun ; Pike revient une fois (5.6).",
+    "origine": "bible"
+   },
+   {
+    "id": "Q24",
+    "sujet": "Une séquence sur chacune des quatre îles hors du fil",
+    "constat": "Question 5 de la section 14.",
+    "ou": [
+     "reg.budget"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Non : le budget y place des quêtes secondaires de la zone 18.",
+    "origine": "bible"
+   },
+   {
+    "id": "Q25",
+    "sujet": "Le télégramme lu au bac, ou remis par Clovis",
+    "constat": "Question 6 de la section 14.",
+    "ou": [
+     "dp.c5.3",
+     "dp.c5.10"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Lu au bac.",
+    "origine": "bible"
+   },
+   {
+    "id": "Q26",
+    "sujet": "Le degré de sombre du passé",
+    "constat": "Question 7 de la section 14.",
+    "ou": [
+     "perso.abel"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Suit la bible : un mort en 1903, la barque en 1905.",
+    "origine": "bible"
+   }
+  ]
+ }
+}

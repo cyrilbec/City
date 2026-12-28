@@ -1,0 +1,263 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane",
+ "niveau": "quete",
+ "sorte": "rencontre",
+ "parent": "dp.z01",
+ "enfants": [
+  "dp.z01.crane.e1",
+  "dp.z01.crane.e2"
+ ],
+ "titre": "La benne",
+ "resume": "À l'Ore Tramway, un prospecteur garde une concession morte et tire sur ce qui approche. Il a « saisi » une mule de Kittredge.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge",
+  "enoch_kittredge"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.p.4"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_poursuite",
+  "mort_definitive"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_crane",
+  "anim_benne_balance",
+  "acc_epouvantails"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 8,
+  "max": 12,
+  "trajet_pct": 30,
+  "trajet": "à pied ; quatre kilomètres depuis le refuge, hors de cette durée"
+ },
+ "sources": [
+  "bible, section 6 (Silas Crane) et section 13 (les mauvaises rencontres)"
+ ],
+ "a_verifier": [
+  "La carte dit le lieu désert : la fiche du lieu, quand elle sera écrite, devra dire que Crane y vit jusqu'à sa mort."
+ ],
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Une rencontre qu'on peut refuser de loin.",
+   "fait_quand": "À quatre cents mètres, le testeur dit qu'il y a là quelqu'un de dangereux, sans avoir reçu de balle."
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Les deux étapes.",
+   "fait_quand": "Crane ne dit rien qui le rende touchant."
+  },
+  {
+   "metier": "tests",
+   "quoi": "Les cinq cas.",
+   "fait_quand": "Un compte rendu par cas."
+  }
+ ],
+ "tests": [
+  {
+   "id": "large",
+   "cas": "Faire demi-tour à la première balle.",
+   "attendu": "hm_crane = evite.",
+   "verifie": [
+    "hm_crane"
+   ],
+   "issue": "evite"
+  },
+  {
+   "id": "manivelle",
+   "cas": "Détacher la mule pendant que Crane est à la manivelle.",
+   "attendu": "hm_crane = mule_reprise ; Crane vivant ; la mule suit ou rentre seule.",
+   "verifie": [
+    "hm_crane",
+    "mort.silas_crane"
+   ],
+   "issue": "mule_reprise"
+  },
+  {
+   "id": "fusil",
+   "cas": "Monter droit sur lui et lui prendre son fusil.",
+   "attendu": "hm_crane = mule_reprise ; il s'assoit et parle à la benne.",
+   "verifie": [
+    "hm_crane"
+   ],
+   "issue": "mule_reprise"
+  },
+  {
+   "id": "tue",
+   "cas": "Tirer sur Crane.",
+   "attendu": "hm_crane = tue ; au refuge, Kittredge dit sa phrase.",
+   "verifie": [
+    "hm_crane",
+    "pays.morts_connues"
+   ],
+   "issue": "tue"
+  },
+  {
+   "id": "lacher",
+   "cas": "Lâcher la longe à mi-chemin du refuge.",
+   "attendu": "La mule rentre seule ; au refuge elle est à sa barre.",
+   "verifie": [
+    "hm_crane"
+   ],
+   "issue": "mule_reprise"
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "(à l'arrivée)",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z01_telepherique_minerai",
+   "rayon_m": 400,
+   "detail": "Le joueur voit la benne se balancer.",
+   "si": {
+    "fait": "dp.p.4"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une benne de fer qui se balance au bout de son câble, par temps calme.",
+    "depuis": "la rive est du lac et la crête au-dessus de la cabane d'Abel",
+    "portee_m": 1500,
+    "production": "anim_benne_balance"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des silhouettes immobiles sur les pylônes : des manteaux bourrés de paille.",
+    "depuis": "le bas du versant",
+    "portee_m": 400,
+    "production": "acc_epouvantails"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Une mule qui brait, sous la station haute.",
+    "depuis": "le troisième pylône",
+    "portee_m": 300
+   }
+  ],
+  "ce_qui_se_passe": "Deux étapes. Le joueur approche : une balle dans la neige devant lui, puis une voix. Sous la station haute, une mule est attachée, bâtée d'un bât du refuge. Crane va et vient entre son fusil et une manivelle qui fait bouger la benne. Le joueur passe au large, ou reprend la mule.",
+  "issues": [
+   {
+    "id": "evite",
+    "titre": "Passer au large",
+    "comment": "S'en aller à la première balle, ou avant.",
+    "effets": [
+     {
+      "ecrit": "hm_crane",
+      "valeur": "evite"
+     }
+    ]
+   },
+   {
+    "id": "mule_reprise",
+    "titre": "Reprendre la mule",
+    "comment": "La détacher pendant qu'il est à la manivelle, ou lui prendre son fusil.",
+    "effets": [
+     {
+      "ecrit": "hm_crane",
+      "valeur": "mule_reprise"
+     }
+    ],
+    "prix": "Une balle dans le bât si le joueur a mal compté son temps."
+   },
+   {
+    "id": "tue",
+    "titre": "Le tuer",
+    "comment": "Tirer, ou frapper un homme à terre.",
+    "violente": true,
+    "effets": [
+     {
+      "tue": "silas_crane"
+     },
+     {
+      "ecrit": "hm_crane",
+      "valeur": "tue"
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "prix": "Personne ne le réclame. Kittredge l'enterre."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "kittredge_mort",
+    "si": {
+     "mort": "enoch_kittredge"
+    },
+    "quoi": "La mule n'a plus de maître : détachée, elle descend seule vers les Monts. Aucune parole au refuge."
+   }
+  ],
+  "echec": "Si Abel est touché, le jeu reprend au bas du versant, la benne immobile. Crane ne poursuit jamais au-delà du dernier pylône.",
+  "rencontre": {
+   "sorte_de_danger": "isolé",
+   "veut": "Garder une concession morte.",
+   "comment": "Il tire sur ce qui approche : d'abord dans la neige, puis plus près. Il fait bouger la benne à la manivelle et a habillé les pylônes pour qu'on le croie nombreux.",
+   "prend_ou_menace": "Rien de ce qu'Abel porte. Il tient une bête qui est à un autre.",
+   "signe_de_loin": "La benne qui se balance sans vent ; des manteaux bourrés de paille sur les pylônes.",
+   "a_des_raisons": false,
+   "lien": "Aucun : la montagne a aussi ses fous.",
+   "si_tue": {
+    "porte_la_nouvelle": "Personne. Kittredge le trouve en montant chercher sa mule, et l'enterre.",
+    "porte_fermee": "Aucune."
+   },
+   "phrase_du_temoin": {
+    "temoin": "Enoch Kittredge, devant la mule, si Crane est mort",
+    "texte": "Il m'a rendu la mule, alors."
+   }
+  },
+  "ce_que_le_monde_retient": [
+   "La variable hm_crane.",
+   "Au refuge, la mule est à sa barre, ou la barre est vide (fiche lieu.refuge)."
+  ],
+  "sauvegarde": "Un point : le bas du versant.",
+  "systemes": [
+   "sys.mains",
+   "sys.sauvegarde"
+  ]
+ }
+}

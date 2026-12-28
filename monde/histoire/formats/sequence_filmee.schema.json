@@ -1,0 +1,192 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « sequence_filmee »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "dialogue",
+  "duree_s",
+  "heure",
+  "meteo",
+  "lumiere",
+  "musique",
+  "entree",
+  "plans",
+  "reprise_main"
+ ],
+ "properties": {
+  "dialogue": {
+   "$ref": "enveloppe.schema.json#/definitions/noeud",
+   "description": "le moment « dialogue » qu'elle filme"
+  },
+  "duree_s": {
+   "type": "integer"
+  },
+  "heure": {
+   "type": "string",
+   "minLength": 1
+  },
+  "meteo": {
+   "type": "string",
+   "minLength": 1
+  },
+  "lumiere": {
+   "type": "string",
+   "minLength": 1
+  },
+  "musique": {
+   "type": "string",
+   "minLength": 1
+  },
+  "entree": {
+   "type": "string",
+   "minLength": 1,
+   "description": "comment on passe du jeu au film sans coupure"
+  },
+  "plans": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "n",
+     "duree_s",
+     "cadre",
+     "mouvement",
+     "a_l_image",
+     "lumiere",
+     "son",
+     "gestes"
+    ],
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "duree_s": {
+      "type": "number"
+     },
+     "cadre": {
+      "type": "string",
+      "minLength": 1,
+      "description": "valeur de plan et place de l'appareil"
+     },
+     "mouvement": {
+      "type": "string",
+      "minLength": 1
+     },
+     "a_l_image": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/perso"
+      },
+      "maxItems": 2
+     },
+     "lumiere": {
+      "type": "string",
+      "minLength": 1
+     },
+     "son": {
+      "type": "string",
+      "minLength": 1
+     },
+     "gestes": {
+      "type": "string",
+      "minLength": 1
+     },
+     "repliques": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/cle"
+      },
+      "description": "répliques du dialogue filmé dites pendant ce plan"
+     },
+     "musique": {
+      "type": "string",
+      "minLength": 1
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "focale": {
+      "type": "string",
+      "minLength": 1
+     },
+     "raccord": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce qui doit raccorder avec le plan ou le jeu d'avant"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "reprise_main": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ou",
+    "comment",
+    "etat_joueur"
+   ],
+   "properties": {
+    "ou": {
+     "type": "string",
+     "minLength": 1
+    },
+    "comment": {
+     "type": "string",
+     "minLength": 1
+    },
+    "etat_joueur": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "variantes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "si",
+     "quoi"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "noeuds": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     }
+    }
+   }
+  },
+  "regles_de_cadre": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "places": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "marques au sol des deux personnages et de l'appareil"
+  }
+ }
+}

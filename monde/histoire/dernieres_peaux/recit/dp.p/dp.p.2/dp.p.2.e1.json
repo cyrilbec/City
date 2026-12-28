@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e1",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e1.m1"
+ ],
+ "titre": "La première boîte",
+ "resume": "Abel reprend sa carabine au clou, chausse les raquettes et relève ses trois premiers pièges. Ils ont été retendus par un autre.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge",
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P24",
+  "P27"
+ ],
+ "paie": [],
+ "production": [
+  "dec_ligne_pieges",
+  "acc_piege_martre"
+ ],
+ "duree": {
+  "min": 8,
+  "max": 11,
+  "trajet_pct": 40,
+  "trajet": "à pied, en raquettes"
+ },
+ "a_produire": [
+  {
+   "metier": "conception des niveaux",
+   "quoi": "Les trois premiers pièges et leurs entailles.",
+   "fait_quand": "Depuis la porte, l'entaille du premier se voit à l'œil nu par temps clair ; la distance entre deux pièges est de 110 à 150 m.",
+   "production": [
+    "dec_ligne_pieges"
+   ]
+  }
+ ],
+ "contenu": {
+  "objectif_joueur": "Relever ma ligne.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.p.1",
+   "detail": "Abel a posé la hache. La porte du refuge est ouverte sur le lac."
+  },
+  "deroule": [
+   "Dans le refuge : la carabine au clou, les raquettes sous le banc. Le joueur les prend ; sans elles, Abel s'arrête à la porte.",
+   "Dehors, pas une trace de lui : six semaines de neige par-dessus.",
+   "Premier piège, à cent cinquante pas : la niche est refaite, le piège tendu, une martre prise et raide. Le joueur la relève et retend.",
+   "Le lien qui tient le piège à sa perche n'est pas noué comme les siens.",
+   "Deuxième et troisième pièges : même nœud. Au troisième, une montée : Abel s'arrête et souffle.",
+   "Du troisième piège, une fumée au-dessus de Krummholz Den."
+  ],
+  "issues": [],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "trace",
+    "quoi": "L'entaille fraîche à hauteur d'épaule sur le sapin du premier piège : le bois est clair, elle a moins d'un mois.",
+    "depuis": "la porte du refuge",
+    "portee_m": 120
+   }
+  ],
+  "reprise": "À la porte du refuge, équipé.",
+  "niveau": {
+   "depart": "porte du refuge (carte : refuge)",
+   "arrivee": "troisième piège, sur la bosse au nord-ouest du refuge, en vue de Krummholz Den",
+   "distance_m": 300,
+   "parcours": "Du refuge vers le nord-ouest, en montant un peu, entre des blocs et des sapins isolés ; la rive du lac reste à main droite.",
+   "reperes": [
+    "le toit de tôle du refuge, derrière",
+    "les pins couchés de Krummholz Den, devant",
+    "la glace du lac, à droite, bleue là où le vent l'a balayée"
+   ],
+   "obstacles": [
+    "une congère d'un mètre avant le premier piège : sans raquettes, Abel enfonce jusqu'à la cuisse et avance au tiers de son pas",
+    "la montée du troisième piège, douze mètres de dénivelé : arrêt du souffle court"
+   ],
+   "poses": [
+    "piège 1 : niche de branches sous un sapin penché, 110 m au nord-ouest de la porte ; une martre prise",
+    "piège 2 : contre un bloc, 130 m plus loin ; vide, tendu",
+    "piège 3 : sous un sapin, au sommet de la bosse ; une hermine prise",
+    "entaille à 1,50 m sur chaque arbre ou une pierre plate dressée, côté d'où l'on vient"
+   ]
+  }
+ }
+}

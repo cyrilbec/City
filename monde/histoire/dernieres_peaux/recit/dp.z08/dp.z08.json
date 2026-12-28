@@ -1,0 +1,43 @@
+{
+ "format": 1,
+ "id": "dp.z08",
+ "niveau": "chapitre",
+ "sorte": "zone_libre",
+ "parent": "dp",
+ "enfants": [],
+ "titre": "Hors du fil : Pinèdes et tourbières",
+ "resume": "Ce que la zone offre hors du fil principal : 2 quêtes secondaires, 3 mauvaises rencontres, les trocs, les feux et les nouvelles.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Écrire les 2 quêtes secondaires et les 3 mauvaises rencontres du budget.",
+  "Lister les activités libres d'après monde/zones/ (bêtes, métiers, lieux)."
+ ],
+ "relu_par": [],
+ "auteur": "zone_08",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 7, 10 et 13"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "zone": 8,
+  "ouverte_pendant": [
+   "dp.c2",
+   "dp.c3"
+  ],
+  "ce_qui_retient": "Les pins entaillés, le camp de Rainey, la sciure de Yellow Row, les bergers basques, Mullet Harbor et sa criée.",
+  "activites": []
+ }
+}

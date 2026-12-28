@@ -1,0 +1,155 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « son »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "portee",
+  "principe",
+  "ambiances",
+  "signaux",
+  "musique",
+  "voix",
+  "ce_qui_vient_de_la_carte"
+ ],
+ "properties": {
+  "portee": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "chapitres",
+    "zones"
+   ],
+   "properties": {
+    "chapitres": {
+     "type": "array",
+     "items": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     }
+    },
+    "zones": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "principe": {
+   "type": "string",
+   "minLength": 1
+  },
+  "ambiances": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lieu",
+     "couches"
+    ],
+    "properties": {
+     "lieu": {
+      "$ref": "enveloppe.schema.json#/definitions/lieu"
+     },
+     "couches": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     }
+    }
+   }
+  },
+  "signaux": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi",
+     "portee_m",
+     "role"
+    ],
+    "properties": {
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "portee_m": {
+      "type": "integer"
+     },
+     "role": {
+      "type": "string",
+      "minLength": 1
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    }
+   }
+  },
+  "musique": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "principe",
+    "themes",
+    "silences"
+   ],
+   "properties": {
+    "principe": {
+     "type": "string",
+     "minLength": 1
+    },
+    "themes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "instrument",
+       "quand"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "enveloppe.schema.json#/definitions/cle"
+       },
+       "instrument": {
+        "type": "string",
+        "minLength": 1
+       },
+       "quand": {
+        "type": "string",
+        "minLength": 1
+       },
+       "production": {
+        "$ref": "enveloppe.schema.json#/definitions/prod"
+       }
+      }
+     }
+    },
+    "silences": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "voix": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ce_qui_vient_de_la_carte": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

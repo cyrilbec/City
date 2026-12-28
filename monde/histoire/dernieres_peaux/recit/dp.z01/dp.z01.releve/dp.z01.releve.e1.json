@@ -1,0 +1,132 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e1",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.z01.releve",
+ "enfants": [
+  "dp.z01.releve.e1.m1"
+ ],
+ "titre": "Une perche que personne ne lit",
+ "resume": "Près du cairn, une perche à neige givrée jusqu'en haut. Abel lit la neige autour, puis suit les perches jusqu'à la station.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_cairn_registre",
+  "z01_bloc_perche",
+  "z01_station_neiges",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_perche_neige"
+ ],
+ "duree": {
+  "min": 5,
+  "max": 8,
+  "trajet_pct": 70,
+  "trajet": "à pied, en raquettes"
+ },
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "contenu": {
+  "objectif_joueur": "Voir qui lit ces perches.",
+  "obligation": "libre",
+  "declencheur": {
+   "sorte": "geste",
+   "lieu": "z01_cairn_registre",
+   "rayon_m": 20,
+   "detail": "Regarder la perche du cairn."
+  },
+  "deroule": [
+   "La perche du cairn : graduée en pouces, noire et blanche, illisible sous le givre.",
+   "Autour : la croûte du dernier redoux, lisse. Dessous, en grattant, une vieille empreinte de botte.",
+   "À l'ouest, une autre perche près du bloc perché ; plus loin, le mât de la station et son anémomètre.",
+   "Devant la station : de la fumée au tuyau, un sentier tassé de la porte au tas de bois et à l'abri des thermomètres. Aucun vers les perches."
+  ],
+  "issues": [],
+  "variantes": [
+   {
+    "id": "kittredge_parle",
+    "si": {
+     "vivant": "enoch_kittredge"
+    },
+    "quoi": "Si le joueur passe d'abord au refuge, Kittredge dit sa phrase et la perche du cairn devient le chemin."
+   }
+  ],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "La perche du bloc perché, puis le mât de la station.",
+    "depuis": "le cairn",
+    "portee_m": 350
+   }
+  ],
+  "reprise": "Au cairn.",
+  "niveau": {
+   "depart": "Logbook Cairn (carte : z01_cairn_registre)",
+   "arrivee": "la porte de la Snow Station",
+   "distance_m": 920,
+   "parcours": "Vers l'ouest par le replat de Perched Rock, puis six cents mètres à flanc jusqu'à la station.",
+   "reperes": [
+    "le bloc clair de Perched Rock",
+    "le mât à anémomètre",
+    "l'abri blanc à persiennes"
+   ],
+   "poses": [
+    "perche 3, à huit mètres au nord du cairn",
+    "perche 2, au pied du bloc perché, côté est",
+    "perche 1, à vingt mètres devant la station",
+    "sentiers tassés : porte–tas de bois, porte–abri des thermomètres ; rien vers la perche 1"
+   ],
+   "points": [
+    {
+     "id": "perche_3",
+     "quoi": "perche du cairn, huit mètres au nord",
+     "xy": [
+      -1100,
+      3674
+     ],
+     "source": "carte",
+     "lieu": "z01_cairn_registre"
+    },
+    {
+     "id": "perche_2",
+     "quoi": "perche du bloc perché, côté est",
+     "xy": [
+      -1395,
+      3679
+     ],
+     "source": "carte",
+     "lieu": "z01_bloc_perche"
+    },
+    {
+     "id": "perche_1",
+     "quoi": "perche devant la station, à vingt mètres",
+     "xy": [
+      -1985,
+      3520
+     ],
+     "source": "carte",
+     "lieu": "z01_station_neiges"
+    }
+   ]
+  }
+ }
+}

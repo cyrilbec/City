@@ -1,0 +1,526 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e5.m1",
+ "niveau": "moment",
+ "sorte": "script",
+ "parent": "dp.p.2.e5",
+ "enfants": [],
+ "titre": "Le script de la glace",
+ "resume": "Ce qui déclenche quoi sur le lac, et comment chaque issue s'écrit.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele",
+  "z01_scie_glace"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "code_script_glace"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "Les treize déclencheurs et les onze règles, dans l'ordre.",
+   "fait_quand": "Chaque cas de test ci-dessous donne les valeurs annoncées ; les réglages sont lus dans ce fichier, pas écrits dans le code.",
+   "production": [
+    "code_script_glace"
+   ]
+  },
+  {
+   "metier": "tests",
+   "quoi": "Les sept cas, plus dix parties libres sur la glace.",
+   "fait_quand": "Aucune partie ne finit sans qu'une des quatre valeurs de p2_sligh soit écrite ; aucune ne bloque le joueur."
+  }
+ ],
+ "tests": [
+  {
+   "id": "rive_six_minutes",
+   "cas": "Rester sur la rive six minutes.",
+   "attendu": "r_laisse_loin : laisse, 0, a_cede.",
+   "verifie": [
+    "p2_sligh",
+    "pays.hautes_montagnes"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "gardez",
+   "cas": "Descendre, écouter Virgil, choisir « Gardez-les. ».",
+   "attendu": "laisse, 0 ; les Sligh repartent ; Virgil ne tire pas.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "prise_puis_moitie",
+   "cas": "Prendre le fusil, « La moitié. ».",
+   "attendu": "moitie, 6 ; fusil chez Virgil, vide.",
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "prise_puis_coup",
+   "cas": "Prendre le fusil, « Les douze. », un coup à Orrin.",
+   "attendu": "repris, 12 ; trois Sligh vivants.",
+   "verifie": [
+    "p2_sligh",
+    "mort.orrin_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "deuxieme_coup",
+   "cas": "Même cas, puis un second coup sur Orrin à terre.",
+   "attendu": "tues ; mort.orrin_sligh ; pays.morts_connues = 1.",
+   "verifie": [
+    "p2_sligh",
+    "pays.morts_connues"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  },
+  {
+   "id": "moitie_puis_tir",
+   "cas": "Après « La moitié. », tirer dans le dos de Dewey.",
+   "attendu": "tues remplace moitie ; 12 peaux.",
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ],
+   "issue": "moitie"
+  },
+  {
+   "id": "riposte",
+   "cas": "Épauler à trente mètres et ne rien faire.",
+   "attendu": "Virgil tire à 1,5 s ; Abel tombe ; reprise sur la rive ; aucune variable écrite.",
+   "verifie": [
+    "p2_sligh"
+   ],
+   "etat_de_depart": [
+    {
+     "ecrit": "p2_sligh",
+     "valeur": "laisse"
+    }
+   ]
+  }
+ ],
+ "contenu": {
+  "lit": [
+   "p2_sligh",
+   "mort.toby_harlan",
+   "mort.virgil_sligh",
+   "mort.orrin_sligh",
+   "mort.dewey_sligh"
+  ],
+  "declencheurs": [
+   {
+    "id": "d_vue",
+    "sorte": "entree_scene",
+    "detail": "Abel est sur l'avancée ou la rive, les Sligh visibles."
+   },
+   {
+    "id": "d_recul",
+    "sorte": "distance",
+    "detail": "Abel s'éloigne de la rive vers le sud de plus de 150 m, ou les Sligh ont atteint la rive est (six minutes sans qu'il descende).",
+    "lieu": "lac_gele"
+   },
+   {
+    "id": "d_glace",
+    "sorte": "zone",
+    "detail": "Abel pose le pied sur la glace.",
+    "lieu": "lac_gele"
+   },
+   {
+    "id": "d_30",
+    "sorte": "distance",
+    "detail": "Abel est à moins de trente mètres de Virgil.",
+    "rayon_m": 30
+   },
+   {
+    "id": "d_arme",
+    "sorte": "arme_levee",
+    "detail": "Abel épaule la carabine à moins de quarante mètres de Virgil vivant et armé.",
+    "rayon_m": 40
+   },
+   {
+    "id": "d_prise",
+    "sorte": "geste",
+    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres de Virgil qui le tient en joue."
+   },
+   {
+    "id": "d_gardez",
+    "sorte": "geste",
+    "detail": "Le joueur choisit « Gardez-les. » dans le dialogue m3."
+   },
+   {
+    "id": "d_moitie",
+    "sorte": "geste",
+    "detail": "Fusil en main, le joueur choisit « La moitié. »."
+   },
+   {
+    "id": "d_coup",
+    "sorte": "degat",
+    "detail": "Abel frappe Orrin, qui vient avec la gaffe après « Les douze. »."
+   },
+   {
+    "id": "d_mort_virgil",
+    "sorte": "mort",
+    "detail": "Virgil Sligh meurt."
+   },
+   {
+    "id": "d_mort_orrin",
+    "sorte": "mort",
+    "detail": "Orrin Sligh meurt."
+   },
+   {
+    "id": "d_mort_dewey",
+    "sorte": "mort",
+    "detail": "Dewey Sligh meurt."
+   },
+   {
+    "id": "d_abel_tombe",
+    "sorte": "degat",
+    "detail": "Abel reçoit la balle de Virgil ou trois coups de gaffe."
+   }
+  ],
+  "regles": [
+   {
+    "id": "r_laisse_loin",
+    "quand": "d_recul",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "laisse"
+    },
+    "alors": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "laisse"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 0
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_cede"
+     }
+    ],
+    "issue": "laisse",
+    "note": "p2_sligh vaut « laisse » par défaut : la règle confirme et écrit ce que le pays en retient."
+   },
+   {
+    "id": "r_gardez",
+    "quand": "d_gardez",
+    "alors": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "laisse"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 0
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_cede"
+     }
+    ],
+    "issue": "laisse"
+   },
+   {
+    "id": "r_parle",
+    "quand": "d_30",
+    "alors": [],
+    "lance": "dp.p.2.e5.m3",
+    "note": "Virgil lâche la corde, prend le fusil, dit sa première réplique. Les deux autres s'arrêtent."
+   },
+   {
+    "id": "r_virgil_tire",
+    "quand": "d_arme",
+    "alors": [],
+    "note": "Virgil tire une fois, après une seconde et demie. La balle touche si Abel n'a ni tiré ni bougé ; sinon elle part dans la glace. Il n'a qu'un coup et vingt secondes pour recharger."
+   },
+   {
+    "id": "r_prise",
+    "quand": "d_prise",
+    "alors": [
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
+     },
+     {
+      "objet": "fusil_sligh",
+      "etat": "dans les mains d'Abel",
+      "chez": "abel"
+     }
+    ],
+    "lance": "dp.p.2.e5.m4",
+    "note": "Le geste réussit toujours : il sait faire. Ce n'est pas une épreuve d'adresse."
+   },
+   {
+    "id": "r_moitie",
+    "quand": "d_moitie",
+    "alors": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "moitie"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 6
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tenu_tete"
+     },
+     {
+      "objet": "fusil_sligh",
+      "etat": "rendu vide, la cartouche dans la poche d'Abel",
+      "chez": "virgil_sligh"
+     }
+    ],
+    "issue": "moitie"
+   },
+   {
+    "id": "r_repris",
+    "quand": "d_coup",
+    "si": {
+     "tous": [
+      {
+       "vivant": "virgil_sligh"
+      },
+      {
+       "vivant": "orrin_sligh"
+      },
+      {
+       "vivant": "dewey_sligh"
+      }
+     ]
+    },
+    "alors": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "repris"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tenu_tete"
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "issue": "repris",
+    "note": "Un coup suffit : Orrin tombe assis. Un second coup sur un homme à terre le tue (règle r_mort_orrin)."
+   },
+   {
+    "id": "r_mort_virgil",
+    "quand": "d_mort_virgil",
+    "alors": [
+     {
+      "tue": "virgil_sligh"
+     },
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "tues"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "issue": "tues"
+   },
+   {
+    "id": "r_mort_orrin",
+    "quand": "d_mort_orrin",
+    "alors": [
+     {
+      "tue": "orrin_sligh"
+     },
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "tues"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "issue": "tues"
+   },
+   {
+    "id": "r_mort_dewey",
+    "quand": "d_mort_dewey",
+    "alors": [
+     {
+      "tue": "dewey_sligh"
+     },
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "tues"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "ajoute": "pays.morts_connues",
+      "de": 1
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "issue": "tues"
+   },
+   {
+    "id": "r_reprise",
+    "quand": "d_abel_tombe",
+    "alors": [],
+    "note": "Fondu au blanc de la neige, deux secondes. Reprise sur la rive ; rien n'est écrit, les morts de la tentative sont défaits. C'est le seul cas où une mort se défait : la tentative n'a pas eu lieu."
+   }
+  ],
+  "garde_fous": [
+   "Les Sligh ne tirent jamais les premiers, sauf carabine épaulée à moins de quarante mètres.",
+   "Toby ne tire que si Abel a tiré ou si Virgil a tiré ; s'il tire, il manque : aucune mort n'est de sa main.",
+   "Un Sligh qui fuit ne se retourne pas ; il laisse le traîneau dès qu'un de ses frères est à terre.",
+   "Si le joueur reste sur la glace sans rien faire, fusil en joue sur lui, pendant vingt secondes, Virgil dit « Reste où t'es. » une seconde fois et recule vers le traîneau : le joueur n'est jamais forcé d'agir.",
+   "Dès qu'une issue est écrite, les suivantes ne peuvent que monter : laisse, moitie, repris, tues. Tuer après avoir marchandé écrit « tues ».",
+   "Le cercle de quarante mètres n'est pas un mur : en sortir vers la rive vaut « laisse » si rien d'autre n'est écrit.",
+   "Aucun enfant n'existe dans la scène ni à portée de vue ; le lieu n'en loge pas."
+  ],
+  "reglages": {
+   "distance_parole_m": 30,
+   "distance_prise_m": 2,
+   "distance_riposte_m": 40,
+   "delai_riposte_s": 1.5,
+   "rechargement_virgil_s": 20,
+   "attente_rive_s": 360,
+   "coups_de_gaffe_pour_tomber": 3,
+   "vitesse_traineau_m_s": 1.1
+  },
+  "sauvegarde": "Enregistré une fois, à la sortie du moment : p2_sligh, p2_peaux_reprises, les morts, les deux variables de violence, l'état du fusil. Rien pendant.",
+  "fin": [
+   "laisse",
+   "moitie",
+   "repris",
+   "tues"
+  ]
+ }
+}

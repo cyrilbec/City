@@ -1,0 +1,522 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e5.m2",
+ "niveau": "moment",
+ "sorte": "comportement",
+ "parent": "dp.p.2.e5",
+ "enfants": [],
+ "titre": "Les trois frères et Toby",
+ "resume": "Ce que fait chacun des quatre autres sur la glace, état par état.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele",
+  "z01_scie_glace"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_fusil_sligh",
+  "acc_gaffe_glace",
+  "anim_chute_glace",
+  "anim_sligh_attend",
+  "anim_sligh_cede",
+  "anim_sligh_charge_gaffe",
+  "anim_sligh_contourne",
+  "anim_sligh_en_joue",
+  "anim_sligh_fuite_glace",
+  "anim_sligh_guette",
+  "anim_sligh_mains_levees",
+  "anim_sligh_recul",
+  "anim_sligh_traineau",
+  "anim_toby_compte_peaux",
+  "anim_toby_epaule",
+  "anim_toby_fige",
+  "anim_toby_remet_moufle",
+  "anim_toby_suit_glace",
+  "anim_toby_tire_haut"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "si_mort": {
+  "toby_harlan": {
+   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "Quatre automates, tels qu'écrits.",
+   "fait_quand": "Chaque état et chaque passage est atteint au moins une fois dans les cas de test du script ; aucun acteur ne reste sans état.",
+   "production": [
+    "code_script_glace"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Tirer et pousser le traîneau par à-coups ; mise en joue à deux mains ; le recul mains ouvertes ; la charge à la gaffe, un seul élan ; la chute assise ; la fuite sur glace avec glissades.",
+   "fait_quand": "Jugées en mouvement sous deux angles sur la carte d'essai : pieds qui ne patinent pas hors des glissades voulues, gaffe qui ne traverse personne, corde tendue entre les mains et le traîneau. Quatre passes chacune, garde-fous passés.",
+   "production": [
+    "anim_sligh_traineau",
+    "anim_sligh_en_joue",
+    "anim_sligh_recul",
+    "anim_sligh_charge_gaffe",
+    "anim_sligh_fuite_glace",
+    "anim_chute_glace",
+    "anim_toby_epaule"
+   ]
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Trois frères qu'on distingue à six cents mètres.",
+   "fait_quand": "Virgil le plus large, fusil en travers du dos ; Orrin traîne le talon gauche ; Dewey plus petit, tuque rouge. On les nomme sans se tromper depuis la rive.",
+   "production": [
+    "mod_freres_sligh",
+    "ten_sligh",
+    "acc_tuque_rouge"
+   ]
+  }
+ ],
+ "contenu": {
+  "acteurs": [
+   {
+    "qui": "virgil_sligh",
+    "but": "Emmener le traîneau à la rive est sans perdre les peaux ni le fusil.",
+    "percoit": "Voit un homme debout sur la glace à 300 m ; sur la rive, à 150 m. N'entend rien sous le grincement du patin tant qu'il tire.",
+    "etats": [
+     {
+      "id": "tire",
+      "fait": "Tire le traîneau à la corde, à gauche, le fusil en travers du dos.",
+      "anim": [
+       "anim_sligh_traineau"
+      ],
+      "vitesse": "pas chargé",
+      "passe_a": [
+       {
+        "etat": "guette",
+        "quand": "Dewey crie, ou Abel est à moins de 300 m sur la glace"
+       }
+      ]
+     },
+     {
+      "id": "guette",
+      "fait": "S'arrête, se retourne, la corde à la main.",
+      "passe_a": [
+       {
+        "etat": "en_joue",
+        "quand": "Abel à moins de 30 m"
+       },
+       {
+        "etat": "tire",
+        "quand": "Abel s'éloigne"
+       },
+       {
+        "etat": "riposte",
+        "quand": "Abel épaule à moins de 40 m"
+       }
+      ],
+      "anim": [
+       "anim_sligh_guette"
+      ]
+     },
+     {
+      "id": "en_joue",
+      "fait": "Lâche la corde, prend le fusil à deux mains, le canon vers la poitrine d'Abel. Parle (dialogue m3). Ne recule pas.",
+      "arme": "fusil à un coup, chargé",
+      "anim": [
+       "anim_sligh_en_joue"
+      ],
+      "passe_a": [
+       {
+        "etat": "desarme",
+        "quand": "le joueur fait le geste de prise"
+       },
+       {
+        "etat": "riposte",
+        "quand": "Abel épaule"
+       },
+       {
+        "etat": "tire",
+        "quand": "« Gardez-les. »"
+       }
+      ]
+     },
+     {
+      "id": "riposte",
+      "fait": "Tire une fois, puis recharge en reculant vers le traîneau.",
+      "arme": "fusil à un coup",
+      "anim": [
+       "anim_sligh_en_joue"
+      ],
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "il a tiré et Abel est debout"
+       }
+      ]
+     },
+     {
+      "id": "desarme",
+      "fait": "Reste les mains ouvertes, une seconde. Recule d'un pas. Regarde ses mains, puis Orrin.",
+      "anim": [
+       "anim_sligh_recul"
+      ],
+      "passe_a": [
+       {
+        "etat": "cede",
+        "quand": "« La moitié. »"
+       },
+       {
+        "etat": "regarde",
+        "quand": "« Les douze. »"
+       }
+      ]
+     },
+     {
+      "id": "cede",
+      "fait": "Défait un paquet du traîneau du pied, le pousse vers Abel. Tend la main pour le fusil.",
+      "passe_a": [
+       {
+        "etat": "tire",
+        "quand": "le fusil lui est rendu"
+       }
+      ],
+      "anim": [
+       "anim_sligh_cede"
+      ]
+     },
+     {
+      "id": "regarde",
+      "fait": "Ne bouge pas pendant qu'Orrin vient. Si Orrin tombe, il lève les mains à hauteur des épaules.",
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "Orrin est à terre"
+       }
+      ],
+      "anim": [
+       "anim_sligh_mains_levees"
+      ]
+     },
+     {
+      "id": "fuit",
+      "fait": "Court vers la rive est, glisse, se relève. Laisse le traîneau. Relève Orrin au passage s'il est vivant.",
+      "vitesse": "course sur glace, avec chutes",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "tirer sur un homme qui a les mains vides et marche",
+     "tirer sur Toby",
+     "revenir pour un frère mort"
+    ],
+    "si_abel_arme": "Épaulé à moins de 40 m : il tire. En bandoulière : il parle.",
+    "si_blesse": "Lâche le fusil et s'assoit sur la glace.",
+    "fuite": "Vers la rive est, par Lake Ice Cut."
+   },
+   {
+    "qui": "orrin_sligh",
+    "but": "Faire ce que dit Virgil, et finir la journée.",
+    "percoit": "Regarde Virgil plus que l'étranger.",
+    "etats": [
+     {
+      "id": "tire",
+      "fait": "Tire à la corde, à droite. C'est son côté du traîneau qui mord.",
+      "anim": [
+       "anim_sligh_traineau"
+      ],
+      "passe_a": [
+       {
+        "etat": "attend",
+        "quand": "Virgil s'arrête"
+       }
+      ]
+     },
+     {
+      "id": "attend",
+      "fait": "Garde la corde, souffle dans ses mains.",
+      "parole": "donne_lui",
+      "passe_a": [
+       {
+        "etat": "gaffe",
+        "quand": "« Les douze. »"
+       },
+       {
+        "etat": "tire",
+        "quand": "Virgil reprend la corde"
+       },
+       {
+        "etat": "fuit",
+        "quand": "un coup de feu"
+       }
+      ],
+      "anim": [
+       "anim_sligh_attend"
+      ]
+     },
+     {
+      "id": "gaffe",
+      "fait": "Prend la gaffe à glace sur le traîneau et vient sur Abel, lourdement, la gaffe haute. Un seul élan.",
+      "arme": "gaffe à glace",
+      "anim": [
+       "anim_sligh_charge_gaffe"
+      ],
+      "passe_a": [
+       {
+        "etat": "assis",
+        "quand": "Abel le frappe"
+       },
+       {
+        "etat": "fuit",
+        "quand": "Abel épaule"
+       }
+      ]
+     },
+     {
+      "id": "assis",
+      "fait": "Assis sur la glace, les deux mains sur le nez. Ne se relève pas seul.",
+      "anim": [
+       "anim_chute_glace"
+      ],
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "Virgil le relève"
+       }
+      ]
+     },
+     {
+      "id": "fuit",
+      "fait": "Court derrière Virgil.",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "frapper le premier sans que Virgil ait perdu le fusil",
+     "frapper deux fois"
+    ],
+    "si_blesse": "S'assoit.",
+    "fuite": "Derrière Virgil."
+   },
+   {
+    "qui": "dewey_sligh",
+    "but": "Ne pas être là.",
+    "percoit": "C'est lui qui voit Abel le premier : il marche derrière et se retourne souvent.",
+    "etats": [
+     {
+      "id": "pousse",
+      "fait": "Pousse le traîneau par l'arrière. Tuque rouge. Se retourne tous les trente pas.",
+      "anim": [
+       "anim_sligh_traineau"
+      ],
+      "passe_a": [
+       {
+        "etat": "crie",
+        "quand": "Abel à moins de 300 m sur la glace"
+       }
+      ]
+     },
+     {
+      "id": "crie",
+      "fait": "Crie « Virgil ! » et passe de l'autre côté du traîneau.",
+      "parole": "virgil",
+      "passe_a": [
+       {
+        "etat": "derriere",
+        "quand": "Virgil s'est retourné"
+       }
+      ],
+      "anim": [
+       "anim_sligh_contourne"
+      ]
+     },
+     {
+      "id": "derriere",
+      "fait": "Reste derrière le traîneau, une main sur les paquets.",
+      "parole": "a_personne",
+      "passe_a": [
+       {
+        "etat": "fuit",
+        "quand": "le fusil change de mains, un coup, ou un coup de feu"
+       },
+       {
+        "etat": "pousse",
+        "quand": "Virgil reprend la corde"
+       }
+      ],
+      "anim": [
+       "anim_sligh_contourne"
+      ]
+     },
+     {
+      "id": "fuit",
+      "fait": "Part le premier, vers la rive est, sans se retourner. Sa tuque tombe ; il ne la ramasse pas.",
+      "anim": [
+       "anim_sligh_fuite_glace"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "toucher une arme",
+     "s'approcher d'Abel à moins de cinq mètres"
+    ],
+    "fuite": "Le premier, et le plus loin."
+   },
+   {
+    "qui": "toby_harlan",
+    "but": "Ravoir les douze peaux, qu'il a comptées pour Abel.",
+    "percoit": "Tout : il connaît les trois.",
+    "etats": [
+     {
+      "id": "rive",
+      "fait": "Sur la rive, à trois pas d'Abel, ôte sa moufle droite, met un genou en terre.",
+      "parole": "d_ici",
+      "anim": [
+       "anim_toby_epaule"
+      ],
+      "passe_a": [
+       {
+        "etat": "epaule",
+        "quand": "dix secondes sans qu'Abel bouge"
+       },
+       {
+        "etat": "suit",
+        "quand": "Abel descend sur la glace"
+       },
+       {
+        "etat": "baisse",
+        "quand": "Abel recule ou choisit « Non. »"
+       }
+      ]
+     },
+     {
+      "id": "epaule",
+      "fait": "Épaule, vise Virgil, ne tire pas. Ses mains ne sont pas sûres.",
+      "parole": "d_ici_2",
+      "anim": [
+       "anim_toby_epaule"
+      ],
+      "passe_a": [
+       {
+        "etat": "suit",
+        "quand": "Abel descend"
+       },
+       {
+        "etat": "baisse",
+        "quand": "Abel recule ou choisit « Non. »"
+       },
+       {
+        "etat": "tire_manque",
+        "quand": "Abel tire ou Virgil tire"
+       }
+      ]
+     },
+     {
+      "id": "suit",
+      "fait": "Suit Abel sur la glace, dix pas derrière et à sa gauche, la carabine basse. S'arrête quand il s'arrête.",
+      "passe_a": [
+       {
+        "etat": "fige",
+        "quand": "le fusil change de mains"
+       },
+       {
+        "etat": "tire_manque",
+        "quand": "Virgil tire"
+       }
+      ],
+      "anim": [
+       "anim_toby_suit_glace"
+      ]
+     },
+     {
+      "id": "baisse",
+      "fait": "Remet sa moufle. Regarde le traîneau jusqu'à ce qu'il ait disparu.",
+      "passe_a": [],
+      "anim": [
+       "anim_toby_remet_moufle"
+      ]
+     },
+     {
+      "id": "tire_manque",
+      "fait": "Tire une fois, trop haut. Reste à genoux.",
+      "passe_a": [
+       {
+        "etat": "fige",
+        "quand": "aussitôt"
+       }
+      ],
+      "anim": [
+       "anim_toby_epaule",
+       "anim_toby_tire_haut"
+      ]
+     },
+     {
+      "id": "fige",
+      "fait": "Ne bouge plus. Regarde les mains d'Abel jusqu'à la fin.",
+      "passe_a": [
+       {
+        "etat": "ramasse",
+        "quand": "les Sligh sont partis"
+       }
+      ],
+      "anim": [
+       "anim_toby_fige"
+      ]
+     },
+     {
+      "id": "ramasse",
+      "fait": "Va au traîneau, compte les peaux à voix haute, regarde ses nœuds.",
+      "parole": "compte",
+      "passe_a": [],
+      "anim": [
+       "anim_toby_compte_peaux"
+      ]
+     }
+    ],
+    "ne_fait_jamais": [
+     "toucher un Sligh de sa balle",
+     "tirer le premier",
+     "passer devant Abel"
+    ],
+    "si_blesse": "Ne peut pas l'être ici : personne ne le vise.",
+    "fuite": "Aucune."
+   }
+  ],
+  "regles_communes": [
+   "Personne ne court sur la glace sans glisser : les chutes font partie des animations de fuite.",
+   "Chaque parole citée (clé « parole ») est dans le dialogue m3.",
+   "Le traîneau reste où on le lâche.",
+   "Si Toby est mort, l'acteur toby_harlan n'existe pas ; rien d'autre ne change."
+  ],
+  "sortie": "Les Sligh vivants ont disparu derrière les blocs de Lake Ice Cut, ou sont à terre.",
+  "reglages": {
+   "vue_virgil_glace_m": 300,
+   "vue_virgil_rive_m": 150,
+   "toby_distance_derriere_m": 8,
+   "toby_attente_avant_epaule_s": 10
+  }
+ }
+}

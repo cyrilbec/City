@@ -1,0 +1,284 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e5.m3",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.2.e5",
+ "enfants": [],
+ "titre": "« T'étais mort »",
+ "resume": "Ce qui se dit sur la glace, manette en main : Toby sur la rive, Virgil à trente pas, puis fusil en main.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele",
+  "z01_scie_glace"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P31"
+ ],
+ "paie": [],
+ "production": [],
+ "marques": [
+  "violence_possible"
+ ],
+ "si_mort": {
+  "toby_harlan": {
+   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Quatorze répliques, cinq voix ; celles de la glace enregistrées criées, à distance.",
+   "fait_quand": "Les répliques de Virgil s'entendent à trente mètres sans être comprises à cent ; le juron d'Abel est dit pendant l'effort, pas après.",
+   "production": [
+    "voix_abel",
+    "voix_toby",
+    "voix_sligh"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le texte, et le juron à faire vérifier.",
+   "fait_quand": "Le juron est validé par quelqu'un qui connaît le français cadien, ou remplacé."
+  },
+  {
+   "metier": "interface",
+   "quoi": "Les choix de parole pendant que le joueur marche.",
+   "fait_quand": "Les choix s'affichent sans arrêter le jeu ni ralentir Abel ; ne pas choisir, c'est le geste (avancer, rester).",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": false,
+  "langue": "anglais, rendu en français neutre et raide ; les Sligh mangent leurs fins de phrases",
+  "qui_sait_quoi": [
+   "Les Sligh croyaient Abel mort et la ligne à personne.",
+   "Toby sait compter les peaux et à qui elles sont.",
+   "Personne ici ne sait d'où viennent les mains d'Abel."
+  ],
+  "mise_en_place": "Rien n'arrête le joueur : il marche, vise ou s'en va pendant que les autres parlent. Les répliques de la rive se disent à trois pas ; celles de la glace se crient à trente.",
+  "debut": [
+   "d_ici"
+  ],
+  "repliques": [
+   {
+    "id": "d_ici",
+    "qui": "toby_harlan",
+    "texte": "Je peux avoir Virgil d'ici.",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "ton": "bas",
+    "jeu": "Un genou en terre, la moufle droite ôtée.",
+    "vers": [
+     "d_ici_2"
+    ],
+    "choix": [
+     {
+      "id": "c_non",
+      "texte": "Non.",
+      "vers": "douze"
+     },
+     {
+      "id": "c_descendre",
+      "texte": "",
+      "geste": "Il descend sur la glace.",
+      "vers": "virgil"
+     }
+    ]
+   },
+   {
+    "id": "d_ici_2",
+    "qui": "toby_harlan",
+    "texte": "Abe. Je peux l'avoir.",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "ton": "plus bas",
+    "jeu": "Épaulé. Le canon bouge.",
+    "vers": [
+     "virgil"
+    ]
+   },
+   {
+    "id": "douze",
+    "qui": "toby_harlan",
+    "texte": "C'est douze peaux. C'est les tiennes.",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "ton": "sans le regarder",
+    "jeu": "Il remet sa moufle.",
+    "choix": [
+     {
+      "id": "c_gardez_rive",
+      "texte": "",
+      "geste": "Il regarde le traîneau s'en aller.",
+      "vers": "fin_rive",
+      "issue": "laisse"
+     },
+     {
+      "id": "c_descendre_2",
+      "texte": "",
+      "geste": "Il descend sur la glace.",
+      "vers": "virgil"
+     }
+    ]
+   },
+   {
+    "id": "fin_rive",
+    "qui": "abel",
+    "texte": "C'est douze peaux.",
+    "ton": "plat",
+    "jeu": "Il a déjà tourné le dos au lac."
+   },
+   {
+    "id": "virgil",
+    "qui": "dewey_sligh",
+    "texte": "Virgil !",
+    "ton": "crié, voix qui casse",
+    "vers": [
+     "mort"
+    ]
+   },
+   {
+    "id": "mort",
+    "qui": "virgil_sligh",
+    "texte": "C'est pas tes peaux, le vieux. T'étais mort.",
+    "ton": "fort, sans colère",
+    "jeu": "Il prend le fusil à deux mains.",
+    "choix": [
+     {
+      "id": "c_ma_ligne",
+      "texte": "C'est ma ligne.",
+      "vers": "reste"
+     },
+     {
+      "id": "c_gardez",
+      "texte": "Gardez-les.",
+      "vers": "garde",
+      "issue": "laisse"
+     },
+     {
+      "id": "c_avance",
+      "texte": "",
+      "geste": "Il continue d'avancer.",
+      "vers": "reste"
+     }
+    ]
+   },
+   {
+    "id": "garde",
+    "qui": "virgil_sligh",
+    "texte": "C'est ça.",
+    "ton": "court",
+    "jeu": "Il remet le fusil en travers du dos sans le quitter des yeux."
+   },
+   {
+    "id": "reste",
+    "qui": "virgil_sligh",
+    "texte": "Reste où t'es.",
+    "ton": "plus fort",
+    "jeu": "Le canon monte à la poitrine d'Abel.",
+    "vers": [
+     "juron"
+    ]
+   },
+   {
+    "id": "juron",
+    "qui": "abel",
+    "texte": "Tonnerre m'écrase.",
+    "langue": "français",
+    "ton": "entre ses dents, pendant le geste",
+    "jeu": "Dit au moment où le fusil change de mains ; c'est la seule phrase en français de la séquence.",
+    "si": {
+     "var": "p2_sligh",
+     "op": "dans",
+     "valeur": [
+      "moitie",
+      "repris",
+      "tues"
+     ]
+    },
+    "choix": [
+     {
+      "id": "c_moitie",
+      "texte": "La moitié.",
+      "vers": "donne_lui",
+      "issue": "moitie"
+     },
+     {
+      "id": "c_douze",
+      "texte": "Les douze.",
+      "vers": "a_personne",
+      "issue": "repris"
+     }
+    ]
+   },
+   {
+    "id": "donne_lui",
+    "qui": "orrin_sligh",
+    "texte": "Donne-lui, Virgil.",
+    "ton": "fatigué",
+    "vers": [
+     "six"
+    ]
+   },
+   {
+    "id": "six",
+    "qui": "virgil_sligh",
+    "texte": "Six. Et mon fusil.",
+    "ton": "bas",
+    "jeu": "La main tendue.",
+    "vers": [
+     "ton_fusil"
+    ]
+   },
+   {
+    "id": "ton_fusil",
+    "qui": "abel",
+    "texte": "Ton fusil.",
+    "ton": "plat",
+    "jeu": "Il ouvre la culasse, met la cartouche dans sa poche, rend l'arme par le canon."
+   },
+   {
+    "id": "a_personne",
+    "qui": "dewey_sligh",
+    "texte": "C'était à personne ! On a rien volé, c'était à personne !",
+    "ton": "aigu, de derrière le traîneau",
+    "vers": [
+     "compte"
+    ]
+   },
+   {
+    "id": "compte",
+    "qui": "toby_harlan",
+    "texte": "Quatre. Huit. Douze.",
+    "si": {
+     "vivant": "toby_harlan"
+    },
+    "ton": "bas, il compte ses nœuds",
+    "jeu": "Au traîneau, quand les Sligh sont partis. Il ne regarde pas Abel."
+   }
+  ],
+  "apres": "Le silence revient avec la note de la glace. Sur la rive est, la fumée de la cabane."
+ }
+}

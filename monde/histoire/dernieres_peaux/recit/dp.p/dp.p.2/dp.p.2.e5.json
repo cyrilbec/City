@@ -1,0 +1,373 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e5",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.2",
+ "enfants": [
+  "dp.p.2.e5.m1",
+  "dp.p.2.e5.m2",
+  "dp.p.2.e5.m3",
+  "dp.p.2.e5.m4"
+ ],
+ "titre": "La glace",
+ "resume": "Les trois frères Sligh tirent un traîneau sur le lac, douze peaux dessus, un fusil pour trois. Le joueur les laisse, marchande, ou se bat.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Régler les nombres du script en jeu.",
+  "Relecture par le lot ch1 (P27, P31)."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "lac_gele",
+  "z01_scie_glace"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux",
+  "mort_definitive",
+  "pas_de_poursuite"
+ ],
+ "prepare": [
+  "P27",
+  "P31"
+ ],
+ "paie": [],
+ "production": [
+  "dec_glace_lac",
+  "mod_freres_sligh",
+  "acc_traineau_sligh"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 8,
+  "max": 12,
+  "trajet_pct": 35,
+  "trajet": "à pied sur la glace"
+ },
+ "questions": [
+  "Q05"
+ ],
+ "si_mort": {
+  "toby_harlan": {
+   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+  }
+ },
+ "contenu": {
+  "objectif_joueur": "Relever ma ligne.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "lac_gele",
+   "rayon_m": 600,
+   "detail": "Les Sligh sont en vue depuis l'avancée du dixième piège."
+  },
+  "deroule": [
+   "Sur la rive : Toby ôte sa moufle droite. Il dit qu'il peut en avoir un d'ici. Il le dit deux fois, puis attend.",
+   "Le joueur reste, recule, tire de la rive, ou descend sur la glace.",
+   "Sur la glace, à trente pas : l'aîné lâche la corde et prend le fusil. Il parle.",
+   "À deux pas : le canon est sur la poitrine d'Abel. Si le joueur fait le geste, Abel a le fusil dans les mains avant que personne ait compris, et il jure en français.",
+   "Fusil en main : « La moitié. » ou « Les douze. » Pour les douze, il faut frapper : Orrin vient avec la gaffe.",
+   "Quoi qu'il arrive, les survivants repartent vers l'est. Sur la glace restent les paquets repris, liés du nœud de Toby."
+  ],
+  "issues": [
+   {
+    "id": "laisse",
+    "titre": "Céder",
+    "comment": "Rester sur la rive, ou dire « Gardez-les. », ou s'en aller.",
+    "effets": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "laisse"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 0
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_cede"
+     }
+    ],
+    "prix": "Douze peaux de sa ligne partent chez un acheteur qui ne demande rien ; Toby ne dit rien jusqu'à la cabane.",
+    "phrase_abel": "C'est douze peaux.",
+    "suites": [
+     {
+      "ou": "dp.p.3",
+      "quoi": "Le tas « à Abel » est plus petit de douze ; Toby le dit en comptant."
+     },
+     {
+      "ou": "dp.c1.6",
+      "quoi": "Les douze sont sur la balance de Pruitt (P27)."
+     }
+    ]
+   },
+   {
+    "id": "moitie",
+    "titre": "Marchander la moitié",
+    "comment": "S'avancer, prendre le fusil, dire « La moitié. », rendre le fusil vide.",
+    "effets": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "moitie"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 6
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tenu_tete"
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
+     },
+     {
+      "objet": "fusil_sligh",
+      "etat": "rendu vide, la cartouche dans la poche d'Abel",
+      "chez": "virgil_sligh"
+     }
+    ],
+    "prix": "Six peaux restent aux Sligh, et ils reviendront sur la ligne.",
+    "phrase_abel": "La moitié.",
+    "suites": [
+     {
+      "ou": "dp.c1.6",
+      "quoi": "Six peaux au nœud de Toby sur la balance de Pruitt."
+     }
+    ]
+   },
+   {
+    "id": "repris",
+    "titre": "Reprendre les douze",
+    "comment": "Prendre le fusil, dire « Les douze. », frapper Orrin une fois quand il vient avec la gaffe.",
+    "violente": true,
+    "effets": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "repris"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tenu_tete"
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
+     },
+     {
+      "objet": "fusil_sligh",
+      "etat": "jeté sur la glace, culasse ouverte",
+      "chez": null
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "prix": "Un homme à terre, le nez cassé ; ce soir, ni sifflet ni année.",
+    "phrase_abel": "Les douze.",
+    "suites": [
+     {
+      "ou": "dp.c1.6",
+      "quoi": "Rien sur la balance de Pruitt qui vienne de sa ligne ; Pruitt le regarde entrer."
+     }
+    ]
+   },
+   {
+    "id": "tues",
+    "titre": "Tuer",
+    "comment": "Tirer, de la rive ou de près ; ou frapper un homme à terre.",
+    "violente": true,
+    "effets": [
+     {
+      "ecrit": "p2_sligh",
+      "valeur": "tues"
+     },
+     {
+      "ecrit": "p2_peaux_reprises",
+      "valeur": 12
+     },
+     {
+      "ecrit": "pays.hautes_montagnes",
+      "valeur": "a_tue"
+     },
+     {
+      "apprend": {
+       "qui": "joueur",
+       "quoi": "mains_d_en_bas"
+      }
+     },
+     {
+      "apprend": {
+       "qui": "toby_harlan",
+       "quoi": "mains_d_en_bas"
+      },
+      "si": {
+       "vivant": "toby_harlan"
+      }
+     },
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     }
+    ],
+    "prix": "Ceux qui restent courent et parlent. Pruitt cherche ses fournisseurs ; Toby dort mal.",
+    "suites": [
+     {
+      "ou": "dp.c1.6",
+      "quoi": "Pruitt demande qui descend de là-haut ; Stroud n'en parle pas."
+     },
+     {
+      "ou": "dp.c3.11",
+      "quoi": "Toby ne laisse pas Abel seul avec Annie."
+     }
+    ]
+   }
+  ],
+  "variantes": [
+   {
+    "id": "sans_toby",
+    "si": {
+     "mort": "toby_harlan"
+    },
+    "quoi": "Personne ne propose de tirer ; personne ne se tient derrière lui ; personne n'apprend rien de ses mains, sauf le joueur.",
+    "noeuds": [
+     "dp.p.2.e5.m2",
+     "dp.p.2.e5.m4"
+    ]
+   },
+   {
+    "id": "tir_de_la_rive",
+    "si": {
+     "var": "p2_sligh",
+     "op": "=",
+     "valeur": "tues"
+    },
+    "quoi": "S'il tire de la rive, le désarmement n'a pas lieu : le joueur n'apprend pas « mains_d_en_bas » ici par le geste, seulement par la justesse du tir à six cents mètres.",
+    "noeuds": [
+     "dp.p.2.e5.m1"
+    ]
+   }
+  ],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "La tuque rouge, qui se retourne la première.",
+    "depuis": "la rive"
+   }
+  ],
+  "reprise": "Sur la rive, au dixième piège, les Sligh à six cents mètres.",
+  "niveau": {
+   "depart": "l'avancée du dixième piège",
+   "arrivee": "le milieu du lac, entre l'avancée et la découpe de Lake Ice Cut (carte : z01_scie_glace)",
+   "distance_m": 450,
+   "parcours": "De la rive, une pente de neige de vingt mètres, puis la glace nue, balayée, sur quatre cents mètres. Aucun abri. Les Sligh marchent vers l'est à un pas d'homme chargé ; le joueur les rattrape en quatre minutes de marche.",
+   "reperes": [
+    "le traîneau",
+    "les blocs dressés de Lake Ice Cut, à trois cents mètres derrière les Sligh",
+    "la rive est et sa fumée"
+   ],
+   "obstacles": [
+    "glace vive : Abel en raquettes n'y court pas ; il les ôte en posant le pied sur la glace et marche à pas courts",
+    "une fissure qui chante quand on la longe : sans danger, elle ne cède pas"
+   ],
+   "poses": [
+    "traîneau des Sligh : deux paquets de six peaux liés du nœud de Toby, une gaffe à glace, une scie, un sac",
+    "cercle de jeu : rayon de 40 m autour du traîneau, où les règles du script s'appliquent"
+   ],
+   "points": [
+    {
+     "id": "avancee",
+     "quoi": "l'avancée du dixième piège, d'où l'on voit le traîneau",
+     "xy": [
+      -330,
+      3760
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele",
+     "note": "rive sud du lac ; à confirmer quand le lac sera posé (question Q06)"
+    },
+    {
+     "id": "traineau_depart",
+     "quoi": "le traîneau des Sligh quand le joueur arrive sur l'avancée",
+     "xy": [
+      -200,
+      3810
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele",
+     "rayon_m": 40,
+     "note": "centre du cercle de jeu"
+    },
+    {
+     "id": "blocs",
+     "quoi": "les blocs dressés de Lake Ice Cut",
+     "xy": [
+      78,
+      3871
+     ],
+     "source": "carte",
+     "lieu": "z01_scie_glace"
+    },
+    {
+     "id": "reprise",
+     "quoi": "le point de reprise, sur la rive",
+     "xy": [
+      -340,
+      3750
+     ],
+     "source": "proposé",
+     "lieu": "lac_gele"
+    }
+   ]
+  }
+ }
+}

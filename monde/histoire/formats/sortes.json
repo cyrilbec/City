@@ -1,0 +1,129 @@
+{
+ "note": "Sortes permises à chaque niveau, schéma du contenu de chacune, niveau du parent, niveaux de détail, métiers. Les trois sortes de quête partagent quete.schema.json.",
+ "niveaux": {
+  "histoire": [
+   "histoire"
+  ],
+  "chapitre": [
+   "chapitre",
+   "zone_libre"
+  ],
+  "quete": [
+   "quete_principale",
+   "quete_secondaire",
+   "rencontre"
+  ],
+  "etape": [
+   "etape"
+  ],
+  "moment": [
+   "jeu",
+   "script",
+   "sequence_filmee",
+   "dialogue",
+   "comportement"
+  ],
+  "fiche": [
+   "personnage",
+   "lieu",
+   "objet",
+   "direction_artistique",
+   "son",
+   "systeme",
+   "interface"
+  ],
+  "registre": [
+   "registre_personnages",
+   "registre_lieux",
+   "registre_objets",
+   "registre_variables",
+   "registre_savoirs",
+   "registre_contraintes",
+   "registre_economie",
+   "registre_preparations",
+   "registre_production",
+   "registre_sequences",
+   "registre_budget",
+   "registre_questions",
+   "registre_lots"
+  ]
+ },
+ "schema": {
+  "histoire": "histoire",
+  "chapitre": "chapitre",
+  "zone_libre": "zone_libre",
+  "quete": "quete",
+  "etape": "etape",
+  "jeu": "jeu",
+  "script": "script",
+  "sequence_filmee": "sequence_filmee",
+  "dialogue": "dialogue",
+  "comportement": "comportement",
+  "personnage": "personnage",
+  "lieu": "lieu",
+  "objet": "objet",
+  "direction_artistique": "direction_artistique",
+  "son": "son",
+  "systeme": "systeme",
+  "interface": "interface",
+  "quete_principale": "quete",
+  "quete_secondaire": "quete",
+  "rencontre": "quete",
+  "registre_personnages": "registre_personnages",
+  "registre_lieux": "registre_lieux",
+  "registre_objets": "registre_objets",
+  "registre_variables": "registre_variables",
+  "registre_savoirs": "registre_savoirs",
+  "registre_contraintes": "registre_contraintes",
+  "registre_economie": "registre_economie",
+  "registre_preparations": "registre_preparations",
+  "registre_production": "registre_production",
+  "registre_sequences": "registre_sequences",
+  "registre_budget": "registre_budget",
+  "registre_questions": "registre_questions",
+  "registre_lots": "registre_lots"
+ },
+ "parent": {
+  "histoire": null,
+  "chapitre": "histoire",
+  "quete": "chapitre",
+  "etape": "quete",
+  "moment": "etape",
+  "fiche": null,
+  "registre": null
+ },
+ "prefixe": {
+  "personnage": "perso",
+  "lieu": "lieu",
+  "objet": "objet",
+  "direction_artistique": "da",
+  "son": "son",
+  "systeme": "sys",
+  "interface": "ihm"
+ },
+ "etats": [
+  "à écrire",
+  "fiche courte",
+  "détaillée",
+  "complète",
+  "relue",
+  "validée"
+ ],
+ "metiers": [
+  "écriture",
+  "conception de jeu",
+  "conception des niveaux",
+  "décors",
+  "personnages",
+  "tenues",
+  "accessoires",
+  "animation",
+  "mise en scène",
+  "son",
+  "musique",
+  "voix",
+  "interface",
+  "programmation",
+  "tests"
+ ]
+}

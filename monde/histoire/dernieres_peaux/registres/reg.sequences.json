@@ -1,0 +1,2194 @@
+{
+ "format": 1,
+ "id": "reg.sequences",
+ "niveau": "registre",
+ "sorte": "registre_sequences",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les 81 séquences du fil principal",
+ "resume": "Squelette du fil : une ligne par séquence de la section 7 de la bible, dans l'ordre. Le fichier de la quête, quand il existe, doit redire ces faits.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, section 7"
+ ],
+ "contenu": {
+  "note": "« ordre » est le rang dans le chapitre ; « ecrit » annonce les variables que la séquence écrira, pour que les séquences d'aval puissent les lire avant qu'elle soit détaillée. Les durées sont des estimations de jeu, trajet propre à la séquence compris, hors trajets de liaison (registre du budget).",
+  "entrees": [
+   {
+    "id": "dp.p.1",
+    "numero": "P1",
+    "chapitre": "dp.p",
+    "ordre": 1,
+    "titre": "Debout",
+    "lieux": [
+     "refuge"
+    ],
+    "objectif": "Se lever, fendre le bois de Kittredge",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "enoch_kittredge",
+     "major"
+    ],
+    "prepare": [
+     "P3",
+     "P16"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.p.2",
+    "numero": "P2",
+    "chapitre": "dp.p",
+    "ordre": 2,
+    "titre": "Les lignes",
+    "lieux": [
+     "refuge",
+     "z01_pins_couches",
+     "rail_glaciere",
+     "lac_gele",
+     "z01_scie_glace"
+    ],
+    "objectif": "Relever sa ligne de pièges",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "toby_harlan",
+     "virgil_sligh",
+     "orrin_sligh",
+     "dewey_sligh"
+    ],
+    "prepare": [
+     "P14",
+     "P24",
+     "P27",
+     "P31"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 35,
+     "max": 50
+    },
+    "ecrit": [
+     "p2_sligh",
+     "p2_peaux_reprises",
+     "violence.premiere_faite",
+     "camp.soir_de_violence",
+     "pays.morts_connues",
+     "pays.hautes_montagnes"
+    ],
+    "violence_possible": true,
+    "filme": "deux échanges Abel–Toby"
+   },
+   {
+    "id": "dp.p.3",
+    "numero": "P3",
+    "chapitre": "dp.p",
+    "ordre": 3,
+    "titre": "La cabane",
+    "lieux": [
+     "cabane_abel",
+     "z01_source_fumante"
+    ],
+    "objectif": "Rentrer chez soi",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "toby_harlan"
+    ],
+    "prepare": [
+     "P17"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    },
+    "noeud": "N1",
+    "ecrit": [
+     "n1_lignes",
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.p.4",
+    "numero": "P4",
+    "chapitre": "dp.p",
+    "ordre": 4,
+    "titre": "Le ballot",
+    "lieux": [
+     "cabane_abel"
+    ],
+    "objectif": "Faire le ballot",
+    "obligation": "obligé",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P1",
+     "P2",
+     "P7",
+     "P12",
+     "P13"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.p.5",
+    "numero": "P5",
+    "chapitre": "dp.p",
+    "ordre": 5,
+    "titre": "Le col",
+    "lieux": [
+     "z01_cairn_registre",
+     "z01_mur_coupe_vent"
+    ],
+    "objectif": "Passer le col",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "enoch_kittredge",
+     "major"
+    ],
+    "prepare": [
+     "P4",
+     "P26"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.c1.1",
+    "numero": "1.1",
+    "chapitre": "dp.c1",
+    "ordre": 1,
+    "titre": "La descente",
+    "lieux": [
+     "z01_cascade_prise",
+     "chute_voile"
+    ],
+    "objectif": "Descendre jusqu'aux érables",
+    "obligation": "obligé",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P20"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 25,
+     "max": 40
+    }
+   },
+   {
+    "id": "dp.c1.2",
+    "numero": "1.2",
+    "chapitre": "dp.c1",
+    "ordre": 2,
+    "titre": "Le type",
+    "lieux": [
+     "z04_corniche_guetteur"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "photographe"
+    ],
+    "prepare": [
+     "P13"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 5,
+     "max": 8
+    }
+   },
+   {
+    "id": "dp.c1.3",
+    "numero": "1.3",
+    "chapitre": "dp.c1",
+    "ordre": 3,
+    "titre": "Jonas",
+    "lieux": [
+     "z04_chapelle_pre"
+    ],
+    "objectif": "(à l'arrivée) Nettoyer une tombe",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P5"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c1.4",
+    "numero": "1.4",
+    "chapitre": "dp.c1",
+    "ordre": 4,
+    "titre": "L'eau",
+    "lieux": [
+     "z04_moulin_brume"
+    ],
+    "objectif": "(à l'arrivée) Aider le meunier à sauver ses sacs",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "meunier"
+    ],
+    "prepare": [
+     "P16",
+     "P14"
+    ],
+    "paie": [
+     "PZ01_1"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    }
+   },
+   {
+    "id": "dp.c1.5",
+    "numero": "1.5",
+    "chapitre": "dp.c1",
+    "ordre": 5,
+    "titre": "Le sorgho",
+    "lieux": [
+     "z04_ferme_sorgho"
+    ],
+    "objectif": "(à l'arrivée) Passer une nuit sous un toit",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "famille_sorgho",
+     "luther_pike"
+    ],
+    "prepare": [
+     "P15",
+     "P25"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    },
+    "ecrit": [
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.c1.6",
+    "numero": "1.6",
+    "chapitre": "dp.c1",
+    "ordre": 6,
+    "titre": "Le compte",
+    "lieux": [
+     "b_clairebrume",
+     "comptoir_stroud"
+    ],
+    "objectif": "Vendre les peaux courantes, montrer les vingt",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "hiram_stroud",
+     "wesley_pruitt"
+    ],
+    "prepare": [
+     "P1",
+     "P7",
+     "P11",
+     "P18"
+    ],
+    "paie": [
+     "P27"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.c1.7",
+    "numero": "1.7",
+    "chapitre": "dp.c1",
+    "ordre": 7,
+    "titre": "Dix mots",
+    "lieux": [
+     "b_clairebrume"
+    ],
+    "objectif": "Envoyer un télégramme",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "telegraphiste",
+     "hiram_stroud"
+    ],
+    "prepare": [
+     "P8"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    },
+    "ecrit": [
+     "telegramme_mots",
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.c1.8",
+    "numero": "1.8",
+    "chapitre": "dp.c1",
+    "ordre": 8,
+    "titre": "La toile",
+    "lieux": [
+     "b_clairebrume",
+     "z08_tour_feu"
+    ],
+    "objectif": "Prendre le chemin de la côte",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "hiram_stroud"
+    ],
+    "prepare": [
+     "P6"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c1.9",
+    "numero": "1.9",
+    "chapitre": "dp.c1",
+    "ordre": 9,
+    "titre": "Le péage",
+    "lieux": [
+     "creux_tull"
+    ],
+    "objectif": "(à l'arrivée) Passer",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "hester_tull",
+     "fils_tull",
+     "agent_fisc"
+    ],
+    "prepare": [
+     "P28"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    },
+    "ecrit": [
+     "ballot.courantes"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c2.1",
+    "numero": "2.1",
+    "chapitre": "dp.c2",
+    "ordre": 1,
+    "titre": "Les marches",
+    "lieux": [
+     "village_fjords"
+    ],
+    "objectif": "Trouver un passage vers le sud",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "anders_lindqvist",
+     "earl_cobb",
+     "nell_cobb"
+    ],
+    "prepare": [
+     "P1"
+    ],
+    "paie": [
+     "P14"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    }
+   },
+   {
+    "id": "dp.c2.2",
+    "numero": "2.2",
+    "chapitre": "dp.c2",
+    "ordre": 2,
+    "titre": "La saumure",
+    "lieux": [
+     "z02_saurisserie"
+    ],
+    "objectif": "(libre) Gagner son passage",
+    "obligation": "libre",
+    "personnages": [
+     "abel",
+     "anders_lindqvist"
+    ],
+    "prepare": [
+     "P28"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    }
+   },
+   {
+    "id": "dp.c2.3",
+    "numero": "2.3",
+    "chapitre": "dp.c2",
+    "ordre": 3,
+    "titre": "Quarante pareils",
+    "lieux": [
+     "z02_ferme_renards"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "edith_garrow"
+    ],
+    "prepare": [
+     "P1",
+     "P7",
+     "P11"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c2.4",
+    "numero": "2.4",
+    "chapitre": "dp.c2",
+    "ordre": 4,
+    "titre": "Le terrier",
+    "lieux": [
+     "z02_ferme_renards"
+    ],
+    "objectif": "Répondre à Edith Garrow",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "edith_garrow"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    },
+    "noeud": "N2",
+    "ecrit": [
+     "n2_terrier",
+     "ballot.dollars"
+    ]
+   },
+   {
+    "id": "dp.c2.4b",
+    "numero": "2.4 bis",
+    "chapitre": "dp.c2",
+    "ordre": 5,
+    "titre": "La barque noire",
+    "lieux": [
+     "z02_ferme_renards"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "malcolm_garrow",
+     "gus_ritter",
+     "hommes_ritter"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c2.5",
+    "numero": "2.5",
+    "chapitre": "dp.c2",
+    "ordre": 6,
+    "titre": "L'aurore",
+    "lieux": [
+     "fjord_camp"
+    ],
+    "objectif": "(libre) Camper",
+    "obligation": "libre",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P10"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c2.6",
+    "numero": "2.6",
+    "chapitre": "dp.c2",
+    "ordre": 7,
+    "titre": "Appareiller",
+    "lieux": [
+     "z02_saurisserie",
+     "cascade_fjord"
+    ],
+    "objectif": "Charger et partir",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "anders_lindqvist",
+     "earl_cobb",
+     "nell_cobb"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c2.7",
+    "numero": "2.7",
+    "chapitre": "dp.c2",
+    "ordre": 8,
+    "titre": "Le grain",
+    "lieux": [
+     "z02_fanal_cormorans"
+    ],
+    "objectif": "Garder le ballot au sec",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "anders_lindqvist",
+     "earl_cobb",
+     "nell_cobb"
+    ],
+    "prepare": [
+     "P21"
+    ],
+    "paie": [
+     "P6"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "grain_annee",
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c2.8",
+    "numero": "2.8",
+    "chapitre": "dp.c2",
+    "ordre": 9,
+    "titre": "Rien pour vous",
+    "lieux": [
+     "port",
+     "bureau_port_mullet",
+     "pension_mullet"
+    ],
+    "objectif": "Débarquer, passer au bureau du port",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "earl_cobb",
+     "nell_cobb",
+     "logeuse_pension"
+    ],
+    "prepare": [
+     "P8",
+     "P15"
+    ],
+    "paie": [
+     "P28"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.c2.9",
+    "numero": "2.9",
+    "chapitre": "dp.c2",
+    "ordre": 10,
+    "titre": "Le matin",
+    "lieux": [
+     "pension_mullet",
+     "port"
+    ],
+    "objectif": "Compter",
+    "obligation": "obligé",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [
+     "P11"
+    ],
+    "duree": {
+     "min": 10,
+     "max": 15
+    },
+    "ecrit": [
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c2.10",
+    "numero": "2.10",
+    "chapitre": "dp.c2",
+    "ordre": 11,
+    "titre": "Sawdust City",
+    "lieux": [
+     "z08_ville_scierie_morte"
+    ],
+    "objectif": "Camper sur la piste",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "clyde_purvis",
+     "boone_haskell",
+     "fuyard_camp"
+    ],
+    "prepare": [
+     "P29"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "c2_cavaliers"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c3.1",
+    "numero": "3.1",
+    "chapitre": "dp.c3",
+    "ordre": 1,
+    "titre": "La sciure",
+    "lieux": [
+     "scierie"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c3.2",
+    "numero": "3.2",
+    "chapitre": "dp.c3",
+    "ordre": 2,
+    "titre": "Les jetons",
+    "lieux": [
+     "z08_camp_resiniers"
+    ],
+    "objectif": "(à l'arrivée) Acheter de la farine",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "dell_rainey",
+     "isaiah_moss"
+    ],
+    "prepare": [],
+    "paie": [
+     "P29"
+    ],
+    "duree": {
+     "min": 25,
+     "max": 35
+    }
+   },
+   {
+    "id": "dp.c3.3",
+    "numero": "3.3",
+    "chapitre": "dp.c3",
+    "ordre": 3,
+    "titre": "La dette d'Isaiah",
+    "lieux": [
+     "z08_camp_resiniers"
+    ],
+    "objectif": "Partir, ou non",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "dell_rainey",
+     "isaiah_moss",
+     "amos_moss"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 25,
+     "max": 45
+    },
+    "noeud": "N3",
+    "ecrit": [
+     "n3_isaiah",
+     "ballot.courantes"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c3.4",
+    "numero": "3.4",
+    "chapitre": "dp.c3",
+    "ordre": 4,
+    "titre": "Les chiens",
+    "lieux": [
+     "h_bergers"
+    ],
+    "objectif": "(à l'arrivée) Dormir chez les bergers",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "bergers_bell_fold"
+    ],
+    "prepare": [],
+    "paie": [
+     "P14"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c3.5",
+    "numero": "3.5",
+    "chapitre": "dp.c3",
+    "ordre": 5,
+    "titre": "La lune pâle",
+    "lieux": [
+     "z07_pavillon_lune"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "femme_pale_moon"
+    ],
+    "prepare": [
+     "P3"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c3.6",
+    "numero": "3.6",
+    "chapitre": "dp.c3",
+    "ordre": 6,
+    "titre": "L'île",
+    "lieux": [
+     "ile_ruines",
+     "fort",
+     "z07_debarcadere_bouleaux"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P15",
+     "P16"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c3.7",
+    "numero": "3.7",
+    "chapitre": "dp.c3",
+    "ordre": 7,
+    "titre": "L'eau chaude",
+    "lieux": [
+     "sources"
+    ],
+    "objectif": "(à l'arrivée) Se laver",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "arpenteur"
+    ],
+    "prepare": [
+     "P31"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c3.8",
+    "numero": "3.8",
+    "chapitre": "dp.c3",
+    "ordre": 8,
+    "titre": "La mire",
+    "lieux": [
+     "z05_camp_arpenteurs"
+    ],
+    "objectif": "(à l'arrivée) Porter la mire une journée",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "arpenteur"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 20
+    },
+    "ecrit": [
+     "ballot.dollars"
+    ]
+   },
+   {
+    "id": "dp.c3.9",
+    "numero": "3.9",
+    "chapitre": "dp.c3",
+    "ordre": 9,
+    "titre": "Le bardeau",
+    "lieux": [
+     "h_bardeaux"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "epicier_shingle_ring",
+     "toby_harlan"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    },
+    "ecrit": [
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.c3.10",
+    "numero": "3.10",
+    "chapitre": "dp.c3",
+    "ordre": 10,
+    "titre": "Le géant",
+    "lieux": [
+     "arbre_creux",
+     "z03_camp_bucherons"
+    ],
+    "objectif": "Rejoindre leur feu",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "nell_cobb"
+    ],
+    "prepare": [
+     "P30"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c3.11",
+    "numero": "3.11",
+    "chapitre": "dp.c3",
+    "ordre": 11,
+    "titre": "Mossback",
+    "lieux": [
+     "trappeurs"
+    ],
+    "objectif": "Arriver avant lui",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "ruth_harlan",
+     "annie_harlan",
+     "enfant_harlan"
+    ],
+    "prepare": [
+     "P20"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.c3.12",
+    "numero": "3.12",
+    "chapitre": "dp.c3",
+    "ordre": 12,
+    "titre": "Le retour de Toby",
+    "lieux": [
+     "trappeurs"
+    ],
+    "objectif": "Attendre",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "toby_harlan",
+     "ruth_harlan",
+     "annie_harlan"
+    ],
+    "prepare": [],
+    "paie": [
+     "P17"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    },
+    "ecrit": [
+     "c3_dit_qui_a_parle"
+    ],
+    "filme": "l'échange Abel–Toby, après"
+   },
+   {
+    "id": "dp.c3.13",
+    "numero": "3.13",
+    "chapitre": "dp.c3",
+    "ordre": 13,
+    "titre": "Les raquettes",
+    "lieux": [
+     "trappeurs"
+    ],
+    "objectif": "Partir",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "ruth_harlan",
+     "toby_harlan"
+    ],
+    "prepare": [],
+    "paie": [
+     "P12"
+    ],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c4.1",
+    "numero": "4.1",
+    "chapitre": "dp.c4",
+    "ordre": 1,
+    "titre": "La lunette",
+    "lieux": [
+     "z03_tour_guet"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "guetteur"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c4.2",
+    "numero": "4.2",
+    "chapitre": "dp.c4",
+    "ordre": 2,
+    "titre": "La mule",
+    "lieux": [
+     "b_pierrerousse"
+    ],
+    "objectif": "(à l'arrivée) S'habiller pour la chaleur",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [
+     "P21",
+     "P30"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    },
+    "ecrit": [
+     "ballot.courantes",
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c4.3",
+    "numero": "4.3",
+    "chapitre": "dp.c4",
+    "ordre": 3,
+    "titre": "Le canal",
+    "lieux": [
+     "z06_bourg_adobe"
+    ],
+    "objectif": "(à l'arrivée) Curer le canal avec le village",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [
+     "P30"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 30
+    }
+   },
+   {
+    "id": "dp.c4.4",
+    "numero": "4.4",
+    "chapitre": "dp.c4",
+    "ordre": 4,
+    "titre": "En souffrance",
+    "lieux": [
+     "relais"
+    ],
+    "objectif": "(à l'arrivée) Boire, demander",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "encarnacion_baca"
+    ],
+    "prepare": [
+     "P9"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c4.5",
+    "numero": "4.5",
+    "chapitre": "dp.c4",
+    "ordre": 5,
+    "titre": "Le feu tournant",
+    "lieux": [
+     "z06_fleche_courrier"
+    ],
+    "objectif": "(à l'arrivée) Camper",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "gardien_fleche"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c4.6",
+    "numero": "4.6",
+    "chapitre": "dp.c4",
+    "ordre": 6,
+    "titre": "La fausse rue",
+    "lieux": [
+     "z06_decor_cinema"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "sidney_kranz"
+    ],
+    "prepare": [],
+    "paie": [
+     "P13"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    },
+    "ecrit": [
+     "mackinaw",
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c4.7",
+    "numero": "4.7",
+    "chapitre": "dp.c4",
+    "ordre": 7,
+    "titre": "L'Arche",
+    "lieux": [
+     "arche",
+     "f06_04",
+     "mine"
+    ],
+    "objectif": "Reprendre ses peaux",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "earl_cobb",
+     "nell_cobb",
+     "bergers_tank"
+    ],
+    "prepare": [],
+    "paie": [
+     "P11",
+     "P14",
+     "P21",
+     "P30"
+    ],
+    "duree": {
+     "min": 30,
+     "max": 50
+    },
+    "noeud": "N4",
+    "ecrit": [
+     "n4_arche",
+     "ballot.annees"
+    ],
+    "violence_possible": true,
+    "filme": "à l'aube, Cobb et lui, si l'on parle"
+   },
+   {
+    "id": "dp.c4.8",
+    "numero": "4.8",
+    "chapitre": "dp.c4",
+    "ordre": 8,
+    "titre": "La tonte",
+    "lieux": [
+     "z06_camp_moutonniers"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c4.9",
+    "numero": "4.9",
+    "chapitre": "dp.c4",
+    "ordre": 9,
+    "titre": "L'eau qui monte",
+    "lieux": [
+     "z09_pompes_riz"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P16"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c4.10",
+    "numero": "4.10",
+    "chapitre": "dp.c4",
+    "ordre": 10,
+    "titre": "Ceux qui suivent l'eau",
+    "lieux": [
+     "cabanes"
+    ],
+    "objectif": "(à l'arrivée) Louer une pirogue",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "vieille_shantyboat"
+    ],
+    "prepare": [
+     "P15",
+     "P18"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c4.11",
+    "numero": "4.11",
+    "chapitre": "dp.c4",
+    "ordre": 11,
+    "titre": "Danser la crevette",
+    "lieux": [
+     "z11_sechoirs_crevettes"
+    ],
+    "objectif": "(à l'arrivée) Payer la pirogue en travail",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "isidro_bautista"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 20
+    }
+   },
+   {
+    "id": "dp.c4.12",
+    "numero": "4.12",
+    "chapitre": "dp.c4",
+    "ordre": 12,
+    "titre": "Le coffre",
+    "lieux": [
+     "ile_plumes",
+     "ile_plumassiers"
+    ],
+    "objectif": "Déterrer le coffre",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "augustin_fontenot"
+    ],
+    "prepare": [],
+    "paie": [
+     "P18",
+     "P31"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    }
+   },
+   {
+    "id": "dp.c4.13",
+    "numero": "4.13",
+    "chapitre": "dp.c4",
+    "ordre": 13,
+    "titre": "La nuit des nids",
+    "lieux": [
+     "ile_heronniere",
+     "ile_gardien"
+    ],
+    "objectif": "Passer la nuit sur l'île",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "augustin_fontenot",
+     "aurelien_verret"
+    ],
+    "prepare": [],
+    "paie": [
+     "P31"
+    ],
+    "duree": {
+     "min": 30,
+     "max": 45
+    },
+    "noeud": "N5",
+    "ecrit": [
+     "n5_nids",
+     "ballot.dollars"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c4.14",
+    "numero": "4.14",
+    "chapitre": "dp.c4",
+    "ordre": 14,
+    "titre": "La barre",
+    "lieux": [
+     "z11_station_pilotes"
+    ],
+    "objectif": "Repartir vers l'est",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "augustin_fontenot",
+     "pilotes_barre"
+    ],
+    "prepare": [
+     "P16"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c5.1",
+    "numero": "5.1",
+    "chapitre": "dp.c5",
+    "ordre": 1,
+    "titre": "Au cordeau",
+    "lieux": [
+     "h_longs_jardins"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c5.2",
+    "numero": "5.2",
+    "chapitre": "dp.c5",
+    "ordre": 2,
+    "titre": "La cheminée froide",
+    "lieux": [
+     "sucrerie",
+     "z09_derricks"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "vieille_cold_chimney"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c5.3",
+    "numero": "5.3",
+    "chapitre": "dp.c5",
+    "ordre": 3,
+    "titre": "Le banc",
+    "lieux": [
+     "z12_epicerie_thibodeaux"
+    ],
+    "objectif": "S'asseoir, entrer",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "clovis_thibodeaux",
+     "azelie_thibodeaux"
+    ],
+    "prepare": [
+     "P19"
+    ],
+    "paie": [
+     "P10"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "ballot.courantes",
+     "page_abel"
+    ]
+   },
+   {
+    "id": "dp.c5.4",
+    "numero": "5.4",
+    "chapitre": "dp.c5",
+    "ordre": 4,
+    "titre": "Le samedi",
+    "lieux": [
+     "z09_carrefour_bal",
+     "cimetiere_two_step"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [
+     "P3"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.c5.5",
+    "numero": "5.5",
+    "chapitre": "dp.c5",
+    "ordre": 5,
+    "titre": "Les mites",
+    "lieux": [
+     "monarques"
+    ],
+    "objectif": "(à l'arrivée) Camper sous le chêne",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [
+     "P6"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    },
+    "ecrit": [
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c5.6",
+    "numero": "5.6",
+    "chapitre": "dp.c5",
+    "ordre": 6,
+    "titre": "Cinquante cents",
+    "lieux": [
+     "gare"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "voyageur_commerce",
+     "luther_pike",
+     "nell_cobb"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c5.7",
+    "numero": "5.7",
+    "chapitre": "dp.c5",
+    "ordre": 7,
+    "titre": "Les lanternes",
+    "lieux": [
+     "allee",
+     "plantation"
+    ],
+    "objectif": "Suivre la levée vers l'est",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "harlow_grice"
+    ],
+    "prepare": [
+     "P16"
+    ],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c5.8",
+    "numero": "5.8",
+    "chapitre": "dp.c5",
+    "ordre": 8,
+    "titre": "La brèche",
+    "lieux": [
+     "hameau_levee"
+    ],
+    "objectif": "Tenir la nuit",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "harlow_grice",
+     "lucius_tate"
+    ],
+    "prepare": [],
+    "paie": [
+     "P16"
+    ],
+    "duree": {
+     "min": 35,
+     "max": 50
+    },
+    "noeud": "N6",
+    "ecrit": [
+     "n6_breche"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c5.9",
+    "numero": "5.9",
+    "chapitre": "dp.c5",
+    "ordre": 9,
+    "titre": "Le pavillon jaune",
+    "lieux": [
+     "z15_lazaret"
+    ],
+    "objectif": "(rive sud, à l'arrivée)",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "infirmier_lazaret"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c5.10",
+    "numero": "5.10",
+    "chapitre": "dp.c5",
+    "ordre": 10,
+    "titre": "En face",
+    "lieux": [
+     "z00_bourg_du_bac"
+    ],
+    "objectif": "Passer le fleuve",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "salvatore_greco"
+    ],
+    "prepare": [],
+    "paie": [
+     "P8"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    },
+    "ecrit": [
+     "ballot.courantes"
+    ]
+   },
+   {
+    "id": "dp.c6.1",
+    "numero": "6.1",
+    "chapitre": "dp.c6",
+    "ordre": 1,
+    "titre": "Premier ban",
+    "lieux": [
+     "cathedrale"
+    ],
+    "objectif": "Entrer",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "pretre_cathedrale"
+    ],
+    "prepare": [],
+    "paie": [
+     "P8"
+    ],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c6.2",
+    "numero": "6.2",
+    "chapitre": "dp.c6",
+    "ordre": 2,
+    "titre": "Le four",
+    "lieux": [
+     "z13_cimetiere_roseline"
+    ],
+    "objectif": "Trouver la tombe",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c6.3",
+    "numero": "6.3",
+    "chapitre": "dp.c6",
+    "ordre": 3,
+    "titre": "La boutique",
+    "lieux": [
+     "atelier_fourreur"
+    ],
+    "objectif": "Faire apprêter les peaux",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "odile_thibodeaux"
+    ],
+    "prepare": [
+     "P23"
+    ],
+    "paie": [
+     "P1",
+     "P3",
+     "P5"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 25
+    },
+    "filme": "trois échanges à deux"
+   },
+   {
+    "id": "dp.c6.4",
+    "numero": "6.4",
+    "chapitre": "dp.c6",
+    "ordre": 4,
+    "titre": "Le perron",
+    "lieux": [
+     "maison_doucet",
+     "faubourg"
+    ],
+    "objectif": "Se présenter à Philomène",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "philomene_doucet",
+     "ernest_doucet"
+    ],
+    "prepare": [],
+    "paie": [
+     "P25",
+     "P31"
+    ],
+    "duree": {
+     "min": 10,
+     "max": 15
+    }
+   },
+   {
+    "id": "dp.c6.5",
+    "numero": "6.5",
+    "chapitre": "dp.c6",
+    "ordre": 5,
+    "titre": "Le tri",
+    "lieux": [
+     "maison_fourrures_port",
+     "gare_triage"
+    ],
+    "objectif": "Porter les peaux à l'apprêteur",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "rafael_morales",
+     "appreteur",
+     "walter_pence"
+    ],
+    "prepare": [],
+    "paie": [
+     "P7"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    },
+    "ecrit": [
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c6.6",
+    "numero": "6.6",
+    "chapitre": "dp.c6",
+    "ordre": 6,
+    "titre": "Les trois chênes",
+    "lieux": [
+     "b_trois_chenes"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "isaiah_moss",
+     "mere_moss"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c6.7",
+    "numero": "6.7",
+    "chapitre": "dp.c6",
+    "ordre": 7,
+    "titre": "Par l'eau",
+    "lieux": [
+     "cypres",
+     "h_vieille_rive"
+    ],
+    "objectif": "(à l'arrivée) Traverser le bayou en crue",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "zenon_dardar",
+     "octave_leblanc"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "chapeau"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c6.8",
+    "numero": "6.8",
+    "chapitre": "dp.c6",
+    "ordre": 8,
+    "titre": "Le nom",
+    "lieux": [
+     "h_pointe_decima"
+    ],
+    "objectif": "Trouver des rats musqués frais",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "celestino_morales"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 20,
+     "max": 30
+    }
+   },
+   {
+    "id": "dp.c6.9",
+    "numero": "6.9",
+    "chapitre": "dp.c6",
+    "ordre": 9,
+    "titre": "Le sel",
+    "lieux": [
+     "ile_sel",
+     "ile_poudre",
+     "ile_batterie"
+    ],
+    "objectif": "(lougre) Trouver du sel",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "celestino_morales"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 25,
+     "max": 35
+    }
+   },
+   {
+    "id": "dp.c6.10",
+    "numero": "6.10",
+    "chapitre": "dp.c6",
+    "ordre": 10,
+    "titre": "Le plancher",
+    "lieux": [
+     "ile_valse",
+     "h_pilotis_houle"
+    ],
+    "objectif": "Livrer la pêche",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "celestino_morales",
+     "theophile_mayeux",
+     "honorine_lasseigne"
+    ],
+    "prepare": [
+     "P22"
+    ],
+    "paie": [
+     "P15",
+     "P3"
+    ],
+    "duree": {
+     "min": 20,
+     "max": 30
+    },
+    "ecrit": [
+     "camp.siffle"
+    ],
+    "filme": "un échange, Celestino et Abel"
+   },
+   {
+    "id": "dp.c6.11",
+    "numero": "6.11",
+    "chapitre": "dp.c6",
+    "ordre": 11,
+    "titre": "La nacre",
+    "lieux": [
+     "z15_camp_ecaillers"
+    ],
+    "objectif": "(à l'arrivée)",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "ante_jurisic",
+     "gamin_mayeux"
+    ],
+    "prepare": [],
+    "paie": [
+     "P31"
+    ],
+    "duree": {
+     "min": 12,
+     "max": 18
+    }
+   },
+   {
+    "id": "dp.c6.12",
+    "numero": "6.12",
+    "chapitre": "dp.c6",
+    "ordre": 12,
+    "titre": "Le bail",
+    "lieux": [
+     "h_pointe_decima",
+     "marais_decima"
+    ],
+    "objectif": "Décider pour les dernières années",
+    "obligation": "à l'arrivée",
+    "personnages": [
+     "abel",
+     "celestino_morales",
+     "walter_pence",
+     "harlow_grice"
+    ],
+    "prepare": [],
+    "paie": [
+     "P22"
+    ],
+    "duree": {
+     "min": 35,
+     "max": 50
+    },
+    "noeud": "N7",
+    "ecrit": [
+     "n7_bail",
+     "ballot.annees",
+     "ballot.dollars"
+    ],
+    "violence_possible": true
+   },
+   {
+    "id": "dp.c6.13",
+    "numero": "6.13",
+    "chapitre": "dp.c6",
+    "ordre": 13,
+    "titre": "Le costume",
+    "lieux": [
+     "atelier_fourreur"
+    ],
+    "objectif": "Arriver propre",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "odile_thibodeaux",
+     "clovis_thibodeaux"
+    ],
+    "prepare": [],
+    "paie": [
+     "P13",
+     "P24"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    },
+    "ecrit": [
+     "costume",
+     "ballot.annees"
+    ]
+   },
+   {
+    "id": "dp.c6.14",
+    "numero": "6.14",
+    "chapitre": "dp.c6",
+    "ordre": 14,
+    "titre": "La veille",
+    "lieux": [
+     "atelier_fourreur"
+    ],
+    "objectif": "Prendre la commande",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "odile_thibodeaux"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 10,
+     "max": 15
+    },
+    "noeud": "N8",
+    "ecrit": [
+     "n8_seuil"
+    ]
+   },
+   {
+    "id": "dp.c6.15",
+    "numero": "6.15",
+    "chapitre": "dp.c6",
+    "ordre": 15,
+    "titre": "Le fond de l'église",
+    "lieux": [
+     "cathedrale"
+    ],
+    "objectif": "Assister",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "odile_thibodeaux",
+     "ernest_doucet",
+     "rafael_morales",
+     "philomene_doucet"
+    ],
+    "prepare": [],
+    "paie": [
+     "P17"
+    ],
+    "duree": {
+     "min": 8,
+     "max": 12
+    }
+   },
+   {
+    "id": "dp.c6.16",
+    "numero": "6.16",
+    "chapitre": "dp.c6",
+    "ordre": 16,
+    "titre": "La table",
+    "lieux": [
+     "maison_doucet",
+     "faubourg"
+    ],
+    "objectif": "Poser le ballot",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "philomene_doucet",
+     "odile_thibodeaux",
+     "rafael_morales",
+     "clovis_thibodeaux",
+     "ernest_doucet",
+     "celestino_morales",
+     "nell_cobb"
+    ],
+    "prepare": [],
+    "paie": [
+     "P2",
+     "P5",
+     "P6",
+     "P9",
+     "P19",
+     "P21",
+     "P23",
+     "P30",
+     "P31"
+    ],
+    "duree": {
+     "min": 25,
+     "max": 35
+    },
+    "ecrit": [
+     "fin",
+     "pourquoi_parti"
+    ],
+    "filme": "trois échanges à deux"
+   },
+   {
+    "id": "dp.e.1",
+    "numero": "E1",
+    "chapitre": "dp.e",
+    "ordre": 1,
+    "titre": "La ligne",
+    "lieux": [
+     "marais_decima"
+    ],
+    "objectif": "Relever une ligne de pièges",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "celestino_morales"
+    ],
+    "prepare": [],
+    "paie": [
+     "P24"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 20
+    }
+   },
+   {
+    "id": "dp.e.2",
+    "numero": "E2",
+    "chapitre": "dp.e",
+    "ordre": 2,
+    "titre": "Dimanche",
+    "lieux": [
+     "h_pointe_decima",
+     "maison_doucet"
+    ],
+    "objectif": "Aller en ville",
+    "obligation": "obligé",
+    "personnages": [
+     "abel",
+     "odile_thibodeaux"
+    ],
+    "prepare": [],
+    "paie": [
+     "P4",
+     "P20",
+     "P26"
+    ],
+    "duree": {
+     "min": 15,
+     "max": 25
+    }
+   },
+   {
+    "id": "dp.e.3",
+    "numero": "E3",
+    "chapitre": "dp.e",
+    "ordre": 3,
+    "titre": "Après",
+    "lieux": [
+     "maison_doucet"
+    ],
+    "objectif": "(libre)",
+    "obligation": "libre",
+    "personnages": [
+     "abel"
+    ],
+    "prepare": [],
+    "paie": [],
+    "duree": {
+     "min": 0,
+     "max": 0
+    }
+   }
+  ]
+ }
+}

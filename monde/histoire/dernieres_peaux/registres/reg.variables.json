@@ -1,0 +1,455 @@
+{
+ "format": 1,
+ "id": "reg.variables",
+ "niveau": "registre",
+ "sorte": "registre_variables",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les variables",
+ "resume": "Tout ce que le jeu retient : les huit nœuds, les choix de second rang, le ballot, le camp, ce que le pays sait d'Abel. Les morts (mort.<personnage>), les nœuds joués (fait.<nœud>) et les savoirs (sait.<qui>.<quoi>) existent sans être déclarés.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 6, 9 et 11"
+ ],
+ "contenu": {
+  "note": "« ecrite_par » annonce la séquence qui écrira la variable, pour que l'aval puisse la lire avant qu'elle soit détaillée. « initiale » : a une valeur utile dès le début. Une variable lue avant le premier nœud qui peut l'écrire est un défaut.",
+  "entrees": [
+   {
+    "id": "n1_lignes",
+    "sorte": "choix",
+    "quoi": "N1 : ce qu'Abel fait de ses lignes",
+    "valeurs": [
+     "donner",
+     "louer",
+     "reprendre"
+    ],
+    "defaut": "reprendre",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.p.3"
+    ]
+   },
+   {
+    "id": "n2_terrier",
+    "sorte": "choix",
+    "quoi": "N2 : la combe aux renards",
+    "valeurs": [
+     "passe",
+     "dire",
+     "refuser",
+     "renvoyer_a_toby"
+    ],
+    "defaut": "passe",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c2.4"
+    ]
+   },
+   {
+    "id": "n3_isaiah",
+    "sorte": "choix",
+    "quoi": "N3 : la dette d'Isaiah",
+    "valeurs": [
+     "passer",
+     "racheter",
+     "emmene_passe",
+     "emmene_repris",
+     "rainey_tue"
+    ],
+    "defaut": "passer",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c3.3"
+    ]
+   },
+   {
+    "id": "n4_arche",
+    "sorte": "choix",
+    "quoi": "N4 : l'Arche",
+    "valeurs": [
+     "tirer",
+     "parler",
+     "reprendre_sans_bruit",
+     "bergers"
+    ],
+    "defaut": "parler",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c4.7"
+    ]
+   },
+   {
+    "id": "n5_nids",
+    "sorte": "choix",
+    "quoi": "N5 : la nuit des nids",
+    "valeurs": [
+     "passe",
+     "aider_augustin",
+     "prevenir",
+     "rien",
+     "tirer_avec_eux"
+    ],
+    "defaut": "passe",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c4.13"
+    ]
+   },
+   {
+    "id": "n6_breche",
+    "sorte": "choix",
+    "quoi": "N6 : la brèche",
+    "valeurs": [
+     "tenir",
+     "filer_lucius",
+     "braquer",
+     "tuer_grice"
+    ],
+    "defaut": "tenir",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c5.8"
+    ]
+   },
+   {
+    "id": "n7_bail",
+    "sorte": "choix",
+    "quoi": "N7 : le bail",
+    "valeurs": [
+     "passe",
+     "payer_annees",
+     "argent_mayeux",
+     "refuser_tirer",
+     "refuser_attendre",
+     "refuser_pence",
+     "denoncer"
+    ],
+    "defaut": "passe",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.12"
+    ]
+   },
+   {
+    "id": "n8_seuil",
+    "sorte": "choix",
+    "quoi": "N8 : le seuil",
+    "valeurs": [
+     "se_taire",
+     "dire_son_nom",
+     "laisser_paquet"
+    ],
+    "defaut": "se_taire",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.14"
+    ]
+   },
+   {
+    "id": "fin",
+    "sorte": "etat",
+    "quoi": "La fin jouée",
+    "valeurs": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "defaut": "A",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.16"
+    ]
+   },
+   {
+    "id": "pourquoi_parti",
+    "sorte": "choix",
+    "quoi": "Ce qu'il répond à « Pourquoi vous êtes parti ? »",
+    "valeurs": [
+     "saison",
+     "mal_fait",
+     "rien"
+    ],
+    "defaut": "rien",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.16"
+    ]
+   },
+   {
+    "id": "p2_sligh",
+    "sorte": "choix",
+    "quoi": "Ce qu'il a fait face aux frères Sligh sur la glace",
+    "valeurs": [
+     "laisse",
+     "moitie",
+     "repris",
+     "tues"
+    ],
+    "defaut": "laisse",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.p.2"
+    ]
+   },
+   {
+    "id": "p2_peaux_reprises",
+    "sorte": "compteur",
+    "quoi": "Peaux de la ligne reprises aux Sligh (sur douze) ; elles vont au compte de Toby",
+    "valeurs": "entier",
+    "defaut": 0,
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.p.2"
+    ]
+   },
+   {
+    "id": "c2_cavaliers",
+    "sorte": "choix",
+    "quoi": "Ce qu'il a répondu aux cavaliers de Rainey",
+    "valeurs": [
+     "livre",
+     "menti",
+     "tu",
+     "tues"
+    ],
+    "defaut": "tu",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c2.10"
+    ]
+   },
+   {
+    "id": "c3_dit_qui_a_parle",
+    "sorte": "choix",
+    "quoi": "S'il dit à Toby qui a parlé de la haute ligne",
+    "valeurs": [
+     "dit",
+     "tu"
+    ],
+    "defaut": "tu",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c3.12"
+    ]
+   },
+   {
+    "id": "telegramme_mots",
+    "sorte": "compteur",
+    "quoi": "Nombre de mots du télégramme",
+    "valeurs": "entier",
+    "defaut": 10,
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c1.7"
+    ]
+   },
+   {
+    "id": "grain_annee",
+    "sorte": "etat",
+    "quoi": "L'année mise sur le dessus du ballot, que le grain abîme",
+    "valeurs": "texte",
+    "defaut": "peau_1906",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c2.7"
+    ]
+   },
+   {
+    "id": "mackinaw",
+    "sorte": "choix",
+    "quoi": "Ce que devient le mackinaw",
+    "valeurs": [
+     "porte",
+     "echange",
+     "roule"
+    ],
+    "defaut": "porte",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c4.6"
+    ]
+   },
+   {
+    "id": "chapeau",
+    "sorte": "etat",
+    "quoi": "Le chapeau qu'il porte",
+    "valeurs": [
+     "feutre",
+     "latanier"
+    ],
+    "defaut": "feutre",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.7"
+    ],
+    "initiale": true
+   },
+   {
+    "id": "costume",
+    "sorte": "choix",
+    "quoi": "S'il achète le costume de confection",
+    "valeurs": "booléen",
+    "defaut": false,
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c6.13"
+    ]
+   },
+   {
+    "id": "page_abel",
+    "sorte": "etat",
+    "quoi": "La page « Abel » du cahier de crédit",
+    "valeurs": [
+     "ouverte",
+     "barree"
+    ],
+    "defaut": "ouverte",
+    "sauvegardee": true,
+    "ecrite_par": [
+     "dp.c5.3"
+    ]
+   },
+   {
+    "id": "ballot.courantes",
+    "sorte": "compteur",
+    "quoi": "Peaux courantes dans le ballot",
+    "valeurs": "entier",
+    "defaut": 30,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "ballot.annees",
+    "sorte": "compteur",
+    "quoi": "Années dans le ballot (étiquetées, uniques)",
+    "valeurs": "entier",
+    "defaut": 20,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "ballot.dollars",
+    "sorte": "compteur",
+    "quoi": "Dollars dans la boîte à tabac",
+    "valeurs": "entier",
+    "defaut": 0,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "ballot.soin",
+    "sorte": "etat",
+    "quoi": "Si le ballot a été soigné (toile, aération, sel)",
+    "valeurs": [
+     "soigne",
+     "neglige"
+    ],
+    "defaut": "soigne",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "camp.soir_de_violence",
+    "sorte": "camp",
+    "quoi": "Vrai jusqu'au prochain camp : ni sifflet ni année ce soir-là",
+    "valeurs": "booléen",
+    "defaut": false,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "camp.siffle",
+    "sorte": "camp",
+    "quoi": "La touche qui sert à siffler répond",
+    "valeurs": "booléen",
+    "defaut": true,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "violence.premiere_faite",
+    "sorte": "etat",
+    "quoi": "Abel a frappé ou tué au moins une fois : le camp propose la lettre de 1908",
+    "valeurs": "booléen",
+    "defaut": false,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pays.morts_connues",
+    "sorte": "pays",
+    "quoi": "Nombre de morts de sa main que le pays connaît",
+    "valeurs": "entier",
+    "defaut": 0,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pays.ferme",
+    "sorte": "pays",
+    "quoi": "Le pays s'est fermé devant lui (tuerie sans raison)",
+    "valeurs": "booléen",
+    "defaut": false,
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "pays.hautes_montagnes",
+    "sorte": "pays",
+    "quoi": "Ce que le haut pays dit d'Abel",
+    "valeurs": [
+     "rien",
+     "a_cede",
+     "a_tenu_tete",
+     "a_tue"
+    ],
+    "defaut": "rien",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "hm_releve",
+    "sorte": "choix",
+    "quoi": "Quête « Le relevé » : ce qu'il a fait des chiffres de neige",
+    "valeurs": [
+     "non_fait",
+     "refuse",
+     "lu",
+     "ecrit_de_sa_main"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   {
+    "id": "hm_crane",
+    "sorte": "choix",
+    "quoi": "Rencontre de l'Ore Tramway : Silas Crane et la mule",
+    "valeurs": [
+     "non_vu",
+     "evite",
+     "mule_reprise",
+     "tue"
+    ],
+    "defaut": "non_vu",
+    "sauvegardee": true,
+    "initiale": true
+   }
+  ]
+ }
+}

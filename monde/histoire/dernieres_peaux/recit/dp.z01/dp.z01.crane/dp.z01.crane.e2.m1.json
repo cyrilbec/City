@@ -1,0 +1,249 @@
+{
+ "format": 1,
+ "id": "dp.z01.crane.e2.m1",
+ "niveau": "moment",
+ "sorte": "comportement",
+ "parent": "dp.z01.crane.e2",
+ "enfants": [],
+ "titre": "La fenêtre et la manivelle",
+ "resume": "Ce que fait Crane, seul, et ce que fait la mule.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_telepherique_minerai"
+ ],
+ "personnages": [
+  "abel",
+  "silas_crane",
+  "mule_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_crane_assis",
+  "anim_crane_court_fusil",
+  "anim_crane_fenetre",
+  "anim_crane_manivelle",
+  "anim_mule_attachee",
+  "anim_mule_barre",
+  "anim_mule_menee",
+  "mod_crane",
+  "ten_crane"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "L'automate de Crane et celui de la mule.",
+   "fait_quand": "Sur dix montées par le couloir chronométrées sur douze secondes, la mule est détachée sans alerte ; sur la pente nue, jamais sans deux balles d'avertissement.",
+   "production": [
+    "code_automates"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Crane : guet à la fenêtre, manivelle à deux mains, assis contre la poulie. La mule menée à la longe en descente.",
+   "fait_quand": "La longe reste tendue entre la main et le licol dans la pente, sous deux angles ; les sabots ne glissent pas. Quatre passes chacune.",
+   "production": [
+    "anim_crane_fenetre",
+    "anim_crane_manivelle",
+    "anim_crane_assis",
+    "anim_mule_menee"
+   ]
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Silas Crane.",
+   "fait_quand": "Soixante ans, maigre, une barbe jaune, trois vestes l'une sur l'autre ; de la fenêtre on ne voit que le chapeau et le canon.",
+   "production": [
+    "mod_crane",
+    "ten_crane"
+   ]
+  }
+ ],
+ "contenu": {
+  "acteurs": [
+   {
+    "qui": "silas_crane",
+    "but": "Qu'on croie la concession gardée par plusieurs.",
+    "percoit": "Voit la pente nue jusqu'au premier pylône. Ne voit ni le couloir de blocs ni le dessous du plancher. Entend la mule.",
+    "etats": [
+     {
+      "id": "fenetre",
+      "fait": "À la fenêtre, le fusil sur le sac de sable. Regarde la pente vingt-cinq secondes.",
+      "arme": "fusil à verrou",
+      "anim": [
+       "anim_crane_fenetre"
+      ],
+      "passe_a": [
+       {
+        "etat": "tire",
+        "quand": "quelqu'un est à découvert sur la pente"
+       },
+       {
+        "etat": "manivelle",
+        "quand": "vingt-cinq secondes sans voir personne"
+       }
+      ]
+     },
+     {
+      "id": "tire",
+      "fait": "Tire dans la neige, trois pas devant la cible. À la troisième balle sur la même personne, il tire dessus.",
+      "arme": "fusil à verrou",
+      "parole": "depose",
+      "anim": [
+       "anim_crane_fenetre"
+      ],
+      "passe_a": [
+       {
+        "etat": "fenetre",
+        "quand": "la cible s'est mise à couvert ou a reculé"
+       }
+      ]
+     },
+     {
+      "id": "manivelle",
+      "fait": "Pose le fusil contre le mur, va à la manivelle, tourne : la benne bouge. Douze secondes, dos à la pente. Il parle aux pylônes.",
+      "parole": "tenez_bon",
+      "anim": [
+       "anim_crane_manivelle"
+      ],
+      "passe_a": [
+       {
+        "etat": "fenetre",
+        "quand": "douze secondes"
+       },
+       {
+        "etat": "surpris",
+        "quand": "la mule brait, ou des pas sur l'échelle"
+       }
+      ]
+     },
+     {
+      "id": "surpris",
+      "fait": "Court au fusil. S'il l'atteint, il épaule vers l'échelle.",
+      "arme": "fusil à verrou",
+      "passe_a": [
+       {
+        "etat": "desarme",
+        "quand": "le joueur fait le geste de prise à moins de deux mètres"
+       },
+       {
+        "etat": "tire",
+        "quand": "il a le fusil et voit Abel"
+       }
+      ],
+      "anim": [
+       "anim_crane_court_fusil"
+      ]
+     },
+     {
+      "id": "desarme",
+      "fait": "S'assoit par terre contre la poulie. Parle à la benne. Ne se relève pas tant qu'Abel est dans la station.",
+      "parole": "ils_montent",
+      "anim": [
+       "anim_crane_assis"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "sortir du périmètre de ses piquets blancs",
+     "tirer sur la mule",
+     "poursuivre"
+    ],
+    "si_abel_arme": "Carabine épaulée en vue de la fenêtre : il tire dessus sans avertir.",
+    "si_blesse": "Lâche le fusil, rampe vers la manivelle.",
+    "fuite": "Aucune : il n'a nulle part où aller."
+   }
+  ],
+  "betes": [
+   {
+    "qui": "mule_kittredge",
+    "but": "Rentrer.",
+    "percoit": "Reconnaît le sifflement d'un muletier ; Abel ne siffle pas comme Kittredge.",
+    "etats": [
+     {
+      "id": "attachee",
+      "fait": "Tire sur sa longe, oreilles vers quiconque approche. Brait une fois si l'on arrive par la pente nue.",
+      "passe_a": [
+       {
+        "etat": "tenue",
+        "quand": "Abel défait la longe et la tient"
+       }
+      ],
+      "anim": [
+       "anim_mule_attachee"
+      ]
+     },
+     {
+      "id": "tenue",
+      "fait": "Suit au pas, à un mètre derrière l'épaule. Refuse la pente nue si l'on tire : il faut passer par le couloir.",
+      "anim": [
+       "anim_mule_menee"
+      ],
+      "passe_a": [
+       {
+        "etat": "libre",
+        "quand": "Abel lâche la longe"
+       },
+       {
+        "etat": "a_la_barre",
+        "quand": "arrivée au refuge"
+       }
+      ]
+     },
+     {
+      "id": "libre",
+      "fait": "Descend seule, au petit trot, par le chemin qu'elle connaît. Est au refuge avant lui.",
+      "passe_a": [
+       {
+        "etat": "a_la_barre",
+        "quand": "arrivée au refuge",
+        "si": {
+         "vivant": "enoch_kittredge"
+        }
+       }
+      ],
+      "anim": [
+       "anim_mule_menee"
+      ]
+     },
+     {
+      "id": "a_la_barre",
+      "fait": "À la barre d'attache du refuge, débâtée.",
+      "passe_a": [],
+      "anim": [
+       "anim_mule_barre"
+      ]
+     }
+    ],
+    "ne_fait_jamais": [
+     "mourir : aucune balle ne la touche, le bât prend les coups"
+    ]
+   }
+  ],
+  "regles_communes": [
+   "Le cycle fenêtre–manivelle tourne tant que Crane vit et n'est pas désarmé.",
+   "Chaque parole citée est dans le moment m2.",
+   "Si Abel tombe : reprise au bas du versant, cycle remis à zéro."
+  ],
+  "sortie": "La mule est détachée et hors des piquets blancs, ou Crane est mort, ou le joueur est redescendu.",
+  "reglages": {
+   "fenetre_s": 25,
+   "manivelle_s": 12,
+   "balles_d_avertissement": 2,
+   "distance_prise_m": 2
+  }
+ }
+}

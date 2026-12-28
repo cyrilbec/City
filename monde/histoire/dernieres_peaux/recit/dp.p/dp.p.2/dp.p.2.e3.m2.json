@@ -1,0 +1,168 @@
+{
+ "format": 1,
+ "id": "dp.p.2.e3.m2",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.2.e3",
+ "enfants": [],
+ "titre": "« C'est compté »",
+ "resume": "Toby a cru Abel mort et a relevé ses lignes. Il s'excuse trop vite, de tout.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Sept répliques, trois variantes de la deuxième.",
+   "fait_quand": "Toby dit t2 d'un seul souffle, sans une respiration ; Abel ne monte jamais la voix ; aucune réplique enregistrée ne s'écarte du texte.",
+   "production": [
+    "voix_abel",
+    "voix_toby"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le texte.",
+   "fait_quand": "Six échanges au plus sur un chemin ; personne ne dit ce qu'il sent."
+  },
+  {
+   "metier": "interface",
+   "quoi": "Le choix à trois branches, dont le silence.",
+   "fait_quand": "Le silence est proposé comme les deux autres ; sans choix au bout de six secondes, c'est lui qui est pris.",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": true,
+  "langue": "anglais, rendu en français neutre et raide ; Toby parle vite",
+  "qui_sait_quoi": [
+   "Toby croyait Abel perdu : Kittredge ne lui a rien dit.",
+   "Toby a relevé les lignes tout l'hiver et tient deux comptes ; Abel le comprend ici.",
+   "Toby sait que les Sligh vident les pièges du bout de la ligne ; Abel l'apprend ici.",
+   "Abel ne sait pas encore que Toby a des enfants ; Toby le dit en passant."
+  ],
+  "mise_en_place": "Toby se retourne sur un genou, la carabine à mi-hauteur, pas épaulée. Abel est debout à huit pas, les mains visibles, moufles pendues au cordon.",
+  "debut": [
+   "t1"
+  ],
+  "repliques": [
+   {
+    "id": "t1",
+    "qui": "toby_harlan",
+    "texte": "Abe.",
+    "ton": "sans voix",
+    "jeu": "La carabine ne monte pas et ne descend pas. Il regarde les pieds d'Abel, puis sa figure.",
+    "duree_s": 2,
+    "anim": "sursaut retenu, un genou à terre",
+    "choix": [
+     {
+      "id": "c_noeud",
+      "texte": "C'est ton nœud.",
+      "vers": "t2_noeud"
+     },
+     {
+      "id": "c_baisse",
+      "texte": "Baisse ça.",
+      "vers": "t2_baisse"
+     },
+     {
+      "id": "c_rien",
+      "texte": "",
+      "geste": "Il ne dit rien. Il regarde le piège.",
+      "vers": "t2_rien"
+     }
+    ]
+   },
+   {
+    "id": "t2_noeud",
+    "qui": "toby_harlan",
+    "texte": "J'ai tout compté. Tes pièges, les miens, c'est à part. C'est écrit, je peux te montrer.",
+    "ton": "très vite",
+    "jeu": "Il pose la carabine contre le tronc en parlant, sans la regarder.",
+    "duree_s": 5,
+    "vers": [
+     "a3"
+    ]
+   },
+   {
+    "id": "t2_baisse",
+    "qui": "toby_harlan",
+    "texte": "Pardon. Pardon. Kittredge a rien dit, il dit jamais rien.",
+    "ton": "très vite",
+    "jeu": "Il la pose contre le tronc et s'essuie la main sur la cuisse.",
+    "duree_s": 4,
+    "vers": [
+     "a3"
+    ]
+   },
+   {
+    "id": "t2_rien",
+    "qui": "toby_harlan",
+    "texte": "J'ai rien pris. Enfin si. Mais c'est compté, c'est à part.",
+    "ton": "très vite, puis plus bas",
+    "jeu": "Il suit le regard d'Abel jusqu'au piège et pose la carabine.",
+    "duree_s": 5,
+    "vers": [
+     "a3"
+    ]
+   },
+   {
+    "id": "a3",
+    "qui": "abel",
+    "texte": "Ton piège est mieux posé que les miens. Ne le répète pas.",
+    "ton": "plat",
+    "jeu": "Il s'est accroupi devant le piège et l'essaie du pouce. Il ne regarde pas Toby.",
+    "duree_s": 4,
+    "anim": "accroupi, pouce sur la palette",
+    "vers": [
+     "t4"
+    ]
+   },
+   {
+    "id": "t4",
+    "qui": "toby_harlan",
+    "texte": "Je monte tous les dix jours, Ruth est en bas avec les petits. Passé la glacière, ils sont vides. C'est pas moi. Ils retendent même pas.",
+    "ton": "vite, soulagé d'avoir autre chose à dire",
+    "jeu": "Il montre l'est du menton.",
+    "duree_s": 7,
+    "suppose": [
+     {
+      "qui": "toby_harlan",
+      "quoi": "sligh_pillent"
+     }
+    ],
+    "vers": [
+     "a5"
+    ]
+   },
+   {
+    "id": "a5",
+    "qui": "abel",
+    "texte": "Montre.",
+    "ton": "sans hausser la voix",
+    "jeu": "Il se relève, une main sur le genou.",
+    "duree_s": 1
+   }
+  ],
+  "apres": "Toby charge sa claie et passe devant. Il se retourne tous les vingt pas pour voir si le vieux suit."
+ }
+}

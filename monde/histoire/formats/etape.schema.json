@@ -1,0 +1,316 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « etape »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "objectif_joueur",
+  "obligation",
+  "declencheur",
+  "deroule",
+  "issues",
+  "variantes"
+ ],
+ "properties": {
+  "objectif_joueur": {
+   "type": "string",
+   "minLength": 1
+  },
+  "obligation": {
+   "enum": [
+    "obligé",
+    "à l'arrivée",
+    "libre"
+   ]
+  },
+  "declencheur": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "sorte",
+    "detail"
+   ],
+   "properties": {
+    "sorte": {
+     "enum": [
+      "arrivee",
+      "geste",
+      "fin_de",
+      "besoin",
+      "parole",
+      "debut_de_partie"
+     ]
+    },
+    "detail": {
+     "type": "string",
+     "minLength": 1
+    },
+    "noeud": {
+     "$ref": "enveloppe.schema.json#/definitions/noeud"
+    },
+    "lieu": {
+     "$ref": "enveloppe.schema.json#/definitions/lieu"
+    },
+    "rayon_m": {
+     "type": "integer"
+    },
+    "si": {
+     "$ref": "enveloppe.schema.json#/definitions/condition"
+    }
+   }
+  },
+  "deroule": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce qui se passe, dans l'ordre, une action par ligne"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "titre",
+     "comment",
+     "effets"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "comment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que fait le joueur pour l'obtenir"
+     },
+     "effets": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/effet"
+      }
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "prix": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que cela coûte, dit en clair"
+     },
+     "suites": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "ou",
+        "quoi"
+       ],
+       "properties": {
+        "ou": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        },
+        "quoi": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      }
+     },
+     "phrase_abel": {
+      "type": "string",
+      "minLength": 1
+     },
+     "violente": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "variantes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "si",
+     "quoi"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "noeuds": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     }
+    }
+   }
+  },
+  "appats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "moyen",
+     "quoi"
+    ],
+    "properties": {
+     "moyen": {
+      "enum": [
+       "vue",
+       "son",
+       "relief",
+       "besoin",
+       "parole",
+       "trace",
+       "vient_au_joueur"
+      ]
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "depuis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "d'où il se perçoit"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "portee_m": {
+      "type": "integer"
+     },
+     "production": {
+      "$ref": "enveloppe.schema.json#/definitions/prod"
+     }
+    },
+    "description": "Ce qui attire le joueur sans marqueur : un des six moyens de la bible (section 11)."
+   }
+  },
+  "reprise": {
+   "type": "string",
+   "minLength": 1,
+   "description": "où le jeu reprend après une sauvegarde ou une mort d'Abel"
+  },
+  "niveau": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "depart",
+    "arrivee",
+    "distance_m",
+    "parcours"
+   ],
+   "properties": {
+    "depart": {
+     "type": "string",
+     "minLength": 1
+    },
+    "arrivee": {
+     "type": "string",
+     "minLength": 1
+    },
+    "distance_m": {
+     "type": "integer"
+    },
+    "parcours": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reperes": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "obstacles": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "poses": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "description": "objets à poser par la conception des niveaux, avec leur place"
+    },
+    "points": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "quoi",
+       "xy",
+       "source"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "enveloppe.schema.json#/definitions/cle"
+       },
+       "quoi": {
+        "type": "string",
+        "minLength": 1
+       },
+       "xy": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "mètres, repère de la carte du monde"
+       },
+       "source": {
+        "enum": [
+         "carte",
+         "proposé"
+        ],
+        "description": "carte : position d'un lieu de monde/, non recopiée ailleurs ; proposé : à confirmer en posant le niveau"
+       },
+       "lieu": {
+        "$ref": "enveloppe.schema.json#/definitions/lieu"
+       },
+       "rayon_m": {
+        "type": "integer"
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "description": "positions chiffrées, pour qui pose le niveau sans autre document"
+    }
+   },
+   "description": "ce que la conception des niveaux doit poser"
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve.e3.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.z01.releve.e3",
+ "enfants": [],
+ "titre": "Quarante et un",
+ "resume": "Le joueur lit cinq perches et taille cinq chiffres. La cinquième est chez lui, en 1912.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges",
+  "z01_bloc_perche",
+  "z01_cairn_registre",
+  "rail_glaciere",
+  "z01_cabane_ecrasee"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_perche_neige",
+  "acc_latte_encoches",
+  "acc_planche_peaux"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La latte, à six états (vide, puis une à cinq rangées) ; la planche à peaux.",
+   "fait_quand": "Les encoches se comptent à l'écran : 2 longues 9 courtes, 3-3, 3-1, 3-8, 4-1. Le creux de la planche est plus long que la main d'Abel de deux phalanges à l'annulaire et au petit doigt.",
+   "production": [
+    "acc_latte_encoches",
+    "acc_planche_peaux"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Tailler une encoche ; poser la main à plat sur la planche.",
+   "fait_quand": "La lame entre dans la latte, pas dans le pouce ; la main gauche se pose à plat sans que les doigts flottent. Quatre passes.",
+   "production": [
+    "anim_abel_taille_latte",
+    "anim_abel_main_planche",
+    "anim_abel_lit_perche"
+   ]
+  },
+  {
+   "metier": "conception des niveaux",
+   "quoi": "La perche 5 cachée par la congère.",
+   "fait_quand": "Depuis la glacière on voit le tuyau de poêle, pas la perche ; elle se découvre à dix mètres."
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Aucune parole devant la planche.",
+   "fait_quand": "Le fichier ne contient aucune réplique dite à la cabane hors le chiffre."
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "celle du moment",
+  "meteo": "celle du moment",
+  "lumiere": "celle du moment ; dans la cabane écrasée, le jour tombe par le toit",
+  "camera": "à l'épaule ; sur la latte quand il taille, sur la planche quand il y pose la main",
+  "gestes": [
+   {
+    "id": "lire",
+    "geste": "regarder une perche",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il casse le givre à la hauteur de la neige, lit à voix basse.",
+    "anim": [
+     "anim_abel_lit_perche"
+    ]
+   },
+   {
+    "id": "tailler",
+    "geste": "tailler le chiffre",
+    "commande": "poser, maintenu",
+    "ce_que_fait_abel": "Une encoche longue par dizaine, une courte par unité, au couteau à écorcher. Il compte en taillant.",
+    "apprend_au_joueur": "Il n'a ni papier ni crayon : il compte sur du bois.",
+    "effets": [
+     {
+      "objet": "latte_encoches",
+      "etat": "une perche de plus taillée",
+      "chez": "abel"
+     }
+    ],
+    "anim": [
+     "anim_abel_taille_latte"
+    ]
+   },
+   {
+    "id": "planche",
+    "geste": "regarder la planche à peaux pendue au mur",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il la décroche, pose la main gauche à plat dans le creux usé. Le creux dépasse ses doigts de deux bouts. Il la raccroche au même clou.",
+    "anim": [
+     "anim_abel_main_planche"
+    ]
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La latte : une rangée d'encoches par perche, séparées par un trait en travers.",
+   "La cabane écrasée, telle que la carte la décrit ; contre son mur ouest, la perche 5, plantée là par quelqu'un qui cherchait un abri du vent.",
+   "La planche : grise, fendue au bout, le creux d'une paume dans le bois."
+  ],
+  "ce_qu_on_entend": [
+   "Le couteau dans le bois.",
+   "La tôle du toit qui claque dans les rafales.",
+   "Son compte, à voix basse."
+  ],
+  "paroles": [
+   {
+    "id": "vingt_neuf",
+    "qui": "abel",
+    "texte": "Vingt-neuf.",
+    "quand": "à la première perche ; puis « Trente-trois. », « Trente et un. », « Trente-huit. »",
+    "ton": "à voix basse, il compte"
+   },
+   {
+    "id": "quarante_un",
+    "qui": "abel",
+    "texte": "Quarante et un.",
+    "quand": "à la cinquième perche",
+    "ton": "le même",
+    "une_fois": true
+   }
+  ],
+  "sortie": "Cinq rangées d'encoches sur la latte, et le joueur est revenu à la station.",
+  "apprentissage": [
+   "Compter sur du bois."
+  ],
+  "affichage": [
+   "Rien : ni les chiffres, ni le nombre de perches restantes. La latte se regarde."
+  ],
+  "autres": [
+   "Une hermine dans les débris de la cabane (carte) : elle sort quand il raccroche la planche."
+  ]
+ }
+}

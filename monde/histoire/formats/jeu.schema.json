@@ -1,0 +1,190 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu d'un fichier de sorte « jeu »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "mode",
+  "heure",
+  "meteo",
+  "lumiere",
+  "camera",
+  "gestes",
+  "ce_qu_on_voit",
+  "ce_qu_on_entend",
+  "paroles",
+  "sortie"
+ ],
+ "properties": {
+  "mode": {
+   "enum": [
+    "manette en main"
+   ]
+  },
+  "heure": {
+   "type": "string",
+   "minLength": 1
+  },
+  "meteo": {
+   "type": "string",
+   "minLength": 1
+  },
+  "lumiere": {
+   "type": "string",
+   "minLength": 1
+  },
+  "camera": {
+   "type": "string",
+   "minLength": 1
+  },
+  "gestes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "geste",
+     "ce_que_fait_abel"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "geste": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce que fait le joueur"
+     },
+     "ce_que_fait_abel": {
+      "type": "string",
+      "minLength": 1
+     },
+     "commande": {
+      "type": "string",
+      "minLength": 1,
+      "description": "commande logique : marcher, regarder, prendre, poser, siffler, viser, frapper…"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "effets": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/effet"
+      }
+     },
+     "apprend_au_joueur": {
+      "type": "string",
+      "minLength": 1
+     },
+     "violent": {
+      "type": "boolean"
+     },
+     "anim": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/prod"
+      },
+      "description": "animations du registre de production"
+     }
+    }
+   }
+  },
+  "ce_qu_on_voit": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ce_qu_on_entend": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "paroles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "qui",
+     "texte",
+     "quand"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "qui": {
+      "$ref": "enveloppe.schema.json#/definitions/perso"
+     },
+     "texte": {
+      "type": "string",
+      "minLength": 1
+     },
+     "quand": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ce qui la déclenche"
+     },
+     "si": {
+      "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "ton": {
+      "type": "string",
+      "minLength": 1
+     },
+     "jeu": {
+      "type": "string",
+      "minLength": 1
+     },
+     "une_fois": {
+      "type": "boolean"
+     },
+     "suppose": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/savoir_de"
+      }
+     },
+     "portee_m": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "sortie": {
+   "type": "string",
+   "minLength": 1,
+   "description": "ce qui clôt le moment"
+  },
+  "apprentissage": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "autres": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que font les autres personnages pendant ce temps"
+  },
+  "affichage": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "description": "ce que l'interface montre, et ce qu'elle ne montre pas"
+  }
+ }
+}

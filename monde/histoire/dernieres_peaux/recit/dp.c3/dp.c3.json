@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "dp.c3",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.c3.1",
+  "dp.c3.2",
+  "dp.c3.3",
+  "dp.c3.4",
+  "dp.c3.5",
+  "dp.c3.6",
+  "dp.c3.7",
+  "dp.c3.8",
+  "dp.c3.9",
+  "dp.c3.10",
+  "dp.c3.11",
+  "dp.c3.12",
+  "dp.c3.13"
+ ],
+ "titre": "Chapitre 3. La piste",
+ "resume": "Il suit vers l'ouest la mule ferrée de trois pieds, en parlant à tout le monde par besoin. À Mossback, il trouve un foyer là où il avait une cabane, et accroche ses raquettes.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "ch3",
+ "lieux": [
+  "arbre_creux",
+  "fort",
+  "h_bardeaux",
+  "h_bergers",
+  "ile_ruines",
+  "scierie",
+  "sources",
+  "trappeurs",
+  "z03_camp_bucherons",
+  "z05_camp_arpenteurs",
+  "z07_debarcadere_bouleaux",
+  "z07_pavillon_lune",
+  "z08_camp_resiniers"
+ ],
+ "personnages": [
+  "abel",
+  "amos_moss",
+  "annie_harlan",
+  "arpenteur",
+  "bergers_bell_fold",
+  "dell_rainey",
+  "enfant_harlan",
+  "epicier_shingle_ring",
+  "femme_pale_moon",
+  "isaiah_moss",
+  "nell_cobb",
+  "ruth_harlan",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_sans_elles",
+  "piste_deux_jours"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "3",
+  "zones": [
+   8,
+   7,
+   5,
+   3,
+   1
+  ],
+  "ce_qui_change": "Il suit un voleur comme il suivrait un lynx et parle à tout le monde, par besoin, pour la première fois. À Mossback, il comprend qu'il n'a plus de maison là-haut, et il ne remontera plus.",
+  "etat_du_monde_fin": "Le lac est haut ; le camp de térébenthine garde la trace de N3 ; la cabane de la haute ligne est vide ; Mossback est le foyer d'un autre.",
+  "ce_qui_attire": [
+   {
+    "moyen": "trace",
+    "quoi": "La piste : une mule ferrée de trois pieds, des bottes d'homme, des souliers trop grands qui s'écartent pour cueillir ; des feux noyés et recouverts."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "La fumée noire de l'alambic, seul magasin entre le port et le lac."
+   },
+   {
+    "moyen": "son",
+    "quoi": "La cloche du parc à moutons."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Les guirlandes d'ampoules du pavillon, la nuit ; la vapeur des sources ; les géants qui dépassent de la forêt à une heure de marche."
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Elle se perd à chaque eau, et on la retrouve en demandant : partout on les a vus « avant-hier »."
+   }
+  ],
+  "ordre_de_jeu": "3.1 à 3.9 à l'arrivée ; trois chemins vers l'ouest (rive nord, rive sud, une barque par l'île), et sur chacun quelqu'un les a vus. 3.10 à 3.13 obligés.",
+  "liberte": {
+   "ouvre": "Au lac, l'eau a effacé les traces.",
+   "contenu": "Il faut vivre un peu sur ses rives pour les retrouver : lac, gorges et sources sont ouverts.",
+   "ferme": "Le joueur entre sous les géants."
+  },
+  "regime_solitude": "Celui qui suit une piste : il interroge tout le monde, par besoin. Quatre années manquent au camp et ne répondent pas.",
+  "repere_histoire": "La piste du voleur, vers l'ouest.",
+  "etat_crue": "Le Grand lac haut et brun, débarcadère noyé.",
+  "ce_qui_ne_revient_pas": "Les raquettes au mur de Mossback ; la cabane de la haute ligne vide ; le débarcadère du lac noyé."
+ }
+}

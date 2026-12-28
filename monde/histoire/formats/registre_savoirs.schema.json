@@ -1,0 +1,80 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « savoirs »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "entrees"
+ ],
+ "properties": {
+  "entrees": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "quoi",
+     "sus_au_depart",
+     "appris"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "sus_au_depart": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/perso"
+      },
+      "description": "ceux qui le savent avant le jeu"
+     },
+     "appris": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "qui",
+        "noeud"
+       ],
+       "properties": {
+        "qui": {
+         "type": "string",
+         "minLength": 1
+        },
+        "noeud": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        },
+        "si": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "description": "qui l'apprend, où ; « joueur » compte"
+     },
+     "jamais": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/perso"
+      },
+      "description": "ceux qui ne doivent jamais le savoir"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}

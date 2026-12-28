@@ -1,0 +1,77 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Demandes d'un lot aux registres : monde/histoire/<histoire>/demandes/<lot>.json",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "lot",
+  "demandes"
+ ],
+ "properties": {
+  "format": {
+   "const": 1
+  },
+  "lot": {
+   "$ref": "enveloppe.schema.json#/definitions/lot"
+  },
+  "demandes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "registre",
+     "pour",
+     "motif",
+     "entree",
+     "etat"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "registre": {
+      "enum": [
+       "personnages",
+       "lieux",
+       "objets",
+       "variables",
+       "savoirs",
+       "contraintes",
+       "preparations",
+       "production",
+       "economie",
+       "questions",
+       "suite"
+      ]
+     },
+     "pour": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud",
+      "description": "le nœud qui en a besoin"
+     },
+     "motif": {
+      "type": "string",
+      "minLength": 1
+     },
+     "entree": {
+      "type": "object",
+      "description": "l'entrée proposée, au format du registre ; pour « suite » : {a, quoi}"
+     },
+     "etat": {
+      "enum": [
+       "ouverte",
+       "intégrée",
+       "refusée"
+      ]
+     },
+     "reponse": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  }
+ }
+}

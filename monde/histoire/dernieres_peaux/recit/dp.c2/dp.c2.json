@@ -1,0 +1,107 @@
+{
+ "format": 1,
+ "id": "dp.c2",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.c2.1",
+  "dp.c2.2",
+  "dp.c2.3",
+  "dp.c2.4",
+  "dp.c2.4b",
+  "dp.c2.5",
+  "dp.c2.6",
+  "dp.c2.7",
+  "dp.c2.8",
+  "dp.c2.9",
+  "dp.c2.10"
+ ],
+ "titre": "Chapitre 2. La côte froide",
+ "resume": "Il gagne son passage sur un morutier, voit des renards qu'on fabrique, voyage avec un homme qu'il aime bien. À Mullet Harbor, cet homme lui prend les quatre années qui tiennent.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "ch2",
+ "lieux": [
+  "bureau_port_mullet",
+  "cascade_fjord",
+  "fjord_camp",
+  "pension_mullet",
+  "port",
+  "village_fjords",
+  "z02_fanal_cormorans",
+  "z02_ferme_renards",
+  "z02_saurisserie",
+  "z08_ville_scierie_morte"
+ ],
+ "personnages": [
+  "abel",
+  "anders_lindqvist",
+  "boone_haskell",
+  "clyde_purvis",
+  "earl_cobb",
+  "edith_garrow",
+  "fuyard_camp",
+  "gus_ritter",
+  "hommes_ritter",
+  "logeuse_pension",
+  "malcolm_garrow",
+  "nell_cobb"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "2",
+  "zones": [
+   2,
+   8
+  ],
+  "ce_qui_change": "Il apprend que le monde fabrique maintenant ce qu'il allait chercher. Pour la première fois depuis Jonas, il aime voyager avec quelqu'un, et cet homme lui prend les quatre seules années qui tiennent. Il cesse de descendre : il poursuit.",
+  "etat_du_monde_fin": "Selon N2, la combe aux renards est vendue ou non ; une première peau est abîmée par la mer ; quatre années manquent au camp.",
+  "ce_qui_attire": [
+   {
+    "moyen": "son",
+    "quoi": "La cloche de brume de Codfish Steps."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Les maisons rouges au bout du sentier."
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "Sur le quai, une odeur de café ; plus loin celle du fumoir : on le dit par la bouche d'Abel."
+   },
+   {
+    "moyen": "son",
+    "quoi": "Les glapissements des renards au crépuscule, qu'un trappeur ne peut pas entendre sans aller voir."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "L'aurore."
+   }
+  ],
+  "ordre_de_jeu": "2.1 obligé ; 2.2 à 2.5 libres (2.4 bis se joue si le joueur passe une nuit près de la ferme) ; 2.6 à 2.9 obligés et d'un trait ; 2.10 obligé.",
+  "liberte": {
+   "ouvre": "L'attente des barils.",
+   "contenu": "Les fjords sont ouverts : pêche, phoques, Sea Veil Falls par la vire. Trois façons de payer le passage : quatre peaux, une semaine de saumure, ou de l'huile de phoque et du poisson de ligne.",
+   "ferme": "La corne du morutier, trois coups portés par l'eau, annonce la marée ; si le joueur ne vient pas, le bateau part à la suivante, autant de fois qu'il faut."
+  },
+  "regime_solitude": "Le passager : équipage, travail en commun, et un homme avec qui il aime voyager. Il est le moins utile du bord ; on rit ; il parle trop, une fois.",
+  "repere_histoire": "Aucune réponse au télégramme ; le vol.",
+  "etat_crue": "Les rivières brunes se jettent dans le fjord.",
+  "ce_qui_ne_revient_pas": "Selon N2, des caisses à claire-voie et des terriers ouverts dans la combe ; à Mullet Harbor, un glacier sans mule."
+ }
+}

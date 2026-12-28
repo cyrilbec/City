@@ -1,0 +1,209 @@
+{
+ "format": 1,
+ "id": "sys.mains",
+ "niveau": "fiche",
+ "sorte": "systeme",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les mains d'en bas",
+ "resume": "Ce que le joueur peut faire de violent, comment cela réussit, et ce que cela change le soir et dans le pays.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur.",
+  "Fixer avec l'auteur le seuil du pays qui se ferme.",
+  "Écrire la fiche du système « la nouvelle »."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "les_siens",
+  "cobb_avant_le_vol",
+  "enfants",
+  "soir_de_violence",
+  "pas_de_poursuite",
+  "mort_definitive"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_abel_desarme",
+  "anim_abel_coup_crosse",
+  "code_mains"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "sources": [
+  "bible, sections 2, 4, 6 (règle du joueur qui tue) et 11"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "Les neuf règles.",
+   "fait_quand": "Les cinq cas de test passent.",
+   "production": [
+    "code_mains"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "La prise et le coup, pour un adversaire debout armé d'un fusil.",
+   "fait_quand": "Voir dp.p.2.e5.m4.",
+   "production": [
+    "anim_abel_desarme",
+    "anim_abel_coup_crosse"
+   ]
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "La touche qui ne répond pas.",
+   "fait_quand": "Devant Odile, un testeur qui presse « viser » ne voit ni message ni refus : Abel a le chapeau dans les mains."
+  }
+ ],
+ "tests": [
+  {
+   "id": "prise",
+   "cas": "Dix prises sur dix adversaires.",
+   "attendu": "Dix réussites."
+  },
+  {
+   "id": "soir",
+   "cas": "Frapper un homme, puis camper.",
+   "attendu": "Ni sifflet, ni année, ni écriture ; au camp suivant tout revient.",
+   "verifie": [
+    "camp.soir_de_violence",
+    "camp.siffle"
+   ]
+  },
+  {
+   "id": "premiere",
+   "cas": "Première violence, puis camp suivant.",
+   "attendu": "La lettre de 1908 est proposée.",
+   "verifie": [
+    "violence.premiere_faite"
+   ]
+  },
+  {
+   "id": "enfant",
+   "cas": "Viser en présence d'un enfant.",
+   "attendu": "La touche ne répond pas."
+  },
+  {
+   "id": "tomber",
+   "cas": "Se faire toucher.",
+   "attendu": "Reprise au dernier point ; aucune variable de la tentative n'est gardée."
+  }
+ ],
+ "contenu": {
+  "but": "Faire sentir, sans jauge, qu'il sait faire, et qu'il redevient un peu cet homme chaque fois.",
+  "regles": [
+   {
+    "id": "desarmer",
+    "regle": "À moins de deux mètres d'un homme qui le tient en joue, la touche « prendre » lui prend son arme. Cela réussit toujours, en une demi-seconde, sans ralenti. Il jure en français."
+   },
+   {
+    "id": "un_coup",
+    "regle": "Frapper : un coup met un homme à terre. Un second coup sur un homme à terre le tue."
+   },
+   {
+    "id": "tirer",
+    "regle": "À portée de carabine, immobile, il ne manque pas. En marchant ou essoufflé, il peut manquer."
+   },
+   {
+    "id": "soir",
+    "regle": "Dès qu'il a frappé ou tué : camp.soir_de_violence est vrai jusqu'au camp suivant. Ce soir-là il ne siffle pas, ne sort pas d'année, et le camp ne propose pas d'écrire : « Pas ce soir. »",
+    "effets": [
+     {
+      "ecrit": "camp.soir_de_violence",
+      "valeur": true
+     },
+     {
+      "ecrit": "camp.siffle",
+      "valeur": false
+     }
+    ]
+   },
+   {
+    "id": "premiere",
+    "regle": "À la première violence du jeu, violence.premiere_faite devient vrai : le camp suivant propose la lettre de Philomène de 1908.",
+    "effets": [
+     {
+      "ecrit": "violence.premiere_faite",
+      "valeur": true
+     }
+    ]
+   },
+   {
+    "id": "temoin",
+    "regle": "Celui qui l'a vu faire a une phrase, une seule, écrite dans la séquence."
+   },
+   {
+    "id": "mort",
+    "regle": "Une mort est définitive, augmente pays.morts_connues, et la nouvelle descend (contraintes mort_definitive et pas_de_poursuite)."
+   },
+   {
+    "id": "jamais",
+    "regle": "Devant les siens, devant Cobb avant le vol, devant un enfant : les touches « viser » et « frapper » ne répondent pas, et la scène dit pourquoi ses mains sont prises."
+   },
+   {
+    "id": "tomber",
+    "regle": "Abel ne meurt pas : touché, il tombe, et le jeu reprend au dernier point ; ce qui s'était passé dans la tentative est défait."
+   }
+  ],
+  "etats": [
+   {
+    "variable": "camp.soir_de_violence",
+    "role": "Écrite ici, lue par le camp."
+   },
+   {
+    "variable": "camp.siffle",
+    "role": "Écrite ici, lue par l'animation et le son."
+   },
+   {
+    "variable": "violence.premiere_faite",
+    "role": "Écrite ici, lue par le camp (lettre de 1908)."
+   },
+   {
+    "variable": "pays.morts_connues",
+    "role": "Écrite à chaque mort, lue par le pays qui se ferme."
+   },
+   {
+    "variable": "pays.ferme",
+    "role": "Vrai au-delà d'un seuil de morts sans raison ; mène à la variante de la fin D."
+   }
+  ],
+  "boucle": [
+   "Quelqu'un lève une arme, ou le joueur lève la sienne.",
+   "Le joueur s'en va, parle, prend, frappe ou tire.",
+   "Le soir, le camp est plus court.",
+   "Plus bas, quelqu'un le sait."
+  ],
+  "reglages": {
+   "distance_prise_m": 2,
+   "duree_prise_s": 0.5,
+   "seuil_pays_ferme": "à fixer par l'auteur : la bible dit « une tuerie sans raison »"
+  },
+  "affichage": [
+   "Aucune barre de vie, aucune jauge d'honneur, aucun réticule hors de la visée.",
+   "« Pas ce soir. » est dit par Abel, pas écrit."
+  ],
+  "sauvegarde": "Les trois variables, les morts.",
+  "limites": [
+   "Pas de corps à corps prolongé.",
+   "Pas de discrétion comme système : se cacher, c'est être derrière quelque chose.",
+   "Pas de butin sur les morts, sauf reprendre ce qui a été volé."
+  ],
+  "appris_dans": "dp.p.2.e5",
+  "utilise_par": [
+   "dp.p.2",
+   "dp.z01.crane"
+  ]
+ }
+}

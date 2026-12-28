@@ -1,0 +1,110 @@
+{
+ "format": 1,
+ "id": "sys.sauvegarde",
+ "niveau": "fiche",
+ "sorte": "systeme",
+ "parent": null,
+ "enfants": [],
+ "titre": "La sauvegarde et l'état du monde",
+ "resume": "Ce que le jeu enregistre, quand, et comment un lieu ou un personnage retrouve son état.",
+ "etat": "détaillée",
+ "passe": 2,
+ "passe_suivante": [
+  "Décision de l'auteur sur la règle « une seule ligne ».",
+  "Lister les variables par ordre de lecture pour la programmation."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "code_sauvegarde",
+  "code_etats_lieux"
+ ],
+ "sources": [
+  "bible, sections 6 et 11 ; la règle « une seule ligne » est une proposition"
+ ],
+ "tests": [
+  {
+   "id": "etat_lieu",
+   "cas": "Charger une sauvegarde d'après P5 et monter au refuge.",
+   "attendu": "État « apres_le_col »."
+  },
+  {
+   "id": "tentative",
+   "cas": "Tuer Virgil, puis tomber sous la gaffe d'Orrin.",
+   "attendu": "Reprise sur la rive ; Virgil vivant.",
+   "verifie": [
+    "mort.virgil_sligh"
+   ]
+  },
+  {
+   "id": "camp",
+   "cas": "Camper, quitter, relancer.",
+   "attendu": "On reprend au camp, variables identiques."
+  }
+ ],
+ "contenu": {
+  "but": "Que le joueur ne perde jamais plus que quelques minutes, et que le monde se souvienne de tout sans jamais lui montrer une liste.",
+  "regles": [
+   {
+    "id": "quoi",
+    "regle": "S'enregistrent : toutes les variables du registre marquées « sauvegardee », les morts, les savoirs appris, les nœuds faits, l'état et le porteur de chaque objet du registre, la place d'Abel."
+   },
+   {
+    "id": "quand",
+    "regle": "À chaque camp ; à la fin de chaque étape ; à chaque point de « reprise » écrit dans une étape. Jamais au milieu d'un moment marqué violent."
+   },
+   {
+    "id": "lieux",
+    "regle": "L'état d'un lieu n'est pas enregistré : il se recalcule à l'arrivée, d'après les variables, en prenant le premier état de sa fiche dont toutes les conditions sont vraies."
+   },
+   {
+    "id": "personnages",
+    "regle": "La place d'un personnage se recalcule de même, d'après le bloc « ou » de sa fiche."
+   },
+   {
+    "id": "tentative",
+    "regle": "Si Abel tombe, on revient au dernier point : rien de la tentative n'est gardé."
+   },
+   {
+    "id": "une_seule",
+    "regle": "Une seule ligne de sauvegarde par partie : on ne recharge pas un nœud pour voir l'autre issue. Recommencer un chapitre se fait depuis le menu, en le disant."
+   }
+  ],
+  "etats": [
+   {
+    "variable": "fin",
+    "role": "Exemple de variable enregistrée."
+   }
+  ],
+  "boucle": [
+   "Jouer.",
+   "Camper : c'est enregistré, sans message."
+  ],
+  "reglages": {
+   "perte_maximale_min": 5
+  },
+  "affichage": [
+   "Aucun pictogramme de sauvegarde pendant le jeu.",
+   "Au menu : le chapitre, le lieu, le nombre d'années dans le ballot."
+  ],
+  "sauvegarde": "Elle-même.",
+  "limites": [
+   "Pas de sauvegarde manuelle en dehors du camp.",
+   "Pas de retour à un nœud tranché."
+  ],
+  "utilise_par": [
+   "dp.p.2",
+   "dp.z01.releve",
+   "dp.z01.crane"
+  ]
+ }
+}

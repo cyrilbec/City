@@ -1,0 +1,284 @@
+{
+ "format": 1,
+ "id": "dp.z01.releve",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z01",
+ "enfants": [
+  "dp.z01.releve.e1",
+  "dp.z01.releve.e2",
+  "dp.z01.releve.e3"
+ ],
+ "titre": "Le relevé",
+ "resume": "À la Snow Station, un observateur de vingt-deux ans n'est pas sorti lire ses perches à neige depuis trois semaines et a rempli son cahier quand même. Abel peut aller les lire.",
+ "etat": "complète",
+ "passe": 3,
+ "passe_suivante": [
+  "Réponse de l'auteur à Q09.",
+  "Réponse du lot ch1 à la demande « suite »."
+ ],
+ "relu_par": [],
+ "auteur": "zone_01",
+ "lieux": [
+  "z01_station_neiges",
+  "z01_bloc_perche",
+  "z01_cairn_registre",
+  "rail_glaciere",
+  "z01_cabane_ecrasee",
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "lowell_finch",
+  "enoch_kittredge"
+ ],
+ "conditions": [
+  {
+   "fait": "dp.p.4"
+  },
+  {
+   "pas_fait": "dp.c1.4"
+  }
+ ],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "une_journee_par_lieu",
+  "ce_qu_il_ne_fera_pas"
+ ],
+ "prepare": [
+  "PZ01_1"
+ ],
+ "paie": [],
+ "production": [
+  "mod_finch",
+  "acc_perche_neige",
+  "acc_cahier_releves"
+ ],
+ "marques": [
+  "violence_possible"
+ ],
+ "duree": {
+  "min": 15,
+  "max": 25,
+  "trajet_pct": 55,
+  "trajet": "à pied, en raquettes : deux kilomètres de la station à la vieille cabane, par le cairn et la glacière"
+ },
+ "sources": [
+  "inventée pour l'échantillon, dans l'esprit de la bible ; lieux : monde/zones/01_hautes_montagnes/lieux.json (z01_station_neiges, z01_cabane_ecrasee) ; bible, section 10, n° 2 (la cabane de 1912)"
+ ],
+ "a_verifier": [
+  "Relevés de neige sur perches graduées en montagne vers 1926, et par quel service.",
+  "Comment un bulletin de station descendait : avec le ravitaillement du refuge, ou par téléphone.",
+  "Unités : pouces."
+ ],
+ "questions": [
+  "Q09"
+ ],
+ "si_mort": {
+  "enoch_kittredge": {
+   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+  }
+ },
+ "a_produire": [
+  {
+   "metier": "écriture",
+   "quoi": "Les trois étapes.",
+   "fait_quand": "Finch ne dit jamais qu'il a honte ni qu'il a eu peur ; Abel ne dit jamais pourquoi il y va."
+  },
+  {
+   "metier": "conception des niveaux",
+   "quoi": "Cinq perches sur deux kilomètres, chacune visible de la précédente par temps clair.",
+   "fait_quand": "Le joueur fait le parcours sans carte ; la cinquième perche se trouve en cherchant un toit crevé.",
+   "production": [
+    "acc_perche_neige"
+   ]
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Une quête sans danger et sans gain, de vingt minutes.",
+   "fait_quand": "Le testeur sait dire, après coup, ce qu'il a choisi et pourquoi, sans qu'aucun texte le lui ait demandé."
+  },
+  {
+   "metier": "tests",
+   "quoi": "Les six cas ci-dessous.",
+   "fait_quand": "Un compte rendu par cas."
+  }
+ ],
+ "tests": [
+  {
+   "id": "non_fait",
+   "cas": "Passer le col sans regarder la perche.",
+   "attendu": "hm_releve = non_fait ; la quête n'apparaît nulle part.",
+   "verifie": [
+    "hm_releve"
+   ],
+   "issue": "non_fait"
+  },
+  {
+   "id": "refuse",
+   "cas": "Entrer, écouter, choisir « C'est ton cahier. ».",
+   "attendu": "hm_releve = refuse ; Finch ne rouvre pas.",
+   "verifie": [
+    "hm_releve"
+   ],
+   "issue": "refuse"
+  },
+  {
+   "id": "lu",
+   "cas": "Lire les cinq perches, donner la baguette.",
+   "attendu": "hm_releve = lu ; cinq encoches sur la baguette ; Kittredge ne sait rien.",
+   "verifie": [
+    "hm_releve",
+    "sait.enoch_kittredge.releve_invente"
+   ],
+   "issue": "lu"
+  },
+  {
+   "id": "ecrit",
+   "cas": "Lire les cinq perches, écrire dans le registre.",
+   "attendu": "hm_releve = ecrit_de_sa_main ; le registre montre deux écritures ; Kittredge le sait.",
+   "verifie": [
+    "hm_releve",
+    "sait.enoch_kittredge.releve_invente"
+   ],
+   "issue": "ecrit_de_sa_main"
+  },
+  {
+   "id": "quatre_perches",
+   "cas": "Revenir à la station avec quatre perches lues.",
+   "attendu": "Finch compte les encoches : « Il en manque une. » Aucune issue n'est écrite."
+  },
+  {
+   "id": "finch_tue",
+   "cas": "Tuer Finch dans la station.",
+   "attendu": "mort.lowell_finch ; l'étape 3 ne se joue pas ; hm_releve = refuse ; pays.hautes_montagnes = a_tue.",
+   "verifie": [
+    "mort.lowell_finch",
+    "hm_releve"
+   ],
+   "issue": "finch_tue"
+  },
+  {
+   "id": "accepte",
+   "cas": "Choisir « Donne une baguette. », sortir, ne lire aucune perche, camper, revenir le lendemain.",
+   "attendu": "La latte est à sa ceinture ; hm_releve vaut toujours non_fait ; les perches attendent ; Finch est à la fenêtre.",
+   "issue": "accepte",
+   "verifie": [
+    "hm_releve"
+   ]
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Voir qui lit ces perches.",
+  "declencheur": {
+   "sorte": "geste",
+   "lieu": "z01_cairn_registre",
+   "rayon_m": 20,
+   "detail": "Le joueur regarde la perche à neige plantée près du cairn : givrée jusqu'en haut, sans une trace autour.",
+   "si": {
+    "fait": "dp.p.4"
+   }
+  },
+  "appats": [
+   {
+    "moyen": "trace",
+    "quoi": "Une perche graduée, peinte en noir et blanc, prise dans le givre ; pas une empreinte autour sous la croûte du dernier redoux.",
+    "depuis": "le sentier du refuge au cairn",
+    "portee_m": 60,
+    "production": "acc_perche_neige"
+   },
+   {
+    "moyen": "parole",
+    "quoi": "Kittredge, au refuge : le petit de la station n'est pas venu chercher son lard.",
+    "depuis": "le refuge, pendant la liberté du prologue",
+    "si": {
+     "vivant": "enoch_kittredge"
+    }
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le cliquetis de l'anémomètre de la station, porté par le vent d'ouest.",
+    "depuis": "Perched Rock",
+    "portee_m": 500,
+    "production": "son_anemometre"
+   }
+  ],
+  "ce_qui_se_passe": "Trois étapes. Abel lit la neige autour des perches et comprend que personne ne les a lues. Dans la station, Lowell Finch charge son poêle et lui tourne le dos ; son cahier est rempli. Abel refuse, ou fait les cinq perches, une baguette à la main pour y tailler les chiffres ; la dernière est plantée contre sa première cabane. Au retour il donne la baguette, ou écrit lui-même dans le registre.",
+  "issues": [
+   {
+    "id": "non_fait",
+    "titre": "Il n'y va pas",
+    "comment": "Ne pas regarder la perche, ou ne pas aller à la station.",
+    "effets": []
+   },
+   {
+    "id": "refuse",
+    "titre": "« C'est ton cahier. »",
+    "comment": "Refuser dans la station.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "refuse"
+     }
+    ],
+    "phrase_abel": "C'est ton cahier.",
+    "prix": "Les chiffres inventés descendent tels quels."
+   },
+   {
+    "id": "lu",
+    "titre": "Il donne la baguette",
+    "comment": "Lire les cinq perches et laisser Finch recopier.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "lu"
+     }
+    ],
+    "phrase_abel": "Tes chiffres.",
+    "prix": "Rien ne dit ce que Finch fera des trois semaines d'avant."
+   },
+   {
+    "id": "ecrit_de_sa_main",
+    "titre": "Il écrit dans le registre",
+    "comment": "Lire les cinq perches, puis prendre le crayon et écrire les chiffres sous ceux de Finch.",
+    "effets": [
+     {
+      "ecrit": "hm_releve",
+      "valeur": "ecrit_de_sa_main"
+     }
+    ],
+    "prix": "Quiconque ouvrira le registre verra deux mains. Finch ne fera pas un second hiver ici."
+   }
+  ],
+  "variantes": [
+   {
+    "id": "trop_tard",
+    "si": {
+     "fait": "dp.c1.4"
+    },
+    "quoi": "Si le joueur remonte après le moulin (1.4), la station est fermée, le cahier parti avec Finch ; la perche du cairn est toujours givrée. La quête ne se joue plus."
+   }
+  ],
+  "echec": "Aucun. S'il part au milieu du parcours, la baguette reste à sa ceinture et les perches l'attendent ; s'il passe le col sans revenir, la quête vaut « refuse » si Finch lui avait parlé, « non_fait » sinon.",
+  "recompense": "Du thé, bu debout. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable hm_releve.",
+   "Proposé au lot ch1 (demande ouverte) : selon elle, le meunier de Haze Gristmill a monté ses sacs à temps, ou non.",
+   "Si Abel a écrit de sa main : Kittredge l'apprend quand le registre descend."
+  ],
+  "a_transmettre": [
+   {
+    "a": "dp.c1.4",
+    "quoi": "Paiement de PZ01_1, à écrire par le lot ch1 s'il l'accepte : une réplique du meunier et un portage plus court si hm_releve vaut « lu » ou « ecrit_de_sa_main ». Voir demandes/zone_01.json."
+   }
+  ],
+  "sauvegarde": "Reprise à la dernière perche lue ; les chiffres taillés sont gardés.",
+  "systemes": [
+   "sys.piste_pieges",
+   "sys.sauvegarde"
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "lot": "zone_01",
+ "demandes": [
+  {
+   "id": "suite_moulin",
+   "registre": "suite",
+   "pour": "dp.z01.releve",
+   "motif": "La préparation locale PZ01_1 (les chiffres de neige) se paie au moulin de Haze Gristmill, qui appartient au lot ch1. Le lot zone_01 ne peut pas écrire dans dp.c1.4.",
+   "entree": {
+    "a": "dp.c1.4",
+    "quoi": "Si hm_releve vaut « lu » ou « ecrit_de_sa_main » : le meunier a été prévenu, la moitié des sacs est déjà au grenier, et il a une réplique sur « le gars de la station ». Sinon : rien ne change à la séquence de la bible."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_muletier",
+   "registre": "personnages",
+   "pour": "dp.z01.releve",
+   "motif": "Si l'auteur veut qu'on voie descendre le bulletin : il faut celui qui le porte. Aucun fichier ne le cite encore ; la demande montre la forme.",
+   "entree": {
+    "id": "muletier_ravitaillement",
+    "nom": "Le muletier du ravitaillement",
+    "sorte": "figurant",
+    "zone": 1,
+    "role": "Monte le ravitaillement du refuge et redescend le courrier et les relevés de la station.",
+    "enfant": false,
+    "mortel": true,
+    "tuable_des": "dp.z01.releve",
+    "premiere": "dp.z01.releve"
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

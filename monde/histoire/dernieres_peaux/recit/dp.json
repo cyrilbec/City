@@ -1,0 +1,111 @@
+{
+ "format": 1,
+ "id": "dp",
+ "niveau": "histoire",
+ "sorte": "histoire",
+ "parent": null,
+ "enfants": [
+  "dp.p",
+  "dp.c1",
+  "dp.c2",
+  "dp.c3",
+  "dp.c4",
+  "dp.c5",
+  "dp.c6",
+  "dp.e",
+  "dp.z01",
+  "dp.z02",
+  "dp.z03",
+  "dp.z04",
+  "dp.z05",
+  "dp.z06",
+  "dp.z07",
+  "dp.z08",
+  "dp.z09",
+  "dp.z10",
+  "dp.z11",
+  "dp.z12",
+  "dp.z13",
+  "dp.z14",
+  "dp.z15",
+  "dp.z16",
+  "dp.z17",
+  "dp.z18",
+  "dp.z19"
+ ],
+ "titre": "Les Dernières Peaux",
+ "resume": "Après un hiver qui a failli le tuer, un vieux trappeur des hautes montagnes descend à pied jusqu'à La Nouvelle-Orléans avec son dernier ballot de fourrures, pour l'offrir en dot à la fille qu'il a laissée là-bas il y a vingt ans.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Tenir la liste des enfants à jour à mesure que les lots rendent leurs fichiers."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 1, 9 et 11"
+ ],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "accroche": "Il a mis vingt ans de côté pour sa fille. Il lui reste un été pour les lui porter, et tout ce qu'on garde pour plus tard s'abîme.",
+  "phrase": "Après un hiver qui a failli le tuer, un vieux trappeur des hautes montagnes descend à pied jusqu'à La Nouvelle-Orléans avec son dernier ballot de fourrures, pour l'offrir en dot à la fille qu'il a laissée là-bas il y a vingt ans et qui se marie à la fin de l'été.",
+  "theme": "Ce qu'on met de côté pour plus tard ne vaut plus rien plus tard. Il n'y a qu'une chose qu'il puisse encore donner sans retard : ce qu'il fait aujourd'hui pour celui qui est devant lui.",
+  "sentiment_vise": "La fin d'un métier et d'un monde, vue par un homme meilleur que sa vie, qui arrive trop tard pour être un père et juste à temps pour être quelqu'un. De la nostalgie, de l'humour sec, aucun adversaire commode.",
+  "ce_que_fait_le_joueur": [
+   "Il marche, de la neige au fleuve, par tous les coins de la carte.",
+   "Il porte, soigne et dépense le ballot.",
+   "Il piège, chasse et pêche pour ne pas le dépenser.",
+   "Il travaille à la journée pour épargner une peau.",
+   "Il suit à la trace l'homme qui lui a pris les quatre seules peaux qui tiennent.",
+   "Il campe : il aère les peaux, relit une lettre, ajoute une phrase à celle qu'il n'arrive pas à écrire.",
+   "Il tranche huit nœuds sans bonne réponse."
+  ],
+  "duree_visee_h": 50,
+  "fins": [
+   {
+    "id": "a",
+    "titre": "La table",
+    "si": "Il se tait (N8), et ni Rafael ni Celestino n'est mort de sa main.",
+    "resume": "Debout au fond de la cathédrale, puis une chaise au bout de la table. Elle dit « monsieur Thibodeaux ». Une marche, le dimanche."
+   },
+   {
+    "id": "b",
+    "titre": "Le nom",
+    "si": "Il dit son nom dans la boutique (N8).",
+    "resume": "« Sortez. » Ernest l'attend à la porte de la cathédrale : « Pas aujourd'hui. » Le marais, sans dimanches."
+   },
+   {
+    "id": "c",
+    "titre": "Le seuil",
+    "si": "Il pose le paquet et la lettre sur le perron et s'en va avant la noce (N8).",
+    "resume": "On entend la lettre que le joueur a composée, lue par Odile. Une enveloppe arrive un jour chez Celestino."
+   },
+   {
+    "id": "d",
+    "titre": "Le sang",
+    "si": "Rafael ou Celestino est mort de sa main, ou le pays s'est fermé devant lui.",
+    "resume": "Pas de noce. Le ballot contre le four de Céleste, ou sur la barque de Clovis pendant qu'il reste sur le banc. Odile vend les peaux le lundi, au poids."
+   }
+  ],
+  "regles_du_recit": [
+   "Personne n'explique ce qu'il sent : ni Abel, ni les autres, ni le jeu.",
+   "La bible est la référence du fond ; un trou ou une contradiction va au registre des questions, personne ne tranche à la place de l'auteur.",
+   "Un fait est écrit à un seul endroit et cité ailleurs par son identifiant.",
+   "Seuls les échanges à deux sont filmés ; tout le reste se joue manette en main.",
+   "Tout adulte peut mourir, sauf les siens ; chaque scène dit comment elle tient sans celui qui peut manquer.",
+   "Les limites du jeu sont au registre des contraintes et valent partout."
+  ],
+  "bible": "docs/histoire/dernieres_peaux/BIBLE.md",
+  "note": "La durée visée est celle du jeu entier (registre du budget) ; la bible annonce une trentaine d'heures pour le fil principal."
+ }
+}

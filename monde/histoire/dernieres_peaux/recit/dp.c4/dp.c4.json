@@ -1,0 +1,126 @@
+{
+ "format": 1,
+ "id": "dp.c4",
+ "niveau": "chapitre",
+ "sorte": "chapitre",
+ "parent": "dp",
+ "enfants": [
+  "dp.c4.1",
+  "dp.c4.2",
+  "dp.c4.3",
+  "dp.c4.4",
+  "dp.c4.5",
+  "dp.c4.6",
+  "dp.c4.7",
+  "dp.c4.8",
+  "dp.c4.9",
+  "dp.c4.10",
+  "dp.c4.11",
+  "dp.c4.12",
+  "dp.c4.13",
+  "dp.c4.14"
+ ],
+ "titre": "Chapitre 4. La vieille route",
+ "resume": "Il refait à l'envers la route de 1906, derrière un père qui n'a jamais quitté sa fille. Sous l'Arche il reprend ou non ce qu'on lui a pris, puis retrouve à Feather Island l'homme qu'il était.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Détailler chaque séquence du chapitre dans son fichier (quête, étapes, moments).",
+  "Écrire les fiches de direction artistique et de son du chapitre.",
+  "Relire contre la bible, section 7."
+ ],
+ "relu_par": [],
+ "auteur": "ch4",
+ "lieux": [
+  "arche",
+  "b_pierrerousse",
+  "cabanes",
+  "f06_04",
+  "ile_gardien",
+  "ile_heronniere",
+  "ile_plumassiers",
+  "ile_plumes",
+  "mine",
+  "relais",
+  "z03_tour_guet",
+  "z06_bourg_adobe",
+  "z06_camp_moutonniers",
+  "z06_decor_cinema",
+  "z06_fleche_courrier",
+  "z09_pompes_riz",
+  "z11_sechoirs_crevettes",
+  "z11_station_pilotes"
+ ],
+ "personnages": [
+  "abel",
+  "augustin_fontenot",
+  "aurelien_verret",
+  "bergers_tank",
+  "earl_cobb",
+  "encarnacion_baca",
+  "gardien_fleche",
+  "guetteur",
+  "isidro_bautista",
+  "nell_cobb",
+  "pilotes_barre",
+  "sidney_kranz",
+  "vieille_shantyboat"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_sans_elles",
+  "piste_deux_jours"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "sources": [
+  "bible, sections 3, 5, 7 et 10"
+ ],
+ "contenu": {
+  "numero": "4",
+  "zones": [
+   3,
+   5,
+   6,
+   11,
+   18,
+   9
+  ],
+  "ce_qui_change": "Il croise l'homme qu'il était : celui qui a vendu sa mule, celui qui a laissé un colis, celui qui tuait des oiseaux et pas seulement des oiseaux. Ses trois trésors de réserve (le renard, le manchon, les plumes) sont morts tous les trois.",
+  "etat_du_monde_fin": "La suite de N4 court devant lui ; la prairie est inondée par plaques, la voie ferrée coupée ; la colonie de Feather Island porte la trace de N5.",
+  "ce_qui_attire": [
+   {
+    "moyen": "relief",
+    "quoi": "La vieille route, seule trace droite dans la roche rouge."
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "L'éolienne du relais, seul point d'eau sûr."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Le feu tournant de l'Air Mail Arrow la nuit ; les réflecteurs crevés du décor de cinéma ; l'Arche, qu'on voit de partout ; leur feu dessous, la nuit."
+   },
+   {
+    "moyen": "trace",
+    "quoi": "Quatre plaquettes de bois posées en vue, une par peau volée : Nell, qui effaçait, s'est mise à marquer."
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Dans le delta, le vol du soir : toutes les aigrettes passent vers le même point."
+   }
+  ],
+  "ordre_de_jeu": "4.1 à 4.6 à l'arrivée, dans l'ordre qu'on veut ; 4.4 obligé par la soif ; 4.7 obligé ; 4.8 à 4.11 à l'arrivée ; 4.12 à 4.14 si le joueur va à l'île, et il y va de lui-même.",
+  "liberte": {
+   "ouvre": "Après l'Arche.",
+   "contenu": "Les Terres rouges du sud et le delta n'ont aucune échéance : mustangs, tonte, pêche, lagunes.",
+   "ferme": "Rien avant que le joueur prenne la levée vers l'est."
+  },
+  "regime_solitude": "Celui qui croise ses propres traces : la vieille route. Il parle à l'homme qu'il était ; un autre père, mauvais, marche devant lui.",
+  "repere_histoire": "La piste redescend par la vieille route ; l'Arche.",
+  "etat_crue": "La prairie inondée par plaques, la voie ferrée coupée.",
+  "ce_qui_ne_revient_pas": "Selon N4, une tombe sous l'Arche, le relais pillé, ou un puits qu'on évite ; selon N5, la colonie pleine ou clairsemée."
+ }
+}

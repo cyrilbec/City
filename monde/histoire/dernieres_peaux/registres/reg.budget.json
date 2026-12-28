@@ -1,0 +1,394 @@
+{
+ "format": 1,
+ "id": "reg.budget",
+ "niveau": "registre",
+ "sorte": "registre_budget",
+ "parent": null,
+ "enfants": [],
+ "titre": "Le budget de jeu",
+ "resume": "Cinquante heures au moins : ce que le fil principal donne, et ce que chaque zone doit porter en quêtes secondaires, rencontres, découvertes et activités libres.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Compléter à mesure que les lots détaillent ; toute modification passe par une demande (LISEZMOI)."
+ ],
+ "relu_par": [],
+ "auteur": "integrateur",
+ "lieux": [],
+ "personnages": [],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "questions": [
+  "Q10"
+ ],
+ "contenu": {
+  "note": "Le fil n'est pas gonflé : ses durées sont celles du registre des séquences, plus les trajets de liaison et les camps. Les heures hors du fil sont réparties par zone pour que chacune retienne le joueur, et d'abord celles que le fil traverse vite.",
+  "total_vise_h": 50,
+  "durees_types_min": {
+   "quete_secondaire": 20,
+   "rencontre": 8,
+   "decouverte": 3,
+   "troc": 3,
+   "feu_1906": 3
+  },
+  "par_chapitre": [
+   {
+    "chapitre": "dp.p",
+    "fil_principal_h": 2.1,
+    "liaisons_h": 0.3
+   },
+   {
+    "chapitre": "dp.c1",
+    "fil_principal_h": 3.2,
+    "liaisons_h": 0.6
+   },
+   {
+    "chapitre": "dp.c2",
+    "fil_principal_h": 3.9,
+    "liaisons_h": 0.6
+   },
+   {
+    "chapitre": "dp.c3",
+    "fil_principal_h": 4.9,
+    "liaisons_h": 1.0
+   },
+   {
+    "chapitre": "dp.c4",
+    "fil_principal_h": 5.2,
+    "liaisons_h": 1.1
+   },
+   {
+    "chapitre": "dp.c5",
+    "fil_principal_h": 3.6,
+    "liaisons_h": 0.6
+   },
+   {
+    "chapitre": "dp.c6",
+    "fil_principal_h": 6.3,
+    "liaisons_h": 1.0
+   },
+   {
+    "chapitre": "dp.e",
+    "fil_principal_h": 0.7,
+    "liaisons_h": 0.1
+   }
+  ],
+  "par_zone": [
+   {
+    "zone": 1,
+    "nom": "Hautes montagnes",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.85,
+     "activites_libres": 1.0
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 2,
+    "nom": "Fjords",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.8
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 3,
+    "nom": "Forêt des géants",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.7
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 4,
+    "nom": "Monts de la Brume",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.8
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 5,
+    "nom": "Gorges",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.7,
+     "activites_libres": 0.6
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 14
+    }
+   },
+   {
+    "zone": 6,
+    "nom": "Terres rouges",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.6
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 7,
+    "nom": "Grand lac",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.8
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 8,
+    "nom": "Pinèdes et tourbières",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.5
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 9,
+    "nom": "Prairies fleuries",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.85,
+     "activites_libres": 0.4
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 10,
+    "nom": "Bayou",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.7
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 11,
+    "nom": "Delta",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.6
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 12,
+    "nom": "Route du fleuve",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.3
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 13,
+    "nom": "Garden District",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.75,
+     "activites_libres": 0.2
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 15
+    }
+   },
+   {
+    "zone": 14,
+    "nom": "Vieux Carré",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.85,
+     "activites_libres": 0.3
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 15,
+    "nom": "Plages",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.5
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 16,
+    "nom": "Zone industrielle",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.85,
+     "activites_libres": 0.2
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 17,
+    "nom": "Faubourgs",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.85,
+     "activites_libres": 0.2
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 18,
+    "nom": "Îles du large",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 1.0,
+     "rencontres": 0.4,
+     "decouvertes": 0.85,
+     "activites_libres": 0.6
+    },
+    "nombre": {
+     "quetes_secondaires": 3,
+     "rencontres": 3,
+     "decouvertes": 17
+    }
+   },
+   {
+    "zone": 19,
+    "nom": "Rive sud",
+    "heures": {
+     "fil_principal": 0,
+     "quetes_secondaires": 0.67,
+     "rencontres": 0.27,
+     "decouvertes": 0.25,
+     "activites_libres": 0.3
+    },
+    "nombre": {
+     "quetes_secondaires": 2,
+     "rencontres": 2,
+     "decouvertes": 5
+    }
+   }
+  ],
+  "methode": [
+   "Fil principal : somme des milieux de fourchette des 81 séquences, plus une estimation des liaisons (trajets entre séquences, camps du soir).",
+   "Quêtes secondaires : 45, de vingt minutes, deux ou trois par zone ; trois là où le fil passe peu.",
+   "Mauvaises rencontres : 50, de huit minutes (section 13 de la bible), dont les six de la section 6 qui se trouvent pendant les libertés.",
+   "Découvertes : les points de niveau « decouverte » de la carte (douze au plus par zone) et cinq trocs de route par zone, trois minutes chacun ; les feux de 1906 en font partie sur la vieille route.",
+   "Activités libres : piégeage, chasse, pêche, camp ; comptées à part, et jamais nécessaires pour atteindre cinquante heures."
+  ]
+ }
+}

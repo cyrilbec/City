@@ -1,0 +1,231 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "Contenu du registre « economie »",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "depart",
+  "prix",
+  "mouvements",
+  "chemins",
+  "regles"
+ ],
+ "properties": {
+  "depart": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "courantes",
+    "annees"
+   ],
+   "properties": {
+    "courantes": {
+     "type": "integer"
+    },
+    "annees": {
+     "type": "integer"
+    }
+   }
+  },
+  "prix": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "quoi",
+     "zones",
+     "cout"
+    ],
+    "properties": {
+     "quoi": {
+      "type": "string",
+      "minLength": 1
+     },
+     "zones": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "cout": {
+      "type": "string",
+      "minLength": 1
+     },
+     "chapitres": {
+      "type": "array",
+      "items": {
+       "$ref": "enveloppe.schema.json#/definitions/noeud"
+      }
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "mouvements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sequence",
+     "mouvements"
+    ],
+    "properties": {
+     "sequence": {
+      "$ref": "enveloppe.schema.json#/definitions/noeud"
+     },
+     "mouvements": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "quoi",
+        "courantes",
+        "annees"
+       ],
+       "properties": {
+        "id": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "quoi": {
+         "type": "string",
+         "minLength": 1
+        },
+        "courantes": {
+         "type": "integer"
+        },
+        "annees": {
+         "type": "integer"
+        },
+        "dollars": {
+         "type": "integer"
+        },
+        "si": {
+         "type": "string",
+         "minLength": 1
+        },
+        "reste_courantes": {
+         "type": "integer",
+         "description": "le mouvement emporte tout le courant sauf ce nombre de peaux"
+        }
+       }
+      }
+     }
+    }
+   },
+   "description": "tout ce qui peut entrer ou sortir du ballot, par séquence"
+  },
+  "chemins": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "titre",
+     "pas",
+     "attendu"
+    ],
+    "properties": {
+     "id": {
+      "$ref": "enveloppe.schema.json#/definitions/cle"
+     },
+     "titre": {
+      "type": "string",
+      "minLength": 1
+     },
+     "pas": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "sequence",
+        "mouvement"
+       ],
+       "properties": {
+        "sequence": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        },
+        "mouvement": {
+         "$ref": "enveloppe.schema.json#/definitions/cle"
+        },
+        "peaux": {
+         "type": "array",
+         "items": {
+          "$ref": "enveloppe.schema.json#/definitions/objet"
+         }
+        }
+       }
+      }
+     },
+     "attendu": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "fin_de",
+        "courantes",
+        "annees"
+       ],
+       "properties": {
+        "fin_de": {
+         "$ref": "enveloppe.schema.json#/definitions/noeud"
+        },
+        "courantes": {
+         "type": "integer"
+        },
+        "annees": {
+         "type": "integer"
+        }
+       }
+      },
+      "description": "ce que la bible annonce en fin de chapitre"
+     },
+     "commande": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "apportees",
+       "retenues",
+       "commande"
+      ],
+      "properties": {
+       "apportees": {
+        "type": "integer"
+       },
+       "retenues": {
+        "type": "integer"
+       },
+       "commande": {
+        "type": "integer"
+       },
+       "note": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "regles": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "note": {
+   "type": "string",
+   "minLength": 1
+  }
+ }
+}
