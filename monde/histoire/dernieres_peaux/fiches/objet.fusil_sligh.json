@@ -1,0 +1,74 @@
+{
+ "format": 1,
+ "id": "objet.fusil_sligh",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "Le fusil des {virgil_sligh.famille}",
+ "resume": "Le seul fusil des trois frères : vieux, à un coup, le fût fendu cerclé de fil de fer. Il change de mains en une demi-seconde.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "virgil_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_fusil_sligh"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "questions": [
+  "Q37"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Le fusil cerclé, culasse mobile, cartouche.",
+   "fait_quand": "Le fil de fer se voit à deux pas ; la culasse s'ouvre ; quatre passes.",
+   "production": [
+    "acc_fusil_sligh"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "arme à feu longue",
+  "description": "Fusil à un coup, canon long, 1,23 m, bois fendu cerclé de quatre tours de fil de fer au fût, métal mat piqué de rouille ; une cartouche à balle dans la chambre.",
+  "etat_initial": "sur le dos {de virgil_sligh}, chargé",
+  "etats_possibles": [
+   "en travers du dos",
+   "en joue",
+   "tiré (rechargement 20 s)",
+   "dans les mains {de abel}",
+   "ouvert et vidé",
+   "rendu par le canon",
+   "jeté à plat sur la glace"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "selon l'issue",
+    "chez": "virgil_sligh",
+    "quoi": "Pris, rendu vide, jeté, ou gardé par son porteur."
+   }
+  ],
+  "consignes_modele": [
+   "Fiche de catalogue monde/catalogue/arme/fusil_un_coup.json ; maillage de base out/armes/SK_arme_fusil_un_coup.glb (dépôt principal) : ajouter la fente, le fil de fer et la rouille.",
+   "La culasse s'ouvre : os ou pièce à part ; la cartouche est un accessoire séparé."
+  ]
+ }
+}

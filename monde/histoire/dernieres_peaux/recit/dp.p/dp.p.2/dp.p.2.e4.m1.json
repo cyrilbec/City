@@ -150,7 +150,8 @@
     "qui": "abel",
     "texte": "Fraîche.",
     "quand": "il met un doigt dans le bord d'une empreinte du jour, avant « Trois. »",
-    "ton": "bas"
+    "ton": "bas",
+    "jeu": "Le doigt dans le bord de l'empreinte."
    },
    {
     "id": "trois",
@@ -158,7 +159,8 @@
     "texte": "Trois.",
     "quand": "il a regardé les traces",
     "ton": "bas",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Un seul mot, à la suite du précédent si les deux se suivent."
    },
    {
     "id": "les_sligh",
@@ -175,7 +177,8 @@
       "qui": "toby_harlan",
       "quoi": "sligh_pillent"
      }
-    ]
+    ],
+    "jeu": "Il se rapproche d'un pas et baisse la voix comme s'ils pouvaient entendre."
    },
    {
     "id": "dix_jours",
@@ -192,7 +195,8 @@
       "qui": "toby_harlan",
       "quoi": "sligh_pillent"
      }
-    ]
+    ],
+    "jeu": "Il ôte sa carabine de l'épaule en le disant."
    },
    {
     "id": "patin",
@@ -200,7 +204,8 @@
     "texte": "Il graisse pas ses patins.",
     "quand": "on entend le traîneau pour la première fois",
     "ton": "sec",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Il s'est arrêté ; la tête tournée vers la glace."
    }
   ],
   "sortie": "Le joueur descend de l'avancée vers la glace, ou reste à regarder : dans les deux cas l'étape 5 commence quand les {virgil_sligh.famille} sont en vue.",

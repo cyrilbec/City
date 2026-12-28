@@ -7,15 +7,17 @@
  "enfants": [],
  "titre": "{orrin_sligh.complet}",
  "resume": "Le cadet {virgil_sligh.famille} : il tire le traîneau et fait ce que dit l'aîné.",
- "etat": "détaillée",
- "passe": 1,
+ "etat": "complète",
+ "passe": 2,
  "passe_suivante": [
-  "Relecture par un autre lot ; fixer l'âge et l'apparence avec l'auteur."
+  "Relecture par un autre lot ; l'auteur confirme l'âge, la taille et l'apparence (proposés).",
+  "Validation de l'auteur."
  ],
  "relu_par": [],
  "auteur": "personnages",
  "lieux": [
-  "lac_gele"
+  "lac_gele",
+  "z01_scie_glace"
  ],
  "personnages": [
   "orrin_sligh"
@@ -28,7 +30,8 @@
  "production": [
   "mod_freres_sligh",
   "ten_sligh",
-  "voix_sligh"
+  "voix_sligh",
+  "acc_gaffe_glace"
  ],
  "sources": [
   "bible, sections 6 et 7 (P2)"
@@ -44,7 +47,7 @@
   },
   "role": "Un des trois frères de la glace.",
   "apparence": {
-   "corps": "Grand, mou, voûté par la corde.",
+   "corps": "Grand, mou, voûté par la corde. 1,88 m debout (1,80 m courbé), environ 78 kg ; bras longs (mesures proposées).",
    "visage": "Imberbe, les lèvres gercées.",
    "marques": [
     "talon gauche qui traîne"
@@ -69,7 +72,12 @@
    "facon": "Des demandes plates, à son frère.",
    "exemples": [
     "Donne-lui, {virgil_sligh}."
-   ]
+   ],
+   "ne_dit_jamais": [
+    "un ordre",
+    "un juron à l'étranger"
+   ],
+   "distribution": "Homme d'environ trente ans, voix molle, traînante, fatiguée, un peu nasale par le froid. Il demande à son frère comme on demande l'heure. Jamais de colère avant la gaffe, et la gaffe ne s'accompagne d'aucune parole."
   },
   "demarche_gestes": [
    "tire la corde à droite",
@@ -86,6 +94,19 @@
     "depuis": "toujours"
    }
   ],
+  "sait_faire": [
+   "tirer un traîneau des heures",
+   "manier une gaffe à glace"
+  ],
+  "ne_sait_pas": [
+   "décider seul",
+   "se reprendre après un coup manqué"
+  ],
+  "porte": [
+   "la corde de trait sur l'épaule droite",
+   "la gaffe à glace, sur le traîneau (objet gaffe_sligh)"
+  ],
+  "combat": "Ne frappe que si {virgil_sligh} a perdu le fusil, une seule fois, avec la gaffe tenue haute à deux mains, d'un élan ; il ne la reprend pas. Il tombe au premier coup et reste assis.",
   "ou": [
    {
     "quand": "P2, début d'après-midi",
@@ -123,10 +144,63 @@
     "voler": {
      "possible": true,
      "suite": "Reprendre les paquets du traîneau."
-    }
+    },
+    "de": "dp.p.2.e5",
+    "a": "dp.p.2.e5"
    }
   ],
   "arc": "Il obéit jusqu'à la gaffe, puis s'assoit.",
-  "derniere_apparition": "Sur le lac gelé, en P2."
- }
+  "derniere_apparition": "Sur le lac gelé, en P2.",
+  "consignes_modele": [
+   "Imberbe, lèvres gercées, menton fuyant.",
+   "Le talon gauche use la botte : la semelle est visiblement biseautée.",
+   "Silhouette haute et cassée en avant à 200 m."
+  ],
+  "animations": [
+   "anim_sligh_traineau",
+   "anim_sligh_attend",
+   "anim_sligh_charge_gaffe",
+   "anim_chute_glace",
+   "anim_sligh_fuite_glace",
+   "anim_sligh_mains_levees",
+   "anim_sligh_marche_paquet",
+   "anim_mort_balle"
+  ]
+ },
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Corps, visage, mains : grand et voûté, talon gauche qui traîne.",
+   "fait_quand": "Reconnaissable à 200 m par sa seule silhouette et sa démarche, et de près par son visage. Quatre passes, images gardées.",
+   "production": [
+    "mod_freres_sligh"
+   ]
+  },
+  {
+   "metier": "tenues",
+   "quoi": "La tenue d'hiver, trop mince pour la saison.",
+   "fait_quand": "Rien ne traverse le corps en marche, courbé sur la corde ou assis. Quatre passes.",
+   "production": [
+    "ten_sligh"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Sa voix, criée à distance pour les répliques de la glace.",
+   "fait_quand": "La réplique est dite sans élan, comme une gêne ; on la reconnaît les yeux fermés parmi les trois voix.",
+   "production": [
+    "voix_sligh"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Ses états de l'automate dp.p.2.e5.m2.",
+   "fait_quand": "Chaque état de l'automate a son animation ; garde-fous d'animation passés ; quatre passes.",
+   "production": [
+    "anim_sligh_attend",
+    "anim_sligh_charge_gaffe",
+    "anim_chute_glace"
+   ]
+  }
+ ]
 }

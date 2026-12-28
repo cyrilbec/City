@@ -1,0 +1,69 @@
+{
+ "format": 1,
+ "id": "objet.tuque_rouge",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La tuque rouge",
+ "resume": "La tuque de laine rouge {de dewey_sligh}, seul point de couleur sur la glace ; elle reste derrière s'il court.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_tuque_rouge"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La tuque.",
+   "fait_quand": "Visible à 350 m sur la neige en plein soleil ; au sol, posée à plat sans flotter ; quatre passes.",
+   "production": [
+    "acc_tuque_rouge"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "vêtement",
+  "description": "Tuque de laine rouge vif à pompon court, 25 cm, maille visible, bord roulé.",
+  "etat_initial": "sur la tête {de dewey_sligh}",
+  "etats_possibles": [
+   "sur sa tête",
+   "tombée sur la glace"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e4",
+    "etat": "vue à 350 m",
+    "chez": "dewey_sligh"
+   },
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "tombe si le porteur court",
+    "chez": "dewey_sligh"
+   }
+  ],
+  "consignes_modele": [
+   "Rouge franc, désaturé par la distance mais jamais éteint : matière avec un minimum de couleur au loin.",
+   "Maillage à part pour rester sur la glace."
+  ]
+ }
+}

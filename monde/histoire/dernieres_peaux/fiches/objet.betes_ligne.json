@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "id": "objet.betes_ligne",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les bêtes prises sur la ligne",
+ "resume": "La martre, l'hermine et le lièvre pris, raides de gel, qu'on passe à la ceinture.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_bete_martre",
+  "acc_bete_hermine",
+  "acc_bete_lievre"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Les trois bêtes raides.",
+   "fait_quand": "Chacune se reconnaît à 2 m ; pendue, elle ne traverse pas la cuisse en marche ; quatre passes.",
+   "production": [
+    "acc_bete_martre",
+    "acc_bete_hermine",
+    "acc_bete_lievre"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "bêtes mortes",
+  "description": "Martre d'Amérique : 60 cm queue comprise, brun chocolat, gorge ambrée, raide, pattes tendues. Hermine en livrée d'hiver : 30 cm, blanche, bout de la queue noir. Lièvre d'Amérique blanc : 50 cm, oreilles à pointe noire.",
+  "etat_initial": "prises dans les pièges",
+  "etats_possibles": [
+   "dans le piège, raide",
+   "à la ceinture, attachée par les pattes arrière",
+   "sur les planches de la cabane (P3)"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e1",
+    "etat": "prises",
+    "chez": "abel",
+    "quoi": "Martre au piège 1, hermine au piège 3."
+   },
+   {
+    "noeud": "dp.p.2.e4",
+    "etat": "prise",
+    "chez": "abel",
+    "quoi": "Lièvre au piège 6."
+   },
+   {
+    "noeud": "dp.p.3",
+    "etat": "à dépouiller",
+    "chez": "abel",
+    "quoi": "Pas écrit : à la charge de P3."
+   }
+  ],
+  "consignes_modele": [
+   "Aucun sang, aucune plaie : le gel a fait le travail.",
+   "Pelage en cartes de poils ou couche de géométrie fine : lisible à 1 m.",
+   "La martre et l'hermine pendent le long de la cuisse ; le lièvre à l'arrière de la ceinture."
+  ]
+ }
+}

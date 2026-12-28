@@ -7,15 +7,17 @@
  "enfants": [],
  "titre": "{dewey_sligh.complet}",
  "resume": "Le plus jeune {virgil_sligh.famille} : il pousse le traîneau, voit le premier et part le premier.",
- "etat": "détaillée",
- "passe": 1,
+ "etat": "complète",
+ "passe": 2,
  "passe_suivante": [
-  "Relecture par un autre lot ; fixer l'âge et l'apparence avec l'auteur."
+  "Relecture par un autre lot ; l'auteur confirme l'âge, la taille et l'apparence (proposés).",
+  "Validation de l'auteur."
  ],
  "relu_par": [],
  "auteur": "personnages",
  "lieux": [
-  "lac_gele"
+  "lac_gele",
+  "z01_scie_glace"
  ],
  "personnages": [
   "dewey_sligh"
@@ -28,7 +30,8 @@
  "production": [
   "mod_freres_sligh",
   "ten_sligh",
-  "voix_sligh"
+  "voix_sligh",
+  "acc_tuque_rouge"
  ],
  "sources": [
   "bible, sections 6 et 7 (P2)"
@@ -44,7 +47,7 @@
   },
   "role": "Un des trois frères de la glace.",
   "apparence": {
-   "corps": "Petit, sec, vif.",
+   "corps": "Petit, sec, vif. 1,68 m, environ 62 kg ; épaules étroites, grosses bottes (mesures proposées).",
    "visage": "Visage étroit d'homme jeune, duvet roux.",
    "marques": [
     "tuque rouge"
@@ -70,7 +73,12 @@
    "exemples": [
     "{virgil_sligh} !",
     "C'était à personne !"
-   ]
+   ],
+   "ne_dit_jamais": [
+    "une menace",
+    "le nom d'{orrin_sligh}"
+   ],
+   "distribution": "Homme de vingt et un ans, voix haute qui casse quand elle monte. Il crie ou il plaide ; il respire fort entre deux phrases. Jamais geignard en continu : la peur vient par à-coups."
   },
   "demarche_gestes": [
    "pousse par l'arrière",
@@ -87,6 +95,19 @@
     "depuis": "toujours"
    }
   ],
+  "sait_faire": [
+   "voir et entendre loin",
+   "courir sur la glace mieux que ses frères"
+  ],
+  "ne_sait_pas": [
+   "mentir",
+   "rester"
+  ],
+  "porte": [
+   "sa tuque rouge (objet tuque_rouge), qui tombe s'il court",
+   "rien d'autre : il ne touche aucune arme"
+  ],
+  "combat": "Ne se bat pas. Voit le premier, crie, se cache derrière le traîneau, fuit le premier et le plus loin vers la rive est.",
   "ou": [
    {
     "quand": "P2, début d'après-midi",
@@ -124,10 +145,62 @@
     "voler": {
      "possible": true,
      "suite": "Reprendre les paquets du traîneau."
-    }
+    },
+    "de": "dp.p.2.e5",
+    "a": "dp.p.2.e5"
    }
   ],
   "arc": "Il court avant que rien soit décidé et laisse sa tuque.",
-  "derniere_apparition": "Sur le lac gelé, en P2."
- }
+  "derniere_apparition": "Sur le lac gelé, en P2.",
+  "consignes_modele": [
+   "Visage étroit, duvet roux, nez rouge.",
+   "La tuque rouge est la seule tache de couleur vive sur la glace : rouge franc, visible à 350 m (objet tuque_rouge, maillage à part).",
+   "Plus petit que ses frères d'une tête à 200 m."
+  ],
+  "animations": [
+   "anim_sligh_traineau",
+   "anim_sligh_contourne",
+   "anim_sligh_fuite_glace",
+   "anim_sligh_mains_levees",
+   "anim_chute_glace",
+   "anim_sligh_marche_paquet",
+   "anim_mort_balle"
+  ]
+ },
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Corps, visage, mains : le plus jeune, tuque rouge, visage étroit.",
+   "fait_quand": "Reconnaissable à 200 m par sa seule silhouette et sa démarche, et de près par son visage. Quatre passes, images gardées.",
+   "production": [
+    "mod_freres_sligh"
+   ]
+  },
+  {
+   "metier": "tenues",
+   "quoi": "La tenue d'hiver, trop mince pour la saison.",
+   "fait_quand": "Rien ne traverse le corps en marche, courbé sur la corde ou assis. Quatre passes.",
+   "production": [
+    "ten_sligh"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Sa voix, criée à distance pour les répliques de la glace.",
+   "fait_quand": "Les deux répliques sont criées, la voix casse au moins une fois, sans hurlement de théâtre.",
+   "production": [
+    "voix_sligh"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Ses états de l'automate dp.p.2.e5.m2.",
+   "fait_quand": "Chaque état de l'automate a son animation ; garde-fous d'animation passés ; quatre passes.",
+   "production": [
+    "anim_sligh_contourne",
+    "anim_sligh_fuite_glace",
+    "anim_sligh_mains_levees"
+   ]
+  }
+ ]
 }

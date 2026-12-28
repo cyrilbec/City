@@ -121,6 +121,27 @@
  ],
  "tests": [
   {
+   "id": "depart_p2",
+   "cas": "Lancer P2 sur la sauvegarde « fin de P1 » provisoire (sys.sauvegarde, règle depart_p2).",
+   "attendu": "{abel} est dans le refuge ; sa phrase est « Relever ma ligne. » ; la carabine au clou, les raquettes sous le banc ; variables par défaut.",
+   "etat_de_depart": [
+    {
+     "objet": "carabine",
+     "etat": "au clou, six cartouches chargées, quatorze en poche",
+     "chez": "refuge"
+    },
+    {
+     "objet": "raquettes",
+     "etat": "sous le banc intérieur",
+     "chez": "refuge"
+    }
+   ],
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises"
+   ]
+  },
+  {
    "id": "laisse",
    "cas": "Rester sur la rive jusqu'à ce que le traîneau ait disparu.",
    "attendu": "p2_sligh = laisse, 0 peau reprise ; aucun mort ; l'étape 6 ne se joue pas ; la fumée de la cabane se voit.",

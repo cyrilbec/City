@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "id": "objet.raquettes",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les raquettes : « pattes d'ours » {de abel} et étroites {de toby_harlan}",
+ "resume": "Deux paires de raquettes aux traces différentes : large pour lui, étroite pour le jeune.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "refuge",
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_raquettes",
+  "fx_traces_neige"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Les deux paires et leurs lanières.",
+   "fait_quand": "Les lanières suivent la botte sans la traverser ; les deux empreintes se mesurent au sol ; quatre passes.",
+   "production": [
+    "acc_raquettes"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "raquettes à neige",
+  "description": "{abel} : « pattes d'ours », cadre de frêne ovale large de 33 cm sur 90 cm, lacis de cuir brut, lanières de botte en cuir gras, queue courte ; maintes fois réparées (deux ligatures de corde). {toby_harlan} : longues et étroites, 25 cm sur 120 cm, queue de 20 cm, lacis neuf.",
+  "etat_initial": "sous le banc du refuge",
+  "etats_possibles": [
+   "sous le banc",
+   "chaussées",
+   "plantées au bord de la glace",
+   "rapportées par {toby_harlan}"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e1",
+    "etat": "chaussées",
+    "chez": "abel",
+    "quoi": "Serrées avec les dents à gauche."
+   },
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "plantées au bord de la glace",
+    "chez": "abel",
+    "quoi": "Ôtées debout."
+   },
+   {
+    "noeud": "dp.p.2.e6",
+    "etat": "reprises ou rapportées",
+    "chez": "abel"
+   }
+  ],
+  "consignes_modele": [
+   "Empreinte : ovale large, lacis imprimé au fond, traces {de abel} persistantes dans la séquence.",
+   "Empreinte étroite : 25 cm de large, vieille de quatre à cinq jours dans le matin de P2.",
+   "Raquettes sur le cadre des bottes : la botte dépasse par la fente arrière."
+  ]
+ }
+}

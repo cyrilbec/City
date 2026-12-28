@@ -1,0 +1,119 @@
+{
+ "format": 1,
+ "id": "lieu.z01_scie_glace",
+ "niveau": "fiche",
+ "sorte": "lieu",
+ "parent": null,
+ "enfants": [],
+ "titre": "{lieu:z01_scie_glace}",
+ "resume": "La découpe d'eau noire où l'on scie la glace. Les frères passent à côté avec leur traîneau.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "lieux",
+ "lieux": [
+  "z01_scie_glace"
+ ],
+ "personnages": [
+  "abel",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_scie_glace"
+ ],
+ "sources": [
+  "monde/zones/01_hautes_montagnes/lieux.json ; relief de la grande carte (out/carte/monde.npz du 26/12, lecture)"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Découpe, blocs, scie, pince, sciure.",
+   "fait_quand": "La découpe se voit du piège 10 ; les hommes la contournent sans la traverser ; quatre passes.",
+   "production": [
+    "dec_scie_glace"
+   ]
+  }
+ ],
+ "contenu": {
+  "carte": "z01_scie_glace",
+  "ce_que_l_histoire_ajoute": "Le repère vers lequel les frères fuient, à 220 m derrière le traîneau : des blocs dressés, de la sciure, une eau noire où l'on ne tombe pas.",
+  "plan": [
+   "Centre : (78, 3871), rayon 15 m, sur la glace à 840 m.",
+   "Découpe rectangulaire d'eau noire de 8 m sur 5 m, bords nets.",
+   "Six à huit blocs dressés de 0,6 x 0,4 x 0,4 m au nord et à l'est, à moitié pris par le givre.",
+   "Une scie à longues dents (1,8 m) plantée, une pince, un tas de sciure de 2 m."
+  ],
+  "decor_ajoute": [
+   {
+    "quoi": "Découpe d'eau noire et ses bords",
+    "ou": "au centre",
+    "dimensions": "8 x 5 m",
+    "role": "Le danger qu'on ne franchit pas.",
+    "production": "dec_scie_glace"
+   },
+   {
+    "quoi": "Blocs sciés dressés, scie, pince, tas de sciure",
+    "ou": "autour",
+    "role": "Se voit depuis la rive : la sortie des frères.",
+    "production": "dec_scie_glace"
+   }
+  ],
+  "signaux_de_loin": [
+   {
+    "moyen": "vue",
+    "quoi": "Les blocs dressés, masse sombre sur la glace blanche",
+    "depuis": "l'avancée et la glace",
+    "portee_m": 400,
+    "production": "dec_scie_glace"
+   }
+  ],
+  "etats": [
+   {
+    "id": "vide",
+    "quand": "l'après-midi de P2",
+    "si": [],
+    "decor": [
+     "blocs, scie, sciure",
+     "aucun homme : les scieurs ne viennent que de 8 à 11 h (carte)",
+     "aucun traîneau à glace"
+    ],
+    "lumiere": "Soleil de côté ; l'eau est noire et plate.",
+    "sons": [
+     "eau qui clapote à peine",
+     "vent au ras de la glace"
+    ],
+    "presents": [],
+    "actions": [
+     {
+      "quoi": "regarder"
+     },
+     {
+      "quoi": "contourner"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Le travail du matin est posé là."
+   }
+  ],
+  "acces": [
+   {
+    "quoi": "La découpe d'eau : {abel} s'arrête au bord de lui-même ; les autres la contournent. Aucun mur invisible : le bord est une bordure de blocs.",
+    "contrainte": "pas_de_mur_invisible"
+   }
+  ],
+  "sequences": [
+   "dp.p.2",
+   "dp.z01.carcajou"
+  ]
+ }
+}

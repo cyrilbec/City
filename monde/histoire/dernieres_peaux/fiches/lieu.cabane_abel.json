@@ -1,0 +1,106 @@
+{
+ "format": 1,
+ "id": "lieu.cabane_abel",
+ "niveau": "fiche",
+ "sorte": "lieu",
+ "parent": null,
+ "enfants": [],
+ "titre": "{lieu:cabane_abel}",
+ "resume": "La cabane de rondins à l'est du lac, qui ne se voit en P2 que par sa fumée. Son intérieur appartient à P3.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Le lot prologue écrit l'intérieur et les états de P3 et P4.",
+  "Confirmer la position avec l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "lieux",
+ "lieux": [
+  "cabane_abel"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "fx_fumee_cabane",
+  "dec_cabane_silhouette"
+ ],
+ "sources": [
+  "monde/zones/01_hautes_montagnes/lieux.json ; relief de la grande carte (out/carte/monde.npz du 26/12, lecture)"
+ ],
+ "questions": [
+  "Q06",
+  "Q40"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Silhouette et fumée lointaine.",
+   "fait_quand": "La fumée se voit depuis l'avancée et la glace sans la carte ; quatre passes sur la silhouette.",
+   "production": [
+    "fx_fumee_cabane",
+    "dec_cabane_silhouette"
+   ]
+  }
+ ],
+ "contenu": {
+  "carte": "cabane_abel",
+  "ce_que_l_histoire_ajoute": "Une cabane d'une pièce au bord de la rive est. P2 n'en demande que la fumée de poêle et la silhouette lointaine : le reste est à P3.",
+  "plan": [
+   "Position proposée : (240, 4000), altitude 846 m, pente 4°, à 70 m du bord est de la glace et à 350 m de {lieu:z01_source_fumante} (question Q40).",
+   "Cabane de rondins de 5 x 4 m, 3 m au faîte, toit de bardeaux couverts de neige, tuyau de poêle au pignon nord.",
+   "La colonne de fumée monte à 25 m au moins, blanche à grise, inclinée par le vent d'ouest.",
+   "Intérieur (poêle, lit, boîte sous le lit, planches à peaux) : à écrire avec P3."
+  ],
+  "decor_ajoute": [
+   {
+    "quoi": "Silhouette de cabane et tuyau de poêle",
+    "ou": "à la position proposée",
+    "dimensions": "5 x 4 x 3 m",
+    "role": "Le support de la fumée ; visible de près au plus tard en P3.",
+    "production": "dec_cabane_silhouette"
+   }
+  ],
+  "signaux_de_loin": [
+   {
+    "moyen": "vue",
+    "quoi": "La fumée de sa cabane",
+    "depuis": "la glace et l'avancée",
+    "portee_m": 900,
+    "production": "fx_fumee_cabane"
+   }
+  ],
+  "etats": [
+   {
+    "id": "fume",
+    "quand": "pendant P2",
+    "si": [],
+    "decor": [
+     "cabane fermée",
+     "fumée de poêle"
+    ],
+    "lumiere": "Rive est au soleil du soir.",
+    "sons": [],
+    "presents": [],
+    "actions": [],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "La cabane est chaude : quelqu'un l'a tenue."
+   }
+  ],
+  "acces": [
+   {
+    "quoi": "La rive est : hors du trajet de P2, la cabane ne se visite qu'en P3.",
+    "contrainte": "pas_de_mur_invisible"
+   }
+  ],
+  "sequences": [
+   "dp.p.3",
+   "dp.p.4"
+  ]
+ }
+}

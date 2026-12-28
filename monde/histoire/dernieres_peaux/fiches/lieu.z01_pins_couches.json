@@ -1,0 +1,234 @@
+{
+ "format": 1,
+ "id": "lieu.z01_pins_couches",
+ "niveau": "fiche",
+ "sorte": "lieu",
+ "parent": null,
+ "enfants": [],
+ "titre": "{lieu:z01_pins_couches}",
+ "resume": "Massif de pins tordus formant une voûte basse ; {toby_harlan} y bivouaque au quatrième piège. Le creux aux chiens est à 57 m au sud-est.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "lieux",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_pins_couches",
+  "dec_camp_toby",
+  "acc_appat_carcasse",
+  "mod_chiens_morts",
+  "fx_fumee_bivouac",
+  "fx_corbeaux",
+  "son_vent_pins"
+ ],
+ "sources": [
+  "monde/zones/01_hautes_montagnes/lieux.json ; relief de la grande carte (out/carte/monde.npz du 26/12, lecture)"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "La voûte de pins, le bivouac, le creux.",
+   "fait_quand": "La séquence filmée se cadre aux huit plans sans traverser un tronc ; quatre passes.",
+   "production": [
+    "dec_pins_couches",
+    "dec_camp_toby"
+   ]
+  },
+  {
+   "metier": "conception des niveaux",
+   "quoi": "Le creux aux chiens à 57 m de la voûte.",
+   "fait_quand": "Des pièges 3 et 4 on voit les corbeaux, pas les chiens.",
+   "production": [
+    "acc_appat_carcasse",
+    "mod_chiens_morts",
+    "fx_corbeaux"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Sifflement des branches, feu.",
+   "fait_quand": "Le sifflement ne s'entend que sous la voûte et à moins de 30 m.",
+   "production": [
+    "son_vent_pins"
+   ]
+  }
+ ],
+ "contenu": {
+  "carte": "z01_pins_couches",
+  "ce_que_l_histoire_ajoute": "Un bivouac d'une nuit sous les pins, un piège qu'un autre retend, et, à côté de la ligne, un creux avec une carcasse empoisonnée et deux chiens morts.",
+  "interieur": "Voûte de pins couchés par le vent : 12 m sur 9 m, hauteur libre 1,8 m au centre, 1,2 m sur les bords ; litière d'aiguilles sans neige au centre. Quatre troncs tordus de 25 à 45 cm, écorce argentée, l'un plus gros au nord contre lequel l'homme est à genoux.",
+  "plan": [
+   "Centre de la voûte : point (-1298, 3826), altitude 856 m (carte, plat).",
+   "Piège 4 au centre : {toby_harlan} à genoux, dos au sud au départ.",
+   "Feu à 1,2 m à gauche de {toby_harlan} (ouest), claie posée contre le tronc nord.",
+   "Entrée par le sud-est, par la piste de raquettes ; sortie par l'est.",
+   "Creux aux chiens : (-1282, 3771), diamètre 10 m, 1,5 m sous ses bords ; chien 1 à 2 m de la carcasse, chien 2 à 15 m au sud."
+  ],
+  "decor_ajoute": [
+   {
+    "quoi": "Voûte de pins couchés (krummholz), 8 à 10 troncs",
+    "ou": "au centre",
+    "dimensions": "12 x 9 m, troncs de 1,5 m de haut au plus",
+    "role": "Le lieu de la scène : bas, fermé au vent.",
+    "production": "dec_pins_couches"
+   },
+   {
+    "quoi": "Bivouac : feu de trois branches, gamelle, claie, couverture roulée",
+    "ou": "à gauche de {toby_harlan}",
+    "role": "Un bivouac d'une nuit.",
+    "production": "dec_camp_toby",
+    "objet": "claie_toby"
+   },
+   {
+    "quoi": "Carcasse de lièvre ouverte, saupoudrée de blanc",
+    "ou": "au fond du creux",
+    "role": "L'appât.",
+    "production": "acc_appat_carcasse",
+    "objet": "appat_empoisonne"
+   },
+   {
+    "quoi": "Deux chiens de traîneau morts, raides",
+    "ou": "à 2 m et 15 m de la carcasse",
+    "role": "Ce que l'appât a fait.",
+    "production": "mod_chiens_morts",
+    "objet": "chiens_morts"
+   },
+   {
+    "quoi": "Trace de bottes croûtée qui arrive du sud et repart",
+    "ou": "du creux vers le sud",
+    "role": "Une autre main.",
+    "production": "fx_traces_neige"
+   }
+  ],
+  "signaux_de_loin": [
+   {
+    "moyen": "vue",
+    "quoi": "Un fil de fumée droit au-dessus des pins",
+    "depuis": "le piège 3",
+    "portee_m": 400,
+    "production": "fx_fumee_bivouac"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Des corbeaux qui tournent sans se poser au-dessus du creux",
+    "depuis": "le piège 3",
+    "portee_m": 200,
+    "production": "fx_corbeaux"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Sifflement aigu dans les branches hautes, l'après-midi (carte)",
+    "depuis": "à l'entrée de la voûte",
+    "portee_m": 30,
+    "production": "son_vent_pins"
+   }
+  ],
+  "etats": [
+   {
+    "id": "vide",
+    "quand": "après que {toby_harlan} est parti ou mort",
+    "si": [
+     {
+      "fait": "dp.p.2.e3"
+     }
+    ],
+    "decor": [
+     "feu éteint et cendres",
+     "plus de claie",
+     "le piège retendu"
+    ],
+    "lumiere": "Jour sale sous les branches.",
+    "sons": [
+     "sifflement aigu dans les branches"
+    ],
+    "presents": [],
+    "actions": [
+     {
+      "quoi": "relever le piège"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Le bivouac est levé."
+   },
+   {
+    "id": "corps",
+    "quand": "{toby_harlan} est mort sous les pins",
+    "si": [
+     {
+      "mort": "toby_harlan"
+     }
+    ],
+    "decor": [
+     "feu qui s'éteint",
+     "la claie et la carabine à côté du corps, qu'on ne montre pas de près"
+    ],
+    "lumiere": "La même qu'à l'arrivée.",
+    "sons": [
+     "feu qui crépite, puis rien"
+    ],
+    "presents": [],
+    "actions": [],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Plus personne ne marche devant."
+   },
+   {
+    "id": "p2",
+    "quand": "à l'arrivée en P2",
+    "si": [],
+    "decor": [
+     "feu de trois branches allumé, gamelle posée",
+     "claie et carabine à portée",
+     "piste de raquettes étroites à l'entrée",
+     "piège 4 à moitié retendu entre les mains de l'homme"
+    ],
+    "lumiere": "Soleil haut filtré par les pins : taches dures, jamais sur les yeux ; lueur du feu à gauche.",
+    "sons": [
+     "feu",
+     "sifflement aigu dans les branches",
+     "rien du vent au sol",
+     "la glace au loin (plan 7)"
+    ],
+    "presents": [
+     {
+      "qui": "toby_harlan",
+      "fait": "Noue le lien du piège à genoux, de dos."
+     }
+    ],
+    "actions": [
+     {
+      "quoi": "approcher, s'arrêter, faire craquer la neige"
+     },
+     {
+      "quoi": "regarder le piège"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Un autre a tenu la ligne."
+   }
+  ],
+  "acces": [
+   {
+    "quoi": "La voûte : ouverte ; on y entre debout au sud-est, on s'y baisse ailleurs. Aucune porte.",
+    "contrainte": "pas_de_mur_invisible"
+   }
+  ],
+  "sequences": [
+   "dp.p.2",
+   "dp.z01.carcajou"
+  ]
+ }
+}

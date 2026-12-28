@@ -33,11 +33,13 @@
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e2",
-     "dp.p.2.e2.m1"
+     "dp.p.2.e2.m1",
+     "objet.appat_empoisonne"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Aucune blessure visible autre que l'ouverture ; rien ne traverse au recouvrement.",
+    "note": "50 cm ; poudre en couche à part. Budget (provisoire) : 3 000 triangles, texture 1024. À fabriquer (lièvre : partir du maillage de lapin monde/catalogue/animal/lapin.json)."
    },
    {
     "id": "acc_cahier_releves",
@@ -59,13 +61,14 @@
     "quoi": "Carabine à levier .30-30 {de abel}, acier blanchi au pontet",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.carabine"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Tenue en main et en bandoulière sans traverser ; levier mobile.",
     "catalogue": "monde/catalogue/arme/carabine_levier.json",
-    "note": "Un modèle de base existe au catalogue : partir de lui."
+    "note": "1,00 m. Budget (provisoire) : 8 000 triangles, texture 2048. Réutiliser out/armes/SK_arme_carabine_levier.glb (blender/armes.py) ; ajouter usure et bretelle."
    },
    {
     "id": "acc_epouvantails",
@@ -88,13 +91,15 @@
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e5.m2",
-     "dp.p.2.e5.m4"
+     "dp.p.2.e5.m4",
+     "objet.fusil_sligh",
+     "perso.virgil_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Fil de fer visible à deux pas ; culasse ouverte et refermée.",
     "catalogue": "monde/catalogue/arme/fusil_un_coup.json",
-    "note": "Un modèle de base existe au catalogue : partir de lui."
+    "note": "1,23 m, culasse mobile, cartouche à part. Budget (provisoire) : 7 000 triangles, texture 2048. Réutiliser out/armes/SK_arme_fusil_un_coup.glb ; ajouter fente et fil de fer."
    },
    {
     "id": "acc_gaffe_glace",
@@ -102,11 +107,15 @@
     "quoi": "Gaffe à glace, deux mètres, croc de fer",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "objet.gaffe_sligh",
+     "perso.orrin_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Tenue à deux mains sans traverser.",
+    "note": "2,00 m, 4 cm de diamètre. Budget (provisoire) : 2 000 triangles, texture 1024. Partir de out/armes/SK_arme_gaffe.glb (1,69 m) et allonger.",
+    "catalogue": "monde/catalogue/arme/gaffe.json"
    },
    {
     "id": "acc_latte_encoches",
@@ -125,15 +134,17 @@
    {
     "id": "acc_noeud_toby",
     "sorte": "accessoire",
-    "quoi": "Deux nœuds de lien de piège : celui {de toby_harlan} (deux tours, une boucle), celui {de abel} (un tour, deux demi-clefs)",
+    "quoi": "Deux nœuds de lien de piège : deux tours et une boucle ; un tour et deux demi-clefs",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1.m1",
-     "dp.p.2.e5.m4"
+     "dp.p.2.e5.m4",
+     "objet.ligne_pieges"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Les deux se distinguent à 1 m sans surbrillance.",
+    "note": "lanière de 4 mm sur perche de 3 cm. Budget (provisoire) : 1 500 triangles, texture 1024 (détail de cuir). À fabriquer."
    },
    {
     "id": "acc_paquets_peaux",
@@ -141,11 +152,13 @@
     "quoi": "Paquet de six peaux fraîches liées ; deux exemplaires",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e5.m4"
+     "dp.p.2.e5.m4",
+     "objet.douze_peaux_ligne"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Porté sur l'épaule sans traverser ; nœud lisible à 1 m.",
+    "note": "45 x 25 x 18 cm. Budget (provisoire) : 4 000 triangles, texture 2048. À fabriquer ; poil en cartes."
    },
    {
     "id": "acc_perche_neige",
@@ -166,15 +179,17 @@
    {
     "id": "acc_piege_martre",
     "sorte": "accessoire",
-    "quoi": "Piège à mâchoires n° 1, chaîne, perche ; niche de branches (deux factures : {abel}, {toby_harlan}) ; états tendu, pris, fermé à vide",
+    "quoi": "Piège à mâchoires n° 1, chaîne, perche, niche ; états tendu, pris, vide fermé",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1",
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.ligne_pieges"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Les trois états se lisent à 3 m ; deux factures de niche.",
+    "note": "mâchoires 10 cm, ressort 15 cm, niche 60 x 45 cm. Budget (provisoire) : 3 000 (piège), 5 000 (niche) triangles, texture 1024. À fabriquer ; branches : réutiliser les sapins du catalogue (monde/catalogue/nature)."
    },
    {
     "id": "acc_planche_peaux",
@@ -191,14 +206,16 @@
    {
     "id": "acc_raquettes",
     "sorte": "accessoire",
-    "quoi": "Raquettes « pattes d'ours » {de abel} ; raquettes étroites {de toby_harlan}",
+    "quoi": "Raquettes « pattes d'ours » {de abel} (33 x 90 cm) et raquettes étroites {de toby_harlan} (25 x 120 cm)",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.raquettes"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Lanières qui suivent la botte ; les deux empreintes mesurables.",
+    "note": "cadres de frêne, lacis de cuir, lanières. Budget (provisoire) : 4 000 la paire triangles, texture 1024. À fabriquer ; aucune raquette à neige dans le catalogue (le « manquant_raquettes » est une plante)."
    },
    {
     "id": "acc_traineau_kittredge",
@@ -215,15 +232,17 @@
    {
     "id": "acc_traineau_sligh",
     "sorte": "accessoire",
-    "quoi": "Traîneau de bois des {virgil_sligh.famille}, corde de trait, patin droit usé",
+    "quoi": "Traîneau de bois des {virgil_sligh.famille}, corde de trait, patin droit usé, scie et sac",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e4.m1",
-     "dp.p.2.e5"
+     "dp.p.2.e5",
+     "objet.traineau_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Corde tenue par les mains, patins posés sur la glace.",
+    "note": "1,80 x 0,60 x 0,45 m ; corde 3 m. Budget (provisoire) : 10 000 triangles, texture 2048. À fabriquer ; voir acc_traineau_kittredge (lieu.refuge) pour la base si fait."
    },
    {
     "id": "acc_tuque_rouge",
@@ -233,11 +252,14 @@
     "pour": [
      "dp.p.2.e4",
      "dp.p.2.e4.m1",
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "objet.tuque_rouge",
+     "perso.dewey_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Visible à 350 m ; posée à plat au sol.",
+    "note": "25 cm. Budget (provisoire) : 800 triangles, texture 512. À fabriquer."
    },
    {
     "id": "anim_abel_cartouche",
@@ -249,7 +271,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La cartouche reste dans les doigts à chaque image.",
     "anim": {
      "duree_s": 3.0,
      "boucle": false,
@@ -259,7 +281,8 @@
      "accessoires": [
       "une cartouche"
      ]
-    }
+    },
+    "note": "Durée 3.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_charge_paquet",
@@ -271,7 +294,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le paquet ne traverse pas l'épaule ; le poids se lit.",
     "anim": {
      "duree_s": 2.5,
      "boucle": false,
@@ -281,7 +304,8 @@
      "accessoires": [
       "un paquet de peaux"
      ]
-    }
+    },
+    "note": "Durée 2.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_chausse_raquettes",
@@ -293,7 +317,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Les lanières suivent les mains ; les dents serrent sans traverser la bouche.",
     "anim": {
      "duree_s": 9.0,
      "boucle": false,
@@ -304,7 +328,8 @@
       "raquettes",
       "lanières"
      ]
-    }
+    },
+    "note": "Durée 9.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_coup_crosse",
@@ -318,7 +343,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La crosse touche le visage sans traverser ; un seul coup.",
     "anim": {
      "duree_s": 0.8,
      "boucle": false,
@@ -328,7 +353,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 0.8 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_desarme",
@@ -343,7 +369,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Mains sur l'arme à chaque image ; on ne comprend le geste qu'image par image.",
     "anim": {
      "duree_s": 0.5,
      "boucle": false,
@@ -353,7 +379,8 @@
      "accessoires": [
       "fusil de l'autre"
      ]
-    }
+    },
+    "note": "Durée 0.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_detache_mule",
@@ -389,14 +416,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La main ôte le rabat sans traverser le chapeau.",
     "anim": {
      "duree_s": 2.0,
      "boucle": false,
      "acteurs": 1,
      "depart": "marche ou arrêt",
      "fin": "arrêt"
-    }
+    },
+    "note": "Durée 2.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_ecrit_crayon",
@@ -433,7 +461,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Sans hâte ; le recul se lit ; les mains restent sur l'arme.",
     "anim": {
      "duree_s": 1.6,
      "boucle": false,
@@ -443,7 +471,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 1.6 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_essaie_piege",
@@ -455,7 +484,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le pouce touche la palette ; la main touche le genou.",
     "anim": {
      "duree_s": 4.0,
      "boucle": false,
@@ -465,7 +494,8 @@
      "accessoires": [
       "piège"
      ]
-    }
+    },
+    "note": "Durée 4.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_frappe_porte",
@@ -527,14 +557,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le pouce touche le bord de l'empreinte.",
     "anim": {
      "duree_s": 4.0,
      "boucle": false,
      "acteurs": 1,
      "depart": "debout",
      "fin": "accroupi puis debout"
-    }
+    },
+    "note": "Durée 4.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_main_planche",
@@ -570,14 +601,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Pas de glissement ; la main en avant ne traverse rien.",
     "anim": {
      "duree_s": 1.2,
      "boucle": true,
      "acteurs": 1,
      "depart": "cycle",
      "fin": "cycle"
-    }
+    },
+    "note": "Durée 1.2 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_marche_glace",
@@ -589,14 +621,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Pieds à plat, bras écartés, aucun patinage des appuis.",
     "anim": {
      "duree_s": 1.1,
      "boucle": true,
      "acteurs": 1,
      "depart": "cycle",
      "fin": "cycle"
-    }
+    },
+    "note": "Durée 1.1 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_ote_raquettes",
@@ -608,7 +641,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Debout, sans s'asseoir ; les raquettes plantées tiennent.",
     "anim": {
      "duree_s": 4.0,
      "boucle": false,
@@ -618,7 +651,8 @@
      "accessoires": [
       "raquettes"
      ]
-    }
+    },
+    "note": "Durée 4.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_prend_carabine",
@@ -630,7 +664,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La main suit le clou puis le levier ; la bandoulière passe sans traverser.",
     "anim": {
      "duree_s": 3.5,
      "boucle": false,
@@ -641,7 +675,8 @@
       "carabine",
       "clou"
      ]
-    }
+    },
+    "note": "Durée 3.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_raquettes",
@@ -649,11 +684,12 @@
     "quoi": "{abel} marche en raquettes, ballot ou non, sur neige profonde et sur croûte",
     "metier": "animation",
     "pour": [
-     "perso.abel"
+     "perso.abel",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Les raquettes ne se croisent pas, ne traversent ni la jambe ni le sol.",
     "anim": {
      "duree_s": 1.3,
      "boucle": true,
@@ -663,7 +699,8 @@
      "accessoires": [
       "raquettes ; avec ou sans ballot"
      ]
-    }
+    },
+    "note": "Squelette commun des personnages ; vitesse 2,0 m/s (sys.mains) ; en P2 sans ballot."
    },
    {
     "id": "anim_abel_recouvre_neige",
@@ -675,7 +712,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La raquette pousse la neige sans traverser la carcasse.",
     "anim": {
      "duree_s": 3.0,
      "boucle": false,
@@ -685,7 +722,8 @@
      "accessoires": [
       "raquettes"
      ]
-    }
+    },
+    "note": "Durée 3.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_releve_piege",
@@ -698,7 +736,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le genou écrase le ressort ; la bête passe à la ceinture sans traverser la cuisse.",
     "anim": {
      "duree_s": 6.0,
      "boucle": false,
@@ -709,7 +747,8 @@
       "piège",
       "bête"
      ]
-    }
+    },
+    "note": "Durée 6.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_retend_piege",
@@ -723,7 +762,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La pose peut durer tant que le joueur maintient ; les branches posées sans traverser.",
     "anim": {
      "duree_s": 5.0,
      "boucle": false,
@@ -734,7 +773,8 @@
       "piège",
       "branches"
      ]
-    }
+    },
+    "note": "Durée 5.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_souffle_court",
@@ -747,14 +787,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Main sur la cuisse, épaules qui montent ; reprend au pied gauche.",
     "anim": {
      "duree_s": 4.0,
      "boucle": false,
      "acteurs": 1,
      "depart": "marche en montée",
      "fin": "arrêt, main sur la cuisse ; reprend au gré du joueur"
-    }
+    },
+    "note": "Durée 4.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_taille_latte",
@@ -789,7 +830,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La culasse s'ouvre ; la cartouche va dans la poche ; variante jeté à plat.",
     "anim": {
      "duree_s": 3.0,
      "boucle": false,
@@ -800,7 +841,8 @@
       "fusil à un coup",
       "cartouche"
      ]
-    }
+    },
+    "note": "Durée 3.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_benne_balance",
@@ -837,14 +879,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Assis, mains au visage, sans traverser la glace.",
     "anim": {
      "duree_s": 1.5,
      "boucle": false,
      "acteurs": 1,
      "depart": "debout",
      "fin": "assis, mains au visage"
-    }
+    },
+    "note": "Durée 1.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_crane_assis",
@@ -968,7 +1011,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Un seul élan, sans reprise ; gaffe sans traverser.",
     "anim": {
      "duree_s": 1.8,
      "boucle": false,
@@ -978,7 +1021,8 @@
      "accessoires": [
       "gaffe"
      ]
-    }
+    },
+    "note": "Durée 1.8 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_en_joue",
@@ -990,7 +1034,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La corde tombe avant la prise de l'arme ; recharger dure 20 s avec gestes visibles.",
     "anim": {
      "duree_s": 1.5,
      "boucle": false,
@@ -1001,7 +1045,8 @@
       "corde",
       "fusil"
      ]
-    }
+    },
+    "note": "Durée 1.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_fuite_glace",
@@ -1013,14 +1058,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Glissades et chute crédibles ; raccord de boucle invisible.",
     "anim": {
      "duree_s": 1.0,
      "boucle": true,
      "acteurs": 1,
      "depart": "cycle",
      "fin": "cycle ; une chute de 1,5 s"
-    }
+    },
+    "note": "Durée 1.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_recul",
@@ -1032,14 +1078,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Mains ouvertes, un pas.",
     "anim": {
      "duree_s": 1.2,
      "boucle": false,
      "acteurs": 1,
      "depart": "en joue, sans arme",
      "fin": "un pas en arrière, mains ouvertes"
-    }
+    },
+    "note": "Durée 1.2 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_traineau",
@@ -1052,7 +1099,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Trois corps synchronisés, à-coups avec le patin ; pas de saccade à 200 m.",
     "anim": {
      "duree_s": 2.4,
      "boucle": true,
@@ -1063,7 +1110,8 @@
       "traîneau",
       "corde"
      ]
-    }
+    },
+    "note": "Durée 2.4 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_guette",
@@ -1075,7 +1123,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La corde reste en main.",
     "anim": {
      "duree_s": 2.0,
      "boucle": false,
@@ -1085,7 +1133,8 @@
      "accessoires": [
       "corde"
      ]
-    }
+    },
+    "note": "Durée 2.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_cede",
@@ -1097,7 +1146,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le paquet poussé du pied ne flotte pas.",
     "anim": {
      "duree_s": 4.0,
      "boucle": false,
@@ -1108,7 +1157,8 @@
       "paquet de peaux",
       "traîneau"
      ]
-    }
+    },
+    "note": "Durée 4.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_mains_levees",
@@ -1120,14 +1170,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Mains à hauteur d'épaule, sans théâtre.",
     "anim": {
      "duree_s": 1.0,
      "boucle": false,
      "acteurs": 1,
      "depart": "debout immobile (attente en boucle)",
      "fin": "mains à hauteur des épaules"
-    }
+    },
+    "note": "Durée 1.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_attend",
@@ -1139,7 +1190,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Boucle sans à-coup.",
     "anim": {
      "duree_s": 5.0,
      "boucle": true,
@@ -1149,7 +1200,8 @@
      "accessoires": [
       "corde"
      ]
-    }
+    },
+    "note": "Durée 5.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_contourne",
@@ -1161,7 +1213,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Passe derrière le traîneau sans le traverser.",
     "anim": {
      "duree_s": 2.5,
      "boucle": false,
@@ -1171,7 +1223,8 @@
      "accessoires": [
       "traîneau"
      ]
-    }
+    },
+    "note": "Durée 2.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_suit_glace",
@@ -1183,7 +1236,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Carabine basse, arrêt net en 0,5 s.",
     "anim": {
      "duree_s": 1.1,
      "boucle": true,
@@ -1193,7 +1246,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 1.1 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_remet_moufle",
@@ -1205,7 +1259,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La moufle entre sur la main sans traverser.",
     "anim": {
      "duree_s": 3.0,
      "boucle": false,
@@ -1215,7 +1269,8 @@
      "accessoires": [
       "moufle"
      ]
-    }
+    },
+    "note": "Durée 3.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_tire_haut",
@@ -1227,7 +1282,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le canon part au-dessus des hommes.",
     "anim": {
      "duree_s": 1.2,
      "boucle": false,
@@ -1237,7 +1292,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 1.2 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_fige",
@@ -1250,7 +1306,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Respire, regarde les mains {de abel}.",
     "anim": {
      "duree_s": 6.0,
      "boucle": true,
@@ -1260,7 +1316,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 6.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_compte_peaux",
@@ -1272,7 +1329,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le doigt touche chaque peau.",
     "anim": {
      "duree_s": 5.0,
      "boucle": true,
@@ -1283,7 +1340,8 @@
       "traîneau",
       "paquets"
      ]
-    }
+    },
+    "note": "Durée 5.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_crane_court_fusil",
@@ -1364,7 +1422,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Les mains tremblent un peu.",
     "anim": {
      "duree_s": 2.5,
      "boucle": false,
@@ -1375,7 +1433,8 @@
       "moufle",
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 2.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_noue",
@@ -1389,7 +1448,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Deux tours, une boucle : mains nues sans traverser le lien.",
     "anim": {
      "duree_s": 6.0,
      "boucle": true,
@@ -1400,7 +1459,8 @@
       "lien",
       "piège"
      ]
-    }
+    },
+    "note": "Durée 6.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_sursaut",
@@ -1413,7 +1473,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La carabine s'arrête à mi-hauteur.",
     "anim": {
      "duree_s": 1.5,
      "boucle": false,
@@ -1423,7 +1483,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 1.5 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "code_automates",
@@ -1460,12 +1521,13 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Les cas de test des fiches qui le citent passent."
+    "fait_quand": "Les cas de test des fiches qui le citent passent.",
+    "note": "Spécification : sys.mains (règles, commandes, armes, déplacement) ; les gestes de P2 sont dans dp.p.2.e1.m1 et e5.m4."
    },
    {
     "id": "code_piste",
     "sorte": "code",
-    "quoi": "Système « la piste et le piège »",
+    "quoi": "Système « la piste et le piège » (fiche sys.piste_pieges)",
     "metier": "programmation",
     "pour": [
      "dp.p.2.e1.m1",
@@ -1473,7 +1535,8 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Les cas de test des fiches qui le citent passent."
+    "fait_quand": "Les cas de test de la fiche passent.",
+    "note": "Spécification : sys.piste_pieges ; en P2 les traces ne s'effacent pas."
    },
    {
     "id": "code_sauvegarde",
@@ -1490,7 +1553,7 @@
    {
     "id": "code_script_glace",
     "sorte": "code",
-    "quoi": "Script de dp.p.2.e5",
+    "quoi": "Script de dp.p.2.e5 (quatre automates et leurs signaux)",
     "metier": "programmation",
     "pour": [
      "dp.p.2",
@@ -1499,47 +1562,56 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Les cas de test des fiches qui le citent passent."
+    "fait_quand": "Les cas de test de dp.p.2 et de dp.p.2.e5.m1 donnent les variables annoncées.",
+    "note": "Spécification : dp.p.2.e5.m1, m2, m3 ; le découpage technique est à écrire."
    },
    {
     "id": "dec_camp_toby",
     "sorte": "decor",
-    "quoi": "Bivouac sous les pins couchés : feu, gamelle, claie",
+    "quoi": "Bivouac sous les pins : feu de trois branches, gamelle, claie, couverture",
     "metier": "décors",
     "pour": [
      "dp.p.2.e3",
-     "dp.p.2.e3.m1"
+     "dp.p.2.e3.m1",
+     "lieu.z01_pins_couches",
+     "objet.claie_toby"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). La flamme ne dépasse pas 40 cm ; le feu éclaire le côté gauche de la scène.",
+    "note": "Budget (provisoire) : 8 000 triangles, textures 1024. Feu : flamme de Niagara sobre et lueur. Claie = acc_claie_toby."
    },
    {
     "id": "dec_glace_lac",
     "sorte": "decor",
-    "quoi": "Zone de jeu sur la glace du lac : glace vive, neige soufflée, fissure",
+    "quoi": "Zone de jeu sur la glace : glace vive, neige soufflée, fissure de 30 m",
     "metier": "décors",
     "pour": [
      "dp.p.2.e5",
-     "dp.p.2.e5.m4"
+     "dp.p.2.e5.m4",
+     "lieu.lac_gele"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Les pieds ne s'enfoncent pas ; la fissure ne cède jamais ; aucun raccord visible avec la neige des rives.",
+    "note": "Disque de 80 m plan à 840 m ; matière de glace bleue avec plaques de neige dans le sens du vent d'ouest ; fissure en décalcomanie et relief léger. Budget (provisoire) : 5 000 triangles, textures 2048 tuilées. Réutiliser les eaux gelées de la carte (monde/commun/eaux.json, genre « gele »)."
    },
    {
     "id": "dec_ligne_pieges",
     "sorte": "decor",
-    "quoi": "Pose des dix pièges de la ligne du lac et de leurs entailles",
+    "quoi": "Pose des dix pièges de la ligne et de leurs entailles",
     "metier": "décors",
     "pour": [
      "dp.p.2",
      "dp.p.2.e1",
-     "dp.p.2.e4"
+     "dp.p.2.e4",
+     "lieu.lac_gele",
+     "objet.ligne_pieges"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). De chaque piège, le suivant ou son entaille se voit ; aucun piège flottant ni enterré.",
+    "note": "Positions : dp.p.2.e1 et e4 (pieges), altitudes : lieu.lac_gele. Niches = acc_piege_martre."
    },
    {
     "id": "dec_lit_refuge",
@@ -1551,7 +1623,8 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes sur les éléments modelés ; posé d'après la fiche du lieu ou de l'étape."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Le lit se voit de la porte.",
+    "note": "Budget (provisoire) : 3 000 triangles, textures 1024."
    },
    {
     "id": "dec_station_haute",
@@ -1581,61 +1654,71 @@
    {
     "id": "fx_corbeaux",
     "sorte": "effet",
-    "quoi": "Vol de corbeaux qui tournent sans se poser",
+    "quoi": "Cinq à sept corbeaux qui tournent au-dessus du creux sans se poser",
     "metier": "décors",
     "pour": [
      "dp.p.2.e2",
-     "dp.p.2.e2.m1"
+     "dp.p.2.e2.m1",
+     "lieu.z01_pins_couches"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+    "fait_quand": "Visibles du troisième piège ; aucun ne se pose ; ils s'écartent et reviennent.",
+    "note": "Sprites ou petits maillages animés (300 triangles, ailes battantes à 2 à 3 Hz), cercle de 15 m de rayon à 12 à 20 m du sol ; à l'approche du joueur (moins de 15 m) ils s'écartent de 30 m et reviennent quand il sort. Grand corbeau : 120 cm d'envergure."
    },
    {
     "id": "fx_fumee_bivouac",
     "sorte": "effet",
-    "quoi": "Fil de fumée d'un petit feu, visible à quatre cents mètres",
+    "quoi": "Fil de fumée droit d'un petit feu, sous les pins",
     "metier": "décors",
     "pour": [
      "dp.p.2",
-     "dp.p.2.e3"
+     "dp.p.2.e3",
+     "lieu.z01_pins_couches"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+    "fait_quand": "Visible du piège 3 à 400 m, pas plus que cela ne le demande.",
+    "note": "Niagara : colonne fine de 8 à 12 m, grise, inclinée de 10° par le vent ; 200 particules au plus."
    },
    {
     "id": "fx_fumee_cabane",
     "sorte": "effet",
-    "quoi": "Fumée de poêle au-dessus de la cabane {de abel}, visible à neuf cents mètres",
+    "quoi": "Fumée de poêle au-dessus de la cabane {de abel}",
     "metier": "décors",
     "pour": [
-     "dp.p.2"
+     "dp.p.2",
+     "lieu.cabane_abel",
+     "lieu.lac_gele"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+    "fait_quand": "Visible de l'avancée et de la glace à 900 m, sans la carte.",
+    "note": "Niagara : colonne de 25 à 35 m, blanche à grise, inclinée vers l'est par le vent ; imposteur au-delà de 600 m."
    },
    {
     "id": "fx_traces_neige",
     "sorte": "effet",
-    "quoi": "Traces dans la neige : celles du joueur, qui restent pendant la séquence ; traces d'histoire posées, à trois âges",
+    "quoi": "Traces dans la neige : celles du joueur, et les traces d'histoire à trois âges",
     "metier": "décors",
     "pour": [
      "dp.p.2.e1.m1",
      "dp.p.2.e4",
      "dp.p.2.e4.m1",
      "dp.z01.releve.e1.m1",
-     "sys.piste_pieges"
+     "sys.piste_pieges",
+     "lieu.lac_gele",
+     "objet.raquettes"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Visible à la portée dite dans la fiche qui le cite."
+    "fait_quand": "Les trois âges se distinguent à 2 m ; on suit la piste du piège 1 aux pins et celle des frères du piège 8 à la glace ; rien ne brille.",
+    "note": "Traces du joueur en décalcomanies ou déformation, persistantes toute la séquence (l'effacement de la carte à 5 min est désactivé en P2). Âges : fraîche (bords friables, ombre nette), de quelques jours (bords croûtés), de plus de dix jours (à demi comblée). Formes : raquettes larges, raquettes étroites, trois pointures de bottes (large, talon qui traîne, petite), rails de traîneau dont le droit plus profond, sabots de chiens."
    },
    {
     "id": "ihm_choix_parole",
     "sorte": "interface",
-    "quoi": "Lignes de choix de parole",
+    "quoi": "Lignes de choix de parole (fiche ihm.choix_parole)",
     "metier": "interface",
     "pour": [
      "dp.p.2.e3.m2",
@@ -1645,12 +1728,13 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche d'interface."
+    "fait_quand": "Chaque ligne est mot pour mot la réplique dite ; lisible sur neige en plein soleil.",
+    "note": "Deux ou trois lignes en bas à gauche, police sobre à empattements, blanc cassé avec liseré sombre lisible sur la neige, 28 px à 1440p ; silence = « — » ; touches 1, 2, 3 ou croix. Aucun cadre opaque."
    },
    {
     "id": "ihm_invite_geste",
     "sorte": "interface",
-    "quoi": "Pictogramme de touche, sans mot",
+    "quoi": "Pictogramme de touche, sans mot (fiche ihm.phrase)",
     "metier": "interface",
     "pour": [
      "dp.p.2.e1.m1",
@@ -1658,34 +1742,39 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche d'interface."
+    "fait_quand": "N'apparaît qu'au premier piège ; rien d'autre à l'écran.",
+    "note": "Icône 48 px de la touche ou du bouton, près de l'objet, apparition en 0,2 s, disparition au début du geste ; une seule fois par geste nouveau."
    },
    {
     "id": "ihm_phrase",
     "sorte": "interface",
-    "quoi": "Ligne de la phrase {de abel} ; écran de pause",
+    "quoi": "Ligne de la phrase {de abel} et écran de pause (fiche ihm.phrase)",
     "metier": "interface",
     "pour": [
-     "ihm.phrase"
+     "ihm.phrase",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche d'interface."
+    "fait_quand": "Sur neuf captures sur dix prises au hasard, l'écran est vide.",
+    "note": "Bas de l'écran, centré, 4 s, même police que les choix ; écran de pause : la phrase et le chapitre, rien d'autre."
    },
    {
     "id": "mod_abel",
     "sorte": "modele",
-    "quoi": "{abel} : corps, visage, mains",
+    "quoi": "{abel} : corps de 60 ans, grand et sec, visage cuit, barbe blanche courte, deux bouts de doigts manquants à gauche (fiche perso.abel)",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
      "dp.p.2.e3.m3",
      "dp.p.2.e6.m2",
-     "perso.abel"
+     "perso.abel",
+     "objet.carabine"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Se reconnaît à 200 m par la silhouette et le pas égal ; le visage tient un gros plan à 65 mm.",
+    "note": "Budget (provisoire) : 60 000 triangles LOD0, 3 matières, textures 2048 ; LOD1 20 000, LOD2 5 000. Squelette commun des personnages du projet (voir docs/UNREAL.md). Base : générateur de personnages du projet (MakeHuman, blender/people.py, tetes_mh.py, visage_mh.py) ; aucun asset externe nouveau."
    },
    {
     "id": "mod_chiens_morts",
@@ -1694,13 +1783,15 @@
     "metier": "personnages",
     "pour": [
      "dp.p.2.e2",
-     "dp.p.2.e2.m1"
+     "dp.p.2.e2.m1",
+     "objet.appat_empoisonne",
+     "lieu.z01_pins_couches"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). À 4 m on comprend qu'ils sont morts d'avoir mangé, sans sang ni plaie.",
     "catalogue": "monde/catalogue/animal/chien.json",
-    "note": "Un modèle de base existe au catalogue : partir de lui."
+    "note": "65 cm au garrot, 110 cm de long, collier de cuir. Budget (provisoire) : 8 000 triangles chacun, texture 1024, sans squelette. Partir du chien du catalogue (monde/catalogue/animal/chien.json), pose raide, pelage d'hiver."
    },
    {
     "id": "mod_crane",
@@ -1732,16 +1823,20 @@
    {
     "id": "mod_freres_sligh",
     "sorte": "modele",
-    "quoi": "{virgil_sligh}, {orrin_sligh} et {dewey_sligh.complet} : trois silhouettes distinctes à deux cents mètres",
+    "quoi": "Les trois frères {virgil_sligh.famille} (fiches perso) : large (1,82 m), grand voûté (1,88 m), petit (1,68 m)",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
      "dp.p.2.e5",
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "perso.virgil_sligh",
+     "perso.orrin_sligh",
+     "perso.dewey_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). À 200 m, les trois silhouettes et démarches se distinguent sans la couleur de la tuque.",
+    "note": "Budget (provisoire) : 40 000 triangles LOD0 par frère, textures 2048 (visage) et 1024 ; LOD2 3 000 pour les silhouettes à 200 m. Squelette commun. Trois corps, pas un seul corps mis à l'échelle."
    },
    {
     "id": "mod_mule_batee",
@@ -1762,7 +1857,7 @@
    {
     "id": "mod_toby",
     "sorte": "modele",
-    "quoi": "{toby_harlan.complet} : corps, visage, mains gercées",
+    "quoi": "{toby_harlan.complet} : moyen, sec, blond roux, mains nues gercées (fiche perso.toby_harlan)",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
@@ -1772,12 +1867,13 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images de chaque passe gardées ; dans le budget de triangles."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Plus petit et plus vif {que abel} à côté de lui ; mains gercées lisibles à 65 mm.",
+    "note": "Budget (provisoire) : 60 000 triangles LOD0, 3 matières, textures 2048 ; LOD1 20 000, LOD2 5 000. Squelette commun des personnages du projet (voir docs/UNREAL.md). Même base que mod_abel."
    },
    {
     "id": "mus_air_siffle",
     "sorte": "musique",
-    "quoi": "L'air {que abel} sifflote : seize mesures, sifflées (préparation P3)",
+    "quoi": "L'air {que abel} sifflote : une valse de seize mesures, sifflée (préparation P3)",
     "metier": "musique",
     "pour": [
      "dp.p.2.e6.m2",
@@ -1785,7 +1881,8 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Validée par l'auteur."
+    "fait_quand": "Se reconnaît aux quatre premières notes ; chantable par une voix de femme au chapitre 6 ; validé par l'auteur.",
+    "note": "Proposition provisoire (question Q39). Ré majeur, mesure à trois temps, 112 à la noire, sifflé sans accompagnement, avec respirations toutes les quatre mesures, un léger tremblement de souffle à 60 ans et un léger glissé entre les notes. Notation : note(durée en temps). M1 : la5(1) fa#5(1) sol5(1) | M2 : si5(2) la5(1) | M3 : fa#5(1) mi5(1) fa#5(1) | M4 : ré5(3) | M5 : la5(1) fa#5(1) sol5(1) | M6 : do#6(2) si5(1) | M7 : la5(1) sol#5(1) la5(1) | M8 : mi5(3) | M9 : fa#5(1) la5(1) ré6(1) | M10 : do#6(2) si5(1) | M11 : sol5(1) si5(1) mi6(1) | M12 : ré6(2) la5(1) | M13 : la5(1) fa#5(1) sol5(1) | M14 : si5(2) mi5(1) | M15 : fa#5(1) mi5(1) do#5(1) | M16 : ré5(3). Signature : les quatre premières notes (la, fa#, sol, si). La version interrompue de P2 (retendre un piège) s'arrête après la quatrième note ; en dp.p.2.e6 rien n'est sifflé. WAV 48 kHz mono, air composé pour le jeu : ne reprendre aucune mélodie existante."
    },
    {
     "id": "son_anemometre",
@@ -1804,15 +1901,17 @@
    {
     "id": "son_balle_neige",
     "sorte": "son",
-    "quoi": "Coup de feu en montagne à deux échos ; balle dans la neige",
+    "quoi": "Coup de carabine en montagne, deux échos",
     "metier": "son",
     "pour": [
      "dp.z01.crane.e1.m1",
-     "son.p"
+     "son.p",
+     "dp.p.2.e5.m2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Audible à la portée dite, joueur immobile."
+    "fait_quand": "Le coup s'entend à 3 km, les deux échos sont distincts.",
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Claquement sec, puis deux échos à 0,8 et 1,7 s plus sourds, queue de 4 s. Son de départ : voir data/armes/sons.json (carabine à levier) ; impact neige mat. Portée : 3 000 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord."
    },
    {
     "id": "son_glace_chante",
@@ -1822,11 +1921,13 @@
     "pour": [
      "dp.p.2.e1.m1",
      "dp.p.2.e5.m4",
-     "son.p"
+     "son.p",
+     "lieu.lac_gele"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Audible à la portée dite, joueur immobile."
+    "fait_quand": "Deux variantes consécutives différentes ; la direction s'entend.",
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. 6 à 8 variantes de 2 à 5 s : ton grave glissant de 150 à 60 Hz (ou montant), plus un « ping » métallique à 600 à 900 Hz, avec longue queue ; jamais la même deux fois de suite ; une note quand un poids se déplace ou que le joueur s'arrête face au lac plus de 4 s. Portée : 2 000 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord."
    },
    {
     "id": "son_patin_grince",
@@ -1837,11 +1938,13 @@
      "dp.p.2",
      "dp.p.2.e4",
      "dp.p.2.e4.m1",
-     "son.p"
+     "son.p",
+     "lieu.lac_gele"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Audible à la portée dite, joueur immobile."
+    "fait_quand": "Audible à 500 m joueur immobile, couvert par ses pas ; la direction s'entend.",
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Frottement de fer sec : 8 grincements de 0,3 à 0,8 s, 600 à 2 000 Hz, un par à-coup (2,4 s) ; arrêt net avec le traîneau. Portée : 500 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord."
    },
    {
     "id": "son_raquettes_neige",
@@ -1849,11 +1952,14 @@
     "quoi": "Raquettes sur croûte et sur neige profonde",
     "metier": "son",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "lieu.lac_gele",
+     "son.p"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Audible à la portée dite, joueur immobile."
+    "fait_quand": "Les deux matières se reconnaissent les yeux fermés ; aucune répétition audible sur 20 pas.",
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Deux matières : croûte (craquement puis enfoncement sourd) et poudre (souffle) ; 8 variantes de chaque, un par pas, rythme 100 pas/min ; aussi pas sans raquettes (bruit d'enfoncement). Portée : 30 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord."
    },
    {
     "id": "son_ressort_piege",
@@ -1862,16 +1968,18 @@
     "metier": "son",
     "pour": [
      "dp.p.2.e1.m1",
-     "son.p"
+     "son.p",
+     "objet.ligne_pieges"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Audible à la portée dite, joueur immobile."
+    "fait_quand": "Le claquement est net à 2 m et identifié comme signal.",
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Trois sons : tension (grincement montant 1 s), claquement sec de 80 ms avec résonance métal (le moment de relâcher), fermeture à vide plus sourde. 4 variantes. Portée : 15 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord."
    },
    {
     "id": "ten_abel_depart",
     "sorte": "tenue",
-    "quoi": "Tenue de départ {de abel} (fiche perso.abel)",
+    "quoi": "Tenue de départ {de abel} : feutre gris, mackinaw croisé à carreaux rouges et noirs, foulard bleu passé, pantalon gris, shoepacs, moufles à cordon, couteau, hachette",
     "metier": "tenues",
     "pour": [
      "dp.p.2",
@@ -1879,7 +1987,8 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Les carreaux et le foulard se lisent à 30 m ; rien ne traverse en marche, à genoux et au chaussage des raquettes.",
+    "note": "Budget (provisoire) : compris dans le budget du personnage ; textures 2048 ; tissus simulés seulement pour les pans longs. Pièces détaillées dans la fiche perso.abel (tenues)."
    },
    {
     "id": "ten_crane",
@@ -1896,32 +2005,39 @@
    {
     "id": "ten_sligh",
     "sorte": "tenue",
-    "quoi": "Tenues dépareillées des trois frères, trop minces pour la saison",
+    "quoi": "Trois tenues dépareillées et trop minces : mackinaw brun rapiécé et feutre à oreillettes ; canadienne grise trop grande et bonnet ; veste de toile à carreaux et tuque rouge",
     "metier": "tenues",
     "pour": [
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "dp.p.2",
+     "perso.virgil_sligh",
+     "perso.orrin_sligh",
+     "perso.dewey_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Une seule couleur vive : la tuque ; rien ne traverse en marche, à la corde ou assis.",
+    "note": "Budget (provisoire) : compris dans le budget du personnage ; textures 2048 ; tissus simulés seulement pour les pans longs. "
    },
    {
     "id": "ten_toby_hiver",
     "sorte": "tenue",
-    "quoi": "Tenue d'hiver {de toby_harlan} (fiche perso.toby_harlan)",
+    "quoi": "Tenue d'hiver {de toby_harlan} : veste de toile doublée de couverture, bonnet de laine, guêtres, moufles en poche",
     "metier": "tenues",
     "pour": [
      "dp.p.2.e3",
-     "perso.toby_harlan"
+     "perso.toby_harlan",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes ; rien ne traverse le corps en marche."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Plus légère que la tenue {de abel} ; rien ne traverse en marche, à genoux et un genou en terre.",
+    "note": "Budget (provisoire) : compris dans le budget du personnage ; textures 2048 ; tissus simulés seulement pour les pans longs. "
    },
    {
     "id": "voix_abel",
     "sorte": "voix",
-    "quoi": "Voix {de abel}",
+    "quoi": "Voix {de abel} : toutes ses répliques et phrases de P2",
     "metier": "voix",
     "pour": [
      "dp.p.2.e3.m2",
@@ -1933,11 +2049,13 @@
      "dp.z01.releve.e2.m1",
      "dp.z01.releve.e3.m2",
      "ihm.phrase",
-     "perso.abel"
+     "perso.abel",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+    "fait_quand": "Toutes les lignes livrées, deux prises ; aucune n'est jouée triste ; le juron passe par-dessus le geste sans le ralentir.",
+    "note": "Prises en WAV 48 kHz mono, sans effet ni réverbération (la distance est faite par le moteur), deux prises par réplique. Consigne : voix de soixante ans, grave et un peu voilée, posée bas, lente, sans rocaille ; jamais triste, il parle de peaux ; ne monte jamais la voix (fiche perso.abel). Lignes de P2 : les paroles de e1.m1, e2.m1, e4.m1 (durées estimées : « C'est pas mon nœud. » 2 s ; « Une. », « Deux. », « Vieille. », « Trois. », « Fraîche. », « Croûtée. » 0,8 s ; « Je regarde le lac. » 2 s ; « C'est pas à moi, ça. » 2 s ; « Ça tue tout ce qui passe. Même les corbeaux le savent. » 4 s ; « Il graisse pas ses patins. » 2 s) ; les répliques de dialogue (durées dans les fichiers) ; les choix dits (ton par choix : « C'est ton nœud. » plat ; « Baisse ça. » sans hausser la voix ; « Non. » court et net, deux fois ; « C'est ma ligne. » posé ; « Gardez-les. » sans amertume ; « La moitié. » comme un prix ; « Les douze. » sans élever la voix ; 1 à 2 s chacun) ; les phrases d'objectif « Relever ma ligne. », « Rentrer. », « Descendre. » (voix basse, pour lui, 1,5 s) ; « Pas les mains vides. » (au mur coupe-vent, bas) ; « Pas ce soir. » (au camp, plus loin). Le juron « Tonnerre m'écrase » : français cadien, entre les dents, pendant le geste."
    },
    {
     "id": "voix_crane",
@@ -1984,26 +2102,33 @@
     "quoi": "Voix des trois frères {virgil_sligh.famille}",
     "metier": "voix",
     "pour": [
-     "dp.p.2.e5.m3"
+     "dp.p.2.e5.m3",
+     "dp.p.2",
+     "perso.virgil_sligh",
+     "perso.orrin_sligh",
+     "perso.dewey_sligh"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+    "fait_quand": "Les trois voix se distinguent les yeux fermés.",
+    "note": "Prises en WAV 48 kHz mono, sans effet ni réverbération (la distance est faite par le moteur), deux prises par réplique. Consignes par homme dans les fiches perso : l'aîné, grave, lent, constate ; le cadet, traînant et nasal ; le plus jeune, aigu, qui casse. Enregistrées criées à trente pas (au moins deux distances par ligne : parlée et lancée). Fins de phrases mangées. Huit répliques en tout (dp.p.2.e5.m3)."
    },
    {
     "id": "voix_toby",
     "sorte": "voix",
-    "quoi": "Voix {de toby_harlan.complet}",
+    "quoi": "Voix {de toby_harlan.complet} : toutes ses répliques de P2",
     "metier": "voix",
     "pour": [
      "dp.p.2.e3.m2",
      "dp.p.2.e5.m3",
      "dp.p.2.e6.m1",
-     "perso.toby_harlan"
+     "perso.toby_harlan",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+    "fait_quand": "Les lignes sont plus rapides que n'importe quelle réplique {de abel}.",
+    "note": "Prises en WAV 48 kHz mono, sans effet ni réverbération (la distance est faite par le moteur), deux prises par réplique. Consigne : voix jeune, claire, un peu haute, plus rapide que sa pensée, phrases qui se marchent dessus, jamais geignarde. Sous les pins : très vite, il s'excuse ; sur la rive : bas, concentré ; après la glace : bas, inquiet. Répliques de la rive dites à trois pas. Durées écrites dans les dialogues ; paroles de e4.m1 : « Les trois noms et le fusil » 6 s, « Ça fait dix jours qu'ils passent derrière moi. » 3 s."
    },
    {
     "id": "acc_bete_martre",
@@ -2011,35 +2136,41 @@
     "quoi": "Martre prise, raide, qui se porte à la ceinture",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.betes_ligne"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Reconnue à 2 m ; pas de traversée de la cuisse.",
+    "note": "60 cm queue comprise. Budget (provisoire) : 3 000 triangles, texture 1024. À fabriquer ; la faune du catalogue ne contient pas de martre."
    },
    {
     "id": "acc_bete_hermine",
     "sorte": "accessoire",
-    "quoi": "Hermine prise, qui se porte à la ceinture",
+    "quoi": "Hermine prise, raide, blanche à queue noire",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.betes_ligne"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Reconnue à 2 m.",
+    "note": "30 cm. Budget (provisoire) : 2 000 triangles, texture 1024. À fabriquer."
    },
    {
     "id": "acc_bete_lievre",
     "sorte": "accessoire",
-    "quoi": "Lièvre pris, qui se porte à la ceinture",
+    "quoi": "Lièvre pris, raide, blanc",
     "metier": "accessoires",
     "pour": [
-     "dp.p.2.e1.m1"
+     "dp.p.2.e1.m1",
+     "objet.betes_ligne"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Reconnu à 2 m.",
+    "note": "50 cm. Budget (provisoire) : 3 000 triangles, texture 1024. Partir du lapin du catalogue (monde/catalogue/animal/lapin.json)."
    },
    {
     "id": "acc_carabine_toby",
@@ -2048,11 +2179,14 @@
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e4.m2",
-     "dp.p.2.e5.m2"
+     "dp.p.2.e5.m2",
+     "objet.carabine_toby"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Quatre passes, images gardées ; tenu en main sans traverser les doigts."
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Se distingue de l'autre à 5 m ; posée contre un tronc sans le traverser.",
+    "note": "0,95 m, bois clair. Budget (provisoire) : 8 000 triangles, texture 2048. Réutiliser une variante out/armes/SK_arme_carabine_levier_g*.glb à bois clair.",
+    "catalogue": "monde/catalogue/arme/carabine_levier.json"
    },
    {
     "id": "anim_mort_balle",
@@ -2065,14 +2199,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Il tombe et ne bouge plus ; aucune convulsion.",
     "anim": {
      "duree_s": 1.8,
      "boucle": false,
      "acteurs": 1,
      "depart": "debout, marche ou genou en terre",
      "fin": "couché, immobile"
-    }
+    },
+    "note": "Durée 1.8 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_sligh_marche_paquet",
@@ -2084,7 +2219,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le paquet tient sur le dos.",
     "anim": {
      "duree_s": 1.1,
      "boucle": true,
@@ -2094,7 +2229,8 @@
      "accessoires": [
       "paquet de peaux"
      ]
-    }
+    },
+    "note": "Durée 1.1 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_raquettes",
@@ -2107,7 +2243,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Pieds qui ne glissent pas ; claie et carabine ne traversent rien.",
     "anim": {
      "duree_s": 1.2,
      "boucle": true,
@@ -2118,7 +2254,8 @@
       "raquettes",
       "claie"
      ]
-    }
+    },
+    "note": "Durée 1.2 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_pose_carabine",
@@ -2132,7 +2269,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La carabine posée sans traverser la neige.",
     "anim": {
      "duree_s": 2.0,
      "boucle": false,
@@ -2142,7 +2279,8 @@
      "accessoires": [
       "carabine"
      ]
-    }
+    },
+    "note": "Durée 2.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_toby_releve_coup",
@@ -2156,14 +2294,15 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Se relève en 5 s, une main au visage, sans rendre le coup.",
     "anim": {
      "duree_s": 5.0,
      "boucle": false,
      "acteurs": 1,
      "depart": "debout",
      "fin": "debout, une main au visage"
-    }
+    },
+    "note": "Durée 5.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_recharge_carabine",
@@ -2171,11 +2310,12 @@
     "quoi": "{abel} glisse les cartouches une à une dans la carabine",
     "metier": "animation",
     "pour": [
-     "sys.mains"
+     "sys.mains",
+     "dp.p.2"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Cartouche par cartouche, bouclable en marchant.",
     "anim": {
      "duree_s": 1.0,
      "boucle": true,
@@ -2186,7 +2326,8 @@
       "carabine",
       "cartouches"
      ]
-    }
+    },
+    "note": "Durée 1.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
    },
    {
     "id": "anim_abel_remet_raquettes",
@@ -2198,7 +2339,7 @@
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Garde-fous d'animation passés (tools/controle_animations.py) ; jugée en mouvement sous deux angles ; quatre passes, images gardées.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Rechaussées debout sans s'asseoir.",
     "anim": {
      "duree_s": 6.0,
      "boucle": false,
@@ -2209,6 +2350,417 @@
       "raquettes",
       "lanières"
      ]
+    },
+    "note": "Durée 6.0 s ; squelette commun des personnages. Partir des gestes de data/armes/gestes.json et data/faune (ou des gestes de blender/gestes.py) quand ils conviennent ; sinon à animer à la main."
+   },
+   {
+    "id": "acc_claie_toby",
+    "sorte": "accessoire",
+    "quoi": "Claie haute {de toby_harlan} avec paquets, gamelle, couverture roulée et carnet",
+    "metier": "accessoires",
+    "pour": [
+     "objet.claie_toby",
+     "lieu.z01_pins_couches"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "claie 80 x 40 cm. Budget (provisoire) : 6 000 triangles, texture 2048. À fabriquer.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Ne traverse ni le dos ni la carabine en marche."
+   },
+   {
+    "id": "dec_relief_p2",
+    "sorte": "decor",
+    "quoi": "Secteur de P2 : relief de la carte entre x -1350 et 500, y 3600 et 4150, avec la banquette de la rive et le contour de la glace",
+    "metier": "décors",
+    "pour": [
+     "lieu.lac_gele"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Source : out/carte/monde.npz (relief de la carte, dépôt principal). Altitudes et pentes dans lieu.lac_gele ; couvert de pins et sapins du catalogue clairsemé (un tous les 8 à 20 m), neige par la matière. Budget (provisoire) : relief 4 097 x 4 097 au pas de 0,5 m au plus près de la ligne ; 2 000 arbres instanciés au plus.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Ligne parcourue à pied d'une traite, pente au plus 20°, vue sur le lac depuis chaque piège ; quatre passes de vues."
+   },
+   {
+    "id": "dec_pins_couches",
+    "sorte": "decor",
+    "quoi": "Voûte de pins tordus (krummholz), 8 à 10 troncs, litière d'aiguilles",
+    "metier": "décors",
+    "pour": [
+     "lieu.z01_pins_couches"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "12 x 9 m, hauteur libre 1,8 m. Budget (provisoire) : 40 000 triangles, textures 2048, aiguilles en cartes. À fabriquer : les manquants du catalogue (pin tordu à tronc couché) n'existent pas.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). La caméra des huit plans passe sans traverser un tronc ; la voûte coupe le vent visuellement (pas de neige au centre)."
+   },
+   {
+    "id": "dec_halte_glaciere",
+    "sorte": "decor",
+    "quoi": "Halte : remise à murs doubles (14 x 8 x 5 m), quai, glissière à blocs, outils, sciure",
+    "metier": "décors",
+    "pour": [
+     "lieu.rail_glaciere"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Budget (provisoire) : 25 000 triangles, textures 2048 tuilées ; porte fermée (pas d'intérieur). À fabriquer ; réutiliser planches et matières de bois du projet.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Lisible à 400 m ; d'époque, sans enseigne lisible ; la sciure jaune sur la neige se voit."
+   },
+   {
+    "id": "dec_scie_glace",
+    "sorte": "decor",
+    "quoi": "Découpe d'eau noire 8 x 5 m, blocs sciés, scie, pince, tas de sciure",
+    "metier": "décors",
+    "pour": [
+     "lieu.z01_scie_glace"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Budget (provisoire) : 6 000 triangles, textures 1024.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). Visible du piège 10 ; bord net ; l'eau est noire et plate."
+   },
+   {
+    "id": "dec_cabane_silhouette",
+    "sorte": "decor",
+    "quoi": "Silhouette de la cabane de rondins (5 x 4 x 3 m) et tuyau de poêle, rive est",
+    "metier": "décors",
+    "pour": [
+     "lieu.cabane_abel"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Budget (provisoire) : 4 000 triangles (vue de loin seulement), textures 512 ; l'intérieur appartient à P3.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). La fumée sort du tuyau ; à 600 m on lit une cabane."
+   },
+   {
+    "id": "dec_refuge_batiment",
+    "sorte": "decor",
+    "quoi": "Refuge de pierres grises : 8 x 5 m, toit de tôle arrimé par des câbles, porte au sud, appentis à bois à l'ouest, banc, poêle, clou de la carabine, banc intérieur",
+    "metier": "décors",
+    "pour": [
+     "lieu.refuge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Budget (provisoire) : 30 000 triangles, textures 2048 tuilées ; plan dans lieu.refuge ; point de départ de P2.",
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi). De la porte on voit le clou et le banc ; la porte est assez large pour passer avec la carabine."
+   },
+   {
+    "id": "fx_neige_rasante",
+    "sorte": "effet",
+    "quoi": "Neige qui court au ras de la glace, vent d'ouest",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Niagara : filets à moins de 30 cm, vitesse 4 à 6 m/s, seulement sur la glace et l'après-midi.",
+    "fait_quand": "Visible à 30 m ; ne masque jamais un homme ni la tuque."
+   },
+   {
+    "id": "fx_coup_feu",
+    "sorte": "effet",
+    "quoi": "Départ de coup : lueur, fumée brève, éclat de neige à l'impact",
+    "metier": "décors",
+    "pour": [
+     "dp.p.2.e5.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Niagara, 0,1 s de lueur et 0,8 s de fumée ; impact sur neige et glace.",
+    "fait_quand": "Aucune gerbe de sang ; lisible à 200 m."
+   },
+   {
+    "id": "son_coup_fusil",
+    "sorte": "son",
+    "quoi": "Coup du fusil à un coup",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Plus gros et plus court que la carabine, écho unique ; partir de la description du fusil à un coup dans data/armes/sons.json. Portée : 3 000 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Se distingue de la carabine sans regarder."
+   },
+   {
+    "id": "son_arme_manip",
+    "sorte": "son",
+    "quoi": "Levier de carabine, claquement à vide, culasse de fusil, cartouche dans la main, chargement",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "objet.carabine",
+     "objet.fusil_sligh",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Levier (deux temps métal), percuteur sec, culasse, cartouche qui tombe sur la glace (tintement mat). Portée : 10 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Chaque geste a son son, à 10 m."
+   },
+   {
+    "id": "son_prise_fusil",
+    "sorte": "son",
+    "quoi": "La prise : fer contre fer, souffle, puis le vide",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Un choc bref de métal (0,2 s), un souffle d'homme (0,4 s), puis 2 s sans autre son que le vent (la glace se tait). Portée : 20 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Deux secondes de vent seul après la prise."
+   },
+   {
+    "id": "son_coup_crosse",
+    "sorte": "son",
+    "quoi": "Coup de crosse et coup de gaffe",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Choc mat de bois sur os et chair, sec, sans excès ; gaffe : sifflement puis choc ; chute dans la neige. Portée : 30 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Un seul son par coup, jamais amplifié."
+   },
+   {
+    "id": "son_chute_corps",
+    "sorte": "son",
+    "quoi": "Homme qui tombe sur la glace",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Choc mat, glissement court, tissu. Portée : 50 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Perceptible à 50 m, sans musique ni ralenti."
+   },
+   {
+    "id": "son_pas_glace",
+    "sorte": "son",
+    "quoi": "Pas et glissades sur la glace vive",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e5.m4",
+     "lieu.lac_gele",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Frottement court de semelle sur glace ; 6 variantes ; chute pour les fuyards. Portée : 40 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Se distingue des pas sur neige."
+   },
+   {
+    "id": "son_corbeaux",
+    "sorte": "son",
+    "quoi": "Corbeaux en vol qui crient sans descendre",
+    "metier": "son",
+    "pour": [
+     "lieu.z01_pins_couches",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Cris « krok » graves, 6 variantes, espacés de 1 à 6 s, trois ou quatre voix ; battements d'ailes. Portée : 150 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Au-dessus du creux, jamais posés."
+   },
+   {
+    "id": "son_feu_bivouac",
+    "sorte": "son",
+    "quoi": "Petit feu de trois branches",
+    "metier": "son",
+    "pour": [
+     "lieu.z01_pins_couches",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Boucle de 20 s : crépitements légers ; partir de mt_feu (tools/montagne_sons.py). Portée : 8 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "S'entend à moins de 8 m."
+   },
+   {
+    "id": "son_vent_pins",
+    "sorte": "son",
+    "quoi": "Sifflement aigu dans les branches des pins couchés",
+    "metier": "son",
+    "pour": [
+     "lieu.z01_pins_couches",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Boucle de 30 s : bruit filtré 1,5 à 4 kHz à lentes modulations ; partir de mt_vent. Portée : 30 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Aigu en haut, rien au sol."
+   },
+   {
+    "id": "son_vent_glace",
+    "sorte": "son",
+    "quoi": "Vent d'ouest sur le lac et au ras de la glace",
+    "metier": "son",
+    "pour": [
+     "lieu.lac_gele",
+     "dp.p.2.e4.m1",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Deux boucles : matin faible, après-midi établi (grave et soufflé, avec des rafales de 3 à 6 s). Portée : partout sur la rive. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "La montée de l'après-midi s'entend ; il ne couvre pas la glace qui chante."
+   },
+   {
+    "id": "son_torrent_neige",
+    "sorte": "son",
+    "quoi": "Torrent sous la neige de la seconde ravine",
+    "metier": "son",
+    "pour": [
+     "lieu.lac_gele",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Boucle sourde, filtrée ; partir de mt_torrent. Portée : 10 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "S'entend à 10 m, étouffé."
+   },
+   {
+    "id": "son_souffle_abel",
+    "sorte": "son",
+    "quoi": "Souffle court dans la montée, genou qui craque, neige qui cède",
+    "metier": "son",
+    "pour": [
+     "dp.p.2.e1.m1",
+     "dp.p.2.e3.m3",
+     "son.p"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "WAV 48 kHz, mono pour une source placée dans le monde ; boucles sans couture ; aucun téléchargement sans accord. Respiration d'homme de 60 ans, 3 cycles de 4 s ; petit craquement du genou au relevé ; pas de plainte. Voix de la distribution. Portée : 3 m. Fabrication : synthèse (tools/synthese_sons.py, tools/montagne_sons.py) ou enregistrement propre ; si un modèle ou un son doit être téléchargé, demander l'accord.",
+    "fait_quand": "Jamais théâtral."
+   },
+   {
+    "id": "ihm_fondu_chute",
+    "sorte": "interface",
+    "quoi": "Fondu au blanc quand {abel} tombe, puis reprise au dernier point",
+    "metier": "interface",
+    "pour": [
+     "dp.p.2.e5",
+     "ihm.phrase"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "0,8 s vers le blanc, 1 s de blanc, 0,8 s de retour ; aucun texte.",
+    "fait_quand": "Aucun écran d'échec ; la reprise est celle écrite dans l'étape."
+   },
+   {
+    "id": "code_commandes_p2",
+    "sorte": "code",
+    "quoi": "Commandes de P2 et déplacement : marcher, courir, gestes maintenus, raquettes, glace, neige sans raquettes (fiche sys.mains, réglages)",
+    "metier": "programmation",
+    "pour": [
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Partir des contrôles existants (docs/UNREAL.md) ; ne pas casser leurs touches hors histoire ; priorité de la commande d'histoire quand elle entre en conflit (T, E, R, F : voir reglages.commandes.note).",
+    "fait_quand": "Chaque commande de sys.mains agit au clavier et à la manette dans le secteur P2 ; les quatre préréglages restent fonctionnels."
+   },
+   {
+    "id": "anim_abel_course_raquettes",
+    "sorte": "animation",
+    "quoi": "{abel} court en raquettes, lourdement",
+    "metier": "animation",
+    "pour": [
+     "sys.mains"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Squelette commun des personnages ; à animer ; vitesses dans sys.mains.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Pieds sans glissement ; le mackinaw ne traverse pas.",
+    "anim": {
+     "duree_s": 0.8,
+     "boucle": true,
+     "acteurs": 1,
+     "accessoires": [
+      "raquettes"
+     ],
+     "depart": "cycle",
+     "fin": "cycle",
+     "raccord": "depuis la marche en raquettes ; vitesse 3,0 m/s"
+    }
+   },
+   {
+    "id": "anim_abel_enfonce_neige",
+    "sorte": "animation",
+    "quoi": "{abel} avance sans raquettes, enfoncé jusqu'à la cuisse",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e1",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Squelette commun des personnages ; à animer ; vitesses dans sys.mains.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. Le poids se lit ; pas de jambe traversant la neige modélisée.",
+    "anim": {
+     "duree_s": 2.2,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "cycle",
+     "fin": "cycle",
+     "raccord": "vitesse 0,65 m/s"
+    }
+   },
+   {
+    "id": "anim_abel_tombe",
+    "sorte": "animation",
+    "quoi": "{abel} touché tombe sur la glace ou la neige",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e5.m2",
+     "dp.p.2.e5.m4"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Squelette commun des personnages ; à animer ; vitesses dans sys.mains.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La chute porte son poids ; sans ralenti ni sang ; finit avant le fondu.",
+    "anim": {
+     "duree_s": 1.4,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout ou marche",
+     "fin": "au sol"
+    }
+   },
+   {
+    "id": "anim_toby_charge_claie",
+    "sorte": "animation",
+    "quoi": "{toby_harlan} charge sa claie et sa carabine et part vers l'est",
+    "metier": "animation",
+    "pour": [
+     "dp.p.2.e3",
+     "dp.p.2.e6"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "note": "Squelette commun des personnages ; à animer ; vitesses dans sys.mains.",
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes. La claie ne traverse pas le dos ni le tronc ; les bretelles suivent.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "accessoires": [
+      "claie",
+      "carabine"
+     ],
+     "depart": "debout ou à genoux",
+     "fin": "debout, claie au dos"
     }
    }
   ]

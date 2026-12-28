@@ -13,7 +13,8 @@
   "Relire les corrections de la passe de jouabilité (questions Q35 à Q37).",
   "Relecture par un autre lot, puis validation de l'auteur.",
   "Fixer avec l'auteur le seuil du pays qui se ferme.",
-  "Écrire la fiche du système « la nouvelle »."
+  "Écrire la fiche du système « la nouvelle ».",
+  "Régler en jeu les vitesses de course et la durée d'appui (proposées)."
  ],
  "relu_par": [],
  "auteur": "systemes",
@@ -37,7 +38,9 @@
   "anim_abel_desarme",
   "anim_abel_coup_crosse",
   "code_mains",
-  "anim_abel_recharge_carabine"
+  "anim_abel_recharge_carabine",
+  "anim_abel_course_raquettes",
+  "code_commandes_p2"
  ],
  "marques": [
   "violence_possible"
@@ -68,6 +71,15 @@
    "metier": "conception de jeu",
    "quoi": "La touche qui ne répond pas.",
    "fait_quand": "Devant {odile_thibodeaux}, un testeur qui presse « viser » ne voit ni message ni refus : {abel} a le chapeau dans les mains."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Les commandes de P2 et le déplacement.",
+   "fait_quand": "Voir code_commandes_p2.",
+   "production": [
+    "code_commandes_p2",
+    "anim_abel_course_raquettes"
+   ]
   }
  ],
  "tests": [
@@ -206,7 +218,7 @@
    "duree_prise_s": 0.5,
    "seuil_pays_ferme": "à fixer par l'auteur : la bible dit « une tuerie sans raison »",
    "commandes": {
-    "note": "touches physiques (disposition AZERTY) et manette ; les gestes les citent par « entree.action »",
+    "note": "touches physiques (disposition AZERTY) et manette ; les gestes les citent par « entree.action ». « courir » reprend les contrôles existants du jeu (docs/UNREAL.md). Dans le secteur de P2, les commandes d'histoire passent avant celles des quartiers quand elles se partagent une touche (E : parler ; R et F : objets ; T : voyage) ; Ctrl ou Alt gardent la marche lente ; M, N, F1 à F12 sont inchangées. Une action « prendre » ou « poser » marquée « maintenu » demande 1,2 s d'appui ; portée d'action : celle du geste.",
     "marcher": {
      "clavier": "ZQSD",
      "manette": "stick gauche"
@@ -254,6 +266,10 @@
     "recharger": {
      "clavier": "C",
      "manette": "RB"
+    },
+    "courir": {
+     "clavier": "Maj (maintenue) ; double appui : course continue",
+     "manette": "clic du stick gauche (bascule)"
     }
    },
    "armes": {
@@ -280,7 +296,12 @@
    "deplacement": {
     "vitesse_raquettes_m_s": 2.0,
     "vitesse_neige_sans_raquettes_m_s": 0.65,
-    "vitesse_glace_m_s": 1.2
+    "vitesse_glace_m_s": 1.2,
+    "vitesse_raquettes_course_m_s": 3.0,
+    "vitesse_neige_sans_raquettes_course_m_s": 1.0,
+    "pas_de_course_sur_glace": true,
+    "duree_sans_courir_montee_s": 6,
+    "duree_maintien_s": 1.2
    }
   },
   "affichage": [

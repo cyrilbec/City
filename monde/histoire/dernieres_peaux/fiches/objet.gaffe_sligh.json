@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "id": "objet.gaffe_sligh",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La gaffe à glace des {virgil_sligh.famille}",
+ "resume": "Perche de deux mètres à croc de fer, posée sur le traîneau ; {orrin_sligh} la charge quand le fusil est perdu.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "orrin_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_gaffe_glace"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Gaffe à glace de deux mètres.",
+   "fait_quand": "Tenue à deux mains sans traverser les doigts ; quatre passes.",
+   "production": [
+    "acc_gaffe_glace"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "outil de glace employé comme arme",
+  "description": "Perche de frêne de 2,00 m, 4 cm de diamètre, ferrée au bout d'un croc de fer de 15 cm et d'une pointe droite.",
+  "etat_initial": "sur le traîneau",
+  "etats_possibles": [
+   "sur le traîneau",
+   "en main, haute",
+   "lâchée sur la glace"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "selon le jeu",
+    "chez": "orrin_sligh"
+   },
+   {
+    "noeud": "dp.p.2.e6",
+    "etat": "sur la glace si un frère a été frappé",
+    "quoi": "Le joueur la voit à côté de {toby_harlan}."
+   }
+  ],
+  "consignes_modele": [
+   "Partir de monde/catalogue/arme/gaffe.json (1,69 m, batelier) : allonger à 2,00 m et remplacer le bout par un croc de glace.",
+   "Bois gris usé, fer noir ; rien de brillant."
+  ]
+ }
+}

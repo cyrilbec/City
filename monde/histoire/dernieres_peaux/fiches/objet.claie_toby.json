@@ -1,0 +1,72 @@
+{
+ "format": 1,
+ "id": "objet.claie_toby",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La claie {de toby_harlan} et son bivouac",
+ "resume": "Claie haute à peaux, gamelle et couverture : ce qu'il porte sur son dos le long de la rive.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "z01_pins_couches",
+  "lac_gele"
+ ],
+ "personnages": [
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_claie_toby",
+  "dec_camp_toby"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Claie, gamelle, couverture, carnet.",
+   "fait_quand": "La claie ne traverse ni le dos ni la carabine en marche ; quatre passes.",
+   "production": [
+    "acc_claie_toby"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "portage et bivouac",
+  "description": "Claie de bois et toile de 80 cm de haut sur 40 cm de large, bretelles et collier de front, paquets de peaux liés du nœud {de toby_harlan} ; gamelle de fer-blanc de 1 l, couverture roulée, carnet de comptes dans sa poche de poitrine.",
+  "etat_initial": "posée contre le tronc au bivouac",
+  "etats_possibles": [
+   "posée",
+   "sur le dos",
+   "laissée à côté de lui s'il meurt"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e3",
+    "etat": "posée puis chargée",
+    "chez": "toby_harlan"
+   },
+   {
+    "noeud": "dp.p.2.e4",
+    "etat": "sur le dos",
+    "chez": "toby_harlan"
+   }
+  ],
+  "consignes_modele": [
+   "Ne pas confondre avec la claie {de abel} (objet claie, à la cabane).",
+   "La claie dépasse les épaules : la silhouette {de toby_harlan} se reconnaît de dos à 200 m."
+  ]
+ }
+}

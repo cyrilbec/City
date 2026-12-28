@@ -1,0 +1,80 @@
+{
+ "format": 1,
+ "id": "objet.douze_peaux_ligne",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "Les douze peaux prises sur la ligne",
+ "resume": "Deux paquets de six peaux fraîches, liés du nœud {de toby_harlan}.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_paquets_peaux"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "questions": [
+  "Q05"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Deux paquets de six peaux.",
+   "fait_quand": "Le nœud se lit à 1 m ; portés sur l'épaule sans traverser ; quatre passes.",
+   "production": [
+    "acc_paquets_peaux"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "peaux fraîches liées",
+  "description": "Chaque paquet : six peaux (martres et hermines, cuir en dedans, poil dehors), pliées, 45 x 25 x 18 cm, environ 2 kg, liées en croix de la même lanière que les pièges.",
+  "etat_initial": "liées, sur le traîneau",
+  "etats_possibles": [
+   "sur le traîneau",
+   "sur l'épaule {de abel}",
+   "sur le dos d'un frère",
+   "comptées par {toby_harlan}"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "selon p2_sligh : laisse 0 reprise, moitie 6, repris 12, tues 12",
+    "chez": "abel"
+   },
+   {
+    "noeud": "dp.p.3",
+    "etat": "à part, sur les planches de la cabane",
+    "chez": "toby_harlan",
+    "quoi": "Pas écrit : à la charge de P3."
+   },
+   {
+    "noeud": "dp.c1.6",
+    "etat": "sur la balance si les frères en gardent"
+   }
+  ],
+  "consignes_modele": [
+   "Nœud identique à celui de l'étape 1 sur chaque paquet.",
+   "Aucun compteur à l'écran : le compte se lit dans les gestes et les répliques."
+  ]
+ }
+}

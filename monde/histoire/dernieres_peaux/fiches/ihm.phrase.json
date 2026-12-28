@@ -28,7 +28,8 @@
  "paie": [],
  "production": [
   "ihm_phrase",
-  "ihm_invite_geste"
+  "ihm_invite_geste",
+  "ihm_fondu_chute"
  ],
  "sources": [
   "bible, section 11 : « L'objectif est une phrase d'Abel »"
@@ -55,6 +56,14 @@
    "metier": "programmation",
    "quoi": "Le choix de la phrase.",
    "fait_quand": "Étape, sinon quête, sinon « Descendre. » ; la condition « mains_vides » passe devant au mur coupe-vent."
+  },
+  {
+   "metier": "interface",
+   "quoi": "Le fondu de la chute.",
+   "fait_quand": "Voir ihm_fondu_chute.",
+   "production": [
+    "ihm_fondu_chute"
+   ]
   }
  ],
  "contenu": {

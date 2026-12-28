@@ -246,7 +246,8 @@
     "texte": "C'est pas mon nœud.",
     "quand": "il regarde le lien du premier piège",
     "ton": "plat, pour lui-même",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Il garde le lien entre deux doigts ; aucune surprise dans la voix."
    },
    {
     "id": "compte_une",
@@ -254,7 +255,8 @@
     "texte": "Une.",
     "quand": "il passe la première bête à sa ceinture",
     "ton": "à voix basse, il compte",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Lèvres à peine ouvertes, en passant la bête à sa ceinture."
    },
    {
     "id": "compte_deux",
@@ -262,7 +264,8 @@
     "texte": "Deux.",
     "quand": "il passe la deuxième bête à sa ceinture",
     "ton": "à voix basse, il compte",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Même voix que « Une. » : un compte de métier."
    },
    {
     "id": "trace_croute",
@@ -270,7 +273,8 @@
     "texte": "Croûtée.",
     "quand": "il regarde la vieille piste de raquettes étroites",
     "ton": "bas",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Accroupi, il parle à la trace."
    },
    {
     "id": "pays",
@@ -278,7 +282,8 @@
     "texte": "Je regarde le lac.",
     "quand": "il s'arrête dans la montée",
     "ton": "essoufflé, sans se plaindre",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "La phrase sort entre deux souffles ; il regarde le lac, pas la caméra."
    }
   ],
   "sortie": "Le troisième piège est retendu et le joueur a vu la fumée ; ou il marche vers elle sans avoir retendu.",

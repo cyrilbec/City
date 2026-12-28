@@ -681,7 +681,8 @@
     "sorte": "arme",
     "etat_initial": "bois sombre, acier blanchi au pontet, une vingtaine de cartouches",
     "ou_au_depart": "au clou, refuge",
-    "note": "Laissée à {clovis_thibodeaux} en 6.13."
+    "note": "Laissée à {clovis_thibodeaux} en 6.13.",
+    "fiche": "objet.carabine"
    },
    {
     "id": "couteau",
@@ -703,7 +704,8 @@
     "sorte": "outil",
     "etat_initial": "réparées maintes fois",
     "ou_au_depart": "sur le ballot",
-    "note": "Accrochées au mur {de lieu:trappeurs.court} en 3.13."
+    "note": "Au début de P2 : sous le banc intérieur du refuge (lieu.refuge). Accrochées au mur {de lieu:trappeurs.court} en 3.13.",
+    "fiche": "objet.raquettes"
    },
    {
     "id": "casquette_fourrure",
@@ -782,7 +784,8 @@
     "sorte": "outil",
     "etat_initial": "retendue par {toby_harlan}, nœud qui n'est pas le sien",
     "ou_au_depart": "rive sud du lac gelé",
-    "note": "Un piège tous les deux cents pas."
+    "note": "Un piège tous les deux cents pas.",
+    "fiche": "objet.ligne_pieges"
    },
    {
     "id": "douze_peaux_ligne",
@@ -790,7 +793,8 @@
     "sorte": "courante",
     "etat_initial": "fraîches, liées en deux paquets",
     "ou_au_depart": "traîneau des {virgil_sligh.famille}",
-    "note": "Prises par {toby_harlan} sur les pièges {de abel}, volées par les {virgil_sligh.famille} ; n'entrent jamais au ballot (question Q05)."
+    "note": "Prises par {toby_harlan} sur les pièges {de abel}, volées par les {virgil_sligh.famille} ; n'entrent jamais au ballot (question Q05).",
+    "fiche": "objet.douze_peaux_ligne"
    },
    {
     "id": "fusil_sligh",
@@ -798,14 +802,16 @@
     "sorte": "arme",
     "etat_initial": "un seul pour trois, vieux fusil à un coup",
     "ou_au_depart": "épaule {de virgil_sligh.complet}",
-    "note": "{abel} l'a dans les mains avant que personne ait compris."
+    "note": "{abel} l'a dans les mains avant que personne ait compris.",
+    "fiche": "objet.fusil_sligh"
    },
    {
     "id": "traineau_sligh",
     "nom": "Le traîneau des {virgil_sligh.famille}",
     "sorte": "outil",
     "etat_initial": "un patin grince",
-    "ou_au_depart": "sur la glace"
+    "ou_au_depart": "sur la glace",
+    "fiche": "objet.traineau_sligh"
    },
    {
     "id": "appat_empoisonne",
@@ -813,14 +819,16 @@
     "sorte": "trace",
     "etat_initial": "carcasse saupoudrée, intacte",
     "ou_au_depart": "près de la ligne",
-    "note": "Strychnine : le travail d'un louvetier ({earl_cobb.famille})."
+    "note": "Strychnine : le travail d'un louvetier ({earl_cobb.famille}).",
+    "fiche": "objet.appat_empoisonne"
    },
    {
     "id": "chiens_morts",
     "nom": "Les deux chiens morts",
     "sorte": "trace",
     "etat_initial": "raides, gueule ouverte, sans blessure",
-    "ou_au_depart": "près de l'appât"
+    "ou_au_depart": "près de l'appât",
+    "fiche": "objet.appat_empoisonne"
    },
    {
     "id": "recu_odile",
@@ -860,6 +868,46 @@
     "etat_initial": "une latte de petit bois, nue",
     "ou_au_depart": "caisse à petit bois de la {lieu:z01_station_neiges}",
     "note": "Inventée pour « Le relevé » : il y taille les chiffres des cinq perches, une encoche longue par dizaine, une courte par unité."
+   },
+   {
+    "id": "betes_ligne",
+    "nom": "Les bêtes prises sur la ligne",
+    "sorte": "bete",
+    "etat_initial": "raides, prises",
+    "ou_au_depart": "dans les pièges 1, 3 et 6",
+    "fiche": "objet.betes_ligne"
+   },
+   {
+    "id": "carabine_toby",
+    "nom": "La carabine {de toby_harlan}",
+    "sorte": "arme",
+    "etat_initial": "plus neuve que l'autre",
+    "ou_au_depart": "contre lui, sous les pins",
+    "fiche": "objet.carabine_toby"
+   },
+   {
+    "id": "gaffe_sligh",
+    "nom": "La gaffe à glace",
+    "sorte": "outil",
+    "etat_initial": "deux mètres, croc de fer",
+    "ou_au_depart": "traîneau des {virgil_sligh.famille}",
+    "fiche": "objet.gaffe_sligh"
+   },
+   {
+    "id": "claie_toby",
+    "nom": "La claie et le bivouac {de toby_harlan}",
+    "sorte": "outil",
+    "etat_initial": "peaux liées du nœud à deux tours",
+    "ou_au_depart": "sous les pins",
+    "fiche": "objet.claie_toby"
+   },
+   {
+    "id": "tuque_rouge",
+    "nom": "La tuque rouge",
+    "sorte": "vetement",
+    "etat_initial": "rouge franc",
+    "ou_au_depart": "tête {de dewey_sligh}",
+    "fiche": "objet.tuque_rouge"
    }
   ]
  }

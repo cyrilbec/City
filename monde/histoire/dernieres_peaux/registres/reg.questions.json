@@ -496,6 +496,58 @@
      "Un tir manqué fait fuir les trois en laissant le traîneau.",
      "{abel} emporte le fusil."
     ]
+   },
+   {
+    "id": "Q38",
+    "sujet": "Le relief de la carte et la ligne de P2",
+    "constat": "Sur la grande carte, la rive sud du lac gelé entre x = -950 et x = -600 est une falaise, et les points des pièges 1, 6, 7 et 8 sont sur des pentes de 26 à 57° ; la glace de la carte diffère du contour de P2 jusqu'à 100 m ; le refuge (893,5 m) domine le lac de 53 m, si bien que « en montant un peu » (dp.p.2.e1) n'est vrai que pour la dernière montée.",
+    "ou": [
+     "dp.p.2",
+     "lieu.lac_gele",
+     "reg.lieux"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Le secteur de P2 sculpte une banquette (altitudes dans lieu.lac_gele) et suit le contour de glace de P2 ; la carte du monde n'est pas modifiée.",
+    "origine": "mise en données",
+    "options": [
+     "Sculpter dans le secteur seulement.",
+     "Modifier la grande carte (tools/carte_monde.py) puis la refaire.",
+     "Déplacer la ligne et réécrire les étapes."
+    ]
+   },
+   {
+    "id": "Q39",
+    "sujet": "L'air sifflé",
+    "constat": "La bible parle d'une valse et de quatre notes reconnaissables ; aucune mélodie n'était écrite.",
+    "ou": [
+     "son.p",
+     "dp.p.2.e1.m1"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "La mélodie proposée au registre de production (mus_air_siffle).",
+    "origine": "mise en données",
+    "options": [
+     "Garder.",
+     "L'auteur fournit l'air.",
+     "Faire composer une autre valse."
+    ]
+   },
+   {
+    "id": "Q40",
+    "sujet": "La position de la cabane",
+    "constat": "La carte met la cabane « sous la source fumante » ; les sites au-dessous de la source (z < 810) sont invisibles depuis la glace, or P2 montre sa fumée.",
+    "ou": [
+     "reg.lieux",
+     "lieu.cabane_abel"
+    ],
+    "etat": "ouverte",
+    "en_attendant": "Cabane proposée en (240, 4000), à 846 m, sur la rive est, 350 m au nord-ouest de la source.",
+    "origine": "mise en données",
+    "options": [
+     "Garder.",
+     "La mettre sous la source et sculpter une échancrure dans le relief.",
+     "La mettre sous la source et ne pas montrer sa fumée."
+    ]
    }
   ]
  }

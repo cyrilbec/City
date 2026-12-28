@@ -1,0 +1,83 @@
+{
+ "format": 1,
+ "id": "objet.carabine",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La carabine {de abel}",
+ "resume": "Carabine à levier .30-30 au clou du refuge : six cartouches chargées, quatorze en poche.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "refuge",
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_carabine"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "questions": [
+  "Q04"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Variante {de abel} de la carabine du catalogue.",
+   "fait_quand": "Usure et bretelle visibles à 2 m ; tenue des deux mains sans traverser les doigts ; quatre passes.",
+   "production": [
+    "acc_carabine"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "arme à feu longue",
+  "description": "Carabine à levier de 1,00 m, bois sombre, acier blanchi au pontet, hausse simple, bretelle de cuir ; sans lunette.",
+  "etat_initial": "au clou, chargée de six cartouches",
+  "etats_possibles": [
+   "au clou",
+   "en bandoulière",
+   "en main",
+   "épaulée",
+   "vide (claquement à vide)"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e1",
+    "etat": "en bandoulière",
+    "chez": "abel",
+    "quoi": "Prise au clou du refuge."
+   },
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "selon le joueur",
+    "chez": "abel",
+    "quoi": "Peut être levée, tirée ou gardée en bandoulière."
+   }
+  ],
+  "consignes_modele": [
+   "Fiche de catalogue monde/catalogue/arme/carabine_levier.json ; maillage de base out/armes/SK_arme_carabine_levier.glb (dépôt principal) : ajouter l'usure de l'acier et la bretelle.",
+   "Cartouches de laiton visibles quand le levier est entrouvert."
+  ],
+  "gestes": [
+   "prendre au clou, entrouvrir le levier, voir le laiton, refermer, passer en bandoulière",
+   "épauler et tirer",
+   "recharger cartouche par cartouche"
+  ]
+ }
+}

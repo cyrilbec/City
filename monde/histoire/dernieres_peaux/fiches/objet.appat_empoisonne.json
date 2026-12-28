@@ -1,0 +1,67 @@
+{
+ "format": 1,
+ "id": "objet.appat_empoisonne",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La carcasse empoisonnée et les deux chiens morts",
+ "resume": "Un lièvre saupoudré de strychnine et deux chiens raides sans blessure.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_appat_carcasse",
+  "mod_chiens_morts"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La carcasse et les deux chiens.",
+   "fait_quand": "La raquette pousse la neige sans traverser la carcasse ; quatre passes.",
+   "production": [
+    "acc_appat_carcasse",
+    "mod_chiens_morts"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "trace de louvetier",
+  "description": "Lièvre ouvert du menton au ventre, rien de mangé autour, fine poudre blanche qui n'est pas du givre. Deux chiens de traîneau de taille moyenne (65 cm au garrot, 110 cm de long, 30 kg), sur le flanc, pattes tendues, gueule ouverte, colliers de cuir sans plaque.",
+  "etat_initial": "intacte, à l'écart de la ligne",
+  "etats_possibles": [
+   "à découvert",
+   "recouverte de neige par {abel}"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e2",
+    "etat": "recouverte",
+    "chez": "abel"
+   }
+  ],
+  "consignes_modele": [
+   "Ni sang ni plaie ; on comprend à 4 m qu'ils sont morts d'avoir mangé.",
+   "Aucune empreinte de renard ni de corbeau à moins de 3 m.",
+   "Chiens : partir de monde/catalogue/animal/chien.json (maillage de référence, /Game/Bayou/Maillages/SM_chien) et poser raide, pelage d'hiver."
+  ]
+ }
+}

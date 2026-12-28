@@ -1,0 +1,79 @@
+{
+ "format": 1,
+ "id": "objet.traineau_sligh",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "Le traîneau des {virgil_sligh.famille}",
+ "resume": "Traîneau de bois chargé des deux paquets de peaux, tiré à la corde ; le patin droit grince.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_traineau_sligh"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "questions": [
+  "Q35"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Traîneau et son chargement.",
+   "fait_quand": "La corde suit les mains, les patins ne traversent pas la glace ; quatre passes.",
+   "production": [
+    "acc_traineau_sligh"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "traîneau à corde",
+  "description": "Traîneau de bois de 1,80 m sur 0,60 m, patins de bois ferrés (le droit usé, mord un doigt de plus), hauteur 0,45 m ; dossier bas à l'arrière, corde de chanvre de 3 m à deux poignées. Chargement : deux paquets de six peaux, une gaffe, une scie, un sac de toile.",
+  "etat_initial": "tiré sur la glace",
+  "etats_possibles": [
+   "en route, à-coups",
+   "arrêté",
+   "lâché là où on le laisse",
+   "abandonné"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "arrêté au traîneau_depart puis selon l'issue",
+    "chez": "virgil_sligh",
+    "quoi": "Reste sur la glace sauf issue « laisse »."
+   },
+   {
+    "noeud": "dp.p.2.e6",
+    "etat": "resté au milieu du lac",
+    "chez": "abel"
+   }
+  ],
+  "consignes_modele": [
+   "Deux rails de traîneau dans la neige : l'un mord plus que l'autre.",
+   "Bois gris, ferrures rouillées, la corde effilochée."
+  ]
+ }
+}

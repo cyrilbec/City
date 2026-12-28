@@ -56,7 +56,8 @@
     "sequences": [
      "dp.p.2",
      "dp.z01.carcajou"
-    ]
+    ],
+    "fiche": "lieu.z01_pins_couches"
    },
    {
     "id": "z01_source_fumante",
@@ -143,7 +144,8 @@
      "dp.z01.releve.e3",
      "dp.z01.releve.e3.m1"
     ],
-    "histoire": "Rien dans la bible : la ligne de pièges longe la halte ; l'hiver on y scie de l'aube à midi, et P2 y passe l'après-midi."
+    "histoire": "Rien dans la bible : la ligne de pièges longe la halte ; l'hiver on y scie de l'aube à midi, et P2 y passe l'après-midi.",
+    "fiche": "lieu.rail_glaciere"
    },
    {
     "id": "grotte_glace",
@@ -170,7 +172,8 @@
      "dp.p.2",
      "dp.z01.carcajou"
     ],
-    "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des {virgil_sligh.famille}."
+    "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des {virgil_sligh.famille}.",
+    "fiche": "lieu.z01_scie_glace"
    },
    {
     "id": "z01_cascade_prise",
@@ -1053,8 +1056,14 @@
     ],
     "a_creer": {
      "quoi": "Cabane de rondins d'une pièce, sous la source fumante, côté est du lac : poêle, lit, boîte de fer-blanc sous le lit, planches à peaux.",
-     "pres_de": "z01_source_fumante"
-    }
+     "pres_de": "z01_source_fumante",
+     "xy": [
+      240,
+      4000
+     ],
+     "note": "Position proposée d'après la visibilité de la fumée depuis la glace (question Q40)."
+    },
+    "fiche": "lieu.cabane_abel"
    },
    {
     "id": "combe_renards",
@@ -1077,8 +1086,14 @@
     ],
     "a_creer": {
      "quoi": "Le lac existe dans le relief de la carte et plusieurs lieux le citent ; il lui manque un point à son nom, avec la ligne de pièges de la rive sud.",
-     "pres_de": "z01_scie_glace"
-    }
+     "pres_de": "z01_scie_glace",
+     "xy": [
+      -400,
+      3900
+     ],
+     "note": "Point au milieu de la glace ; contour et relief dans la fiche lieu.lac_gele."
+    },
+    "fiche": "lieu.lac_gele"
    },
    {
     "id": "creux_tull",

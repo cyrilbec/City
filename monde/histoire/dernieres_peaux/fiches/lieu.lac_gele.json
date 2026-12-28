@@ -1,0 +1,205 @@
+{
+ "format": 1,
+ "id": "lieu.lac_gele",
+ "niveau": "fiche",
+ "sorte": "lieu",
+ "parent": null,
+ "enfants": [],
+ "titre": "{lieu:lac_gele}",
+ "resume": "La glace du lac et la ligne de pièges de la rive sud. C'est le terrain de P2, à sculpter sur le relief de la carte.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Vérifier les altitudes dans le secteur Unreal et régler la banquette.",
+  "Relecture par un autre lot."
+ ],
+ "relu_par": [],
+ "auteur": "lieux",
+ "lieux": [
+  "lac_gele"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan",
+  "virgil_sligh",
+  "orrin_sligh",
+  "dewey_sligh"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_relief_p2",
+  "dec_ligne_pieges",
+  "dec_glace_lac"
+ ],
+ "sources": [
+  "monde/zones/01_hautes_montagnes/lieux.json ; relief de la grande carte (out/carte/monde.npz du 26/12, lecture)"
+ ],
+ "questions": [
+  "Q06",
+  "Q38"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Sculpter la banquette de rive et poser la glace du secteur.",
+   "fait_quand": "La ligne se parcourt d'une traite à pied sans pente de plus de 20° ni saut ; la glace est plane à 840 m dans le contour ; quatre passes sur les vues depuis chaque piège.",
+   "production": [
+    "dec_relief_p2",
+    "dec_glace_lac"
+   ]
+  },
+  {
+   "metier": "conception des niveaux",
+   "quoi": "Poser les dix pièges et vérifier les vues.",
+   "fait_quand": "De chaque piège, le suivant ou son entaille se voit sans tourner l'appareil de plus d'un quart de tour ; de l'avancée, on voit le traîneau, les blocs sciés et la rive est.",
+   "production": [
+    "dec_ligne_pieges"
+   ]
+  }
+ ],
+ "contenu": {
+  "carte": "lac_gele",
+  "ce_que_l_histoire_ajoute": "Une ligne de dix pièges sur la rive sud, un chemin de rive, une avancée d'où l'on voit tout le lac, et la zone de jeu sur la glace où les trois frères tirent leur traîneau.",
+  "plan": [
+   "Repère : mètres de la grande carte, x vers l'est, y vers le nord. Altitude de la glace : 840 m (niveau du lac de la carte).",
+   "Contour de la glace pour P2 : contour « lac » de dp.p.2.e5. À l'intérieur : glace plane à 840 m. À l'extérieur : terre, au moins à 840,5 m. La carte du monde diffère de ce contour (rive sud jusqu'à 100 m plus au nord à l'est de x = -180) : c'est le contour de P2 qui fait foi dans le secteur.",
+   "Chemin de rive (banquette à tailler dans le relief du secteur, 3 m de large, pente en long au plus 15°, en travers au plus 8°) : altitudes au sol, proposées : refuge 893,5 ; piège 1 : 870 ; piège 2 : 858 ; point « bosse » : 862 ; piège 3 : 870 ; creux aux chiens : 855 (1,5 m sous ses bords) ; pins couchés (piège 4) : 856 ; piège 5 : 847 ; piège 6 : 858 ; piège 7 : 864 ; halte : 868,5 (carte) ; piège 8 : 862 ; piège 9 : 852 ; piège 10 et avancée : 856 ; reprise sur la rive : 852 ; traîneau et blocs sciés : 840 ; cabane : 846.",
+   "Longueur à pied, de la porte du refuge à l'avancée : environ 1 500 m par les dix pièges ; 200 m de glace ensuite jusqu'au traîneau. À 2 m/s en raquettes : douze minutes et demie de marche seule, compatibles avec les 35 à 50 minutes de la séquence (arrêts, pièges, scènes).",
+   "Mesure sur la carte brute : entre x = -950 et x = -600 la rive sud est une falaise (pentes de 30 à 66°), et les points des pièges 1, 6, 7 et 8 y sont sur des pentes de 26 à 57° : sans la banquette, la ligne n'est pas marchable. Question Q38."
+  ],
+  "decor_ajoute": [
+   {
+    "quoi": "Chemin de rive taillé, neige tassée par le vent, blocs et sapins isolés",
+    "ou": "du refuge à l'avancée",
+    "dimensions": "3 m de large, 1 500 m de long",
+    "role": "Porte la ligne sans mur invisible : la falaise au-dessus et la glace en dessous suffisent.",
+    "production": "dec_relief_p2"
+   },
+   {
+    "quoi": "Dix niches à piège et leurs entailles",
+    "ou": "aux dix points de dp.p.2.e1 et e4",
+    "role": "La ligne qu'on suit de l'une à l'autre.",
+    "production": "dec_ligne_pieges",
+    "objet": "ligne_pieges"
+   },
+   {
+    "quoi": "La glace du cercle de jeu : glace vive, plaques de neige soufflée, une fissure de 30 m",
+    "ou": "autour du traîneau, rayon 40 m",
+    "dimensions": "disque de 80 m ; fissure large de 2 à 5 cm",
+    "role": "La scène de P2.",
+    "production": "dec_glace_lac"
+   },
+   {
+    "quoi": "Deux ravines",
+    "ou": "entre la halte et les pins",
+    "dimensions": "2 m de creux, 6 m de large",
+    "role": "Obstacles du trajet de l'étape 4 ; un torrent s'entend dans la seconde.",
+    "production": "dec_relief_p2"
+   }
+  ],
+  "signaux_de_loin": [
+   {
+    "moyen": "son",
+    "quoi": "La glace qui chante : une note basse, longue",
+    "depuis": "toute la rive",
+    "portee_m": 2000,
+    "production": "son_glace_chante"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le patin du traîneau qui grince",
+    "depuis": "le piège 9",
+    "portee_m": 500,
+    "production": "son_patin_grince"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "La tuque rouge sur la glace",
+    "depuis": "l'avancée du piège 10",
+    "portee_m": 350,
+    "production": "acc_tuque_rouge"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "La fumée de la cabane, rive est",
+    "depuis": "la glace et l'avancée",
+    "portee_m": 900,
+    "production": "fx_fumee_cabane"
+   }
+  ],
+  "etats": [
+   {
+    "id": "apres_p2",
+    "quand": "après la confrontation",
+    "si": [
+     {
+      "fait": "dp.p.2.e5"
+     }
+    ],
+    "decor": [
+     "traces des frères et du traîneau, qui s'effacent sous la neige",
+     "le traîneau resté sur la glace, sauf issue « laisse »",
+     "la tuque rouge sur la glace si {dewey_sligh} a fui en courant"
+    ],
+    "lumiere": "Milieu d'après-midi, soleil bas à l'ouest, ombres longues.",
+    "sons": [
+     "vent au ras de la glace",
+     "la glace qui chante"
+    ],
+    "presents": [
+     {
+      "qui": "abel",
+      "fait": "Rentre."
+     }
+    ],
+    "actions": [
+     {
+      "quoi": "regarder la fumée à l'est"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "La ligne est relevée ; les pièges vidés restent ouverts tant qu'on ne les retend pas."
+   },
+   {
+    "id": "p2",
+    "quand": "tout le reste",
+    "si": [],
+    "decor": [
+     "les dix pièges dans l'état écrit par dp.p.2.e1 et e4",
+     "piste de raquettes étroites de {toby_harlan} vieille de quatre à cinq jours, des pièges 1 à 4",
+     "traces de bottes superposées et rails de traîneau du piège 8 à la glace (quand les frères sont passés)"
+    ],
+    "lumiere": "Soleil bas de matin puis de côté ; neige éblouissante vers le lac.",
+    "sons": [
+     "vent faible d'ouest qui se lève l'après-midi",
+     "la glace qui chante",
+     "torrent sous la neige dans la seconde ravine"
+    ],
+    "presents": [],
+    "actions": [
+     {
+      "quoi": "relever, retendre et lire les traces"
+     },
+     {
+      "quoi": "descendre sur la glace"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Premier passage : rien n'est changé."
+   }
+  ],
+  "acces": [
+   {
+    "quoi": "La glace : ouverte dès la porte du refuge, mais elle reste vide tant que {toby_harlan} n'a pas été trouvé ou n'est pas mort. La fissure et la découpe d'eau n'ont pas de chute possible.",
+    "contrainte": "pas_de_mur_invisible"
+   }
+  ],
+  "sequences": [
+   "dp.p.2"
+  ]
+ }
+}

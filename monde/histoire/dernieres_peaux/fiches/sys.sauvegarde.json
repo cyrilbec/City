@@ -77,6 +77,18 @@
    {
     "id": "une_seule",
     "regle": "Une seule ligne de sauvegarde par partie : on ne recharge pas un nœud pour voir l'autre issue. Recommencer un chapitre se fait depuis le menu, en le disant."
+   },
+   {
+    "id": "depart_p2",
+    "regle": "P2 commence sur la sauvegarde « fin de P1 ». P1 n'étant pas écrite, voici l'état provisoire, à respecter par P1 : matin vers 9 h 30, ciel dégagé, vent faible d'ouest, -12 °C ; {abel} dans le refuge (-940, 3620, altitude 893,5), debout près du poêle, porte ouverte au nord-est ; il porte sa tenue de départ (ten_abel_depart), le couteau et la hachette à la ceinture, la boîte à tabac contre la poitrine (avec la lettre de {philomene_doucet} de {g:annee}) ; la carabine est au clou (six cartouches chargées, quatorze en poche), les raquettes sous le banc intérieur ; {enoch_kittredge} est vivant ; {toby_harlan} est sous les pins, les trois frères ne sont pas encore sur la glace ; toutes les variables du registre ont leur valeur par défaut, p2_sligh = laisse, p2_peaux_reprises = 0, aucun mort, aucune violence ; aucun savoir de P2 appris."
+   },
+   {
+    "id": "heures_p2",
+    "regle": "L'heure avance par étape, sans horloge : départ et e1 vers 9 h 30 ; e2 vers 11 h ; e3 à midi ; e4 vers 13 h 30 (le vent se lève) ; e5 vers 14 h ; e6 vers 15 h 30. Le soleil et le vent suivent l'étape en cours."
+   },
+   {
+    "id": "transmis_p3",
+    "regle": "P2 transmet : p2_sligh, p2_peaux_reprises, les morts, les savoirs appris, violence.premiere_faite, camp.soir_de_violence, camp.siffle, pays.morts_connues et pays.hautes_montagnes ; l'état des pièges relevés et retendus, les bêtes prises à la ceinture, les paquets repris (sur l'épaule ou dans la cabane), la carabine et les raquettes là où elles sont, la place {de abel} (près du traîneau après e6, sinon sur la rive). P3 n'est pas écrite ici."
    }
   ],
   "etats": [

@@ -74,7 +74,8 @@
     "duree_s": 2,
     "vers": [
      "vide"
-    ]
+    ],
+    "jeu": "Il regarde le fusil s'éloigner sur le dos du frère."
    },
    {
     "id": "vide",
@@ -128,7 +129,8 @@
     "duree_s": 1,
     "vers": [
      "chasse"
-    ]
+    ],
+    "jeu": "Il ne regarde pas celui qui demande."
    },
    {
     "id": "chasse",
@@ -138,7 +140,8 @@
     "duree_s": 1,
     "vers": [
      "si_tu_veux"
-    ]
+    ],
+    "jeu": "Il essaie un sourire qui ne vient pas."
    },
    {
     "id": "si_tu_veux",

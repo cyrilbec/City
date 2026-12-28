@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "id": "lieu.rail_glaciere",
+ "niveau": "fiche",
+ "sorte": "lieu",
+ "parent": null,
+ "enfants": [],
+ "titre": "{lieu:rail_glaciere}",
+ "resume": "La halte de la ligne de train au bord du lac gelé : quai, glissière à blocs et grande remise. Fermée l'après-midi : la ligne de pièges la longe.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "lieux",
+ "lieux": [
+  "rail_glaciere"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_halte_glaciere"
+ ],
+ "sources": [
+  "monde/zones/01_hautes_montagnes/lieux.json ; relief de la grande carte (out/carte/monde.npz du 26/12, lecture)"
+ ],
+ "questions": [
+  "Q38"
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Halte : remise, quai, glissière, outils.",
+   "fait_quand": "Se reconnaît à 400 m ; rien ne traverse le sol de la banquette ; quatre passes, budget du registre tenu.",
+   "production": [
+    "dec_halte_glaciere"
+   ]
+  }
+ ],
+ "contenu": {
+  "carte": "rail_glaciere",
+  "ce_que_l_histoire_ajoute": "Rien d'écrit : la ligne de pièges longe la halte, les scieurs sont partis à midi, et le premier piège vidé est 60 m à l'est de la remise.",
+  "interieur": "La remise n'est pas visitable en P2 : porte fermée. Elle fait 14 m sur 8 m, 5 m au faîte, parois doubles bourrées de sciure, toit à deux pans de planches et de tôle.",
+  "plan": [
+   "Centre : (-600, 3700), rayon 55 m, altitude 868,5 m (carte).",
+   "Quai de planches le long de la voie, 30 m sur 3 m, au nord de la remise.",
+   "Glissière à blocs : deux rails de bois de 25 m qui descendent du quai vers la glace.",
+   "Scies à longues dents, crochets et pinces pendus sous l'auvent est.",
+   "Huitième piège à 60 m à l'est : (-540, 3700)."
+  ],
+  "decor_ajoute": [
+   {
+    "quoi": "Remise aux murs doubles, porte coulissante fermée, sciure au seuil",
+    "ou": "au centre",
+    "dimensions": "14 x 8 x 5 m",
+    "role": "Le repère de mi-parcours.",
+    "production": "dec_halte_glaciere"
+   },
+   {
+    "quoi": "Quai de planches et glissière à blocs",
+    "ou": "au nord de la remise",
+    "dimensions": "30 x 3 m ; glissière 25 m",
+    "role": "La halte se lit de loin.",
+    "production": "dec_halte_glaciere"
+   },
+   {
+    "quoi": "Sciure sur la neige, scies et crochets pendus",
+    "ou": "autour du quai",
+    "role": "On y a travaillé ce matin.",
+    "production": "dec_halte_glaciere"
+   }
+  ],
+  "signaux_de_loin": [
+   {
+    "moyen": "vue",
+    "quoi": "La silhouette de la remise et le quai",
+    "depuis": "la rive, à l'ouest",
+    "portee_m": 400,
+    "production": "dec_halte_glaciere"
+   }
+  ],
+  "etats": [
+   {
+    "id": "apres_midi",
+    "quand": "tout le temps de P2",
+    "si": [],
+    "decor": [
+     "quai vide, remise fermée",
+     "sciure fraîche sur la neige",
+     "aucun wagon"
+    ],
+    "lumiere": "Soleil de côté, rasant.",
+    "sons": [
+     "vent",
+     "la glace, loin"
+    ],
+    "presents": [],
+    "actions": [
+     {
+      "quoi": "passer"
+     }
+    ],
+    "odeurs_dites": [],
+    "ce_qui_a_change": "Les scieurs sont partis à midi."
+   }
+  ],
+  "acces": [
+   {
+    "quoi": "La halte : libre de tout côté ; la remise reste fermée pendant P2 ; la voie n'est pas un passage de P2.",
+    "contrainte": "pas_de_mur_invisible"
+   }
+  ],
+  "sequences": [
+   "dp.p.2",
+   "dp.z01.releve",
+   "dp.z01.releve.e3",
+   "dp.z01.releve.e3.m1"
+  ]
+ }
+}

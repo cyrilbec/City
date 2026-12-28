@@ -1,0 +1,91 @@
+{
+ "format": 1,
+ "id": "objet.ligne_pieges",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La ligne de pièges {de abel}",
+ "resume": "Dix pièges à mâchoires dans des niches de branches, avec deux façons de les nouer : la sienne et celle {de toby_harlan}.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "refuge",
+  "lac_gele",
+  "z01_pins_couches"
+ ],
+ "personnages": [
+  "abel",
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_piege_martre",
+  "acc_noeud_toby",
+  "dec_ligne_pieges"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Piège, chaîne, perche, niche, les deux nœuds.",
+   "fait_quand": "Les deux nœuds se distinguent à 1 m ; le genou écrase le ressort sans traverser ; quatre passes.",
+   "production": [
+    "acc_piege_martre",
+    "acc_noeud_toby"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "piège à mâchoires et sa niche",
+  "description": "Piège à mâchoires en fer noirci n° 1 : mâchoires de 10 cm d'ouverture, palette ronde de 4 cm, un ressort plat de 15 cm, chaîne de 30 cm et crochet de fixation à une perche de 80 cm enfoncée dans la neige. Niche en éventail de branches de sapin, 60 cm de large, 45 cm de profondeur, sous un sapin penché, contre un bloc, sous un pin couché ou dans la litière.",
+  "etat_initial": "retendu par un autre",
+  "etats_possibles": [
+   "tendu : mâchoires ouvertes, palette armée, caché au fond de la niche",
+   "pris : bête dans les mâchoires, raide",
+   "vide fermé : mâchoires fermées, poil dedans, niche défoncée",
+   "retendu par {abel} : niche moins serrée que celle {de toby_harlan}"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e1",
+    "etat": "pris et tendu",
+    "chez": "abel",
+    "quoi": "Pièges 1 à 3 : une martre (1), tendu vide (2), une hermine (3)."
+   },
+   {
+    "noeud": "dp.p.2.e3",
+    "etat": "à moitié retendu",
+    "chez": "toby_harlan",
+    "quoi": "Piège 4 sous les pins."
+   },
+   {
+    "noeud": "dp.p.2.e4",
+    "etat": "tendus puis vidés",
+    "chez": "abel",
+    "quoi": "Pièges 5 à 7 tendus (lièvre au 6), 8 à 10 vidés et fermés."
+   }
+  ],
+  "consignes_modele": [
+   "Nœud {de toby_harlan} : deux tours du lien sur la perche puis une boucle passée dessous, serrée d'un seul côté ; bout libre court.",
+   "Nœud {de abel} : un tour puis deux demi-clefs ; bout libre de 8 cm. Un vieux piège rouillé noué ainsi pend à la perche du piège 1, à 30 cm, pour la comparaison.",
+   "Lien : lanière de cuir brun de 4 mm, brillante de graisse ; à 1 m les deux nœuds se distinguent sans surbrillance.",
+   "Entaille sur l'arbre ou pierre plate dressée à 1,50 m, côté d'où l'on vient ; bois clair, moins d'un mois."
+  ],
+  "gestes": [
+   "relever : écraser le ressort du genou (appui maintenu)",
+   "retendre : ouvrir les mâchoires, caler la palette, ramener trois branches ; relâcher au claquement"
+  ]
+ }
+}

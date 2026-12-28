@@ -1,0 +1,78 @@
+{
+ "format": 1,
+ "id": "objet.carabine_toby",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La carabine {de toby_harlan}",
+ "resume": "Sa carabine : il la lève à mi-hauteur, la pose contre un tronc, et ne touche personne avec elle.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "z01_pins_couches",
+  "lac_gele"
+ ],
+ "personnages": [
+  "toby_harlan"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_carabine_toby"
+ ],
+ "sources": [
+  "bible, section 7 (P2) ; fiches de dp.p.2"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "Variante de carabine.",
+   "fait_quand": "Ne traverse ni le tronc ni la claie ; quatre passes.",
+   "production": [
+    "acc_carabine_toby"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "arme à feu longue",
+  "description": "Carabine à levier plus légère et plus neuve que celle {de abel} : 0,95 m, bois plus clair, bretelle de toile.",
+  "etat_initial": "contre lui, chargée",
+  "etats_possibles": [
+   "à mi-hauteur",
+   "posée contre le tronc",
+   "à l'épaule",
+   "en joue",
+   "posée dans la neige, mains ouvertes"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.2.e3",
+    "etat": "à mi-hauteur puis contre le tronc",
+    "chez": "toby_harlan"
+   },
+   {
+    "noeud": "dp.p.2.e4",
+    "etat": "à l'épaule, puis en main dès le piège 9",
+    "chez": "toby_harlan"
+   },
+   {
+    "noeud": "dp.p.2.e5",
+    "etat": "épaulée, peut tirer une fois trop haut",
+    "chez": "toby_harlan"
+   }
+  ],
+  "consignes_modele": [
+   "Variante à graine de la carabine du catalogue (out/armes/SK_arme_carabine_levier_g*.glb) : choisir un bois clair.",
+   "Sa silhouette à l'épaule diffère de celle {de abel} : bretelle plus haute."
+  ]
+ }
+}

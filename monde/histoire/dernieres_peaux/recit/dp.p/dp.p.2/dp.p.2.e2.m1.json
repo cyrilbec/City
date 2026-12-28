@@ -142,7 +142,8 @@
     "texte": "Vieille.",
     "quand": "il regarde la trace de bottes",
     "ton": "bas",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Accroupi, sa raquette posée à côté de l'empreinte."
    },
    {
     "id": "pas_a_moi",
@@ -150,7 +151,8 @@
     "texte": "C'est pas à moi, ça.",
     "quand": "il regarde la carcasse",
     "ton": "bas",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Il regarde ses moufles puis les chiens ; pas de dégoût dans la voix."
    },
    {
     "id": "louvetier",
@@ -158,7 +160,8 @@
     "texte": "Ça tue tout ce qui passe. Même les corbeaux le savent.",
     "quand": "il a recouvert la carcasse",
     "ton": "sec",
-    "une_fois": true
+    "une_fois": true,
+    "jeu": "Il dit cela en finissant de tasser la neige, sans regarder personne."
    }
   ],
   "sortie": "Le joueur retourne à la ligne.",

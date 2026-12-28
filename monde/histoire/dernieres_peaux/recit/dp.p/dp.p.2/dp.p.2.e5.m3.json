@@ -113,7 +113,8 @@
       "vers": "virgil"
      }
     ],
-    "delai_s": 10
+    "delai_s": 10,
+    "duree_s": 2
    },
    {
     "id": "d_ici_2",
@@ -136,7 +137,8 @@
       "geste": "Il descend sur la glace.",
       "vers": "virgil"
      }
-    ]
+    ],
+    "duree_s": 3
    },
    {
     "id": "douze_rive",
@@ -161,14 +163,16 @@
       "geste": "Il descend sur la glace.",
       "vers": "virgil"
      }
-    ]
+    ],
+    "duree_s": 3
    },
    {
     "id": "fin_rive",
     "qui": "abel",
     "texte": "C'est douze peaux.",
     "ton": "plat",
-    "jeu": "Il a déjà tourné le dos au lac."
+    "jeu": "Il a déjà tourné le dos au lac.",
+    "duree_s": 2
    },
    {
     "id": "virgil",
@@ -182,7 +186,9 @@
      "sorte": "etat",
      "qui": "dewey_sligh",
      "etat": "crie"
-    }
+    },
+    "jeu": "Il se retourne vers le traîneau, la main levée vers la rive.",
+    "duree_s": 1.5
    },
    {
     "id": "mort",
@@ -213,14 +219,16 @@
      "sorte": "etat",
      "qui": "virgil_sligh",
      "etat": "en_joue"
-    }
+    },
+    "duree_s": 4
    },
    {
     "id": "garde",
     "qui": "virgil_sligh",
     "texte": "C'est ça.",
     "ton": "court",
-    "jeu": "Il remet le fusil en travers du dos sans le quitter des yeux."
+    "jeu": "Il remet le fusil en travers du dos sans le quitter des yeux.",
+    "duree_s": 1
    },
    {
     "id": "reste",
@@ -230,7 +238,8 @@
     "jeu": "Le canon monte à la poitrine {de abel}.",
     "vers": [
      "juron"
-    ]
+    ],
+    "duree_s": 2
    },
    {
     "id": "juron",
@@ -256,7 +265,8 @@
      "sorte": "geste",
      "qui": "abel",
      "geste": "prise"
-    }
+    },
+    "duree_s": 1.5
    },
    {
     "id": "donne_lui",
@@ -265,7 +275,9 @@
     "ton": "fatigué",
     "vers": [
      "six"
-    ]
+    ],
+    "jeu": "Il a lâché la corde et ne regarde pas son frère.",
+    "duree_s": 2
    },
    {
     "id": "six",
@@ -275,14 +287,16 @@
     "jeu": "La main tendue.",
     "vers": [
      "ton_fusil"
-    ]
+    ],
+    "duree_s": 3
    },
    {
     "id": "ton_fusil",
     "qui": "abel",
     "texte": "Ton fusil.",
     "ton": "plat",
-    "jeu": "Il ouvre la culasse, met la cartouche dans sa poche, rend l'arme par le canon."
+    "jeu": "Il ouvre la culasse, met la cartouche dans sa poche, rend l'arme par le canon.",
+    "duree_s": 1.5
    },
    {
     "id": "a_personne",
@@ -291,7 +305,9 @@
     "ton": "aigu, de derrière le traîneau",
     "vers": [
      "compte_noeuds"
-    ]
+    ],
+    "jeu": "Il reste derrière le traîneau, la tête seule dépasse.",
+    "duree_s": 3
    },
    {
     "id": "compte_noeuds",
@@ -317,7 +333,8 @@
        ]
       }
      ]
-    }
+    },
+    "duree_s": 4
    }
   ],
   "apres": "Le silence revient avec la note de la glace. Sur la rive est, la fumée de la cabane."
