@@ -5,7 +5,7 @@ Demandé le 27/12/2026 : « définir des zones rectangulaires », « préparer l
 - **Dans le nouveau format** : données de la carte (M3, `data/carte/` n'existe plus), catalogue unique (M2 : 718 fiches dans `monde/catalogue/`, lues par `tools/commun/catalogue.py`), fiches des 19 zones, et les deux zones neuves (Prairies fleuries, Forêt des géants : `monde/zones/<nn>/nature/`, générateur et importeur communs).
 - **Quartiers convertis (28/12)** : Garden District, route du fleuve, Monts de la Brume et bayou ont leur fiche (`monde/zones/<NN>/<secteur>.json`, format commun) et sont posés par la base commune `VCMonde` ; leurs greffons ne gardent que ce qui leur est propre. Chemin des données : « Du plan au jeu », plus bas. Le Vieux Carré garde son niveau : son catalogue et son import sont communs.
 - **Catalogue des maillages** : quartiers par `tools/catalogue_quartiers.py` ; Vieux Carré par `tools/catalogue_ville.py` (mêmes options `--blanc`, `--verifier` ; une fiche par objet posable, séries de pièces et de poses dans `monde/catalogue/series_ville.json`).
-- **À faire** : contenu détaillé des douze autres zones, `Data/bayou/objets.json` (avec les gestes génériques), M8 (rangement, après accord de l'utilisateur).
+- **À faire** : contenu détaillé des douze autres zones, `Data/bayou/objets.json` (avec les gestes génériques), suite de M8 (anciens fichiers des quartiers et copie `m1` supprimés le 28/12 avec son accord ; restent les lots `out/migration/m5_*`, lus par l'importeur).
 
 ```bash
 python tools/structure.py                        # contrôle tout ; code 1 s'il y a une erreur
@@ -59,7 +59,7 @@ Les fichiers lourds restent hors du dépôt (`assets/`, `out/`, `Content/`) ; le
 | Contenu d'un secteur | `contenu.schema.json` | poses de la grande carte : `[x, y, z, angle, ex, ey, ez]` et identifiants stables ; `propre` pour l'unique |
 | Asset | `asset.schema.json` | `alias` garde les anciens noms : rien n'est perdu ; une source externe doit avoir adresse, licence et mode de reprise |
 
-`correspondance.json` donne la section d'arrivée de chacune des clés de `garden.json`, `fleuve.json`, `montagne.json` et `bayou/plan.json` ; une clé oubliée est
+`correspondance.json` donne, par quartier, la section d'arrivée de chacune des clés du résultat de son atelier ; une clé oubliée est
 une erreur. Trois fiches d'exemple sont dans `monde/catalogue/` (fabriqué, calculé, externe).
 
 #### Du plan au jeu

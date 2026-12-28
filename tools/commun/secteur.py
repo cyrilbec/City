@@ -56,7 +56,7 @@ def atelier(cle):
 
 def _destinations(cle):
     """{clé d'atelier: section} du quartier (monde/formats/correspondance.json)."""
-    return next(t for f, t in _lire(FORMATS / "correspondance.json").items() if f != "note" and f.startswith("unreal/VieuxCarre/Data/%s/" % cle))
+    return _lire(FORMATS / "correspondance.json")[cle]
 
 
 # ---------------------------------------------------------------- noms et règles

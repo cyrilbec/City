@@ -33,7 +33,7 @@
 DEFINE_LOG_CATEGORY_STATIC(LogVCFaune, Log, All);
 
 static TAutoConsoleVariable<int32> CVarFaune(TEXT("vc.faune"), 1, TEXT("Bêtes du secteur d'essai (0 : cachées et arrêtées)."));
-static TAutoConsoleVariable<float> CVarVolumeFaune(TEXT("vc.faune.volume"), -1.f, TEXT("Volume des bêtes (0 à 1 ; -1 : celui de faune.json)."));
+static TAutoConsoleVariable<float> CVarVolumeFaune(TEXT("vc.faune.volume"), -1.f, TEXT("Volume des bêtes (0 à 1 ; -1 : celui de la fiche)."));
 static TAutoConsoleVariable<int32> CVarJournalFaune(TEXT("vc.faune.journal"), 0, TEXT("1 : écrit au journal les changements d'activité et les réactions."));
 static FAutoConsoleCommandWithWorldAndArgs CmdOrdre(TEXT("vc.faune.ordre"), TEXT("vc.faune.ordre <bête> <activité | clip:nom | fuite | remise>"),
 	FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)

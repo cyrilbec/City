@@ -52,8 +52,7 @@ Migration des quartiers, 28/12 au matin (demandée par l'utilisateur : « encha�
   objets du Vieux Carré au catalogue. Relevés de pose identiques avant et après, hors ce qui bouge ; vues comparées dans chaque carte et dans `L_Monde`, images par seconde à 3 près.
 - **Non essayé en jeu après portage** : touches (F, T, H, R, C), sons à l'oreille, voyage vers les Monts depuis la ville, quartier retiré puis reposé en s'éloignant, troncs qui arrêtent le joueur.
 - **Retiré exprès** : restes d'un ancien Garden District (maisons, arbres, 12 lampes, troncs invisibles) à plus d'un km du village du bayou.
-- **À supprimer après accord de l'utilisateur (M8)** : `Data/garden/garden.json`, `Data/fleuve/fleuve.json`, `Data/montagne/montagne.json` avec `inst/` et `inst_monde/`,
-  `Data/bayou/{plan,ajouts,envol,rituel,faune,branches}.json` et `semis/`, copie de travail `out/migration/m1` (12 Go).
+- **Supprimés le 28/12 avec l'accord de l'utilisateur** : anciens fichiers des quartiers dans `Data/` (30 Mo ; dans l'historique git, sauf les lots des Monts, refaits par leur atelier) et `out/migration/m1` (12 Go).
   Garder `out/migration/m5_fleuve` et `m5_monts` : `tools/import_monde.py` y lit les lots ; à ranger ailleurs avant toute suppression.
 - **Reste** : `Data/bayou/objets.json`, à convertir avec les gestes génériques (non jugés) ; prochain import complet (environ 95 min), qui rejoue matières et niveaux avec le module commun.
 

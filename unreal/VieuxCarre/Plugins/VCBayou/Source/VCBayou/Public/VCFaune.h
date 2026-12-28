@@ -1,6 +1,6 @@
 // Les bêtes du secteur d'essai du village (docs/ANIMAUX.md) : chiens, poules, grand héron, alligator à squelette, menés d'après
 // data/faune/referentiel.json et placés d'après « vie.faune » de Data/secteurs/bayou.json. Animation : UVCAnimauxAnim (greffon VCAnimaux). Sol, eau, troncs et heure :
-// UVCBayouSousSysteme. Rien n'est enregistré dans le niveau. Retour arrière : -VCFauneNon, ou « vc.faune 0 », ou retirer faune.json.
+// UVCBayouSousSysteme. Rien n'est enregistré dans le niveau. Retour arrière : -VCFauneNon, ou « vc.faune 0 », ou retirer « vie.faune » de la fiche du bayou.
 // Repère du plan : mètres, x est, y nord, eau à z = 0 ; caps en radians, 0 = +x, sens direct.
 #pragma once
 

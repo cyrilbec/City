@@ -279,15 +279,14 @@ def controle_correspondance():
     """Chaque clé d'un atelier a une section d'arrivée : on lit son résultat (out/secteurs/<cle>/plat.json)."""
     err = []
     sections = set(json.loads((MONDE / "formats/contenu.schema.json").read_text(encoding="utf-8"))["properties"])
-    for f, t in json.loads((MONDE / "formats/correspondance.json").read_text(encoding="utf-8")).items():
-        if f == "note":
+    for cle, t in json.loads((MONDE / "formats/correspondance.json").read_text(encoding="utf-8")).items():
+        if cle == "note":
             continue
-        cle = f.split("/")[-2]                              # la table garde les noms d'avant : unreal/VieuxCarre/Data/<cle>/…
         source = secteur.atelier(cle) / "plat.json"
         if not source.is_file():
             continue
         err += ["%s : clé « %s » sans destination" % (source.relative_to(RACINE).as_posix(), k) for k in lire(source) if k not in t]
-        err += ["%s : « %s » envoyé vers une section inconnue, %s" % (f, k, v) for k, v in t.items() if v not in sections]
+        err += ["%s : « %s » envoyé vers une section inconnue, %s" % (cle, k, v) for k, v in t.items() if v not in sections]
     return err
 
 

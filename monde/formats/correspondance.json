@@ -1,6 +1,6 @@
 {
- "note": "Où va chaque clé des anciens fichiers de zone dans contenu.schema.json. Contrôlé par tools/structure.py : une clé oubliée est une erreur.",
- "unreal/VieuxCarre/Data/garden/garden.json": {
+ "note": "Où va chaque clé du résultat d'atelier d'un quartier (out/secteurs/<cle>/plat.json) dans contenu.schema.json. Contrôlé par tools/structure.py : une clé oubliée est une erreur.",
+ "garden": {
   "format": "format",
   "copies": "poses",
   "boites": "collisions",
@@ -19,7 +19,7 @@
   "boites_hors_monde": "collisions_carte",
   "degage": "poses"
  },
- "unreal/VieuxCarre/Data/fleuve/fleuve.json": {
+ "fleuve": {
   "matiere_sol": "propre",
   "voute": "propre",
   "copies": "poses",
@@ -46,7 +46,7 @@
   "depart": "depart",
   "rive": "traces"
  },
- "unreal/VieuxCarre/Data/montagne/montagne.json": {
+ "montagne": {
   "matiere_sol": "propre",
   "lac": "propre",
   "recherche_sol": "propre",
@@ -71,7 +71,7 @@
   "maisons": "batiments",
   "cabane": "propre"
  },
- "unreal/VieuxCarre/Data/bayou/plan.json": {
+ "bayou": {
   "lx": "propre",
   "ly": "propre",
   "village": "propre",

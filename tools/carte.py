@@ -4,7 +4,7 @@ rien n'est téléchargé ni copié d'un autre jeu.
     python tools/carte.py                 les trois quartiers, les pictogrammes et le fond
     python tools/carte.py ville bayou     seulement ceux-là
 
-Lit out/vieux_carre/city.json, out/bayou/plan/hauteur.npy, unreal/VieuxCarre/Data/bayou/ (plan.json, semis) et
+Lit out/vieux_carre/city.json, out/bayou/plan/hauteur.npy, la fiche du bayou (monde/zones/10_bayou) et
 la fiche du Garden District (monde/zones/13_garden_district), out/bayou/ue/gd_lieux_lots.json. Écrit unreal/VieuxCarre/Data/carte/ : <quartier>.png, <quartier>_petit.png,
 <quartier>.json (lieux, noms, zones), i_<pictogramme>.png, fond.png.
 
