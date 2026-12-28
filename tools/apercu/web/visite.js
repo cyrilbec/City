@@ -6,11 +6,14 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { U, brume } from './matieres.js';
 import { Terrain } from './terrain.js';
 import { Flore, COUCHE_HERBE } from './flore.js';
 import { Eau } from './eau.js';
 import { Marche } from './marche.js';
+import { ciel as fabriqueCiel } from './ciel.js';
+import { Notes } from './notes.js';
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -33,7 +36,7 @@ const csm = new CSM({ camera, parent: scene, cascades: 3, maxFar: 260, mode: 'pr
   lightDirection: new THREE.Vector3(-0.4, -0.7, -0.5).normalize(), lightIntensity: 3, lightNear: 1, lightFar: 1400, lightMargin: 250 });
 csm.fade = true;
 for (const l of csm.lights) { l.shadow.normalBias = 0.35; l.shadow.bias = -0.0002; l.shadow.camera.layers.enable(COUCHE_HERBE); }
-const hemi = new THREE.HemisphereLight(0x9fc0ee, 0x5a4326, 0.5);
+const hemi = new THREE.HemisphereLight(0xb4c6e4, 0x8a6030, 0.5);
 scene.add(hemi);
 
 const cible = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.HalfFloatType, samples: 4 });
@@ -42,6 +45,15 @@ compo.addPass(new RenderPass(scene, camera));
 const halo = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.22, 0.6, 1.6);
 compo.addPass(halo);
 compo.addPass(new OutputPass());
+// étalonnage, réglé sur les captures du jeu : un peu plus chaud, plus saturé, plus contrasté
+compo.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
+  vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 v;
+    void main(){ vec3 c = texture2D(tDiffuse, v).rgb; float l = dot(c, vec3(.3,.59,.11));
+      c = mix(vec3(l), c, 1.14); c = (c - .45)*1.07 + .45;
+      c *= mix(mix(vec3(.97,.99,1.03), vec3(1.07,1.0,.89), smoothstep(.08,.4,l)), vec3(1.0), smoothstep(.5,.8,l));
+      float q = dot(v - .5, v - .5); c *= 1.0 - .28*q;
+      gl_FragColor = vec4(c, 1.0); }` }));
 
 // ------------------------------------------------------------------ données
 const blocs = new Map();
@@ -64,10 +76,39 @@ async function image(h) {
   return images.get(h);
 }
 const atlas = new Map();
+// les niveaux réduits sont faits à la main : la part de points opaques est la même à toutes les distances (sinon le feuillage fond au loin)
 async function prepareAtlas(h) {
   if (atlas.has(h)) return;
-  const t = new THREE.Texture(await createImageBitmap(new Blob([donnees(h)]), { imageOrientation: 'flipY', premultiplyAlpha: 'none' }));
-  t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true;
+  const bm = await createImageBitmap(new Blob([donnees(h)]), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  let l = bm.width;
+  const c = new OffscreenCanvas(l, l), x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(bm, 0, 0);
+  let p = new Uint8Array(x.getImageData(0, 0, l, l).data);
+  for (let i = 0; i < p.length; i += 4) if (p[i + 3] === 0) { p[i] = 158; p[i + 1] = 128; p[i + 2] = 128; }
+  let opaques = 0;
+  for (let i = 3; i < p.length; i += 4) if (p[i] >= 128) opaques++;
+  const part = opaques / (l * l), niveaux = [{ data: p, width: l, height: l }];
+  let base = p;
+  while (l > 1) {
+    const m = l >> 1, q = new Uint8Array(m * m * 4), histo = new Uint32Array(256);
+    for (let y = 0; y < m; y++) for (let X = 0; X < m; X++) {
+      const s = [y * 2 * l + X * 2, y * 2 * l + X * 2 + 1, (y * 2 + 1) * l + X * 2, (y * 2 + 1) * l + X * 2 + 1];
+      let r = 0, g = 0, b = 0, al = 0;
+      for (const k of s) { const w = base[k * 4 + 3] + 1; r += base[k * 4] * w; g += base[k * 4 + 1] * w; b += base[k * 4 + 2] * w; al += w; }
+      const o = (y * m + X) * 4;
+      q[o] = r / al; q[o + 1] = g / al; q[o + 2] = b / al; q[o + 3] = (al - 4) / 4;
+      histo[q[o + 3]]++;
+    }
+    let cumul = 0, seuil = 255;
+    while (seuil > 1 && cumul + histo[seuil] < part * m * m) cumul += histo[seuil--];
+    const k = 128 / seuil, sortie = q.slice();
+    for (let o = 3; o < sortie.length; o += 4) sortie[o] = Math.min(255, sortie[o] * k);
+    niveaux.push({ data: sortie, width: m, height: m });
+    base = q; l = m;
+  }
+  const t = new THREE.DataTexture(niveaux[0].data, niveaux[0].width, niveaux[0].height, THREE.RGBAFormat);
+  t.mipmaps = niveaux; t.generateMipmaps = false;
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true;
   atlas.set(h, t);
 }
 
@@ -91,13 +132,15 @@ let cleTextures = '', cleSol = '';
 
 // ------------------------------------------------------------------ monde
 const terrain = new Terrain(scene, csm);
-const flore = new Flore(scene, csm, donnees, (h) => atlas.get(h));
+const flore = new Flore(renderer, scene, csm, donnees, (h) => atlas.get(h));
 const eau = new Eau(scene, csm);
 const marche = new Marche(camera, terrain);
+const notes = new Notes(scene, camera, terrain, flore, marche, { message: (t, d) => message(t, d), zone: () => zone, heure: () => heure });
 let zone = params.get('zone') || localStorage.getItem('visite.zone');
 let courant = null, precedent = null, montre = 'courant', qualite = params.get('qualite') || localStorage.getItem('visite.qualite') || 'beau';
 
 // ------------------------------------------------------------------ ciel et heure
+let dome = null;
 let skyAz = 0, heure = +(params.get('heure') || 10);
 async function ciel() {
   const t = await new HDRLoader().setDataType(THREE.FloatType).loadAsync('/ciel.hdr');
@@ -111,7 +154,9 @@ async function ciel() {
   // le disque du soleil est rabattu : c'est la lumière directionnelle qui éclaire
   for (let i = 0; i < data.length; i += 4) { const m = Math.max(data[i], data[i + 1], data[i + 2]); if (m > 12) { const k = 12 / m; data[i] *= k; data[i + 1] *= k; data[i + 2] *= k; } }
   t.needsUpdate = true;
-  scene.background = t; scene.environment = t;
+  scene.environment = t;
+  dome = fabriqueCiel(t);
+  scene.add(dome);
 }
 
 const lisse = (pts, h) => {
@@ -128,23 +173,24 @@ function regleHeure(h) {
   const nuit = lisse([[5.7, 1], [6.5, 0], [18.8, 0], [19.6, 1]], h);
   if (s.y < 0.04) { s.y = 0.04; s.normalize(); }
   const matin = lisse([[5, 0], [5.9, 1], [7.4, 0.8], [8.8, 0]], h), rouge = lisse([[17.3, 0], [18.0, 0.6], [18.45, 1], [18.8, 0.8], [19.4, 0]], h);
-  const c = new THREE.Color(1, 0.955, 0.90).lerp(new THREE.Color(1, 0.80, 0.62), matin).lerp(new THREE.Color(1, 0.62, 0.40), rouge);
+  const c = new THREE.Color(1, 0.90, 0.76).lerp(new THREE.Color(1, 0.76, 0.52), matin).lerp(new THREE.Color(1, 0.58, 0.34), rouge);
   const site = Math.asin(s.y) * 180 / Math.PI;
   const force = (1 - nuit) * THREE.MathUtils.smoothstep(site, -1, 9);
   U.soleil.value.copy(s); U.couleurSoleil.value.copy(c).multiplyScalar(force);
   forceOmbres = 3;
   csm.lightDirection.copy(s).negate();
-  for (const l of csm.lights) { l.color.copy(c); l.intensity = 4.2 * force + 0.06 * nuit; }
-  scene.backgroundRotation.set(0, Math.atan2(s.z, s.x) - skyAz, 0);
-  scene.environmentRotation.copy(scene.backgroundRotation);
+  for (const l of csm.lights) { l.color.copy(c); l.intensity = 5.6 * force + 0.06 * nuit; }
+  scene.environmentRotation.set(0, Math.atan2(s.z, s.x) - skyAz, 0);
   const soir = Math.max(matin, rouge);
-  scene.backgroundIntensity = (1 - nuit) * (1 - 0.35 * soir) + 0.02;
-  scene.environmentIntensity = 0.55 * (1 - nuit) + 0.05;
-  hemi.intensity = 0.45 * (1 - nuit) + 0.08;
-  hemi.color.set(0x9fc0ee).lerp(new THREE.Color(0xd9a77c), soir * 0.6);
+  const u = dome.material.uniforms;
+  u.uTourne.value = Math.atan2(s.z, s.x) - skyAz; u.uForce.value = (1 - nuit) * (1 - 0.3 * soir) + 0.02; u.uSoir.value = soir;
+  const ambiance = courant && courant.lumiere || 1;          // les zones de ville : murs à l'ombre moins noirs
+  scene.environmentIntensity = (0.45 * (1 - nuit) + 0.05) * ambiance;
+  hemi.intensity = (0.62 * (1 - nuit) + 0.08) * ambiance;
+  hemi.color.set(0xb4c6e4).lerp(new THREE.Color(0xd9a77c), soir * 0.6);
   const brumeux = lisse([[4, 2.2], [6.6, 2.6], [8, 1.4], [10, 0.85], [13, 0.7], [17, 0.95], [18.6, 1.8], [22, 1]], h);
-  scene.fog.density = 0.00042 * brumeux;
-  scene.fog.color.setRGB(0.36, 0.48, 0.66).lerp(new THREE.Color(0.72, 0.50, 0.36), soir * 0.75).multiplyScalar(1 - 0.94 * nuit);
+  scene.fog.density = 0.00026 * brumeux;
+  scene.fog.color.setRGB(0.46, 0.54, 0.64).lerp(new THREE.Color(0.72, 0.50, 0.36), soir * 0.75).multiplyScalar(1 - 0.94 * nuit);
   renderer.toneMappingExposure = lisse([[5, 1.5], [7, 1.15], [10, 0.95], [13, 0.9], [17, 1.0], [19, 1.25], [22, 1.6]], h);
 }
 
@@ -166,6 +212,7 @@ function panneauLieux(m) {
   m.vues.forEach((v, i) => entree((i < 9 ? (i + 1) + '. ' : '') + nomVue(v.nom), () => vaVue(v)));
   titre('Lieux (à pied)');
   for (const l of m.lieux) entree(l.nom, () => { const y = terrain.sol(l.p[0], l.p[1]); marche.place(l.p[0], l.p[1], y + 1.7); });
+  notes.remplit(p);
 }
 const nomVue = (n) => n.replace(/^\d+_/, '').replace(/_/g, ' ');
 
@@ -205,13 +252,42 @@ function surligne() {
   message('En surbrillance : ' + majCourante.texte + ' (mise à jour de ' + majCourante.heure + ')', 7000);
 }
 
-async function avantApres() {
-  if (!precedent) return message('Pas encore d\'état « avant » : il apparaît après la première mise à jour.');
-  montre = montre === 'courant' ? 'avant' : 'courant';
-  await applique(montre === 'avant' ? precedent : courant);
-  marche.releve();
-  $('#b-avant').classList.toggle('actif', montre === 'avant');
-  message(montre === 'avant' ? 'AVANT la dernière mise à jour (V pour revenir)' : 'APRÈS : état actuel', montre === 'avant' ? 0 : 4000);
+// comparer : « actuel », « avant la mise à jour » ou « ancien quartier du jeu » (au même endroit)
+let ancien = null, retour = null;
+async function compare(choix) {
+  const sel = $('#compare');
+  if (choix === 'avant' && !precedent) { sel.value = montre; return message('Pas encore d\'état « avant » : il apparaît après la première mise à jour.'); }
+  if (choix === 'ancien' && !courant.groupes) { sel.value = montre; return message('L\'ancien quartier ne se compare que depuis le nouveau quartier des Monts.'); }
+  if (choix === montre) return;
+  if (montre === 'ancien') { marche.place(...retour.p, retour.cap, retour.tangage); marche.vol = retour.vol; }
+  montre = choix; sel.value = choix;
+  if (choix === 'ancien') {
+    message('Chargement de l\'ancien quartier…', 0);
+    const r = await fetch('/api/etat?zone=monts_jeu');
+    ancien = (await r.json()).courant;
+    retour = { p: marche.p, cap: marche.cap, tangage: marche.tangage, vol: marche.vol };
+    const [x, y, z] = marche.p, dessus = z - marche.sol(x, y, marche.pieds);
+    // le morceau de l'ancien quartier posé le plus près d'ici : on remonte sa pose à l'envers
+    const g = courant.groupes.reduce((a, b) => (Math.hypot(a[3] - x, a[4] - y) < Math.hypot(b[3] - x, b[4] - y) ? a : b));
+    const [ax, ay, , ox, oy, , cap, k] = g, t = THREE.MathUtils.degToRad(cap), c = Math.cos(t), s = Math.sin(t);
+    const vx = ax + (c * (x - ox) + s * (y - oy)) / k, vy = ay + (-s * (x - ox) + c * (y - oy)) / k;
+    await applique(ancien);
+    marche.place(vx, vy, terrain.sol(vx, vy) + Math.max(1.7, dessus), retour.cap - cap, retour.tangage);
+    marche.vol = retour.vol;
+    notes.groupe.visible = false;
+  } else {
+    await applique(choix === 'avant' ? precedent : courant);
+    marche.releve();
+    notes.groupe.visible = true;
+  }
+  flore.suit(camera, true);
+  const textes = { courant: 'APRÈS : état actuel', avant: 'AVANT la dernière mise à jour (V pour continuer)', ancien: 'ANCIEN quartier du jeu, au même endroit (V pour revenir)' };
+  message(textes[choix], choix === 'courant' ? 4000 : 0);
+}
+function compareSuivant() {
+  const suite = ['courant', precedent && 'avant', courant.groupes && 'ancien'].filter(Boolean);
+  if (suite.length < 2) return message('Rien à comparer pour le moment.');
+  compare(suite[(suite.indexOf(montre) + 1) % suite.length]).catch((e) => message('Comparaison impossible : ' + e.message));
 }
 
 // ------------------------------------------------------------------ application d'un manifeste
@@ -230,7 +306,7 @@ async function appliqueMaintenant(m) {
   for (const d of Object.values(m.modeles)) liste.push(d.h, d.atlas);
   liste.push(m.eau.lac && m.eau.lac.h, m.eau.rivieres && m.eau.rivieres.h);
   if (m.eau.chute) liste.push(m.eau.chute.voiles.h, m.eau.chute.vasque.h);
-  liste.push(...m.textures, ...m.sol.flatMap((s) => s || []));
+  liste.push(...m.textures, ...m.normales, ...m.sol.flatMap((s) => s || []));
   if (m.maj) liste.push(m.maj.ajouts, m.maj.retraits);
   await charge(liste);
   for (const d of Object.values(m.modeles)) if (d.atlas) await prepareAtlas(d.atlas);
@@ -244,15 +320,17 @@ async function appliqueMaintenant(m) {
   }
   if (m.textures.join() !== cleTextures) {
     cleTextures = m.textures.join();
-    const vieux = U.textures.value;
+    const vieux = [U.textures.value, U.normales.value];
     U.textures.value = await pile(m.textures, 512, true);
-    if (vieux) vieux.dispose();
+    U.normales.value = await pile(m.normales, 512, false);
+    vieux.forEach((t) => t && t.dispose());
   }
   const alt = m.zone === 'monts' ? [330, 230] : [330, 230];
-  terrain.applique(m.terrain, donnees, alt);
+  terrain.applique(m.terrain, donnees, alt, m.regles_sol);
   flore.applique(m);
   eau.applique(m, donnees, qualite);
   marche.boites = m.boites;
+  regleHeure(heure);
   panneauLieux(m);
   flore.suit(camera, true);
   forceOmbres = 3;
@@ -272,7 +350,9 @@ async function recharge(annonce) {
   courant = e.courant; precedent = e.precedent; zone = courant.zone;
   if ($('#zone').options.length !== e.zones.length) $('#zone').replaceChildren(...e.zones.map((z) => new Option(z.titre, z.nom)));
   $('#zone').value = zone;
-  montre = 'courant'; $('#b-avant').classList.remove('actif');
+  if (premier) notes.charge(zone);
+  if (montre === 'ancien') { marche.place(...retour.p, retour.cap, retour.tangage); marche.vol = retour.vol; notes.groupe.visible = true; }
+  montre = 'courant'; $('#compare').value = 'courant';
   await applique(courant);
   if (premier) {
     premier = false;
@@ -299,7 +379,8 @@ function placeDepart() {
   const nom = params.get('vue');
   const v = courant.vues.find((q) => q.nom === nom) || (!garde && courant.vues[0]);
   if (v) vaVue(v, params.has('heure'));
-  else { marche.place(...garde.p, garde.cap, garde.tangage); marche.vol = garde.vol; regleHeure(garde.heure || heure); }
+  else if (garde) { marche.place(...garde.p, garde.cap, garde.tangage); marche.vol = garde.vol; regleHeure(garde.heure || heure); }
+  else { const d = courant.depart || { p: [0, 0], cap: 0 }; marche.place(d.p[0], d.p[1], terrain.sol(d.p[0], d.p[1]) + 1.7, THREE.MathUtils.radToDeg(d.cap || 0), 0); }
 }
 
 function direct() {
@@ -327,7 +408,7 @@ function qualiteRegle(q) {
   $('#b-qualite').textContent = beau ? 'Beau' : 'Léger';
   renderer.setPixelRatio(beau ? Math.min(devicePixelRatio, 1.25) : Math.min(devicePixelRatio, 1) * 0.75);
   halo.enabled = beau;
-  flore.echelle = beau ? 1 : 0.6; flore.dernier = null;
+  flore.regle(beau ? 1 : 0.65);
   taille();
   if (courant) eau.applique(courant, donnees, q);
 }
@@ -345,17 +426,19 @@ addEventListener('keydown', (e) => {
   const c = e.code;
   if (c === 'KeyF') { marche.bascule(); message(marche.vol ? 'Vol libre (Espace monte, C descend)' : 'À pied', 2000); }
   else if (c === 'KeyH') $('#aide').hidden = !$('#aide').hidden;
-  else if (c === 'KeyL' || c === 'Tab') { e.preventDefault(); $('#lieux').hidden = !$('#lieux').hidden; if (!$('#lieux').hidden) document.exitPointerLock(); }
+  else if (c === 'KeyL' || c === 'Tab') { e.preventDefault(); $('#lieux').hidden = !$('#lieux').hidden; if (courant && !$('#lieux').hidden) panneauLieux(courant); if (!$('#lieux').hidden) document.exitPointerLock(); }
   else if (c === 'KeyT') { const h = HEURES.find((x) => x > heure + 0.2) ?? HEURES[0]; regleHeure(h); message(`${Math.floor(h)} h ${String(Math.round(h % 1 * 60)).padStart(2, '0')}`, 2000); }
   else if (c === 'KeyG') { qualiteRegle(qualite === 'beau' ? 'leger' : 'beau'); message(qualite === 'beau' ? 'Rendu beau' : 'Rendu léger', 2000); }
   else if (c === 'KeyX') surligne();
-  else if (c === 'KeyV') avantApres();
+  else if (c === 'KeyV') compareSuivant();
+  else if (c === 'KeyN') { e.preventDefault(); if (montre === 'courant') notes.ouvre(); else message('Les notes se posent sur l\'état actuel.'); }
   else if (/^Digit[1-9]$/.test(c) && courant) { const v = courant.vues[+c[5] - 1]; if (v) { vaVue(v); message(nomVue(v.nom), 2000); } }
 });
 renderer.domElement.addEventListener('click', () => { $('#lieux').hidden = true; renderer.domElement.requestPointerLock(); });
-$('#b-lieux').onclick = () => { $('#lieux').hidden = !$('#lieux').hidden; };
+$('#b-lieux').onclick = () => { $('#lieux').hidden = !$('#lieux').hidden; if (courant) panneauLieux(courant); };
 $('#b-surligne').onclick = surligne;
-$('#b-avant').onclick = avantApres;
+$('#compare').onchange = () => compare($('#compare').value).catch((e) => message('Comparaison impossible : ' + e.message));
+$('#b-note').onclick = () => { if (montre === 'courant') notes.ouvre(); };
 $('#b-qualite').onclick = () => qualiteRegle(qualite === 'beau' ? 'leger' : 'beau');
 $('#zone').onchange = () => {
   memorise();
@@ -367,7 +450,7 @@ $('#zone').onchange = () => {
 document.querySelectorAll('button, select').forEach((b) => b.addEventListener('keydown', (e) => e.preventDefault()));
 
 function memorise() {
-  if (courant && !params.has('vue')) localStorage.setItem('visite.pos.' + zone, JSON.stringify({ p: marche.p, cap: marche.cap, tangage: marche.tangage, vol: marche.vol, heure }));
+  if (courant && montre === 'courant' && !params.has('vue')) localStorage.setItem('visite.pos.' + zone, JSON.stringify({ p: marche.p, cap: marche.cap, tangage: marche.tangage, vol: marche.vol, heure }));
 }
 setInterval(memorise, 2000);
 
@@ -391,6 +474,7 @@ function boucle(maintenant) {
   dernier = maintenant;
   U.temps.value = maintenant / 1000 % 3600;
   marche.avance(dt);
+  U.oeil.value.copy(camera.position);
   flore.suit(camera, false);
   const s = performance.now() < finSurligne;
   U.surligne.value = s ? 0.5 + 0.5 * Math.sin(maintenant / 140) : 0;
@@ -429,5 +513,5 @@ async function demarre() {
   renderer.setAnimationLoop(boucle);
   direct();
 }
-window.__visite = { marche, camera, scene, renderer, flore, terrain, vaVue, regleHeure, etat: () => courant };
+window.__visite = { notes, marche, camera, scene, renderer, flore, terrain, vaVue, regleHeure, etat: () => courant };
 demarre().catch((e) => { console.error(e); message('Impossible de démarrer : ' + e.message, 0); });

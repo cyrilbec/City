@@ -22,6 +22,18 @@ ZONES = {
     "monts": dict(titre="Monts de la Brume — nouveau quartier (grande carte)", plan=M5 / "sortie" / "plan", data=M5 / "sortie" / "Data", pose=M5 / "place.json"),
     "monts_jeu": dict(titre="Monts de la Brume — quartier du jeu actuel", plan=RACINE / "out" / "montagne" / "plan", data=RACINE / "unreal" / "VieuxCarre" / "Data" / "montagne", pose=None),
 }
+# Les zones plates : des copies (json), des maillages posés tels quels, des boîtes de collision ; sol = grille du plan ou plat.
+FLEUVE = RACINE / "out" / "migration" / "m5_fleuve"
+GARDEN = RACINE / "unreal" / "VieuxCarre" / "Data" / "garden"
+BAYOU_UE = RACINE / "out" / "bayou" / "ue"
+BORDS = RACINE / "out" / "migration" / "m4" / "bords"
+ZONES["fleuve"] = dict(titre="Route du fleuve (quartier calé sur la carte)", genre="plate", copies=FLEUVE / "fleuve.json", terrain=FLEUVE / "terrain.npz",
+                       vues=RACINE / "unreal" / "VieuxCarre" / "Data" / "fleuve" / "vues.json", fbx=[FLEUVE / "ue" / "fbx", BAYOU_UE / "fbx"],
+                       matieres=[BAYOU_UE, FLEUVE / "ue"], fixes=("fv_route_",), eau="fv_eau",
+                       sol=dict(bas=-60.0, pre=[0.78, 1.04, 0.66]), lumiere=1.5)
+ZONES["garden"] = dict(titre="Garden District et ses bords", genre="plate", copies=GARDEN / "garden.json", vues=GARDEN / "vues.json",
+                       fbx=[BAYOU_UE / "fbx"], matieres=[BAYOU_UE], bords=BORDS,
+                       sol=dict(bas=-60.0, pre=[0.70, 1.02, 0.62]), lumiere=2.6, plat=dict(z=-0.55, emprise=(-440, -300, 440, 300)))
 # premiers de la liste des lieux (demande : la cascade et la chapelle)
 PRIORITE = ("07_cascade", "12_pre_chapelle", "22_chapelle_dedans", "01_belvedere_matin", "04_lac_reflet")
 SOL = (("forest_leaves_02", "litiere"), ("aerial_grass_rock", "pre"), ("rocky_trail_02", "sentier"), ("dry_river_pebbles", "galets"),
@@ -41,6 +53,17 @@ def depot(octets):
 
 def existe(h):
     return (BLOCS / h).exists()
+
+
+def disponible(nom):
+    d = ZONES[nom]
+    if d.get("genre") == "plate":
+        return d["copies"].exists() and all(d[k].exists() for k in ("terrain",) if k in d)
+    return (d["plan"] / "terrain.npz").exists() and (d["data"] / "montagne.json").exists()
+
+
+def creer(nom):
+    return (ZonePlate if ZONES[nom].get("genre") == "plate" else Zone)(nom)
 
 
 def dossiers_fbx():
@@ -69,6 +92,17 @@ def constantes_plan():
     return out
 
 
+def source_loin(nom):
+    """Le vrai arbre dont l'image remplace un modèle « de loin » du plan."""
+    if not nom.startswith("mt_loin_"):
+        return None
+    if "sapin" in nom:
+        return "mt_sapin_b" if nom.endswith(("b", "d")) else "mt_sapin_a"
+    if "nu" in nom.split("_"):
+        return "mt_feuillu_nu"
+    return "mt_feuillu_c" if nom.endswith(("b", "d")) else "mt_feuillu_a"
+
+
 class Zone:
     def __init__(s, nom):
         s.nom, s.def_ = nom, ZONES[nom]
@@ -78,7 +112,14 @@ class Zone:
         s.precedent = None
         s.version = 0
         s.etat_brut = None          # données lisibles gardées pour compter les changements
-        s.modeles = modeles.Modeles(CACHE / "modeles.json", dossiers_fbx, depot, existe)
+        # un cache par zone : les numéros de couche de texture n'ont de sens que dans la liste qui les a donnés
+        s.modeles = modeles.Modeles(CACHE / f"modeles_{nom}.json", s.dossiers, depot, existe, s.tables())
+
+    def dossiers(s):
+        return dossiers_fbx()
+
+    def tables(s):
+        return [d.parent for d in s.dossiers()]
 
     # ------------------------------------------------------------ sources
     def fichiers(s):
@@ -90,7 +131,7 @@ class Zone:
         return [p for p in f if p.exists()]
 
     def disponible(s):
-        return (s.def_["plan"] / "terrain.npz").exists() and (s.def_["data"] / "montagne.json").exists()
+        return disponible(s.nom)
 
     # ------------------------------------------------------------ conversion
     def terrain(s, T, pose):
@@ -263,9 +304,14 @@ class Zone:
         X_, Y_ = pose_(x_.ravel(), y_.ravel())
         Vq = np.stack([X_, Y_, np.full(x_.size, Zp(13.55))], 1)
         vasque = s.maillage(Vq, np.stack([x_.ravel() - lx, y_.ravel() - ly], 1),
-                            np.stack([0.55 * np.maximum(0, 1 - np.hypot(x_ - lx, y_ - (ly - 4)) / 9.0).ravel(), np.zeros(x_.size), np.zeros(x_.size)], 1),
+                            np.stack([0.75 * np.maximum(0, 1 - np.hypot(x_ - lx, y_ - (ly - 2)) / 5.5).ravel(), np.zeros(x_.size), np.zeros(x_.size)], 1),
                             [t for i in range(nr) for j in range(na) for a, b in ((i * na + j, i * na + (j + 1) % na),) for t in ((a, a + na, b + na), (a, b + na, b))])
-        return dict(voiles=s.maillage(np.concatenate(V), np.concatenate(UV), np.concatenate(C), np.concatenate(F)), vasque=vasque)
+        # la bruine : au pied, et un peu à chaque ressaut
+        bruine = []
+        for (ya, za), (yb, zb), r_, n_, h_ in ((prof[-1], prof[-1], 5.5, 110, 3.6), (prof[2], prof[2], 2.2, 24, 1.3), (prof[4], prof[4], 2.4, 28, 1.5)):
+            X_, Y_ = pose_(lx, ly + ya - 0.8)
+            bruine.append(dict(p=[float(X_), float(Y_), float(Zp(za))], r=r_, n=n_, h=h_))
+        return dict(voiles=s.maillage(np.concatenate(V), np.concatenate(UV), np.concatenate(C), np.concatenate(F)), vasque=vasque, bruine=bruine)
 
     def semis(s, D):
         """{espèce: tableau (n, 8) : x, y, z, lacet (rad), échelle, teinte, inclinaison (rad), allongement}."""
@@ -288,18 +334,28 @@ class Zone:
                 E["d:" + nom] = a
         return E
 
+    def lit(s):
+        """Les sources d'une zone de montagne : terrain (T, pour compter les changements), grilles, eau, copies et le reste du manifeste."""
+        d = s.def_
+        T = lit_npz(d["plan"] / "terrain.npz")
+        D = lit_json(d["data"] / "montagne.json")
+        V = lit_json(d["data"] / "vues.json")["vues"]
+        pose = lit_json(d["pose"]) if d["pose"] else None
+        E = s.semis(D)
+        G = s.terrain(T, pose)
+        eau = dict(lac=s.lac(T, D), rivieres=s.rivieres(T), chute=s.chute(T, pose))
+        reste = dict(vues=V, boites=D.get("boites", []), lieux=D.get("lieux", []), depart=D.get("depart"),
+                     embruns=D.get("embruns", []) + eau["chute"]["bruine"], lampes=D.get("lampes", []))
+        if pose:          # où chaque morceau de l'ancien quartier a été posé : pour comparer au même endroit
+            reste["groupes"] = [[*a_, vers[0] - pose["origine_carte"][0], vers[1] - pose["origine_carte"][1], vz, cap, k_, kv]
+                                for a_, vers, vz, cap, k_, kv in constantes_plan()["CARTE_GROUPES"].values()]
+        return T, G, eau, E, reste
+
     def publie(s, avec_modeles=True, origine=None):
         """Relit les sources et fabrique un nouveau manifeste ; renvoie (manifeste, modèles restant à convertir)."""
         with s.verrou:
             t0 = time.time()
-            d = s.def_
-            T = lit_npz(d["plan"] / "terrain.npz")
-            D = lit_json(d["data"] / "montagne.json")
-            V = lit_json(d["data"] / "vues.json")["vues"]
-            pose = lit_json(d["pose"]) if d["pose"] else None
-            E = s.semis(D)
-            G = s.terrain(T, pose)
-            eau = dict(lac=s.lac(T, D), rivieres=s.rivieres(T), chute=s.chute(T, pose))
+            T, G, eau, E, reste = s.lit()
             especes, restants = {}, []
             for cle, a in E.items():
                 nom = cle[2:] if cle.startswith("d:") else cle
@@ -308,7 +364,13 @@ class Zone:
                     if s.modeles.cle(nom)[0] is not None:
                         restants.append(nom)
                 especes[cle] = dict(n=len(a), inst=depot(a.tobytes()), modele=nom)
-            noms = sorted({e["modele"] for e in especes.values()})
+            for e in especes.values():          # « arbres de loin » : la page montre l'image d'un vrai arbre à leur place
+                src = source_loin(e["modele"])
+                if src and s.modeles.cle(src)[0] is not None:
+                    e["source"] = src
+                    if avec_modeles and s.modeles.en_cache(src) is None and src not in restants:
+                        restants.append(src)
+            noms = sorted({e[k] for e in especes.values() for k in ("modele", "source") if k in e})
             mods = {n: m for n in noms if (m := s.modeles.en_cache(n))}
             sol = []
             for dossier, _ in SOL:
@@ -319,10 +381,9 @@ class Zone:
                     continue
                 nor = next((base / n for n in ("nor_dx.jpg", "nor.jpg") if (base / n).exists()), None)
                 sol.append([s.image(base / "diff.jpg", 1024), s.image(nor, 1024) if nor else None])
-            vues = sorted(V, key=lambda v: (PRIORITE.index(v["nom"]) if v["nom"] in PRIORITE else 99, v["nom"]))
-            m = dict(zone=s.nom, titre=d["titre"], terrain=G, eau=eau, especes=especes, modeles=mods, textures=[h for _, h in s.modeles.textures], sol=sol,
-                     boites=D.get("boites", []), vues=vues, lieux=D.get("lieux", []), depart=D.get("depart"), embruns=D.get("embruns", []),
-                     lampes=D.get("lampes", []), attente=len(restants))
+            vues = sorted(reste.pop("vues"), key=lambda v: (PRIORITE.index(v["nom"]) if v["nom"] in PRIORITE else 99, v["nom"]))
+            m = dict(zone=s.nom, titre=s.def_["titre"], terrain=G, eau=eau, especes=especes, modeles=mods, textures=[q[1] for q in s.modeles.textures],
+                     normales=[q[2] for q in s.modeles.textures], sol=sol, vues=vues, attente=len(restants), **reste)
             s.maj(m, E, T, origine)
             m["conversion_s"] = round(time.time() - t0, 2)
             return m, restants
@@ -331,11 +392,12 @@ class Zone:
         """Des modèles de plus sont prêts : même monde (on ne relit pas les sources, un plan est peut-être en cours d'écriture)."""
         with s.verrou:
             m = dict(s.manifeste)
-            noms = sorted({e["modele"] for e in m["especes"].values()})
+            noms = sorted({e[k] for e in m["especes"].values() for k in ("modele", "source") if k in e})
             avant = m["modeles"]
             m["modeles"] = {n: c for n in noms if (c := s.modeles.en_cache(n))}
             refaits = sum(1 for n, c in m["modeles"].items() if n in avant and avant[n]["h"] != c["h"])
-            m["textures"] = [h for _, h in list(s.modeles.textures)]
+            m["textures"] = [q[1] for q in list(s.modeles.textures)]
+            m["normales"] = [q[2] for q in list(s.modeles.textures)]
             m["attente"] = restants
             s.version += 1
             m["version"] = s.version
@@ -408,3 +470,107 @@ class Zone:
         d = s.def_
         t, j = d["plan"] / "terrain.npz", d["data"] / "montagne.json"
         return t.exists() and j.exists() and j.stat().st_mtime >= t.stat().st_mtime - 0.5
+
+
+class ZonePlate(Zone):
+    """Fleuve, Garden District : des copies (mêmes cinq nombres que les monts), des maillages posés à l'origine, un sol en grille."""
+
+    def dossiers(s):
+        d = list(s.def_["fbx"])
+        b = s.bords()
+        return d + ([b / "fbx"] if b else [])
+
+    def tables(s):
+        return list(s.def_.get("matieres", []))
+
+    def bords(s):
+        """La dernière passe des bords (p1, p2… : la plus haute qui a son bords.json et ses maillages)."""
+        r = s.def_.get("bords")
+        if not r:
+            return None
+        L = sorted((p for p in r.glob("p*") if (p / "bords.json").exists() and (p / "fbx").is_dir()), key=lambda p: int(p.name[1:]) if p.name[1:].isdigit() else 0)
+        return L[-1] if L else None
+
+    def fichiers(s):
+        d = s.def_
+        f = [d[k] for k in ("copies", "terrain", "vues") if k in d]
+        if (b := s.bords()):
+            f.append(b / "bords.json")
+        return [p for p in f if p.exists()]
+
+    def cohérent(s):
+        return True
+
+    def lit(s):
+        d = s.def_
+        D = lit_json(d["copies"])
+        V = lit_json(d["vues"])["vues"] if d["vues"].exists() else []
+        copies = {k: list(v) for k, v in D["copies"].items() if not k.startswith("/Game")}
+        boites = list(D.get("boites", []))
+        fixe = [[0.0, 0.0, 0.0, 0.0, 1.0]]
+        if (b := s.bords()):
+            B = lit_json(b / "bords.json")
+            for k, v in B.get("copies_monde", {}).items():
+                copies.setdefault(k, []).extend(v)
+            boites += B.get("boites_monde", [])
+            for f in sorted((b / "fbx").glob("*.fbx")):
+                copies[f.stem] = fixe
+        for f in sorted(d["fbx"][0].glob("*.fbx")):
+            if f.stem.startswith(d.get("fixes", ("\0",))):
+                copies[f.stem] = fixe
+        for p in D.get("portes", []):
+            copies.setdefault(p["maille"], []).append([*p["p"], 0.0, 1.0])
+        if D.get("vapeur"):          # le bateau à aubes, à sa place de départ (dans le jeu il remonte le fleuve)
+            v = D["vapeur"]
+            copies["fv_vapeur"] = [[v["depart"], v["y"], 0.0, 0.0, 1.0]]
+            copies["fv_vapeur_roue"] = [[v["depart"] - 19.9, v["y"], 1.5, 0.0, 1.0]]
+        E = {}
+        for nom, poses in copies.items():
+            if poses:
+                E["d:" + nom] = np.array([[p[0], p[1], p[2], p[3], p[4], 0.5, 0.0, p[5] if len(p) > 5 else 1.0] for p in poses], np.float32)
+        for a in E.values():          # une teinte différente par copie, toujours la même à la même place
+            a[:, 5] = np.mod(np.abs(a[:, 0] * 12.9898 + a[:, 1] * 78.233), 1.0)
+
+        # le sol
+        if "terrain" in d:
+            T0 = lit_npz(d["terrain"])
+            H = T0["z"][::2, ::2].astype(np.float32)
+            x0, y0, pas = float(T0["x0"]), float(T0["y0"]), 2.0
+            octet = lambda k: (np.clip(T0[k][::2, ::2], 0, 1) * 255).astype(np.uint8)
+            terre, boue, champ = octet("terre"), octet("boue"), octet("champ")
+            chemin = np.maximum(terre, (champ * 0.55).astype(np.uint8))
+            masques = np.stack([chemin, 255 - np.maximum(chemin, boue), boue // 2, np.zeros_like(terre)], -1)
+        else:
+            x0, y0, x1, y1 = d["plat"]["emprise"]
+            pas = 4.0
+            H = np.full((int((y1 - y0) / pas) + 1, int((x1 - x0) / pas) + 1), d["plat"]["z"], np.float32)
+            masques = np.zeros((*H.shape, 4), np.uint8)
+            masques[..., 1] = 255
+        H = np.ascontiguousarray(H)
+        ny, nx = H.shape
+        G = [dict(nx=nx, ny=ny, x0=float(x0), y0=float(y0), pas=pas, trou=None, h=depot(H.tobytes()), masques=depot(np.ascontiguousarray(masques).tobytes()))]
+        T = dict(pres=H, pres_g=(x0, y0, pas))
+        eau = dict(lac=s.nappe(d["eau"], H, x0, y0, pas) if d.get("eau") else None, rivieres=None, chute=None)
+        depart = D.get("depart")
+        reste = dict(vues=V, boites=boites, lieux=D.get("lieux", []), depart=depart, embruns=[], lampes=D.get("lampes", []), regles_sol=d["sol"], lumiere=d.get("lumiere", 1.0))
+        return T, G, eau, E, reste
+
+    def nappe(s, nom, H, x0, y0, pas):
+        """L'eau : les triangles du maillage d'eau, avec profondeur et proximité du bord tirées du terrain (même bloc que le lac)."""
+        f = modeles.cherche(nom, s.dossiers())
+        if f is None:
+            return None
+        st = f.stat()
+        cle = ("nappe", str(f), st.st_mtime_ns, st.st_size)
+        if cle not in s.couches:
+            P = modeles.fbx.lit(f)["P"].reshape(-1, 3)
+            P = P[np.isfinite(P).all(1).reshape(-1, 3).all(1).repeat(3)]
+            u, inv = np.unique(np.round(P * 100).astype(np.int64), axis=0, return_inverse=True)
+            V = (u / 100.0).astype(np.float32)
+            F = inv.ravel().reshape(-1, 3).astype(np.uint32)
+            ny, nx = H.shape
+            h = H[np.clip(np.round((V[:, 1] - y0) / pas).astype(int), 0, ny - 1), np.clip(np.round((V[:, 0] - x0) / pas).astype(int), 0, nx - 1)]
+            fond = V[:, 2] - h
+            col = np.stack([np.clip(fond / 8.0, 0, 1), np.clip(1 - fond / 0.8, 0, 1), np.zeros(len(V))], 1).astype(np.float32)
+            s.couches[cle] = dict(h=depot(V.tobytes() + col.tobytes() + F.tobytes()), nv=len(V), ni=F.size)
+        return s.couches[cle]

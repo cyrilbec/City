@@ -71,6 +71,8 @@ def photos(**dossiers):
 def nouveau(nom, **props):
     ch = f"{MAT}/{nom}"
     m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
+    # d'abord le modèle par défaut : une eau « Single Layer Water » qu'on refait serait recompilée sans sa sortie et déclarée en échec
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
     MEL.delete_all_material_expressions(m)
     for k, v in props.items():
         m.set_editor_property(k, v)
@@ -506,8 +508,9 @@ return lerp(c, float3(.040,.066,.125), smoothstep(60000.0, 420000.0, length(CP-W
 
 # ------------------------------------------------------------------ les eaux
 def eau_slw(g, diffusion, absorption):
-    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)
-    for x, q in ((g.vp("Diffusion", diffusion), "Scattering Coefficients"), (g.vp("Absorption", absorption), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G")):
+    entrees = ((g.vp("Diffusion", diffusion), "Scattering Coefficients"), (g.vp("Absorption", absorption), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G"))
+    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)      # après ses entrées : sans elles, toute recompilation échoue
+    for x, q in entrees:
         if not any(MEL.connect_material_expressions(x.e, x.o, so, z) for z in (q, q.replace(" ", ""))):
             log("entrée d'eau refusée :", q)
 
@@ -581,9 +584,10 @@ return float4(-n, mousse, e);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "couran
     g.sortie("normal", R.vers_monde(g.custom("return normalize(float3(N, 1));", dict(N=r.rg), 3, "normale")))
     g.sortie("opacite", r.b * .96)          # sans cela l'entrée vaut 1 : l'eau reste opaque et le lit ne se voit pas
     # claire, à peine ambrée ; les fosses sont sombres. V.b (devant le moulin) : une eau profonde, vert-brun, qui se voit en plein soleil
-    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)
-    for x, q in ((g.lerp(g.vp("Diffusion", (.000035, .000050, .000045)), (.00020, .00024, .00018), vc.b), "Scattering Coefficients"),
-                 (g.lerp(g.vp("Absorption", (.0058, .0046, .0070)), (.027, .022, .031), vc.b), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G")):
+    entrees = ((g.lerp(g.vp("Diffusion", (.000035, .000050, .000045)), (.00020, .00024, .00018), vc.b), "Scattering Coefficients"),
+               (g.lerp(g.vp("Absorption", (.0058, .0046, .0070)), (.027, .022, .031), vc.b), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G"))
+    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)      # après ses entrées, comme dans eau_slw
+    for x, q in entrees:
         if not any(MEL.connect_material_expressions(x.e, x.o, so, z) for z in (q, q.replace(" ", ""))):
             log("entrée d'eau refusée :", q)
     m.set_editor_property("shading_model", SMO.MSM_SINGLE_LAYER_WATER)

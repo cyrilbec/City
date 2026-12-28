@@ -86,15 +86,18 @@ const TORRENT = `
   float mousse = smoothstep(.30,.78, pot*1.15 + (mo-.55)*.75 + (nappe-.55)*.9)*smoothstep(.06,.30,pot);
   float bord = smoothstep(.75, 1.0, vCol.g);
   diffuseColor.rgb = mix(vec3(.022,.020,.009), vec3(.62,.66,.68)*(.6+.55*nappe), mousse);
-  diffuseColor.a = mix(mix(.62, .97, mousse), 0.0, bord*(1.0-mousse));
+  diffuseColor.a = mix(mix(.48, .95, mousse), 0.0, bord*(1.0-mousse));
 `;
 const VOILES = `
   float coeur = vCol.r, ecume = vCol.g, coule = vCol.b; vec2 q = vQ;
   float v = coule > .5 ? 1.6 : 4.2;
-  float fil = bn(vec2(q.x*7.0 + bn(vec2(q.x*3.0, q.y*.7))*1.3, q.y*.55 - uTemps*v*.55))*.6 + bn(vec2(q.x*17.0, q.y*1.4 - uTemps*v*1.4))*.4;
-  float a = clamp(coeur*1.35 + ecume*.5, 0., 1.) * smoothstep(.22, .62, fil + ecume*.28 + coeur*.18);
-  diffuseColor.rgb = vec3(.78,.82,.85) * (.72 + .45*fil);
-  diffuseColor.a = a * .95;
+  float def = bn(vec2(q.x*2.5, q.y*.5 - uTemps*v*.3));
+  float fil = bn(vec2(q.x*8.0 + def*2.4, q.y*.34 - uTemps*v*.38));
+  float fin = bn(vec2(q.x*23.0 + def*3.0, q.y*1.05 - uTemps*v*1.15));
+  float brin = smoothstep(.40,.70, fil*.60 + fin*.40);
+  float a = smoothstep(0.0, .55, coeur) * (0.14 + 0.82*brin) + ecume*0.55*(0.35 + 0.9*fin);
+  diffuseColor.rgb = mix(vec3(.16,.22,.23), vec3(.90,.93,.95), clamp(brin*.85 + ecume*.8, 0., 1.));
+  diffuseColor.a = clamp(a, 0., .95);
 `;
 
 // le reflet refait toute la scène : seulement quand le lac est à l'image, et une image sur deux
@@ -118,7 +121,7 @@ function embruns(liste) {
   const P = [], D = [];
   let graine = 7;
   const alea = () => ((graine = (graine * 48271) % 2147483647) / 2147483647);
-  for (const e of liste) for (let i = 0; i < e.n * 1.6; i++) {
+  for (const e of liste) for (let i = 0; i < e.n * 2.2; i++) {
     const a = alea() * 6.283, r = Math.sqrt(alea()) * e.r;
     P.push(e.p[0] + r * Math.cos(a), e.p[2], -(e.p[1] + r * Math.sin(a)));
     D.push(e.h * (0.4 + alea() * 0.6), alea());
@@ -127,12 +130,12 @@ function embruns(liste) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
   g.setAttribute('d', new THREE.Float32BufferAttribute(D, 2));
   const m = new THREE.ShaderMaterial({
-    uniforms: { uTemps: U.temps, uCouleurSoleil: U.couleurSoleil, uHaut: { value: 900 } }, transparent: true, depthWrite: false,
+    uniforms: { uTemps: U.temps, uCouleurSoleil: U.couleurSoleil, uHaut: { value: innerHeight } }, transparent: true, depthWrite: false,
     vertexShader: `attribute vec2 d; uniform float uTemps, uHaut; varying float vA;
       void main(){ float u = fract(uTemps*(.25+.25*d.y) + d.y*7.0); vec3 p = position;
         p.x += sin(d.y*40.0)*u*1.3; p.z += cos(d.y*31.0)*u*1.3; p.y += d.x*sin(u*2.6);
         vec4 mv = modelViewMatrix*vec4(p,1.0); gl_Position = projectionMatrix*mv;
-        float t = .5 + 1.6*u; gl_PointSize = min(220.0, t*uHaut*.5*projectionMatrix[1][1]/-mv.z); vA = sin(u*3.14159)*.11; }`,
+        float t = 1.0 + 3.4*u; gl_PointSize = min(220.0, t*uHaut*.5*projectionMatrix[1][1]/-mv.z); vA = sin(u*3.14159)*.15*smoothstep(1.0, 8.0, -mv.z); }`,
     fragmentShader: `uniform vec3 uCouleurSoleil; varying float vA;
       void main(){ float r = length(gl_PointCoord-.5)*2.0; float a = vA*smoothstep(1.0,.1,r); if(a<.004) discard;
         gl_FragColor = vec4(vec3(.62,.66,.70)*(.6+uCouleurSoleil*.7), a);
@@ -150,7 +153,8 @@ export class Eau {
     this.scene = scene; this.cle = null; this.objets = [];
     this.torrent = courante(csm, 'torrent', TORRENT);
     this.voiles = courante(csm, 'voiles', VOILES);
-    this.voiles.roughness = 0.6; this.voiles.emissive = new THREE.Color(0.07, 0.08, 0.09);
+    this.voiles.roughness = 0.35; this.voiles.emissive = new THREE.Color(0.025, 0.03, 0.035);
+    this.torrent.envMapIntensity = 0.5;
   }
 
   applique(manifeste, donnees, qualite) {

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 export const U = {          // uniformes partagés par toutes les matières
   temps: { value: 0 }, soleil: { value: new THREE.Vector3(0.4, 0.7, 0.5) }, couleurSoleil: { value: new THREE.Color(1, 0.95, 0.88) },
-  textures: { value: null }, couchesSol: { value: null }, normalesSol: { value: null }, surligne: { value: 0 },
+  textures: { value: null }, normales: { value: null }, couchesSol: { value: null }, normalesSol: { value: null }, surligne: { value: 0 }, oeil: { value: new THREE.Vector3() },
 };
 
 // brume de l'air : plus dense au fond des vallées, dorée vers le soleil
@@ -30,8 +30,8 @@ export function brume() {
   C.fog_fragment = `#ifdef USE_FOG
   { vec3 v = vBrume - cameraPosition; float d = length(v);
     float h = max(0.0, 0.5 * (vBrume.y + cameraPosition.y));
-    float f = 1.0 - exp(-max(d - 60.0, 0.0) * fogDensity * (0.55 + 0.9 * exp(-h / 190.0)));
-    vec3 lointain = mix(fogColor * vec3(0.62, 0.78, 1.12), fogColor, exp(-d * 0.00025));
+    float f = 1.0 - exp(-max(d - 130.0, 0.0) * fogDensity * (0.55 + 0.9 * exp(-h / 190.0)));
+    vec3 lointain = mix(fogColor * vec3(0.70, 0.84, 1.10), fogColor, exp(-d * 0.00025));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, lointain, f * 0.92); }
 #endif`;
 }
@@ -66,7 +66,8 @@ vec3 teinteGenre(float genre, vec3 vc, float par, float ton, vec3 monde){
     c *= (.72+.56*vc.r) * mix(.62, 1.10, clamp(vc.b*1.4,0.,1.));
     return c * (.74+.48*fract(ton*9.7));
   }
-  if (genre < 2.5) {          // aiguilles
+  if (genre < 2.5) {          // aiguilles ; par = 1 : feuillages et cannes des autres ateliers, à leur propre couleur
+    if (par > .5) return vc*(.80+.40*ton);
     vec3 c = vc * mix(vec3(.50,.66,.60), vec3(1.02,.92,.58), smoothstep(.35,.95,ton));
     return mix(c, gris(c)*vec3(.95,1.0,.72), .45)*.80;
   }
@@ -80,7 +81,7 @@ vec3 teinteGenre(float genre, vec3 vc, float par, float ton, vec3 monde){
   if (genre < 4.5) {          // herbe
     vec3 k = mix(vec3(.82,.76,.52), vec3(1.18,.92,.60), smoothstep(.34,.66, bn(wp*.00115)*.6+bn(wp*.0067+3.)*.4));
     k = mix(k, vec3(.82,.55,.40), smoothstep(.52,.72, bn(wp*.0031+9.)*.65+bn(wp*.022)*.35));
-    return vc * k * (.72+.55*ton) * (.80+.40*bn(wp*.011+5.));
+    return vc * k * (.72+.55*ton) * (.80+.40*bn(wp*.011+5.)) * vec3(1.75,1.50,1.0);
   }
   if (genre < 5.5) {          // arbres lointains
     float t = ton + (vc.r-.5)*.22;
@@ -103,14 +104,27 @@ function patche(mat, csm, cle, fn) {
   const avant = mat.onBeforeCompile;
   mat.onBeforeCompile = (s, r) => {
     if (csm) avant.call(mat, s, r);
-    s.uniforms.uTemps = U.temps; s.uniforms.uSoleil = U.soleil; s.uniforms.uCouleurSoleil = U.couleurSoleil;
+    s.uniforms.uTemps = U.temps; s.uniforms.uSoleil = U.soleil; s.uniforms.uCouleurSoleil = U.couleurSoleil; s.uniforms.uOeil = U.oeil;
     fn(s);
   };
   mat.customProgramCacheKey = () => cle;
   return mat;
 }
 
+// passage d'un niveau de détail à l'autre : les deux sont dessinés, chacun sur sa part des points d'une trame
+const FONDU = `
+  { float d_ = length(instanceMatrix[3].xz - uOeil.xz);
+    vFondu = vec2(clamp((d_-bande.x)/max(bande.y-bande.x,.001),0.,1.), clamp((d_-bande.z)/max(bande.w-bande.z,.001),0.,1.)); }
+  if (vFondu.x <= 0.0 || vFondu.y >= 1.0) gl_Position = vec4(2.,2.,2.,1.);
+`;
+const COUPE = `
+  { float h_ = fract(52.9829189*fract(dot(gl_FragCoord.xy, vec2(.06711056,.00583715)))); if (h_ >= vFondu.x || h_ < vFondu.y) discard; }
+`;
+
 const SOMMET = `
+attribute vec4 bande;
+uniform vec3 uOeil;
+varying vec2 vFondu;
 attribute vec4 cg;
 attribute vec4 par;
 attribute float ton;
@@ -155,7 +169,9 @@ function sommet(s) {
   s.vertexShader = s.vertexShader
     .replace('#include <common>', '#include <common>\n' + SOMMET)
     .replace('#include <begin_vertex>', '#include <begin_vertex>\n  { float g0 = floor(cg.a*255.0+.5); float genre_ = g0; vec4 pm = modelMatrix*instanceMatrix*vec4(transformed,1.0);\n' + VENT + '}')
-    .replace('#include <fog_vertex>', '#include <fog_vertex>\n' + SOMMET_CORPS);
+    .replace('#include <fog_vertex>', '#include <fog_vertex>\n' + SOMMET_CORPS + FONDU);
+  s.fragmentShader = s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + COUPE)
+    .replace('#include <common>', '#include <common>\nvarying vec2 vFondu;');
 }
 
 // lumière qui traverse les feuilles et remplit les couronnes (au lieu d'un noir de plastique à contre-jour)
@@ -163,19 +179,19 @@ const TRAVERSE = `
   if (vGenre >= 1.0 && vGenre <= 4.0) {
     vec3 vue = normalize(vMonde - cameraPosition);
     float contre = pow(max(dot(vue, uSoleil), 0.0), 3.0);
-    totalEmissiveRadiance += diffuseColor.rgb * uCouleurSoleil * (0.10 + 0.65*contre) * (vGenre == 4.0 ? 1.3 : 1.0);
+    totalEmissiveRadiance += diffuseColor.rgb * uCouleurSoleil * (vGenre == 4.0 ? 0.55 + 0.9*contre : (vGenre == 2.0 && vPar > .5) ? 0.10 + 0.45*contre : 0.24 + 0.90*contre);
   }
 `;
 
 export function solide(csm) {
   const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.88, metalness: 0 });
   return patche(mat, csm, 'solide', (s) => {
-    s.uniforms.tTex = U.textures;
+    s.uniforms.tTex = U.textures; s.uniforms.tNorm = U.normales;
     sommet(s);
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
         precision highp sampler2DArray;
-        uniform sampler2DArray tTex; uniform vec3 uSoleil, uCouleurSoleil;
+        uniform sampler2DArray tTex, tNorm; uniform vec3 uSoleil, uCouleurSoleil;
         varying vec3 vCg; varying float vGenre, vPar, vCouche, vTon; varying vec2 vUvm; varying vec3 vMonde; varying vec3 vNm;
         ${BRUIT}\n${TEINTES}`)
       .replace('#include <map_fragment>', `
@@ -186,8 +202,8 @@ export function solide(csm) {
           float mousse = vPar/255.0;
           if (mousse > 0.0) {
             vec2 p = vMonde.xz*100.0 + vMonde.y*70.0;
-            float k = clamp(smoothstep(.45,.85, vNm.y + (bn(p*.021)-.5)*.9 + (bn(p*.09)-.5)*.5)*mousse*1.4, 0., 1.) * smoothstep(.30,.55, bn(p*.006+3.)+mousse*.25);
-            c = mix(c, vec3(.055,.075,.022)*(.6+.8*bn(p*.4)), k);
+            float k = clamp(smoothstep(.58,.98, vNm.y + (bn(p*.021)-.5)*.9 + (bn(p*.09)-.5)*.5)*mousse*1.2, 0., 1.) * smoothstep(.36,.62, bn(p*.006+3.)+mousse*.25);
+            c = mix(c, vec3(.075,.074,.028)*(.6+.8*bn(p*.4)), k*.85);
           }
         } else if (vGenre < 6.5) {
           vec3 base = (vGenre > 1.5 && vGenre < 3.5) ? vCg*tex_ : vCg;
@@ -196,7 +212,21 @@ export function solide(csm) {
         diffuseColor.rgb = c;
       `)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
-        if (vGenre > 0.5 && vGenre < 6.5) { normal = normalize(vNormal); nonPerturbedNormal = normal; }`)
+        if (vGenre > 0.5 && vGenre < 6.5) { normal = normalize(vNormal); nonPerturbedNormal = normal; }
+        // l'herbe est éclairée comme le sol qu'elle couvre
+        if (vGenre > 3.5 && vGenre < 4.5) { normal = normalize(mix(normal, (viewMatrix*vec4(0.,1.,0.,0.)).xyz, .8)); nonPerturbedNormal = normal; }
+        // relief de la pierre, des écorces, des planches : repère tiré des dérivées (pas de tangentes dans les modèles)
+        if (vGenre < 0.5 && vCouche < 254.5) {
+          vec3 q0 = dFdx(-vViewPosition), q1 = dFdy(-vViewPosition); vec2 s0 = dFdx(vUvm), s1 = dFdy(vUvm);
+          vec3 p1 = cross(q1, normal), p0 = cross(normal, q0);
+          vec3 T_ = p1*s0.x + p0*s1.x, B_ = p1*s0.y + p0*s1.y;
+          float det = max(dot(T_,T_), dot(B_,B_));
+          if (det > 0.0) {
+            vec3 nm_ = texture(tNorm, vec3(vUvm, floor(vCouche+.5))).xyz*2.0 - 1.0;
+            float inv = inversesqrt(det);
+            normal = normalize(T_*(nm_.x*inv*1.5) + B_*(nm_.y*inv*1.5) + normal*max(nm_.z, .2));
+          }
+        }`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor = vGenre > 7.5 ? 0.08 : roughness;`)
       .replace('#include <emissivemap_fragment>', `
         if (vGenre > 6.5 && vGenre < 7.5) totalEmissiveRadiance += vCg * 6.0;
@@ -205,7 +235,8 @@ export function solide(csm) {
 }
 
 export function cartes(csm, atlas) {
-  const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.85, metalness: 0, map: atlas, alphaTest: 0.42 });
+  const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.85, metalness: 0, map: atlas, alphaTest: 0.5 });
+  mat.alphaToCoverage = true;
   return patche(mat, csm, 'cartes', (s) => {
     sommet(s);
     s.fragmentShader = s.fragmentShader
@@ -215,14 +246,14 @@ export function cartes(csm, atlas) {
         ${BRUIT}\n${TEINTES}`)
       .replace('#include <map_fragment>', `
         vec4 carte = texture2D(map, vMapUv);
-        // au loin les niveaux réduits de l'atlas perdent de la matière : on la rend
-        vec2 dx = dFdx(vMapUv*512.0), dy = dFdy(vMapUv*512.0);
-        float niveau = max(0.0, 0.5*log2(max(dot(dx,dx), dot(dy,dy))));
-        diffuseColor.a = carte.a * (1.0 + niveau*0.28);
+        diffuseColor.a = carte.a;
         // une carte vue par la tranche disparaît au lieu de faire un trait
         vec3 face = normalize(cross(dFdx(vMonde), dFdy(vMonde)));
-        diffuseColor.a *= smoothstep(0.04, 0.28, abs(dot(face, normalize(cameraPosition - vMonde))));
-        diffuseColor.rgb = teinteGenre(vGenre, vCg, vPar, vTon, vMonde) * (0.45 + 0.9*carte.r);
+        if (abs(dot(face, normalize(cameraPosition - vMonde))) < 0.11) discard;
+        // chaque feuille a sa nuance (vert de l'atlas) et son relief (rouge)
+        float feuille = carte.g - .5;
+        float ton_ = vGenre < 1.5 ? vTon + feuille*.22 : vTon;
+        diffuseColor.rgb = teinteGenre(vGenre, vCg, vPar, ton_, vMonde) * max(0.05, 1.0 + (carte.r-.62)*2.1) * (1.0 + feuille*.35);
       `)
       .replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
         normal = normalize(vNormal); nonPerturbedNormal = normal;`)
@@ -239,6 +270,7 @@ export function sol(csm, g) {
       tSol: U.couchesSol, tSolN: U.normalesSol, tMasques: { value: g.texMasques }, tModif: { value: g.texModif }, uSurligne: U.surligne,
       uGrille: { value: new THREE.Vector4(g.x0, g.y0, 1 / (g.pas * (g.nx - 1)), 1 / (g.pas * (g.ny - 1))) }, uTaille: { value: new THREE.Vector2(g.nx, g.ny) },
       uTrou: { value: new THREE.Vector4(...trou) }, uAltitudes: { value: new THREE.Vector2(g.resineux, g.denude) },
+      uBas: { value: (g.regles && g.regles.bas || 0) * 100 }, uTeintePre: { value: new THREE.Vector3(...(g.regles && g.regles.pre || [1.32, 1.14, .82])) },
     });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vMonde; varying vec3 vNm;')
@@ -247,7 +279,7 @@ export function sol(csm, g) {
       .replace('#include <common>', `#include <common>
         precision highp sampler2DArray;
         uniform sampler2DArray tSol, tSolN; uniform sampler2D tMasques, tModif; uniform float uSurligne;
-        uniform vec4 uGrille, uTrou; uniform vec2 uAltitudes, uTaille;
+        uniform vec4 uGrille, uTrou; uniform vec2 uAltitudes, uTaille; uniform float uBas; uniform vec3 uTeintePre;
         varying vec3 vMonde; varying vec3 vNm;
         ${BRUIT}
         float rugSol = .93;
@@ -276,11 +308,11 @@ export function sol(csm, g) {
         litiere = mix(litiere, mousse, smoothstep(.62,.80,n.g) * smoothstep(.40,.65,n.r) * .55);
         // le pré
         vec3 pre = mix(T(1, 420.), T(6, 290.), smoothstep(.42,.70,n.a)*.7);
-        pre = mix(vec3(gris(pre)), pre, .42);
+        pre = mix(vec3(gris(pre)), pre, .60);
         float ta = bn(wp*.00115)*.6+bn(wp*.0067+3.)*.4, tb = bn(wp*.0031+9.)*.65+bn(wp*.022)*.35;
         vec3 tc = mix(vec3(.72,.76,.46), vec3(1.22,1.00,.62), smoothstep(.34,.66,ta));
         tc = mix(tc, vec3(.82,.56,.38), smoothstep(.52,.72,tb));
-        pre *= tc*(.80+.40*bn(wp*.011+5.))*.95;
+        pre *= tc*(.80+.40*bn(wp*.011+5.))*uTeintePre;
         vec3 terre = T(2, 330.) * vec3(.42,.34,.27);
         pre = mix(pre, terre, smoothstep(.62,.80, bn(wp*.0042+17.)*.6+bn(wp*.019)*.4));
         vec3 sentier = T(2, 260.) * mix(vec3(.37,.30,.23), vec3(.54,.45,.35), n.g);
@@ -289,7 +321,7 @@ export function sol(csm, g) {
         vec3 galets = mix(T(7, 240.), T(3, 190.)*vec3(.80,.78,.72), smoothstep(.45,.66,n.g))*vec3(.56,.47,.36);
         // le rocher, projeté sur les trois plans
         float pente = sqrt(clamp(1.0-N.y*N.y, 0., 1.))/max(N.y,.05);
-        float roc = smoothstep(.82,1.22, pente + (bn(wp*.0031)-.5)*.55 + (bn(wp*.017)-.5)*.25);
+        float roc = smoothstep(.66,1.02, pente + (bn(wp*.0031)-.5)*.55 + (bn(wp*.017)-.5)*.25);
         roc = max(roc, M.a*step(.45, pente));
         vec3 couleurRoc = vec3(0.);
         vec3 w3 = pow(abs(N)+.001, vec3(5.)); w3 /= w3.x+w3.y+w3.z;
@@ -297,25 +329,25 @@ export function sol(csm, g) {
           float gauchi = (bn((wp+W.y*37.)*.0016)-.5)*110.0 + (bn((wp+W.y*37.)*.0071+5.)-.5)*55.0;
           vec2 ux = vec2(wp.y, H+gauchi), uz = vec2(wp.x, H+gauchi);
           couleurRoc = T(4, 620.)*w3.y + texture(tSol, vec3(ux/620., 4.)).rgb*w3.x + texture(tSol, vec3(uz/620., 4.)).rgb*w3.z;
-          couleurRoc *= vec3(.62,.59,.54);
+          couleurRoc *= vec3(.55,.50,.43);
           couleurRoc = mix(couleurRoc, couleurRoc*vec3(1.32,1.38,1.24), smoothstep(.40,.66, bn(wp*.0019+H*.0033)*.65+bn(vec2(wp.x,H)*.0067)*.35));
           float z = H + (bn(wp*.0041)-.5)*130.0 + (bn(wp*.019)-.5)*30.0;
           float banc = bn(vec2(z*.021, 3.0))*.6+bn(vec2(z*.067, 9.0))*.4;
           vec2 q = vec2(wp.x+wp.y, H*2.3)*.012; float f = abs(bn(q+bn(q*2.1))-.5);
-          couleurRoc *= (.62+.76*banc)*mix(.45,1.0,smoothstep(.0,.055,f));
+          couleurRoc *= (.76+.48*banc)*mix(.55,1.0,smoothstep(.0,.055,f));
           vec3 mr = mix(vec3(.030,.040,.014), vec3(.085,.070,.024), bn(wp*.0071+3.))*(.35+1.3*(bn(wp*.028)*.45+bn(wp*.11)*.55));
           couleurRoc = mix(couleurRoc, mr, smoothstep(.50,.74, bn(wp*.0023+H*.0041+7.)*.65+bn(vec2(wp.x,H)*.009)*.35 + w3.y*.16));
         }
         float sen = smoothstep(.25,.65, M.r+(bn(wp*.021)-.5)*.35);
         float prem = smoothstep(.30,.70, M.g+(bn(wp*.008)-.5)*.45);
         float hum = smoothstep(.25,.75, M.b+(bn(wp*.013)-.5)*.4);
-        float galet = max(hum*(1.0-smoothstep(.42,.70, pente+(bn(wp*.009+2.)-.5)*.5)), smoothstep(30.0,-40.0,H));
+        float galet = max(hum*(1.0-smoothstep(.42,.70, pente+(bn(wp*.009+2.)-.5)*.5)), smoothstep(30.0,-40.0,H-uBas));
         vec3 c = mix(litiere, pre, prem);
         c = mix(c, mousse*.75, smoothstep(.2,.6,M.b)*.40);
         c = mix(c, galets, galet);
         c = mix(c, sentier, sen);
         c = mix(c, couleurRoc, roc);
-        float mouille = clamp(smoothstep(60.,0.,H)*smoothstep(.1,.4,M.b) + smoothstep(.35,.8,M.b)*.45, 0., 1.);
+        float mouille = clamp(smoothstep(60.,0.,H-uBas)*smoothstep(.1,.4,M.b) + smoothstep(.35,.8,M.b)*.45, 0., 1.);
         c *= mix(1.0, .52, mouille);
         // au loin : le couvert des arbres, en couronnes de toutes les couleurs
         float loin = smoothstep(300.0, 620.0, d) * (1.0 - roc*(1.0-.85*smoothstep(400.0,1100.0,d))) * (1.0-smoothstep(.2,.5,prem)) * step(60.0, H);

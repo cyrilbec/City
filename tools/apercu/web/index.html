@@ -25,6 +25,8 @@
   #lieux h4 { margin: 8px 0 2px; color: #ffcf8a; font-size: 12px; text-transform: uppercase; }
   #viseur { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; position: fixed; background: rgba(255, 255, 255, .7); border-radius: 2px; }
   .nu #coord, .nu #barre, .nu #aide, .nu #lieux, .nu #viseur, .nu #message { display: none; }
+  #note { left: 50%; top: 58%; transform: translateX(-50%); width: min(720px, 90vw); }
+  #note input { box-sizing: border-box; width: 100%; margin-top: 6px; font: inherit; font-size: 16px; padding: 6px 8px; border-radius: 5px; border: 1px solid #ff7a18; background: #111; color: #fff; }
   [hidden] { display: none !important; }
 </style>
 <script type="importmap">
@@ -38,11 +40,17 @@
   <select id="zone" title="Zone"></select>
   <button id="b-lieux" title="L">Lieux</button>
   <button id="b-surligne" title="X">Surligner</button>
-  <button id="b-avant" title="V">Avant / après</button>
+  <select id="compare" title="V">
+    <option value="courant">Actuel</option>
+    <option value="avant">Avant la mise à jour</option>
+    <option value="ancien">Ancien quartier du jeu</option>
+  </select>
+  <button id="b-note" title="N">Note</button>
   <button id="b-qualite" title="G">Beau</button>
 </div>
 <div id="lieux" class="boite" hidden></div>
 <div id="message" class="boite cache"></div>
+<div id="note" class="boite" hidden><div></div><input type="text" maxlength="1000" autocomplete="off" placeholder="Ce qui ne va pas, en une phrase"></div>
 <div id="aide" class="boite">
   <div><b>Cliquer</b> capturer la souris (Échap pour la libérer)</div>
   <div><b>Z Q S D</b> avancer, reculer, côtés (ou flèches)</div>
@@ -51,7 +59,8 @@
   <div><b>Espace / C</b> monter / descendre en vol</div>
   <div><b>L</b> lieux et vues (téléport) ; <b style="min-width:0">1–9</b> premières vues</div>
   <div><b>T</b> heure suivante &nbsp; <b style="min-width:0">G</b> léger / beau</div>
-  <div><b>X</b> surligner les changements &nbsp; <b style="min-width:0">V</b> avant / après</div>
+  <div><b>N</b> poser une note sur ce qu'on vise</div>
+  <div><b>X</b> surligner les changements &nbsp; <b style="min-width:0">V</b> comparer (avant, ancien)</div>
   <div><b>H</b> masquer cette aide</div>
 </div>
 <script type="module" src="/web/visite.js"></script>

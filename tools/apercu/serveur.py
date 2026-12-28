@@ -26,9 +26,82 @@ CIEL = zones.RACINE / "assets" / "skies" / "kloofendal_48d_partly_cloudy_puresky
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 ZONES = {}
 ABONNES = []
-RANG = {"arbre": 0, "bati": 1, "nu": 2, "paroi": 3, "herbe": 4}
+RANG = {"fixe": 0, "arbre": 0, "bati": 1, "nu": 2, "paroi": 3, "canne": 3, "herbe": 4, "interieur": 7}
 PORT = 8765
 T0 = time.time()
+
+
+NOTES = zones.CACHE / "notes.jsonl"
+TAILLE_NOTE = 4096
+VERROU_NOTES = threading.Lock()
+
+
+def note_propre(d):
+    """Ne garde que les champs attendus, avec leurs types et des tailles bornées ; le texte reste du texte."""
+    def nombres(v, n):
+        if not (isinstance(v, list) and len(v) == n and all(type(x) in (int, float) and abs(x) < 1e6 for x in v)):
+            raise ValueError("nombres")
+        return [round(float(x), 2) for x in v]
+
+    def mot(v, n=80):
+        if not isinstance(v, str):
+            raise ValueError("texte")
+        return "".join(c for c in v if c >= " " or c == "\n")[:n]
+
+    texte = mot(d["texte"], 1000).strip()
+    if not texte or d["zone"] not in zones.ZONES:
+        raise ValueError("vide")
+    cam, objet = d["camera"], d.get("objet")
+    return dict(heure=time.strftime("%Y-%m-%d %H:%M:%S"), zone=d["zone"], texte=texte, position=nombres(d["p"], 3),
+                camera=dict(p=nombres(cam["p"], 3), cap=nombres([cam["cap"]], 1)[0], tangage=nombres([cam["tangage"]], 1)[0]),
+                objet=None if objet is None else dict(nature=mot(objet["nature"]), p=nombres(objet["p"], 3), echelle=nombres([objet["echelle"]], 1)[0]),
+                heure_jeu=nombres([d.get("heure_jeu", 0)], 1)[0])
+
+
+def notes(zone):
+    try:
+        lignes = NOTES.read_text(encoding="utf-8").splitlines()[-500:]
+    except OSError:
+        return []
+    out = []
+    for l in lignes:
+        try:
+            n = json.loads(l)
+        except ValueError:
+            continue
+        if n.get("zone") == zone:
+            out.append(n)
+    return out[-200:]
+
+
+def purge():
+    """Vide out/apercu/blocs de ce que plus rien ne cite : états courants et précédents, modèles, textures. Jamais les blocs récents."""
+    garde = set()
+    cite = re.compile(r"[0-9a-f]{20}")
+    for a in list(ZONES.values()):
+        with a.z.verrou:
+            for m in (a.z.manifeste, a.z.precedent):
+                if m:
+                    garde.update(cite.findall(json.dumps(m)))
+            garde.update(cite.findall(json.dumps([a.z.modeles.cache.copy(), list(a.z.modeles.textures), list(a.z.couches.values())])))
+    try:
+        for f in zones.CACHE.glob("modeles_*.json"):          # aussi les zones pas ouvertes cette fois
+            garde.update(cite.findall(f.read_text(encoding="utf-8")))
+    except OSError:
+        return
+    n = octets = 0
+    for f in zones.BLOCS.iterdir():
+        if f.parent != zones.BLOCS or not f.is_file() or not re.fullmatch(r"[0-9a-f]{20}(\.tmp)?", f.name) or f.name in garde:
+            continue
+        try:
+            st = f.stat()
+            if time.time() - st.st_mtime > 600:
+                f.unlink()
+                n, octets = n + 1, octets + st.st_size
+        except OSError:
+            pass
+    if n:
+        log(f"cache purgé : {n} blocs, {octets / 1e6:.0f} Mo")
 
 
 def log(*a):
@@ -50,7 +123,7 @@ class Atelier(threading.Thread):
 
     def __init__(s, nom):
         super().__init__(daemon=True)
-        s.z = zones.Zone(nom)
+        s.z = zones.creer(nom)
         s.pret = threading.Event()
         s.erreur = None
         s.signature = {}
@@ -66,7 +139,7 @@ class Atelier(threading.Thread):
                 sig[f] = (st.st_mtime_ns, st.st_size)
             except OSError:
                 pass
-        for d in zones.dossiers_fbx():
+        for d in s.z.dossiers():
             if d.exists():
                 t = max((p.stat().st_mtime_ns for p in d.glob("*.fbx")), default=0)
                 sig[d] = (t, 0)
@@ -95,6 +168,7 @@ class Atelier(threading.Thread):
         log(f"{s.z.nom} : version {m['version']} en {m['conversion_s']} s" + (f", {m['maj']['texte']}" if origine and m.get("maj") else "")
             + (f", {len(restants)} modèles à convertir" if restants else ""))
         annonce(s.z)
+        purge()
         for n in restants:
             if n not in s.demandes:
                 s.demandes.add(n)
@@ -125,7 +199,7 @@ class Atelier(threading.Thread):
     def run(s):
         try:
             if not s.z.disponible():
-                raise FileNotFoundError(f"sources absentes pour la zone {s.z.nom} : {s.z.def_['plan']}")
+                raise FileNotFoundError(f"sources absentes pour la zone {s.z.nom}")
             s.signature = s.releve()
             s.vraiment_change(s.signature)
             threading.Thread(target=s.convertit, daemon=True).start()
@@ -232,7 +306,35 @@ class Requete(BaseHTTPRequestHandler):
             return s.etat(parse_qs(u.query).get("zone", [None])[0])
         if chemin == "/api/evenements":
             return s.evenements()
+        if chemin == "/api/notes":
+            return s.envoie(200, json.dumps(notes(parse_qs(u.query).get("zone", [DEFAUT])[0])).encode(), "application/json")
         s.envoie(404, b"inconnu")
+
+    def do_POST(s):
+        """Une seule écriture possible : une note de l'utilisateur, ajoutée à out/apercu/notes.jsonl."""
+        s.close_connection = True
+        if not s.permis() or s.headers.get("Origin") is None:
+            return s.envoie(403, b"refuse")
+        if urlparse(s.path).path != "/api/notes":
+            return s.envoie(404, b"inconnu")
+        if s.headers.get("Content-Type", "").split(";")[0].strip() != "application/json":
+            return s.envoie(415, b"json attendu")
+        try:
+            n = int(s.headers.get("Content-Length", ""))
+        except ValueError:
+            return s.envoie(411, b"taille")
+        if not 0 < n <= TAILLE_NOTE:
+            return s.envoie(413, b"trop grand")
+        try:
+            note = note_propre(json.loads(s.rfile.read(n).decode("utf-8")))
+        except (ValueError, KeyError, TypeError, AttributeError, UnicodeDecodeError):
+            return s.envoie(400, b"note refusee")
+        with VERROU_NOTES:
+            NOTES.parent.mkdir(parents=True, exist_ok=True)
+            with NOTES.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(note, ensure_ascii=False) + "\n")
+        log(f"note ({note['zone']}) : {note['texte'][:120]!r}")
+        s.envoie(200, json.dumps(note).encode(), "application/json")
 
     def etat(s, nom):
         nom = nom or DEFAUT
@@ -240,7 +342,7 @@ class Requete(BaseHTTPRequestHandler):
             return s.envoie(404, b"zone inconnue")
         a = atelier(nom)
         a.pret.wait(120)
-        liste = [dict(nom=k, titre=v["titre"]) for k, v in zones.ZONES.items() if (v["plan"] / "terrain.npz").exists()]
+        liste = [dict(nom=k, titre=v["titre"]) for k, v in zones.ZONES.items() if zones.disponible(k)]
         if a.z.manifeste is None:
             return s.envoie(503, json.dumps(dict(erreur=a.erreur or "conversion en cours")).encode(), "application/json")
         d = dict(courant=a.z.manifeste, precedent=a.z.precedent, zones=liste)

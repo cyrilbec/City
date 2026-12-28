@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "visite",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-X", "utf8", "tools/apercu/serveur.py"],
+      "port": 8765
+    }
+  ]
+}

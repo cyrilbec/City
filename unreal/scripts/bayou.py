@@ -103,6 +103,8 @@ def donnees():
 def nouveau(nom, **props):
     ch = f"{MAT}/{nom}"
     m = unreal.load_asset(ch) if EAL.does_asset_exist(ch) else AT.create_asset(nom, MAT, unreal.Material, unreal.MaterialFactoryNew())
+    # d'abord le modèle par défaut : une eau « Single Layer Water » qu'on refait serait recompilée sans sa sortie et déclarée en échec
+    m.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_DEFAULT_LIT)
     MEL.delete_all_material_expressions(m)
     for k, v in props.items():
         m.set_editor_property(k, v)
@@ -438,8 +440,9 @@ def eau_slw(carte, c, pl):
     g.sortie("rug", g.lerp(g.sp("Rugosite", .03), .55, k.a))
     N = g.custom(EAU_N, dict(WP=WP, CP=CP, T=T, BA=BA, J=J, PL=pl, ON=g.sp("Ondes", 1.0)), 3, "rides")
     g.sortie("normal", g.norm(g.lerp(N, (0, 0, 1), k.a * .6)))
-    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)
-    for x, q in ((g.vp("Diffusion", (.00075, .00072, .00030)), "Scattering Coefficients"), (g.vp("Absorption", (.034, .043, .080)), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G")):
+    entrees = ((g.vp("Diffusion", (.00075, .00072, .00030)), "Scattering Coefficients"), (g.vp("Absorption", (.034, .043, .080)), "Absorption Coefficients"), (g.sp("PhaseG", .3), "Phase G"))
+    so = g.n(unreal.MaterialExpressionSingleLayerWaterMaterialOutput)      # après ses entrées : sans elles, toute recompilation échoue
+    for x, q in entrees:
         noms = [q, q.replace(" ", "")]
         if not any(MEL.connect_material_expressions(x.e, x.o, so, z) for z in noms):
             log("entrée d'eau refusée :", q, [str(z) for z in MEL.get_material_expression_input_names(so)] if hasattr(MEL, "get_material_expression_input_names") else "")

@@ -46,7 +46,9 @@ def place():
     cx, cy, ang = json.loads((CARTE / "monde.json").read_text(encoding="utf-8"))["ville"]["cathedrale"]
     t = ang - cfg["cap_cathedrale_ville_rad"]
     du, dw = p["u"] - cfg["cathedrale_ville"][0], p["v"] - cfg["cathedrale_ville"][1]
-    return dict(x=cx + math.cos(t) * du - math.sin(t) * dw, y=cy + math.sin(t) * du + math.cos(t) * dw, cap=p["cap"] + math.degrees(t))
+    # au centimètre : la fiche est arrondie dans un autre repère, et un demi-millimètre suffit à faire basculer des points de rive
+    return dict(x=round(cx + math.cos(t) * du - math.sin(t) * dw, 2), y=round(cy + math.sin(t) * du + math.cos(t) * dw, 2),
+                cap=round(p["cap"] + math.degrees(t), 4))
 
 
 def vers_carte(P, x, y):

@@ -47,7 +47,9 @@ def axe(x):
 
 
 def segments(pts):
-    return list(zip(pts[:-1], pts[1:]))
+    """Côtés d'une ligne brisée, sans les côtés nuls (à la pointe du terre-plein, les deux rives se rejoignent : une poutre y serait
+    sans direction, donc sans coordonnées valides)."""
+    return [(a, b) for a, b in zip(pts[:-1], pts[1:]) if math.hypot(b[0] - a[0], b[1] - a[1]) > 1e-4]
 
 
 def pres(x, y, pts, r):

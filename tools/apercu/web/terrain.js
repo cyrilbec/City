@@ -62,12 +62,12 @@ export class Terrain {
   }
 
   // desc : manifeste.terrain ; donnees(h) : ArrayBuffer ; altitudes : [résineux, dénudé]
-  applique(desc, donnees, altitudes) {
+  applique(desc, donnees, altitudes, regles) {
     const nouvelles = desc.map((d, n) => {
       const vieux = this.grilles[n];
       const forme = (a) => a && [a.nx, a.ny, a.x0, a.y0, a.pas, JSON.stringify(a.trou)].join();
       if (vieux && forme(vieux) === forme(d) && vieux.h === d.h && vieux.masques === d.masques) return vieux;
-      const g = { ...d, H: new Float32Array(donnees(d.h)), resineux: altitudes[0], denude: altitudes[1] };
+      const g = { ...d, H: new Float32Array(donnees(d.h)), resineux: altitudes[0], denude: altitudes[1], regles };
       const M = d.masques ? new Uint8Array(donnees(d.masques)) : new Uint8Array(4);
       const memeForme = vieux && forme(vieux) === forme(d);
       g.modif = new Uint8Array(g.nx * g.ny);
