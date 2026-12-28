@@ -1,0 +1,187 @@
+{
+ "format": 1,
+ "id": "dp.z13.argenterie",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z13",
+ "enfants": [],
+ "titre": "Le service d'argent",
+ "resume": "Un matin de lundi, il manque une cuillère au service d'argent de la maison du paon. La maîtresse accuse sa cuisinière. {abel} a vu le chauffeur sortir de la remise avec un sac sous le bras.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_13",
+ "lieux": [
+  "z13_porte_service",
+  "z13_remise_electrique",
+  "z13_maison_paon"
+ ],
+ "personnages": [
+  "abel",
+  "cuisiniere_paon",
+  "chauffeur_coupe",
+  "maitresse_paon"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "à pied, de l'arrêt du tramway jusqu'à la porte de service, puis la remise au fond de l'allée"
+ },
+ "sources": [
+  "bible, section 2 (il ne demande rien à personne ; il paie trop et explique) ; section 6, règle 4 (le jeu ne juge pas, les gens si)",
+  "carte : z13_porte_service (entrée des gens de maison), z13_remise_electrique (la voiture électrique), z13_maison_paon (la maison)"
+ ],
+ "a_verifier": [
+  "Voiture électrique de maison et remise de bois à Garden District en 1926.",
+  "Renvoi d'une domestique sans le salaire du mois, sans préavis, à la Nouvelle-Orléans en 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Porte de service en brique, tablier blanc qui sèche, seau, bicyclette ; remise de bois avec une auto haute et vitrée.",
+   "fait_quand": "On voit d'un coup d'œil la différence entre l'entrée des maîtres et celle des gens de maison."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "La cuisinière, petite, tablier blanc, qui ne lève pas les yeux ; la maîtresse au balcon ; le chauffeur en casquette.",
+   "fait_quand": "Chaque personnage a une posture qui dit son rang sans un mot."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Cuillère d'argent au monogramme, sac de toile, panier de cuisine avec une figue.",
+   "fait_quand": "Le monogramme se lit en gros plan."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le sac reste dans la remise tant que le joueur n'y entre pas ; la cuisinière ne quitte le perron qu'une fois la maîtresse rentrée.",
+   "fait_quand": "L'ordre des scènes se tient quel que soit le moment où le joueur arrive."
+  },
+  {
+   "metier": "animation",
+   "quoi": "La cuisinière qui essuie une assiette, qui regarde la porte ; le chauffeur qui pose le sac sous la banquette.",
+   "fait_quand": "Trois passes, vues sous deux angles, sans que les mains traversent le linge."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Savoir qui a pris la cuillère.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z13_porte_service",
+   "rayon_m": 40,
+   "detail": "Le premier tramway vient de déposer les gens de maison ; à la porte de service, une femme se tient droite dans la boue du passage, et la maîtresse crie depuis la galerie."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une femme en tablier blanc, immobile, et une dame en robe claire qui agite un bout de papier au balcon.",
+    "depuis": "l'arrêt du tramway",
+    "portee_m": 120
+   },
+   {
+    "moyen": "son",
+    "quoi": "Une voix de dame qui monte et s'arrête net, puis un chien qui aboie derrière la grille.",
+    "depuis": "le trottoir du tramway",
+    "portee_m": 150
+   }
+  ],
+  "ce_qui_se_passe": "La maîtresse, {maitresse_paon.complet}, a compté le service d'argent après le dîner de samedi : une cuillère manque. Elle a fait venir {cuisiniere_paon.complet}, qui sert la maison depuis douze ans et loge au toit. Le chauffeur, {chauffeur_coupe.complet}, dort à la remise et doit de l'argent à un homme du port. {abel} l'a vu à l'aube sortir de la remise avec un sac de toile, qu'il a posé sous la banquette de l'auto.",
+  "etapes_prevues": [
+   {
+    "titre": "La porte",
+    "quoi": "La cuisinière est au perron de service, la maîtresse la tient par le bras. Dire quelque chose, ou passer sans se retourner.",
+    "lieu": "z13_porte_service"
+   },
+   {
+    "titre": "La remise",
+    "quoi": "Le chauffeur lave l'auto en sifflant ; sous la banquette, le sac de toile, et dedans la cuillère marquée.",
+    "lieu": "z13_remise_electrique"
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "Dire à la maîtresse ce qu'il a vu, se taire, ou glisser la cuillère dans le panier de la cuisinière."
+   }
+  ],
+  "dilemme": "Dénoncer le chauffeur : la cuisinière est lavée, le chauffeur perd sa place, et sa dette tombe sur sa mère. Se taire : la cuisinière est renvoyée sans le mois et perd sa chambre au toit ; le chauffeur garde sa place. Glisser la cuillère : personne n'est lavé, et la maîtresse continue de compter.",
+  "issues": [
+   {
+    "id": "dit",
+    "titre": "Il le dit",
+    "comment": "Répondre à la maîtresse depuis la galerie, en donnant son nom de route.",
+    "effets": [
+     {
+      "ecrit": "rf_argenterie",
+      "valeur": "dit"
+     }
+    ],
+    "prix": "Le chauffeur est mis dehors à l'heure même, et l'homme du port l'attend au bout de l'allée. La cuisinière reprend son service, sans remercier.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au quai, un chauffeur sans place conduit un camion à bras pour le triage ; il ne parle pas de la maison du paon."
+     }
+    ],
+    "phrase_abel": "Je vous ai dit ce que j'ai vu. Le reste ne me regarde pas."
+   },
+   {
+    "id": "tait",
+    "titre": "Il se tait",
+    "comment": "Ne rien dire, et s'éloigner vers le tramway.",
+    "effets": [
+     {
+      "ecrit": "rf_argenterie",
+      "valeur": "tait"
+     }
+    ],
+    "prix": "La cuisinière est renvoyée sans le mois, et sa chambre au toit est reprise le soir même. Le chauffeur garde sa place, et sa dette grossit.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle des maraîchers, une femme en tablier blanc vend des figues sous un linge : elle paie son loyer en fruits."
+     }
+    ],
+    "phrase_abel": "Ça ne me regarde pas."
+   },
+   {
+    "id": "glisse",
+    "titre": "La cuillère",
+    "comment": "Prendre la cuillère dans le sac et la mettre dans le panier de la cuisinière, sans rien dire.",
+    "effets": [
+     {
+      "ecrit": "rf_argenterie",
+      "valeur": "glissee"
+     }
+    ],
+    "prix": "Le service reste incomplet ; la maîtresse compte encore, et la cuisinière ne saura jamais qui l'a aidée. Personne n'est lavé.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "Une marchande de la halle porte au cou une cuillère d'argent au bout d'une ficelle ; elle ne dit pas d'où elle vient."
+     }
+    ],
+    "phrase_abel": "Compte encore."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur entre dans la remise au tour suivant, le chauffeur a déjà changé le sac de place ; la scène se joue sans la cuillère, et le choix reste à faire sans preuve.",
+  "recompense": "Une pièce de la maîtresse si l'on a parlé, un fruit de la cuisinière sinon. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_argenterie ; pour « glissee », la cuillère est dans le panier de la cuisinière."
+  ],
+  "sauvegarde": "Reprise à la porte de service, avant le choix."
+ }
+}

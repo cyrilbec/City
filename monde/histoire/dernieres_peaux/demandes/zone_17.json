@@ -1,0 +1,221 @@
+{
+ "format": 1,
+ "lot": "zone_17",
+ "demandes": [
+  {
+   "id": "perso_veuve_faubourg",
+   "registre": "personnages",
+   "pour": "dp.z17.veillee",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "veuve_faubourg",
+    "nom": "Rosalie Lacour",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Veuve de la rue du faubourg, lessiveuse ; fait la veillée à la porte.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Rosalie",
+    "famille": "Lacour"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_tresorier_societe",
+   "registre": "personnages",
+   "pour": "dp.z17.veillee",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "tresorier_societe",
+    "nom": "Oscar Mercadel",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Trésorier de la société d'entraide ; tient le cahier des cotisations, correct et sans pitié.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Oscar",
+    "famille": "Mercadel"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_defunt_faubourg",
+   "registre": "personnages",
+   "pour": "dp.z17.veillee",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "defunt_faubourg",
+    "nom": "Eugène Lacour",
+    "sorte": "mort_avant",
+    "zone": 17,
+    "role": "Docker, mort de la fièvre trois jours avant la quête ; cotisations en retard de trois mois.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z17.veillee",
+    "prenom": "Eugène",
+    "famille": "Lacour"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_meneuse_billes",
+   "registre": "personnages",
+   "pour": "dp.z17.billes",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "meneuse_billes",
+    "nom": "Irma Simien",
+    "sorte": "figurant",
+    "zone": 17,
+    "role": "Fillette de dix ans qui tient le compte du rond ; ne rit pas des adultes qui se trompent.",
+    "enfant": true,
+    "mortel": false,
+    "premiere": "dp.z17.billes",
+    "prenom": "Irma",
+    "famille": "Simien"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_veillee",
+   "registre": "variables",
+   "pour": "dp.z17.veillee",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_veillee",
+    "sorte": "choix",
+    "quoi": "Quête « La fanfare du mort » : si la fanfare joue au convoi",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "pauvre",
+     "assurance"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_billes",
+   "registre": "variables",
+   "pour": "dp.z17.billes",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_billes",
+    "sorte": "choix",
+    "quoi": "Quête « Le rond des billes » : à qui va la bille fêlée",
+    "valeurs": [
+     "non_fait",
+     "gagne",
+     "perd",
+     "triche"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_billes_gagne",
+   "registre": "suite",
+   "pour": "dp.z17.billes",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "À la halle, la fillette du rond vend des billes de verre au cabas ; elle en a une qui a une fêlure, et elle la vend au prix d'une neuve."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_veillee_paye",
+   "registre": "suite",
+   "pour": "dp.z17.veillee",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z16",
+    "quoi": "Au quai, un docker de la rue du faubourg porte une chemise de deuil neuve, achetée avec une cotisation payée d'avance."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_veillee_assurance",
+   "registre": "suite",
+   "pour": "dp.z17.veillee",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "À la halle, la veuve du faubourg vend des pralines au coin de la place, et dit à voix haute qu'elle a été roulée par une police."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z17_jeu_billes",
+   "registre": "lieux",
+   "pour": "dp.z17.billes",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z17_jeu_billes",
+    "nom": "Marble Ring",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.billes"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z17_veillee_funebre",
+   "registre": "lieux",
+   "pour": "dp.z17.veillee",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z17_veillee_funebre",
+    "nom": "Crape on the Door",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z17_societe_secours",
+   "registre": "lieux",
+   "pour": "dp.z17.veillee",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z17_societe_secours",
+    "nom": "Benevolent Society Hall",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z17_assurance_quartier",
+   "registre": "lieux",
+   "pour": "dp.z17.veillee",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z17_assurance_quartier",
+    "nom": "Burial Insurance Window",
+    "zone": 17,
+    "carte": "points",
+    "sequences": [
+     "dp.z17.veillee"
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

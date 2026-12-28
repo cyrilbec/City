@@ -1,0 +1,170 @@
+{
+ "format": 1,
+ "lot": "zone_16",
+ "demandes": [
+  {
+   "id": "perso_chef_embauche",
+   "registre": "personnages",
+   "pour": "dp.z16.pourboire",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chef_embauche",
+    "nom": "Frank Dolan",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Chef d'équipe de l'embauche du matin ; tient la liste à la craie et perçoit la part de chacun.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z16.pourboire",
+    "prenom": "Frank",
+    "famille": "Dolan"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_docker_age",
+   "registre": "personnages",
+   "pour": "dp.z16.pourboire",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "docker_age",
+    "nom": "Joseph Lanza",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Docker de soixante ans, trente ans de quai, jambe raide ; reste au bout de la file.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z16.pourboire",
+    "prenom": "Joseph",
+    "famille": "Lanza"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_meneur_diables",
+   "registre": "personnages",
+   "pour": "dp.z16.diables",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "meneur_diables",
+    "nom": "Lionel Gros",
+    "sorte": "figurant",
+    "zone": 16,
+    "role": "Meneur des diables au hangar du café ; crie les mises en trois langues.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z16.diables",
+    "prenom": "Lionel",
+    "famille": "Gros"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_parieurs_docks",
+   "registre": "personnages",
+   "pour": "dp.z16.diables",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "parieurs_docks",
+    "nom": "Les parieurs du hangar",
+    "sorte": "groupe",
+    "zone": 16,
+    "role": "Dockers et manutentionnaires du hangar, en casquette ; certains misent leur paie du jour.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z16.diables"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_embauche",
+   "registre": "variables",
+   "pour": "dp.z16.pourboire",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_embauche",
+    "sorte": "choix",
+    "quoi": "Quête « Le pourboire du chef » : qui a payé pour le vieux docker",
+    "valeurs": [
+     "non_fait",
+     "paye",
+     "refuse",
+     "tous"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_diables",
+   "registre": "variables",
+   "pour": "dp.z16.diables",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_diables",
+    "sorte": "choix",
+    "quoi": "Quête « Le pari des diables » : comment le diable a tenu",
+    "valeurs": [
+     "non_fait",
+     "reussi",
+     "perdu",
+     "refuse"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z16_sacs_cafe",
+   "registre": "lieux",
+   "pour": "dp.z16.diables",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z16_sacs_cafe",
+    "nom": "Coffee Shed",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z16_cantine_docks",
+   "registre": "lieux",
+   "pour": "dp.z16.diables",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z16_cantine_docks",
+    "nom": "Stevedores' Pot",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.diables"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z16_embauche_quai",
+   "registre": "lieux",
+   "pour": "dp.z16.pourboire",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z16_embauche_quai",
+    "nom": "Daybreak Shape-Up",
+    "zone": 16,
+    "carte": "points",
+    "sequences": [
+     "dp.z16.pourboire"
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}

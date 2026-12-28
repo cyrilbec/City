@@ -1,0 +1,187 @@
+{
+ "format": 1,
+ "id": "dp.z17.billes",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z17",
+ "enfants": [],
+ "titre": "Le rond des billes",
+ "resume": "Après l'école, les enfants du faubourg jouent aux billes dans le rond de terre, sous l'œil d'une fillette qui tient les comptes. {abel} annonce ses coups à voix haute, et il se trompe toujours quand on le regarde.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_17",
+ "lieux": [
+  "z17_jeu_billes"
+ ],
+ "personnages": [
+  "abel",
+  "meneuse_billes"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "enfants"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 15,
+  "trajet": "de la rue du faubourg au rond, derrière l'école"
+ },
+ "sources": [
+  "bible, section 2 (il compte tout à voix basse et se trompe quand on le regarde) ; section 2 (le rire vient de l'écart entre ce qu'il croit être et ce qu'il est)",
+  "carte : z17_jeu_billes (le rond tracé dans la terre, la caisse, le cerceau contre le tronc)"
+ ],
+ "a_verifier": [
+  "Jeu de billes de terre et de verre dans les cours de La Nouvelle-Orléans vers 1926 (à vérifier pour les règles du rond)."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Rond tracé dans la terre battue, caisse en guise de table, cerceau contre le tronc, billes de terre et de verre dispersées.",
+   "fait_quand": "Le rond se reconnaît d'un coup d'œil depuis la rue."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "La meneuse, une fillette de dix ans, cheveux tressés, tablier, qui tient le compte sur une ardoise ; deux enfants autour du rond.",
+   "fait_quand": "La meneuse ne rit pas de {abel} ; elle le corrige."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Billes de verre et de terre, une bille « chat » au verre fêlé, ardoise à craie, cerceau de fer.",
+   "fait_quand": "La bille fêlée se voit de près."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Le joueur tire d'une ligne tracée ; il doit faire sortir la bille « chat » du rond sans sortir la sienne. Il annonce son coup à voix haute, et la meneuse compte les billes, pas les coups.",
+   "fait_quand": "Le joueur voit le compte se tromper s'il ne le surveille pas."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Trois issues selon le compte final ; le compte se fait sur l'ardoise, et une tricherie se voit si le joueur déplace une bille avant le tir.",
+   "fait_quand": "Le compte est juste à chaque fois, même quand le joueur le conteste."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Gagner la bille de verre.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z17_jeu_billes",
+   "rayon_m": 15,
+   "detail": "Un rond de terre, une fillette assise sur une caisse, une ardoise et une bille de verre posée au bord du cercle."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un rond de terre battue, et une bille de verre qui brille au soleil du soir.",
+    "depuis": "le trottoir de la rue",
+    "portee_m": 40
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des cris de compte et le claquement des billes qui se heurtent.",
+    "depuis": "la cour de l'école",
+    "portee_m": 80
+   }
+  ],
+  "ce_qui_se_passe": "La meneuse du rond, {meneuse_billes.complet}, tient le compte depuis le matin. Elle a une bille de verre fêlée qu'elle ne met jamais en jeu. {abel} veut cette bille pour une raison qu'il ne dit pas. Il annonce chaque coup à voix haute et se trompe en comptant, comme chaque fois qu'on le regarde.",
+  "etapes_prevues": [
+   {
+    "titre": "Le rond",
+    "quoi": "La meneuse explique la règle : sortir la bille « chat » du cercle sans sortir la sienne ; les coups se tirent d'une ligne tracée.",
+    "lieu": "z17_jeu_billes"
+   },
+   {
+    "titre": "Les coups",
+    "quoi": "Trois coups à tirer. Chaque coup se dit à voix haute, et la meneuse le note sur l'ardoise.",
+    "lieu": "z17_jeu_billes",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "La bille",
+    "quoi": "Au compte final, la meneuse décide si la bille fêlée se joue, se donne, ou reste dans sa poche.",
+    "lieu": "z17_jeu_billes"
+   }
+  ],
+  "dilemme": "Aucun choix lourd : la bille fêlée ne vaut rien, et la seule chose en jeu est le compte d'{abel}.",
+  "issues": [
+   {
+    "id": "gagne",
+    "titre": "Le compte est juste",
+    "comment": "Sortir la bille « chat » au troisième coup, et accepter le compte de la meneuse.",
+    "effets": [
+     {
+      "ecrit": "rf_billes",
+      "valeur": "gagne"
+     }
+    ],
+    "prix": "Le joueur perd sa propre bille au dernier coup. La fillette pose la bille fêlée dans sa main et lui dit qu'il compte toujours mal.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, la fillette du rond vend des billes de verre au cabas ; elle en a une qui a une fêlure, et elle la vend au prix d'une neuve."
+     }
+    ],
+    "phrase_abel": "Un. Deux. Trois. Il y en avait quatre."
+   },
+   {
+    "id": "perd",
+    "titre": "Le compte tombe",
+    "comment": "Rater les trois coups et lâcher la bille de verre aux enfants.",
+    "effets": [
+     {
+      "ecrit": "rf_billes",
+      "valeur": "perd"
+     }
+    ],
+    "prix": "{abel} repart sans bille. Les enfants du rond le suivent jusqu'au trottoir en comptant ses pas.",
+    "suites": [
+     {
+      "ou": "dp.z17.billes",
+      "quoi": "Le lendemain, un enfant du rond annonce ses coups à voix haute, et se trompe comme lui."
+     }
+    ],
+    "phrase_abel": "Je compte pas comme vous. Je compte à ma façon."
+   },
+   {
+    "id": "triche",
+    "titre": "Le pouce",
+    "comment": "Pousser une bille du pouce avant le tir, en espérant que la meneuse ne le voie pas.",
+    "effets": [
+     {
+      "ecrit": "rf_billes",
+      "valeur": "triche"
+     }
+    ],
+    "prix": "La meneuse le voit. Elle ne dit rien, mais efface son coup de l'ardoise, et le rond ne compte plus pour lui.",
+    "suites": [
+     {
+      "ou": "dp.z17.billes",
+      "quoi": "Au rond, les enfants jouent désormais avec un cerceau plus large, pour que personne ne puisse pousser une bille du pouce."
+     }
+    ],
+    "phrase_abel": "Le pouce est à moi. Le rond est à vous."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur s'en va avant le troisième coup, la bille fêlée reste dans la poche de la meneuse, et la quête se rejoue le lendemain.",
+  "recompense": "La bille de verre fêlée, si le compte est juste ; une bille de terre sinon. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_billes ; la bille fêlée change de main selon l'issue."
+  ],
+  "sauvegarde": "Reprise au bord du rond, avant le premier coup."
+ }
+}

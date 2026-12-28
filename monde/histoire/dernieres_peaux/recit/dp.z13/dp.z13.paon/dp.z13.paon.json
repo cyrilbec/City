@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "id": "dp.z13.paon",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z13",
+ "enfants": [],
+ "titre": "Le paon qui vole ce qui brille",
+ "resume": "Le paon de la maison de l'avenue a pris l'habitude de voler les boutons, les clés et les bagues du jardin. Avant le thé du dimanche, le jardinier demande à {abel} de le mettre en cage.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_13",
+ "lieux": [
+  "z13_maison_paon",
+  "z13_jardin_camelias"
+ ],
+ "personnages": [
+  "abel",
+  "jardinier_paon",
+  "maitresse_paon"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 25,
+  "trajet": "du tramway à la maison, puis le long de la grille jusqu'au jardin de derrière"
+ },
+ "sources": [
+  "bible, section 2 (son humour : il croit mener une affaire et se fait mener) ; section 2 (le morceau de miroir dans ses affaires)",
+  "carte : z13_maison_paon (le paon sur la pelouse, la galerie) ; z13_jardin_camelias (le miroir d'eau du jardin public, à côté)"
+ ],
+ "a_verifier": [
+  "Paons ornementaux dans les jardins des maisons de l'avenue à Garden District vers 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Le jardinier, grand, en salopette, qui parle en créole et perd son chapeau ; la maîtresse qui regarde de la galerie.",
+   "fait_quand": "Le jardinier garde toujours une cuillère de figues à la main."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Le paon : marche fière, tête qui pivote vers ce qui brille, éventail qui se déploie et se referme, cri court.",
+   "fait_quand": "Quatre passes, vues sous deux angles : le paon se retourne vers le reflet et pas vers le joueur."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "L'oiseau suit tout objet brillant tenu par le joueur dans un rayon de huit mètres ; un objet posé au sol l'attire pendant quelques secondes.",
+   "fait_quand": "Le joueur peut traverser le jardin en laissant derrière lui de quoi le retenir."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Quand l'oiseau prend un objet, il s'envole sur la grille et le garde ; on le récupère seulement en le rattrapant au perchoir.",
+   "fait_quand": "Un objet volé n'est pas perdu tant qu'il est dans le perchoir ; le miroir cassé ne revient pas."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Cage à volière, bouton de nacre, clé de remise, bague de la maîtresse, morceau de miroir.",
+   "fait_quand": "Chaque objet se distingue au premier coup d'œil."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Mettre le paon en cage avant le thé.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z13_maison_paon",
+   "rayon_m": 30,
+   "detail": "Un paon sur la pelouse, une cage ouverte sur le perron, un jardinier qui court derrière l'oiseau avec un seau."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un éventail de plumes bleues et vertes qui se déploie au milieu de la pelouse.",
+    "depuis": "la grille",
+    "portee_m": 150
+   },
+   {
+    "moyen": "son",
+    "quoi": "Un cri de paon, long et rauque, et des jurons en créole.",
+    "depuis": "le trottoir du tramway",
+    "portee_m": 200
+   }
+  ],
+  "ce_qui_se_passe": "Depuis une semaine, le paon de la maison vole ce qui brille sur les tables du jardin : boutons, clés, une bague qu'on a dû chercher deux jours. Le jardinier, {jardinier_paon.complet}, a peur qu'on le renvoie. La maîtresse, {maitresse_paon.complet}, veut le paon en cage avant le thé du dimanche. {abel} a un morceau de miroir dans sa poche, et l'oiseau regarde toujours ce qui brille.",
+  "etapes_prevues": [
+   {
+    "titre": "La pelouse",
+    "quoi": "Le paon marche sur la pelouse, entre les tables dressées. Il s'arrête devant chaque objet brillant qu'on pose.",
+    "lieu": "z13_maison_paon"
+   },
+   {
+    "titre": "Le perchoir",
+    "quoi": "Le paon monte sur la grille avec ce qu'il a volé ; il faut l'attirer en bas avec un objet qu'on accepte de perdre.",
+    "lieu": "z13_maison_paon"
+   },
+   {
+    "titre": "La cage",
+    "quoi": "Un dernier brillant au bout de la cage. Le paon entre, ou il n'entre pas.",
+    "lieu": "z13_jardin_camelias"
+   }
+  ],
+  "dilemme": "Mettre le paon en cage en sacrifiant le morceau de miroir, qu'il garde ensuite dans son perchoir. Ou le laisser voler, et le jardinier paie la maîtresse de sa place.",
+  "issues": [
+   {
+    "id": "cage",
+    "titre": "Dans la cage",
+    "comment": "Attirer l'oiseau avec ce qu'il veut, et refermer la porte sur lui.",
+    "effets": [
+     {
+      "ecrit": "rf_paon",
+      "valeur": "cage"
+     }
+    ],
+    "prix": "Le joueur donne une bague ou un bouton de nacre, selon ce qu'il a. Le jardinier garde sa place, et le paon chante toute la nuit.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, un marchand dit qu'un paon de l'avenue a été vu chez une marchande de pralines, son plumet dans un cabas."
+     }
+    ],
+    "phrase_abel": "Il est en cage. Ça suffit pour un dimanche."
+   },
+   {
+    "id": "miroir",
+    "titre": "Le miroir",
+    "comment": "Poser le morceau de miroir au sol devant le perchoir : l'oiseau s'y penche, et la porte se ferme.",
+    "effets": [
+     {
+      "ecrit": "rf_paon",
+      "valeur": "miroir"
+     }
+    ],
+    "prix": "Le morceau de miroir reste dans le perchoir, cassé. {abel} se rase désormais à la fenêtre d'une cuisine, sans glace.",
+    "suites": [
+     {
+      "ou": "dp.z17",
+      "quoi": "Un barbier du faubourg lui prête un miroir de comptoir ; il ne demande pas pourquoi."
+     }
+    ],
+    "phrase_abel": "Il l'a eu. Je le lui laisse."
+   },
+   {
+    "id": "rien",
+    "titre": "Le paon libre",
+    "comment": "Ne pas s'occuper de l'oiseau, et laisser le jardinier s'arranger avec la maîtresse.",
+    "effets": [
+     {
+      "ecrit": "rf_paon",
+      "valeur": "libre"
+     }
+    ],
+    "prix": "Le jardinier est congédié le lundi matin. Le paon reste sur la grille, avec une bague qui n'est pas à lui.",
+    "suites": [
+     {
+      "ou": "dp.z13.paon",
+      "quoi": "Le paon revient sur la pelouse chaque matin, et les domestiques le regardent passer comme on regarde un voisin."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "Si l'oiseau s'envole hors du jardin, il revient le lendemain et la quête reprend à la grille, sans rien perdre.",
+  "recompense": "Un panier de figues du jardinier, ou la pièce que la maîtresse laisse sur la table. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_paon ; pour « miroir », le morceau de miroir n'est plus dans la tenue du héros."
+  ],
+  "sauvegarde": "Reprise à la pelouse, avant le perchoir."
+ }
+}

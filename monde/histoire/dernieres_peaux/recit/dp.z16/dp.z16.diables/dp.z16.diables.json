@@ -1,0 +1,182 @@
+{
+ "format": 1,
+ "id": "dp.z16.diables",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z16",
+ "enfants": [],
+ "titre": "Le pari des diables",
+ "resume": "Dans le hangar du café, les dockers chargent les sacs de soixante kilos sur les diables à deux roues. On parie combien un homme peut en empiler sans que la charrette se renverse. {abel} est le seul à ne pas avoir misé.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_16",
+ "lieux": [
+  "z16_sacs_cafe",
+  "z16_cantine_docks"
+ ],
+ "personnages": [
+  "abel",
+  "meneur_diables",
+  "parieurs_docks"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 10,
+  "trajet": "du quai à la cantine, puis au hangar du café, à pied"
+ },
+ "sources": [
+  "bible, section 2 (il compte tout à voix basse et se trompe quand on le regarde ; il a fait une affaire) ; section 6, règle 5 (il sait faire)",
+  "carte : z16_sacs_cafe (murailles de sacs de jute, monte-charge, diables), z16_cantine_docks (la marmite, la file d'hommes en casquette)"
+ ],
+ "a_verifier": [
+  "Diable à deux roues et sacs de café de soixante kilos sur le port de La Nouvelle-Orléans en 1926."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Hangar de sacs de jute en murailles, diables à deux roues contre le mur, marques à la craie sur le sol, pari écrit sur une ardoise.",
+   "fait_quand": "On lit le pari sans personnage, à travers la porte ouverte."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le meneur des diables, manches roulées, qui crie les mises ; les parieurs, en casquette et bretelles.",
+   "fait_quand": "Chacun tient sa mise dans la main, jamais dans la poche."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Quatre sacs à empiler sur le diable, dans l'ordre choisi. L'essieu porte au plus à la moitié de la pile : au-delà, le diable se renverse et la mise est perdue.",
+   "fait_quand": "Le joueur voit où est le centre de la pile avant de poser le sac suivant."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "La pile tient ou se renverse selon la hauteur du centre de charge et l'ordre des sacs ; les dockers réagissent à l'issue.",
+   "fait_quand": "Une même pile donne toujours le même résultat."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Le sac qu'on pose, la charrette qui penche, les hommes qui se penchent en avant ou reculent.",
+   "fait_quand": "Trois passes, vues sous deux angles."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Empiler les sacs sans renverser le diable.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z16_sacs_cafe",
+   "rayon_m": 25,
+   "detail": "Dans le hangar, un meneur crie des mises ; un diable est chargé de sacs de café, et la moitié des hommes du hangar a déjà posé un pari."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des cris de mise en trois langues, et le claquement des sacs qu'on empile.",
+    "depuis": "le quai du café",
+    "portee_m": 150
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Une muraille de sacs de jute qui penche au milieu du hangar, et une ardoise couverte de noms.",
+    "depuis": "la porte du hangar",
+    "portee_m": 80
+   }
+  ],
+  "ce_qui_se_passe": "Le meneur, {meneur_diables.complet}, parie que personne ne tiendra quatre sacs sur un diable sans le renverser. Les parieurs misent sur le chargement. Ils ont vu {abel} compter les sacs en silence, et le regardent comme on regarde un homme qui sait quelque chose.",
+  "etapes_prevues": [
+   {
+    "titre": "Les mises",
+    "quoi": "On écrit les noms sur l'ardoise ; le meneur attend qu'{abel} dise sa mise, ou son refus.",
+    "lieu": "z16_sacs_cafe"
+   },
+   {
+    "titre": "Le diable",
+    "quoi": "Empiler les quatre sacs dans l'ordre choisi ; chaque sac déplace le centre de la pile vers l'avant ou vers l'arrière.",
+    "lieu": "z16_sacs_cafe",
+    "sorte_de_moment": [
+     "jeu"
+    ]
+   },
+   {
+    "titre": "La cantine",
+    "quoi": "Si le pari est gagné, on paie la marmite à la cantine ; s'il est perdu, on la paie quand même, et on mange avec les autres.",
+    "lieu": "z16_cantine_docks"
+   }
+  ],
+  "dilemme": "Aucun dilemme : la quête est un pari d'équilibre où le joueur choisit son ordre et sa mise.",
+  "issues": [
+   {
+    "id": "reussi",
+    "titre": "Le diable tient",
+    "comment": "Empiler les quatre sacs sans que l'essieu passe la moitié de la pile.",
+    "effets": [
+     {
+      "ecrit": "rf_diables",
+      "valeur": "reussi"
+     }
+    ],
+    "prix": "Le joueur gagne les mises des parieurs et s'en va avec une pièce de plus ; la cantine le réclame le lendemain, pour le même pari.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Un meneur de diables du quai demande à {abel} de refaire le pari, cette fois pour le café du lendemain."
+     }
+    ],
+    "phrase_abel": "Quatre. Ça tient. Je dis rien de plus."
+   },
+   {
+    "id": "perdu",
+    "titre": "Le diable se renverse",
+    "comment": "Laisser la pile basculer ; payer les mises perdues et la marmite de la cantine.",
+    "effets": [
+     {
+      "ecrit": "rf_diables",
+      "valeur": "perdu"
+     }
+    ],
+    "prix": "Le sac de café est mouillé et déclassé ; {abel} paie la marmite de la cantine à tout le hangar, et il doit encore une mise.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "À la cantine, les dockers appellent le vieux « le compteur » et lui laissent la meilleure place sur le banc."
+     }
+    ],
+    "phrase_abel": "Il y a trop de sacs en haut. Ce n'est pas la faute du diable."
+   },
+   {
+    "id": "refuse",
+    "titre": "Pas de mise",
+    "comment": "Refuser de parier et regarder le pari depuis la porte.",
+    "effets": [],
+    "prix": "Le meneur garde son pari pour un autre homme, et la cantine ne saura jamais qui aurait gagné.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au hangar, quelqu'un écrit encore un pari sur l'ardoise, à côté d'un nom effacé."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur fait tomber un sac au sol, le pari est perdu, et la quête se termine sur la cantine.",
+  "recompense": "Les mises gagnées, une pièce ou deux, ou un bol de la marmite. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_diables ; l'ardoise du hangar garde le nom du gagnant."
+  ],
+  "sauvegarde": "Reprise à l'ardoise, avant les mises."
+ }
+}

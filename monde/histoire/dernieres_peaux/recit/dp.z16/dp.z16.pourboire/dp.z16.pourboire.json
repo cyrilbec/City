@@ -1,0 +1,183 @@
+{
+ "format": 1,
+ "id": "dp.z16.pourboire",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z16",
+ "enfants": [],
+ "titre": "Le pourboire du chef",
+ "resume": "À l'embauche du matin, le chef d'équipe prend vingt-cinq cents par homme pour le nom sur la craie. Un vieux docker n'a pas la pièce, et {abel} la lui paie ou le laisse rentrer chez lui.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_16",
+ "lieux": [
+  "z16_embauche_quai"
+ ],
+ "personnages": [
+  "abel",
+  "chef_embauche",
+  "docker_age"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 20,
+  "trajet": "de la gare de triage au quai, à pied, dans la file de l'aube"
+ },
+ "sources": [
+  "bible, section 2 (il donne une martre pour un bol de soupe ; il explique pendant un kilomètre) ; section 6, règle 4 (le jeu ne juge pas, les gens si)",
+  "carte : z16_embauche_quai (la barrière de planches, le tableau à la craie, le brasero)"
+ ],
+ "a_verifier": [
+  "Embauche à la journée sur les quais, avec un chef qui tient la liste et perçoit une part, à La Nouvelle-Orléans en 1926.",
+  "Montant de la part prise par un chef d'équipe à l'embauche (vingt-cinq cents, à vérifier)."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Barrière de planches, brasero, tableau à la craie avec des noms, casquettes et bretelles dans la file.",
+   "fait_quand": "La file se lit d'un bout à l'autre sans personnage au premier plan."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le chef d'équipe, casquette rejetée en arrière, carnet sous le bras ; le vieux docker, qui tient la barrière à deux mains à cause de sa jambe.",
+   "fait_quand": "Le vieux docker ne baisse pas les yeux quand il demande."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Carnet, pièces de vingt-cinq cents, craie, gant de cuir usé.",
+   "fait_quand": "La pièce se distingue au gros plan."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Le chef qui pointe le tableau d'un doigt, la main du docker qui cherche dans sa poche, puis qui ne trouve rien.",
+   "fait_quand": "Trois passes, vues sous deux angles."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Trois issues avec leur prix ; le nom du vieux docker reste sur la craie ou s'efface selon l'issue.",
+   "fait_quand": "Le joueur voit le prix avant de choisir."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Faire rentrer le vieux docker dans la file.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z16_embauche_quai",
+   "rayon_m": 40,
+   "detail": "Devant une barrière de planches, un brasero et des dizaines d'hommes en casquette ; un chef d'équipe crie des noms, et un vieux docker est resté au bout de la file."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "Des noms criés à la file, et le bruit des pièces qui tombent dans une boîte.",
+    "depuis": "la gare de triage",
+    "portee_m": 200
+   },
+   {
+    "moyen": "vue",
+    "quoi": "Un nuage de fumée du brasero au-dessus des casquettes, et une craie qui grince sur le tableau.",
+    "depuis": "le pont de la voie",
+    "portee_m": 250
+   }
+  ],
+  "ce_qui_se_passe": "Le chef d'équipe, {chef_embauche.complet}, tient la liste de la journée. Pour être inscrit, il faut vingt-cinq cents, et la part reste dans sa poche. {docker_age.complet} a trente ans de quai dans les jambes et n'a pas la pièce ce matin. Il attend au bout de la file. {abel} a de la monnaie, et le chef le regarde.",
+  "etapes_prevues": [
+   {
+    "titre": "La file",
+    "quoi": "Le vieux docker est au bout de la file, la main vide. Les hommes devant ne le regardent pas.",
+    "lieu": "z16_embauche_quai"
+   },
+   {
+    "titre": "Le tableau",
+    "quoi": "Le chef écrit des noms à la craie ; il attend la pièce de chaque homme avant d'écrire le sien."
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "Payer la pièce du vieux docker, laisser la file se faire sans lui, ou payer aussi les pièces des suivants."
+   }
+  ],
+  "dilemme": "Payer la pièce du vieux docker : il est inscrit, et la règle reste la même pour les jeunes qui n'ont pas de quoi payer. Ne rien payer : il rentre chez lui sans journée, et la file reste pure. Payer pour tous ceux qui sont derrière : la liste s'allonge, et le chef prend sa part sur chacun.",
+  "issues": [
+   {
+    "id": "paie_vieux",
+    "titre": "La pièce du vieux",
+    "comment": "Donner les vingt-cinq cents au chef pour le nom du vieux docker, et le lui dire sans chercher à le ménager.",
+    "effets": [
+     {
+      "ecrit": "rf_embauche",
+      "valeur": "paye"
+     }
+    ],
+    "prix": "{abel} perd une pièce, et le chef sait désormais qu'un étranger paie pour les vieux. Les jeunes derrière restent au bout de la file à la prochaine embauche.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au sucre, le chef d'équipe dit à un jeune qu'il faut la pièce pour la liste, et le jeune la paie avec une chemise."
+     }
+    ],
+    "phrase_abel": "Il a trente ans de quai. Il paie comme vous."
+   },
+   {
+    "id": "refuse",
+    "titre": "Pas de pièce",
+    "comment": "Ne rien donner, et s'éloigner de la barrière.",
+    "effets": [
+     {
+      "ecrit": "rf_embauche",
+      "valeur": "refuse"
+     }
+    ],
+    "prix": "Le vieux docker rentre chez lui à pied, sans journée. Le chef garde sa liste, et les pièces restent dans sa boîte.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Un vieux docker du quai attend chaque matin devant la barrière, et ne demande plus rien à personne."
+     }
+    ],
+    "phrase_abel": "Ça ne me regarde pas. Je m'en vais."
+   },
+   {
+    "id": "paie_tous",
+    "titre": "La file payée",
+    "comment": "Payer la pièce de tous ceux qui sont derrière le vieux docker, un par un, jusqu'à la fin de la file.",
+    "effets": [
+     {
+      "ecrit": "rf_embauche",
+      "valeur": "tous"
+     }
+    ],
+    "prix": "{abel} n'a plus de monnaie avant midi, et il doit ses pièces à des hommes qui ne lui demandent rien. Le chef le remercie sans le regarder.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Le chef d'équipe a une nouvelle boîte à monnaie, et les hommes de la file parlent d'un étranger qui paie pour tout le monde."
+     }
+    ],
+    "phrase_abel": "Je paie le tout. C'est plus simple."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur s'éloigne avant le choix, le vieux docker ne revient pas ce jour-là ; la quête se rejoue à la prochaine embauche.",
+  "recompense": "Une journée de quai pour celui qui a été payé, ou un café de la cantine. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_embauche ; la liste du jour porte le nom du vieux docker, ou non."
+  ],
+  "sauvegarde": "Reprise à la barrière, avant le tableau."
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "id": "dp.z14.quai",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z14",
+ "enfants": [],
+ "titre": "Le crochet du quai",
+ "resume": "Trois ans après la grève perdue, le quai du coton embauche à la journée. Le contremaître offre à {abel} un crochet et sa paie, pour passer sur le piquet des dockers qui tiennent la porte depuis l'aube.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_14",
+ "lieux": [
+  "z14_levee_coton"
+ ],
+ "personnages": [
+  "abel",
+  "contremaitre_quai",
+  "docker_piquet"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_de_poursuite"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 10,
+  "trajet": "le long du quai, de la grille à la porte des entrepôts"
+ },
+ "sources": [
+  "bible, section 2 (il sait faire, et cela se voit ; il ne frappe pas le premier) ; section 6, règle 5 (il se bat mieux que des hommes de trente ans)",
+  "carte : z14_levee_coton (quais de bois, balles de coton, veilleur de nuit)"
+ ],
+ "a_verifier": [
+  "Embauche à la journée sur les quais de La Nouvelle-Orléans en 1926 ; grève des dockers de 1923 et son issue.",
+  "Piquets et briseurs de grève sur les quais, sans violence armée, en 1926 (à vérifier)."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Quai de bois, balles de coton sous bâches, crochets accrochés aux poteaux, une porte d'entrepôt fermée par une chaîne.",
+   "fait_quand": "On voit au premier regard qu'un piquet tient la porte."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "Le contremaître en chemise blanche, carnet à la main ; le docker du piquet, plus âgé, qui ne baisse pas la voix.",
+   "fait_quand": "Ni l'un ni l'autre ne crie : ils se parlent comme on parle d'un prix."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Crochet de docker, carnet d'embauche, tickets de paie, brassard de piquet.",
+   "fait_quand": "Le carnet se lit en gros plan."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Balles qu'on roule et qu'on cale, crochet qu'on passe à la main ; le docker qui se met en travers de la porte sans la toucher.",
+   "fait_quand": "Trois passes, vues sous deux angles ; les mains tiennent le crochet, pas la balle."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Trois réponses ont un prix en dollars ; le piquet compte les hommes qui passent, et le total s'affiche au soir.",
+   "fait_quand": "Le joueur voit le coût de chaque réponse avant de la choisir."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Décider si l'on passe le piquet.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z14_levee_coton",
+   "rayon_m": 60,
+   "detail": "Devant la porte de l'entrepôt, un contremaître tend un crochet et un carnet ; un homme plus âgé, un brassard blanc au bras, se tient entre la porte et les hommes qui passent."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Une file d'hommes en casquette qui attendent sur le quai, et un homme seul en travers de la porte.",
+    "depuis": "la levée",
+    "portee_m": 300
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des voix qui se taisent quand le contremaître lève son carnet, et une sirène de vapeur au loin.",
+    "depuis": "le trottoir du fleuve",
+    "portee_m": 400
+   }
+  ],
+  "ce_qui_se_passe": "Depuis l'aube, {docker_piquet.complet} tient la porte de l'entrepôt avec quelques autres. Le contremaître, {contremaitre_quai.complet}, a besoin de vingt hommes pour une cargaison de coton. Il a vu {abel} arriver sans carte et lui propose la journée, à condition de passer le piquet. Le docker ne dit rien ; il attend.",
+  "etapes_prevues": [
+   {
+    "titre": "La porte",
+    "quoi": "Le contremaître et le docker se tiennent de part et d'autre de la chaîne ; les hommes attendent sur le quai.",
+    "lieu": "z14_levee_coton"
+   },
+   {
+    "titre": "Le carnet",
+    "quoi": "Le contremaître montre le carnet : la paie du jour, un nom écrit à la craie, une prime pour celui qui passe le premier."
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "Passer le piquet, rester avec les dockers, ou prendre la paie et la partager sur le quai."
+   }
+  ],
+  "dilemme": "Passer le piquet : on gagne la journée, et la porte se rouvre pour le coton ; les hommes du piquet perdent leur paie de la semaine. Rester sur la ligne : on perd la journée, et le contremaître prend un homme arrivé ce matin, qui a faim et qui passera. Prendre la paie pour la partager : on sauve une partie du piquet, et le contremaître le sait.",
+  "issues": [
+   {
+    "id": "passe",
+    "titre": "Il passe",
+    "comment": "Prendre le crochet et passer la chaîne, sans un mot pour le docker.",
+    "effets": [
+     {
+      "ecrit": "rf_quai",
+      "valeur": "passe"
+     }
+    ],
+    "prix": "La paie du jour est pour soi. Le piquet se dissout avant midi, et le docker ne le salue plus au marché.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au triage, un contremaître a une liste de noms de dockers du coton ; le sien est tout en haut, avec une croix."
+     }
+    ],
+    "phrase_abel": "J'ai une journée. Pas plus."
+   },
+   {
+    "id": "reste",
+    "titre": "Il reste sur la ligne",
+    "comment": "Se mettre aux côtés du docker, et refuser le crochet.",
+    "effets": [
+     {
+      "ecrit": "rf_quai",
+      "valeur": "reste"
+     }
+    ],
+    "prix": "On perd la journée. Le contremaître prend un homme arrivé ce matin, qui passe la chaîne sans regarder personne.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle des maraîchers, le docker boit son café debout, seul, et ne demande rien à personne."
+     }
+    ],
+    "phrase_abel": "Je reste là."
+   },
+   {
+    "id": "paye",
+    "titre": "La paie partagée",
+    "comment": "Accepter la paie et la partager avec le piquet, dollar par dollar, devant le contremaître.",
+    "effets": [
+     {
+      "ecrit": "rf_quai",
+      "valeur": "paye"
+     }
+    ],
+    "prix": "Le contremaître sait qu'on l'a roulé ; il ne reprendra pas {abel}. Le piquet tient jusqu'au soir, mais la semaine suivante il n'y aura plus de craie sur le carnet.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Un docker du coton porte un crochet neuf à l'entrepôt du sucre ; personne ne lui demande d'où il vient."
+     }
+    ],
+    "phrase_abel": "Ça se divise. Ça se divise toujours."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur s'en va sans répondre, le contremaître embauche un autre homme et la porte se ferme ; la quête se termine sur le piquet.",
+  "recompense": "Une journée de paie, ou un café du piquet, selon l'issue. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_quai ; le piquet tient ou se dissout selon l'issue."
+  ],
+  "sauvegarde": "Reprise à la porte de l'entrepôt, avant le carnet."
+ }
+}

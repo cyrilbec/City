@@ -1,0 +1,188 @@
+{
+ "format": 1,
+ "id": "dp.z17.veillee",
+ "niveau": "quete",
+ "sorte": "quete_secondaire",
+ "parent": "dp.z17",
+ "enfants": [],
+ "titre": "La fanfare du mort",
+ "resume": "Un docker est mort de la fièvre dans une maison de la rue. Sa veuve a fait la veillée à la porte, avec le crêpe. La société d'entraide ne fera jouer la fanfare que si la cotisation de trois mois est payée.",
+ "etat": "fiche courte",
+ "passe": 1,
+ "passe_suivante": [
+  "Découper en étapes et en moments, écrire les répliques, ajouter les cas de test (« tests »).",
+  "Reprendre les identifiants demandés une fois intégrés, et citer leurs noms par référence."
+ ],
+ "relu_par": [],
+ "auteur": "zone_17",
+ "lieux": [
+  "z17_veillee_funebre",
+  "z17_societe_secours",
+  "z17_assurance_quartier"
+ ],
+ "personnages": [
+  "abel",
+  "veuve_faubourg",
+  "tresorier_societe",
+  "defunt_faubourg"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "mort_definitive"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "duree": {
+  "min": 16,
+  "max": 24,
+  "trajet_pct": 25,
+  "trajet": "de la rue de la veillée à la salle de la société, puis au guichet de l'assurance"
+ },
+ "sources": [
+  "bible, section 6, règle 2 (une mort est définitive et le monde la sait) ; section 2 (il porte la pauvreté des autres sans la commenter)",
+  "carte : z17_veillee_funebre (crêpe, chaises sur le trottoir, café), z17_societe_secours (bannière brodée, cahier de cotisations), z17_assurance_quartier (guichet, casiers à fiches)"
+ ],
+ "a_verifier": [
+  "Sociétés d'entraide noires de La Nouvelle-Orléans en 1926 : cotisations, médecin, enterrement avec fanfare (à vérifier).",
+  "Polices d'assurance-décès à quelques sous la semaine, vendues par des compagnies locales en 1926 (à vérifier)."
+ ],
+ "a_produire": [
+  {
+   "metier": "décors",
+   "quoi": "Porte ornée d'un crêpe noir, chaises louées sur le trottoir, café fumant, cahier de cotisations ouvert sur la table de la société.",
+   "fait_quand": "La veillée se voit de loin, sans un seul cri."
+  },
+  {
+   "metier": "personnages",
+   "quoi": "La veuve en noir, qui ne pleure pas devant la rue ; le trésorier de la société, en costume, cahier à la main ; le défunt, allongé sous un drap, vu seulement de la porte.",
+   "fait_quand": "La veuve ne lève jamais la voix ; le trésorier ne sourit pas mais n'est pas méchant."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Cahier de cotisations, pièces, bannière brodée, police d'assurance avec une date de résiliation.",
+   "fait_quand": "La date de résiliation se lit en gros plan."
+  },
+  {
+   "metier": "conception de jeu",
+   "quoi": "Trois issues dont une seule laisse la fanfare jouer ; la somme se compte en dollars et en pièces, et le joueur la voit avant de choisir.",
+   "fait_quand": "Le joueur sait ce qu'il paie et ce que la veuve en gardera."
+  },
+  {
+   "metier": "son",
+   "quoi": "Cantiques à voix basse la nuit, puis la fanfare lente au matin, cuivres et grosse caisse.",
+   "fait_quand": "La fanfare lente se distingue de la fanfare vive, qui suit le convoi au retour."
+  }
+ ],
+ "contenu": {
+  "numero": "—",
+  "obligation": "libre",
+  "objectif_joueur": "Trouver l'argent pour l'enterrement.",
+  "declencheur": {
+   "sorte": "arrivee",
+   "lieu": "z17_veillee_funebre",
+   "rayon_m": 25,
+   "detail": "Un ruban noir sur la porte, des chaises sur le trottoir, une veuve assise avec ses voisines ; personne ne parle fort."
+  },
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "Un crêpe noir sur la porte d'une maison de planches, et des chaises louées alignées sur le trottoir.",
+    "depuis": "la rue du faubourg",
+    "portee_m": 80
+   },
+   {
+    "moyen": "son",
+    "quoi": "Des cantiques à voix basse, et une femme qui compte des pièces sur une table.",
+    "depuis": "le coin de la rue",
+    "portee_m": 60
+   }
+  ],
+  "ce_qui_se_passe": "{defunt_faubourg.complet} est mort de la fièvre trois jours plus tôt. Sa femme, {veuve_faubourg.complet}, a fait la veillée à la porte, comme le veut la rue. La société d'entraide, dont le mari n'a pas payé les trois derniers mois de cotisations, ne fera pas jouer la fanfare sans cette somme. {tresorier_societe.complet} tient le cahier et ne le prend pas personnellement. {abel} a des pièces, et sait qu'il n'en a pas assez pour les dix dollars que demande l'enterrement.",
+  "etapes_prevues": [
+   {
+    "titre": "La veillée",
+    "quoi": "La veuve est sur le seuil, les voisines autour d'elle. Elle compte les pièces qu'elle a, et ce sont celles de la lessive.",
+    "lieu": "z17_veillee_funebre"
+   },
+   {
+    "titre": "Le cahier",
+    "quoi": "Le trésorier montre les trois cotisations manquantes : la fanfare, ou le corbillard sans musique.",
+    "lieu": "z17_societe_secours"
+   },
+   {
+    "titre": "Le choix",
+    "quoi": "Payer les cotisations de sa poche, laisser la veuve payer ce qu'elle a, ou envoyer la veuve au guichet de l'assurance, où la police est résiliée depuis le printemps."
+   }
+  ],
+  "dilemme": "Payer les cotisations : la fanfare joue, mais la veuve doit à {abel} une dette qu'elle ne veut pas, et ses pièces de lessive sont perdues. Laisser la veuve payer ce qu'elle a : le convoi part sans musique, et la rue le voit. Envoyer la veuve à l'assurance : c'est une honte de plus, car la police n'a pas été payée depuis le printemps.",
+  "issues": [
+   {
+    "id": "paye",
+    "titre": "Les trois mois",
+    "comment": "Donner les trois cotisations au trésorier et s'asseoir à la veillée avec la veuve.",
+    "effets": [
+     {
+      "ecrit": "rf_veillee",
+      "valeur": "paye"
+     }
+    ],
+    "prix": "{abel} n'a plus de pièces avant la semaine suivante. La veuve ne le remercie pas ; elle lui rend une part de la lessive, chaque samedi, et il ne refuse pas.",
+    "suites": [
+     {
+      "ou": "dp.z16",
+      "quoi": "Au quai, un docker de la rue du faubourg porte une chemise de deuil neuve, achetée avec une cotisation payée d'avance."
+     }
+    ],
+    "phrase_abel": "Ça se paie. La fanfare aussi."
+   },
+   {
+    "id": "pauvre",
+    "titre": "Un convoi sans musique",
+    "comment": "Laisser la veuve payer ce qu'elle a et accepter le corbillard sans fanfare.",
+    "effets": [
+     {
+      "ecrit": "rf_veillee",
+      "valeur": "pauvre"
+     }
+    ],
+    "prix": "Le convoi passe la rue sans cuivres. La veuve ne regarde personne, et le faubourg se souvient que le mari n'a pas été payé d'honneur.",
+    "suites": [
+     {
+      "ou": "dp.z17.veillee",
+      "quoi": "Un an plus tard, la veuve paie la cotisation à la fin de la veillée d'un autre, et le trésorier la salue."
+     }
+    ],
+    "phrase_abel": "Pas de musique. C'est pas la fin du monde."
+   },
+   {
+    "id": "assurance",
+    "titre": "Le guichet",
+    "comment": "Accompagner la veuve au guichet de l'assurance, et lire avec elle la date de résiliation.",
+    "effets": [
+     {
+      "ecrit": "rf_veillee",
+      "valeur": "assurance"
+     }
+    ],
+    "prix": "La police n'a pas été payée depuis le printemps : il n'y a rien à toucher. La veuve rentre à pied, et le vendeur du guichet n'a pas d'excuse à donner.",
+    "suites": [
+     {
+      "ou": "dp.z14",
+      "quoi": "À la halle, la veuve du faubourg vend des pralines au coin de la place, et dit à voix haute qu'elle a été roulée par une police."
+     }
+    ],
+    "phrase_abel": "Lisez la date. C'est écrit."
+   }
+  ],
+  "variantes": [],
+  "echec": "Si le joueur n'a rien payé avant le convoi, la veuve est seule à la porte, et le corbillard part sans que personne ne la voie.",
+  "recompense": "Un café et des galettes de la veillée, ou la pièce que la veuve glisse dans la main. Rien n'entre au ballot.",
+  "ce_que_le_monde_retient": [
+   "La variable rf_veillee ; la fanfare joue ou non au convoi, selon l'issue."
+  ],
+  "sauvegarde": "Reprise au seuil de la veillée, avant le cahier."
+ }
+}

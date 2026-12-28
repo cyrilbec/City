@@ -1,0 +1,243 @@
+{
+ "format": 1,
+ "lot": "zone_13",
+ "demandes": [
+  {
+   "id": "perso_cuisiniere_paon",
+   "registre": "personnages",
+   "pour": "dp.z13.argenterie",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "cuisiniere_paon",
+    "nom": "Clarisse Batiste",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Cuisinière de la maison du paon depuis douze ans ; loge au toit ; veuve.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Clarisse",
+    "famille": "Batiste"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_chauffeur_coupe",
+   "registre": "personnages",
+   "pour": "dp.z13.argenterie",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "chauffeur_coupe",
+    "nom": "Patrick Mulcahy",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Chauffeur de l'auto électrique ; dort à la remise ; doit de l'argent à un bookmaker du port.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Patrick",
+    "famille": "Mulcahy"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_maitresse_paon",
+   "registre": "personnages",
+   "pour": "dp.z13.argenterie",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "maitresse_paon",
+    "nom": "Lucille Ravenel",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Maîtresse de la maison du paon ; compte l'argenterie et tient les gens à distance.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z13.argenterie",
+    "prenom": "Lucille",
+    "famille": "Ravenel"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "perso_jardinier_paon",
+   "registre": "personnages",
+   "pour": "dp.z13.paon",
+   "motif": "Personnage nouveau de la quête ; aucun du registre ne tient ce rôle.",
+   "entree": {
+    "id": "jardinier_paon",
+    "nom": "Émile Bouligny",
+    "sorte": "figurant",
+    "zone": 13,
+    "role": "Jardinier de la maison du paon ; tient la grille du jardin et n'a jamais gardé le paon.",
+    "enfant": false,
+    "mortel": false,
+    "premiere": "dp.z13.paon",
+    "prenom": "Émile",
+    "famille": "Bouligny"
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_argenterie",
+   "registre": "variables",
+   "pour": "dp.z13.argenterie",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_argenterie",
+    "sorte": "choix",
+    "quoi": "Quête « Le service d'argent » : ce qui est arrivé à la cuillère",
+    "valeurs": [
+     "non_fait",
+     "dit",
+     "tait",
+     "glissee"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "var_rf_paon",
+   "registre": "variables",
+   "pour": "dp.z13.paon",
+   "motif": "La suite de la quête doit se retrouver.",
+   "entree": {
+    "id": "rf_paon",
+    "sorte": "choix",
+    "quoi": "Quête « Le paon qui vole ce qui brille » : comment le paon est rentré",
+    "valeurs": [
+     "non_fait",
+     "cage",
+     "miroir",
+     "libre"
+    ],
+    "defaut": "non_fait",
+    "sauvegardee": true,
+    "initiale": true
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_argenterie_dit",
+   "registre": "suite",
+   "pour": "dp.z13.argenterie",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z16",
+    "quoi": "Au quai, un chauffeur sans place conduit un camion à bras pour le triage ; il ne parle pas de la maison du paon."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_argenterie_tait",
+   "registre": "suite",
+   "pour": "dp.z13.argenterie",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "À la halle des maraîchers, une femme en tablier blanc vend des figues sous un linge : elle paie son loyer en fruits."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_argenterie_glisse",
+   "registre": "suite",
+   "pour": "dp.z13.argenterie",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "Une marchande de la halle porte au cou une cuillère d'argent au bout d'une ficelle ; elle ne dit pas d'où elle vient."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_paon_cage",
+   "registre": "suite",
+   "pour": "dp.z13.paon",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z14",
+    "quoi": "À la halle, un marchand dit qu'un paon de l'avenue a été vu chez une marchande de pralines, son plumet dans un cabas."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "suite_paon_miroir",
+   "registre": "suite",
+   "pour": "dp.z13.paon",
+   "motif": "La suite de la quête se joue en aval, chez un autre lot.",
+   "entree": {
+    "a": "dp.z17",
+    "quoi": "Un barbier du faubourg lui prête un miroir de comptoir ; il ne demande pas pourquoi."
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z13_porte_service",
+   "registre": "lieux",
+   "pour": "dp.z13.argenterie",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z13_porte_service",
+    "nom": "Service Gate",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z13_remise_electrique",
+   "registre": "lieux",
+   "pour": "dp.z13.argenterie",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z13_remise_electrique",
+    "nom": "Electric Coupe Carriage House",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.argenterie"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z13_maison_paon",
+   "registre": "lieux",
+   "pour": "dp.z13.paon",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z13_maison_paon",
+    "nom": "Peacock House",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.paon"
+    ]
+   },
+   "etat": "ouverte"
+  },
+  {
+   "id": "lieu_z13_jardin_camelias",
+   "registre": "lieux",
+   "pour": "dp.z13.paon",
+   "motif": "Lieu de la carte absent du registre.",
+   "entree": {
+    "id": "z13_jardin_camelias",
+    "nom": "Camellia Gardens",
+    "zone": 13,
+    "carte": "points",
+    "sequences": [
+     "dp.z13.paon"
+    ]
+   },
+   "etat": "ouverte"
+  }
+ ]
+}
