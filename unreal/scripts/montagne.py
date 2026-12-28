@@ -8,6 +8,7 @@ Le décor, la forêt, la vie et les collisions des arbres ne sont pas dans le ni
 Les matières lisent la position « dans le plan du quartier » (repere_zone.py, collection MPC_Montagne) : le quartier peut être déplacé et tourné.
 Les lieux et altitudes du sol (seuil du moulin, gorge, lac) viennent de « matiere_sol » de Data/montagne/montagne.json, sinon de SOL."""
 import json
+import math
 import os
 import sys
 import time
@@ -200,9 +201,16 @@ return c*(.80+.40*s.n(p*.011+5));""", dict(WP=WP), 3, "taches_pre")
     strates = g.custom(BRUIT + """[branch] if(Roc<.004) return 1.0;
 float z=WP.z + (s.n(WP.xy*.0041)-.5)*130.0 + (s.n(WP.xy*.019)-.5)*30.0;
 float banc=s.n(float2(z*.021, 3.0))*.6+s.n(float2(z*.067, 9.0))*.4;
-float2 q=float2(WP.x+WP.y, WP.z*2.3)*.012; float f=abs(s.n(q+s.n(q*2.1))-.5);
-float g2=abs(s.n(float2(WP.x-WP.y*.7, WP.z*.9)*.031)-.5);
-return (.62+.76*banc)*lerp(.38,1.0,smoothstep(.0,.055,f))*lerp(.6,1.0,smoothstep(.0,.05,g2));""", dict(WP=WP, Roc=a_roc), 1, "strates")
+// cassures : bords droits de blocs couchés, interrompus par endroits (une ligne de niveau de bruit dessinait des boucles au crayon)
+float fis=1;
+for(int k=0;k<2;k++){
+ float2 q=k==0?float2(WP.x+WP.y, WP.z*2.6)*.0033:float2(WP.x-WP.y*.7, WP.z*2.2)*.0095+31.0;
+ q+=(float2(s.n(q*3.1), s.n(q*3.1+7.7))-.5)*.22;
+ float2 ic=floor(q), fr=frac(q); float d1=9, d2=9;
+ for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ float2 o=float2(x,y); float d=length(o+s.h2(ic+o)-fr); if(d<d1){ d2=d1; d1=d; } else d2=min(d2,d); }
+ fis*=lerp(1.0, lerp(k==0?.50:.68, 1.0, smoothstep(.0, k==0?.07:.09, d2-d1)), smoothstep(.38,.62, s.n(q*1.3+k*5.0)));
+}
+return (.62+.76*banc)*fis;""", dict(WP=WP, Roc=a_roc), 1, "strates")
     # repère du seuil du moulin : q.x vers l'aval, q.y à gauche (cm) ; B = x, y, cap ; E = eaux amont et aval (m)
     bief = g.custom(BRUIT + """float sn, cs; sincos(radians(B.z), sn, cs);
 float2 r=float2(WP.x-B.x*100.0, -WP.y-B.y*100.0);
@@ -568,7 +576,8 @@ for(int k=0;k<2;k++){
  mo+=(1-smoothstep(.04,.42,d))*(k==0?0.62:0.45);
 }
 float nappe=s.n((q+float2(0,-T*v))*float2(1.8,1.1)+def)*.6+s.n((q+float2(0,-T*v*1.4))*float2(5.0,3.4))*.4;
-float mousse=smoothstep(.30,.78, pot*1.15 + (mo-.55)*.75 + (nappe-.55)*.9)*smoothstep(.06,.30,pot);
+// au-delà de 0,42 l'écume ne s'épaissit plus : sous des ressauts serrés, elle couvrait toute l'eau d'une nappe blanche unie
+float mousse=smoothstep(.52,1.0, min(pot,.42)*1.15 + (mo-.55)*.75 + (nappe-.55)*.9)*smoothstep(.06,.30,pot);
 float e=saturate(mo*.6+nappe*.6);
 // rides : longues dans le sens du courant, plus fortes en eau vive ; vagues stationnaires sous les ressauts
 float2 n=s.g(float2(q.x*3.4, q.y*1.3-T*v*1.6)+def)*.042*(1+2.2*pot) + s.g(float2(q.x*6.7, q.y*4.1-T*v*4.6)+def*2.0)*.024*(1+2.4*pot)
@@ -577,7 +586,7 @@ n.y+=sin((q.y + (s.n(q*2.3)-.5)*.5)*21.0)*.11*smoothstep(.1,.5,pot)*(1-mousse);
 n+=s.g(q*9.0+float2(0,-T*v*9.0))*.09*mousse;          // le relief de l'écume
 n+=(s.g(float2(q.x*2.2, q.y*1.6-T*v*1.9)+def)*.065 + s.g(float2(q.x*5.3, q.y*3.7-T*v*3.3)-def)*.03)*V.b;          // devant le moulin : des rides qui accrochent le ciel
 return float4(-n, mousse, e);""", dict(WP=WP, T=T, CP=CP, U=U, V=vc), 4, "courant")
-    g.sortie("base", g.lerp((.008, .010, .009), (.66, .70, .70), r.b) * g.lerp(1.0, g.lerp(.55, 1.22, r.a), r.b))
+    g.sortie("base", g.lerp((.008, .010, .009), (.42, .46, .46), r.b) * g.lerp(1.0, g.lerp(.55, 1.22, r.a), r.b))
     g.sortie("rug", g.lerp(.025, .75, r.b))
     g.sortie("specular", g.lerp(.45, .2, r.b))
     g.sortie("metal", 0.)
@@ -897,6 +906,7 @@ def niveau():
         elif f.stem.startswith("mt_sol_c"):
             c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         n += 1
+    n += alentours(eas)
     q = json.load(open(DATA / "montagne.json", encoding="utf-8"))["depart"]
     ps = eas.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(q["p"][0] * 100, -q["p"][1] * 100, q["p"][2] * 100), unreal.Rotator(0, 0, -q["cap"]))
     ps.set_actor_label("Depart")
@@ -904,6 +914,49 @@ def niveau():
     ciel.regle(w.get_world_settings(), kill_z=-8000.)
     les.save_current_level()
     log("niveau enregistré,", n, "maillages")
+
+
+def alentours(eas, rayon=4500.0):
+    """Le relief et l'eau de la grande carte autour du quartier, à leur place : au-delà de son sol, c'est eux qui portent la forêt lointaine.
+    -> nombre de maillages posés (0 si la grande carte n'est pas là)."""
+    import ciel
+    man, zones = RACINE / "out/carte/socle/manifeste.json", RACINE / "unreal/VieuxCarre/Data/zones.json"
+    if not man.exists() or not zones.exists():
+        return 0
+    man, z = json.load(open(man, encoding="utf-8")), json.load(open(zones, encoding="utf-8"))["zones"].get("montagne")
+    if not z:
+        return 0
+    R, n = man["repere"], 0
+    c, s = math.cos(-R["theta"]), math.sin(-R["theta"])
+    place = unreal.Transform(unreal.Vector(100 * z["u"], -100 * z["v"], 100 * z["z"]), unreal.Rotator(roll=0, pitch=0, yaw=-z["cap"]), unreal.Vector(1, 1, 1))
+    milieu = (z["emprise"][2] / 2, z["emprise"][3] / 2)
+    for ident, b in man["blocs"].items():
+        x0, y0, x1, y1 = b["boite"]
+        dx, dy = x0 - R["c_carte"][0], y0 - R["c_carte"][1]
+        u, v = R["c_ville"][0] + c * dx - s * dy, R["c_ville"][1] + s * dx + c * dy
+        ici = place.inverse_transform_location(unreal.Vector(100 * u, -100 * v, 0))
+        if math.hypot(ici.x / 100 - milieu[0], -ici.y / 100 - milieu[1]) > rayon:
+            continue
+        for partie in ("terrain", "eau"):
+            ch = f"/Game/Monde/Maillages/Blocs/SM_{partie}_{ident.replace('-', 'm')}"
+            m = unreal.load_asset(ch) if partie in b["empreintes"] and EAL.does_asset_exist(ch) else None
+            if not m:
+                continue
+            a = eas.spawn_actor_from_class(unreal.StaticMeshActor, ici, unreal.Rotator(roll=0, pitch=0, yaw=math.degrees(R["theta"]) + z["cap"]))
+            a.set_actor_label(f"alentours_{partie}_{ident}"), a.set_folder_path("Alentours")
+            comp = a.get_component_by_class(unreal.StaticMeshComponent)
+            comp.set_static_mesh(m)
+            ciel.regle(comp, mobility=unreal.ComponentMobility.STATIC)
+            if partie == "terrain":
+                comp.set_material(0, unreal.load_asset("/Game/Monde/Materiaux/M_SocleSol"))
+            else:
+                comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+                for k, nom in enumerate(comp.get_material_slot_names()):
+                    mm = unreal.load_asset("/Game/Monde/Materiaux/M_SocleEau_" + str(nom).split(".")[0].replace("socle_eau_", ""))
+                    if mm:
+                        comp.set_material(k, mm)
+            n += 1
+    return n
 
 
 if __name__ == "__main__":

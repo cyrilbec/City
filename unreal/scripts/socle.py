@@ -128,7 +128,7 @@ def bruit(nom, echelle):
 # eau par genre : couleur, rugosité, vaguelettes (longueur m, hauteur m, vitesse m/s) des deux trains d'ondes
 EAUX = {"mer": ((0.006, 0.030, 0.050), 0.10, ((11.0, 0.22, 1.6), (2.4, 0.05, 0.9)), 0.26),     # 0,26 : reflet de l'eau (F0 de 2 %)
         "fleuve": ((0.150, 0.098, 0.040), 0.22, ((6.0, 0.10, 1.1), (1.3, 0.030, 0.7)), 0.18),       # limon du Mississippi
-        "lac": ((0.005, 0.036, 0.055), 0.06, ((5.0, 0.04, 0.5), (1.1, 0.012, 0.35)), 0.26),
+        "lac": ((0.006, 0.011, 0.012), 0.03, ((5.0, 0.012, 0.5), (1.1, 0.004, 0.35)), 0.50),       # sombre et calme, comme M_MLac : les deux eaux se touchent au lac aux Corbeaux
         "riviere": ((0.026, 0.027, 0.012), 0.08, ((2.5, 0.05, 1.4), (0.7, 0.015, 0.9)), 0.18),
         "bayou": ((0.014, 0.010, 0.003), 0.04, ((4.0, 0.010, 0.15), (0.8, 0.003, 0.1)), 0.13),     # eau dormante, noire de tanin
         "gele": ((0.36, 0.46, 0.53), 0.22, ((9.0, 0.03, 0.0), (0.6, 0.004, 0.0)), 0.26)}

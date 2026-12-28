@@ -110,6 +110,20 @@ def lieux():
     return res
 
 
+def vues_du_quartier(cle, noms):
+    """Vues de Data/<cle>/vues.json (repère du quartier) à leur place dans la grande carte."""
+    P = donnees.places()[cle]
+    a = math.radians(P["cap"])
+    res = {}
+    for v in json.loads((RACINE / "unreal/VieuxCarre/Data" / cle / "vues.json").read_text(encoding="utf-8"))["vues"]:
+        if v["nom"] in noms:
+            x, y, z = v["p"]
+            X, Y = 100 * (P["u"] + x * math.cos(a) - y * math.sin(a)), -100 * (P["v"] + x * math.sin(a) + y * math.cos(a))
+            Z, lacet = 100 * (P["z"] + z), -(P["cap"] + v["cap"])
+            res[v["nom"]] = dict(lieu=(X, Y, Z + 30, lacet), camera=[X, Y, Z, lacet, v["tangage"], v.get("champ", 75)], tangage=v["tangage"], tour=0)
+    return res
+
+
 def vram(releve, arret):
     while not arret.is_set():
         r = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True)
@@ -159,10 +173,20 @@ def main():
     a.add_argument("nom")
     a.add_argument("--vues")
     a.add_argument("--cvar", action="append", default=[])
+    a.add_argument("--zone-vues", action="append", default=[], help="montagne:07_cascade,09_moulin : vues du quartier (Data/<zone>/vues.json) à leur place ici")
+    a.add_argument("--essais", default="", help="0,1,2 : les vues de --zone-vues marquées d'une étoile sont reprises avec chaque valeur du réglage --essai")
+    a.add_argument("--essai", default="")
     a.add_argument("--carte", default="/Game/Monde/L_Monde")     # /Game/Ville/L_VieuxCarre : la ville seule, pour comparer (bourbon, jackson, berge)
     o = a.parse_args()
     tous = lieux()
-    noms = o.vues.split(",") if o.vues else list(tous)
+    noms = [n for n in o.vues.split(",") if n] if o.vues is not None else [] if o.zone_vues else list(tous)
+    for q in o.zone_vues:
+        cle, _, v = q.partition(":")
+        for nom, lieu in vues_du_quartier(cle, v.replace("*", "").split(",")).items():
+            for x in o.essais.split(",") if o.essais and nom + "*" in v.split(",") else [""]:
+                n = "%s_%s%s" % (cle, nom, "_e" + x.replace(".", "p") if x else "")
+                tous[n] = dict(lieu, commandes=["%s %s" % (o.essai, x)]) if x else lieu
+                noms.append(n)
     perf.LIEUX.update({n: tous[n] for n in noms})
     args = argparse.Namespace(variantes=None, lieu=[], lieux=",".join(noms), duree=8.0, preset=1, regle=[], cvar=o.cvar, pose=10.0, capture=True, csv=False, trace=False,
                               fin=[], exe=False, carte=o.carte, res="3440x1440", fenetre=False, arg=["-VCSansMenu"], limite=1500.0)

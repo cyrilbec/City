@@ -16,11 +16,40 @@
   {
    "id": "lac_aux_corbeaux",
    "nom": "Sentiers, cabane, chute et lac",
-   "etat": "à part",
-   "place": null,
+   "etat": "posé",
+   "place": {
+    "actif": true,
+    "u": -112.855,
+    "v": 6762.568,
+    "z": 298.0,
+    "cap": -21.82681,
+    "emprise": [
+     0,
+     0,
+     1520,
+     960
+    ],
+    "eau": false,
+    "sol": "Data/montagne/grille.bin",
+    "creux": 2.0,
+    "fondu": 0.5,
+    "rayon": 1800,
+    "maillages": {
+     "dossier": "/Game/Montagne/Maillages",
+     "debuts": [
+      "mt_sol_a",
+      "mt_eau_"
+     ],
+     "sans_collision": [
+      "mt_eau_"
+     ]
+    },
+    "raccords": [],
+    "sol_echelle": 2
+   },
    "taille_m": [
-    1411,
-    866
+    1520,
+    960
    ],
    "debord_m": 0,
    "origine": {
@@ -42,7 +71,8 @@
     ],
     "carte_essai": "/Game/Montagne/L_Montagne",
     "doc": "docs/MONTAGNE.md"
-   }
+   },
+   "cle_unreal": "montagne"
   }
  ]
 }

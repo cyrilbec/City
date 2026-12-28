@@ -1,6 +1,23 @@
 {
  "note": "ENGENDRÉ par « python tools/structure.py zones-unreal » depuis les fiches monde/zones/*/zone.json : ne pas corriger ici. Zones faites à part et posées dans la grande carte (docs/CARTE.md, lot C2). u, v, z : place de l'origine du plan de la zone, en mètres dans le repère de la ville ; cap : degrés, sens direct vu de dessus ; emprise : x0, y0, x1, y1 dans le plan de la zone ; fondu : largeur où le terrain de la carte rejoint celui de la zone ; rayon : distance à laquelle le contenu est posé ; raccords : points du plan d'où partent les chemins vers le réseau de la carte ; sol : grille des hauteurs de la zone ; maillages : ceux de sa carte à poser dans L_Monde.",
  "zones": {
+  "montagne": {
+   "actif": true,
+   "numero": 4,
+   "u": -112.855,
+   "v": 6762.568,
+   "z": 298.0,
+   "cap": -21.82681,
+   "emprise": [0, 0, 1520, 960],
+   "eau": false,
+   "sol": "Data/montagne/grille.bin",
+   "creux": 2.0,
+   "fondu": 0.5,
+   "rayon": 1800,
+   "maillages": {"dossier": "/Game/Montagne/Maillages", "debuts": ["mt_sol_a", "mt_eau_"], "sans_collision": ["mt_eau_"]},
+   "raccords": [],
+   "sol_echelle": 2
+  },
   "bayou": {
    "actif": true,
    "numero": 10,

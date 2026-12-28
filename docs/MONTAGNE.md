@@ -2,6 +2,17 @@
 
 Carte `/Game/Montagne/L_Montagne` : région inventée d'allure appalachienne (crêtes successives, lac aux Corbeaux, torrent et chute du Voile, forêt d'automne, moulin, chapelle, cabanes). Aucune carte réelle ni lieu précis copié.
 
+## Le quartier dans la grande carte (28/12, lot M5b)
+
+Le relief, les eaux et les sentiers suivent la grande carte (raccord de 5 cm au plus au bord) ; le lac est posé sur celui de la carte. Au-delà du quartier,
+sol, eau et forêt viennent du socle ; sur la carte à part `L_Montagne`, l'étape `niveau` pose le relief des blocs voisins (`alentours()`).
+- On arrive à pied par l'ouest ou par l'est ; pas de route carrossable jusqu'au quartier.
+- Dans `L_Monde`, l'heure, le ciel et l'exposition sont ceux de la ville ; le greffon ne règle que la lumière qui passe entre les feuilles
+  (`vc.montagne.fuite`), les nappes et les pièces.
+- Vues du quartier dans la grande carte : `python tools/socle_vues.py <nom> --zone-vues montagne:07_cascade,12_pre_chapelle`.
+- Moins bien qu'avant : torrent en marches au lieu du ruisseau en sous-bois, panorama de la crête fermé par les arbres, paroi derrière la cabane peu
+  naturelle (plaques pâles et rochers noirs collés). Au loin, arbres et maisons provisoires du socle sur la rive opposée du lac.
+
 ## Chaîne
 
 ```bash

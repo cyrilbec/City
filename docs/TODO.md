@@ -22,15 +22,15 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
    autour du chêne aux monarques, hors d'Unreal, par un générateur commun aux futures zones ; importée après les quartiers existants.
 7. Au matin : ce qui est fait, ce qui est moins bien, images, commande pour essayer.
 
-État le 28/12 à 2 h :
-- **Points 1, 2 (sauf les monts) et 3 : faits.** Garden District, route du fleuve et village du bayou sont dans `L_Monde`, vus en jeu
-  (`out/migration/import/avant_apres.jpg`), sans régression vue sur leurs cartes à part. Visite dans le navigateur : `docs/APERCU.md`.
-- **Monts** : recomposés, cascade, chapelle et lac acceptés sur images ; import en cours. Moins bien qu'avant : torrent en marches au lieu du ruisseau
-  en sous-bois, panorama de la crête fermé par les arbres, berge rocheuse derrière la cabane. Pas de route carrossable jusqu'au quartier.
-- Corrigé dans le code, **à revoir en jeu** : eau bleue au bord du bayou, voitures et marcheurs enfoncés, départs du menu (fleuve et monts).
-- Restent, vus dans `L_Monde` : arbres et maisons provisoires à facettes entre les quartiers (certains touchent la lisière du bayou), bord trop net
-  de la route du fleuve, `SM_fv_sol_loin` inutilisé, deux mannequins gris sur la berge de la ville.
-- **Prairies fleuries (09)** : en cours, hors d'Unreal.
+État le 28/12 à 3 h :
+- **Points 1, 2, 3 et 4 : faits.** Garden District, route du fleuve, village du bayou et Monts de la Brume sont dans `L_Monde`, vus en jeu
+  (`out/migration/import/avant_apres.jpg`, `cmp_monts_1.jpg`, `cmp_monts_2.jpg`, `cmp_monde_monts.jpg`). Visite dans le navigateur : `docs/APERCU.md`.
+- Corrigé et revu en jeu : eau bleue du bayou, camionnettes enfoncées (fleuve et monts), sous-bois des monts trop noirs, brume de la cascade, écume du
+  torrent, deux bleus sur le lac, boucles noires sur la roche. Départs du menu corrigés, **pas encore essayés en jeu**.
+- Fluidité dans `L_Monde` (3440x1440) : 42 à 71 images/s ; les plus lentes : monts vus de haut (42), cascade et lac (44).
+- Restent, vus dans `L_Monde` : arbres et maisons provisoires à facettes entre les quartiers (lisière du bayou, rive opposée du lac), bord trop net de
+  la route du fleuve, paroi derrière la cabane, `SM_fv_sol_loin` inutilisé, deux mannequins gris sur la berge de la ville.
+- **Prairies fleuries (09)** : modélisées (12 passes, `docs/NATURE_UNREAL.md`) ; mise en place dans Unreal en cours sur une carte d'essai.
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 

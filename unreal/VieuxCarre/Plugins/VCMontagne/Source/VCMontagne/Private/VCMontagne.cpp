@@ -66,6 +66,7 @@
 IMPLEMENT_MODULE(FDefaultModuleImpl, VCMontagne)
 DEFINE_LOG_CATEGORY_STATIC(LogVCMontagne, Log, All);
 
+static TAutoConsoleVariable<float> CVarFuite(TEXT("vc.montagne.fuite"), 1.f, TEXT("Montagne, grande carte : part du ciel qui passe entre les feuilles (1 = comme sur sa carte)."));
 static TAutoConsoleVariable<float> CVarExpo(TEXT("vc.montagne.expo"), 0.f, TEXT("Montagne : décalage d'exposition (IL)."));
 static FAutoConsoleCommandWithWorldAndArgs CmdHeure(TEXT("vc.montagne.heure"), TEXT("Montagne : règle l'heure (0 à 24)."), FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& A, UWorld* W)
 {
@@ -952,7 +953,7 @@ void UVCMontagneSousSysteme::TickLampes(float Nuit, float Soir)
 void UVCMontagneSousSysteme::TickHeureMonde(float Nuit)
 {
 	// le matin le jour, le soir la nuit ; l'heure (nappes, bêtes du crépuscule) n'est reprise que quand la ville change de moment
-	if (NuitEcrite < 0.f || (NuitEcrite > 0.5f) != (Nuit > 0.5f)) Heure = Nuit > 0.5f ? 22.f : 9.5f;
+	if (NuitEcrite < 0.f || (NuitEcrite > 0.5f) != (Nuit > 0.5f)) Heure = Nuit > 0.5f ? 22.f : 10.1f;          // les nappes du matin finissent : avec la brume de la ville, elles noyaient la cascade
 	NuitEcrite = Nuit;
 	const UVCMeteoSousSysteme* Meteo = UVCMeteoSousSysteme::Obtenir(this);
 	const bool bMeteo = Meteo && Meteo->GetChoix() > 0;
@@ -980,6 +981,10 @@ void UVCMontagneSousSysteme::Ombrer(float IL)
 	S.bOverride_ColorGain = IL > 0.01f;
 	const float G = FMath::Pow(2.f, IL);
 	S.ColorGain = FVector4(G, G, G, 1.f);
+	// un peu du ciel passe entre les feuilles, comme sur la carte du quartier : sans cela, la forêt vue d'une clairière est noire
+	const double D = Zone.Distance(PC.IsValid() && PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : FVector::ZeroVector);
+	S.bOverride_LumenSkylightLeaking = true;
+	S.LumenSkylightLeaking = CVarFuite.GetValueOnGameThread() * FMath::Lerp(0.10f, 0.22f, Couvert * (1.f - Dedans)) * float(FMath::Clamp(1.0 - D / 80.0, 0.0, 1.0));
 }
 
 // ------------------------------------------------------------------ heure du jour
