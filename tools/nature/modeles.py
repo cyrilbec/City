@@ -728,7 +728,7 @@ def buisson(nom, p, rng, loin=False):
                 q = P[i] + rng.normal(0, rp * 0.7, 3)
                 q[2] = max(q[2], rp * 0.35)
                 poses.append(pose(q, P[i] - P[i - 1], rng, rng.uniform(0.7, 1.15), variante(i / 5, rng), 0.5))
-            if rng.random() < (0.5 if rosier else 0.16):
+            if rng.random() < {"rosier": 0.5, "rhodo": 0.55, "myrtillier": 0.7}.get(genre, 0.16):
                 fleurs.append(P[i] + rng.normal(0, rp * 0.8, 3) + (0, 0, rp * 0.4))
     for c_ in fleurs:
         if rosier:
@@ -736,6 +736,22 @@ def buisson(nom, p, rng, loin=False):
                 an = j * 1.2566
                 u = np.array((math.cos(an), math.sin(an), 0.25))
                 x.feuille(c_, u, np.array((0, 0, 1.0)), 0.032 if not loin else 0.05, 0.018, lin(0.82, 0.14, 0.30), 1)
+        elif genre == "myrtillier":                                    # baies rouges
+            for _ in range(2 if loin else 9):
+                b = c_ + rng.normal(0, 0.07, 3)
+                s = 0.011 if not loin else 0.022
+                x.ajoute([b + (s, 0, 0), b + (0, s, 0), b - (s, 0, 0), b - (0, s, 0), b + (0, 0, s), b - (0, 0, s)],
+                         [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (1, 0, 5), (2, 1, 5), (3, 2, 5), (0, 3, 5)], lin(0.55, 0.022, 0.015), 1)
+        elif genre == "rhodo":                                         # boules de corolles roses
+            for j in range(3 if loin else 14):
+                q = rng.normal(0, 1, 3)
+                q /= np.linalg.norm(q)
+                q[2] = abs(q[2])
+                b = c_ + q * 0.07
+                u = np.cross(q, (0.2, 0.1, 1.0))
+                u = u / (np.linalg.norm(u) + 1e-9) * (0.035 if not loin else 0.075)
+                v = np.cross(q, u)
+                x.ajoute([b + u, b + v, b - u, b - v], [(0, 1, 2, 3)], lin(0.72, 0.24, 0.44) * rng.uniform(0.85, 1.5), 1)
         else:
             x.tube([c_, c_ + (0, 0, 0.09), c_ + (0, 0, 0.19)], [0.03, 0.022, 0.004], 5, lin(0.20, 0.03, 0.015))
     if not x.n:
@@ -748,6 +764,7 @@ GENRES = {
     "peuplier": dict(tronc=0.17, r0=0.033, charp=11, port=(0.35, 1.7), montee=(0.11, 0.07, 0.0), col=(0.16, 0.27, 0.045), col2=(0.24, 0.35, 0.06), feuille=(0.092, 0.048), nb=9, dens=0.95),
     "aubepine": dict(tronc=0.16, r0=0.035, charp=6, port=(0.3, 1.2), montee=(0.05, 0.03, 0.0), col=(0.11, 0.19, 0.035), col2=(0.17, 0.26, 0.05), feuille=(0.055, 0.026), nb=8, dens=0.8, fleur=(0.85, 0.84, 0.78)),
     "pommier": dict(tronc=0.2, r0=0.04, charp=5, port=(0.35, 1.1), montee=(0.05, 0.03, -0.02), col=(0.13, 0.22, 0.04), col2=(0.2, 0.3, 0.06), feuille=(0.06, 0.03), nb=8, dens=0.75, fleur=(0.82, 0.46, 0.55)),
+    "erable": dict(tronc=0.2, r0=0.028, charp=5, port=(0.45, 1.5), montee=(0.07, 0.03, -0.03), col=(0.10, 0.18, 0.03), col2=(0.2, 0.29, 0.05), feuille=(0.17, 0.08), nb=8, dens=0.9),
 }
 
 
@@ -808,7 +825,7 @@ def arbre(nom, p, rng, loin=False):
     haut = max(b[0][2] for b in bouts)
     rp = ramure.ESPECES[p["genre"]]["R"]
     poses = []
-    par_bout = {"chene": 4, "peuplier": 3, "aubepine": 2, "pommier": 2}[p["genre"]]
+    par_bout = {"chene": 4, "peuplier": 3, "aubepine": 2, "pommier": 2, "erable": 2}[p["genre"]]
     for o, d in bouts:
         if rng.random() > g["dens"]:
             continue
@@ -1153,3 +1170,10 @@ def build(nom, fiche):
         xl, pl = res if isinstance(res, tuple) else (res, {})
         loin = finir(xl, pl, nom + "_loin", True)
     return ob, loin, pts
+
+
+# ------------------------------------------------------------------ forêts (module à part, mêmes conventions)
+import foret  # noqa: E402
+
+FABRIQUES.update(foret.FABRIQUES)
+AVEC_LOIN |= foret.AVEC_LOIN

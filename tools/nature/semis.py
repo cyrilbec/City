@@ -180,7 +180,14 @@ def semer(ctx, c):
         ok &= prof < -0.03
     for ox, oy, orayon in ctx.obstacles:
         ok &= np.hypot(x - ox, y - oy) > orayon + r * 0.5
+    for ligne in s.get("obstacles", []):          # emprises allongées (tronc couché...) : « sauf » nomme les couches admises
+        if c["id"] in ligne.get("sauf", []):
+            continue
+        a, b = np.array(ligne["de"], float), np.array(ligne["vers"], float)
+        t_ = np.clip(((x - a[0]) * (b - a)[0] + (y - a[1]) * (b - a)[1]) / ((b - a) @ (b - a)), 0, 1)
+        ok &= np.hypot(x - a[0] - t_ * (b - a)[0], y - a[1] - t_ * (b - a)[1]) > ligne["rayon"] + r * 0.5
     x, y, e, m, i, j = x[ok], y[ok], e[ok], m[ok], i[ok], j[ok]
     ang = hache(i, j, g, 6) * 2 * np.pi
-    z = ctx.t.z(x, y) - c.get("enfonce", 0.03) - ctx.t.pente(x, y) * np.asarray(c.get("rayon", 0.3)) * e * 0.35
+    # « assise » : largeur au sol, quand elle diffère du rayon qui écarte des chemins (un tronc sous sa ramure)
+    z = ctx.t.z(x, y) - c.get("enfonce", 0.03) - ctx.t.pente(x, y) * np.asarray(c.get("assise", c.get("rayon", 0.3))) * e * 0.35
     return [(modeles[k], np.column_stack([x[m == k], y[m == k], z[m == k], ang[m == k], e[m == k]])) for k in range(len(modeles))]

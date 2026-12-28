@@ -12,6 +12,7 @@ def arbres(secteur, t):
     res = []
     for a in secteur.get("arbres", []):
         res.append((a["modele"], a["xy"][0], a["xy"][1], a["echelle"], np.radians(a.get("cap_deg", 0.0)), a.get("tronc_m", 1.0) / 2))
+    choisis = [(a.get("enfonce", 0.12), a.get("z_de")) for a in secteur.get("arbres", [])]
     for n, b in enumerate(secteur.get("bosquets", [])):
         g = graine_de(secteur["graine"], "bosquet", n)
         cum = np.cumsum([w for _, w in b["modeles"]], dtype=float)
@@ -41,7 +42,13 @@ def arbres(secteur, t):
             m = c["modeles"][int(np.searchsorted(cum / cum[-1], h[3], side="right"))][0]
             e = c["echelle"][0] + (c["echelle"][1] - c["echelle"][0]) * h[2]
             res.append((m, x, y, e, h[4] * 2 * np.pi, 0.4 * e))
-    return [(m, float(x), float(y), float(t.z(x, y)) - 0.12, float(cap), float(e), float(r)) for m, x, y, e, cap, r in res]
+    # « z_de » : un objet long (tronc couché) se pose à la moyenne du sol en ces points, pas à celui de son centre
+    z = []
+    for k, (m, x, y, e, cap, r) in enumerate(res):
+        enfonce, points = choisis[k] if k < len(choisis) else (0.12, None)
+        sol = float(np.mean([t.z(*p) for p in points])) if points else float(t.z(x, y))
+        z.append(sol - enfonce)
+    return [(m, float(x), float(y), z_, float(cap), float(e), float(r)) for (m, x, y, e, cap, r), z_ in zip(res, z)]
 
 
 def clotures(secteur, t):

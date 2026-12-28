@@ -27,6 +27,8 @@ TEINTES = {"lupin": (92, 100, 206), "coreopsis": (250, 200, 40), "rudbeckie": (2
 ACCOTEMENT = {"nat_tapis_a": 3.0, "nat_litiere_a": 3.0, "nat_tapis_b": 3.0, "nat_herbe_moy_a": 3.1, "nat_herbe_moy_b": 3.1, "nat_herbe_moy_c": 3.1}       # distance à l'axe de la route
 BORDURE = ("nat_bordure_a", "nat_couchee_a", "nat_gravier_a")          # semées exprès à cheval sur le bord des chemins
 UNIQUES = 400          # au-delà, les copies d'un modèle vont dans un fichier binaire
+# modèles faits pour entrer dans le sol (racines, empattement, pierres) : ni « flottants » ni « enterrés » à leur centre
+ENFOUIS = ("sequoia", "cepee", "souche", "grume", "tronc_creux", "roc")
 
 
 def lire(f):
@@ -55,6 +57,8 @@ def construire(secteur, modeles):
             if "_pres" in c and len(l):
                 l = l[t.chemin(l[:, 0], l[:, 1]) < c["_pres"]]
             lots.setdefault(nom, []).append(l)
+            if c.get("obstacle"):                     # un arbre semé écarte les couches suivantes de son tronc
+                ctx.obstacles += [(p[0], p[1], c["obstacle"] * p[4]) for p in l]
     for liste in (arbres, piquets, buttes):
         for a in liste:
             lots.setdefault(a[0], []).append(np.array([a[1:6]], float))
@@ -189,8 +193,11 @@ def controles(secteur, modeles, r, dossier):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             bas = np.minimum(bas, t.z(x + dx * rp, y + dy * rp))
         arbre = modeles[nom]["fab"] in ("arbre", "chene_monarques")
-        flotte = float(np.max(z - (sol if arbre else bas + 0.02 * ech)))       # un arbre a ses racines sous le sol
-        enfoui = float(np.max(sol - z))
+        enfouis = modeles[nom]["fab"] in ENFOUIS
+        # « controle_au_centre » : sur les parois raides, une plante tient par son pied, pas par le bord de sa touffe
+        au_centre = arbre or enfouis or secteur.get("controle_au_centre", False)
+        flotte = float(np.max(z - (sol if au_centre else bas + 0.02 * ech)))       # un arbre a ses racines sous le sol
+        enfoui = 0.0 if enfouis else float(np.max(sol - z))
         sur_c = t.chemin(x, y) <= 0.0
         if nom in ACCOTEMENT and "route" in t.chemins:            # herbe rase des accotements : au-delà de la piste, sous 25 cm
             axe = t.chemin(x, y, "route") + t.demi["route"]
@@ -200,7 +207,7 @@ def controles(secteur, modeles, r, dossier):
                 if g != "route":
                     autres &= t.chemin(x, y, g) > 0.0
             sur_c |= ~autres
-        sur = 0 if nom in BORDURE else int(sur_c.sum())
+        sur = 0 if nom in BORDURE or modeles[nom].get("traversable") else int(sur_c.sum())
         eau = 0 if nom in hors else int((r["eau"](x, y) > 0.0).sum())
         pire["flottant_cm"] = max(pire["flottant_cm"], round(flotte * 100, 1))
         pire["enfoui_cm"] = max(pire["enfoui_cm"], round(enfoui * 100, 1))
@@ -230,14 +237,14 @@ def controles(secteur, modeles, r, dossier):
                piquets_points_de_fil=len(pf), erreurs=erreurs)
     tri = dossier / "modeles_tri.json"
     if tri.is_file():
-        res["triangles"] = budget(modeles, r, json.loads(tri.read_text(encoding="utf-8")))
+        res["triangles"] = budget(secteur, modeles, r, json.loads(tri.read_text(encoding="utf-8")))
     return res
 
 
-def budget(modeles, r, tri):
+def budget(secteur, modeles, r, tri):
     """Triangles affichés depuis quelques points, avec les distances du catalogue (tous azimuts, sans le champ de la caméra)."""
     unique = sum(tri.get(n, [0, 0])[0] for n in r["copies"])
-    vues = {"arrivee": (-2262, -948), "sous_le_chene": (-2150, -952), "piste_sud": (-2284, -1150), "colonie": (-2126, -1055)}
+    vues = secteur.get("budget_vues") or {"arrivee": (-2262, -948), "sous_le_chene": (-2150, -952), "piste_sud": (-2284, -1150), "colonie": (-2126, -1055)}
     res = {"modeles_uniques": unique, "vues": {}}
     for v, (cx, cy) in vues.items():
         total = 0
@@ -272,6 +279,10 @@ def apercu(secteur, r, fichier, px=2.0):
             "onagre": (232, 128, 170), "asclepiade": (230, 130, 150), "eglantier": (220, 70, 130), "jonc": (60, 90, 40),
             "butte": (196, 164, 112), "piquet": (60, 46, 30), "poteau": (20, 10, 0), "caillou": (150, 150, 140), "bouse": (80, 60, 40),
             "branche": (100, 80, 60)}
+    ap = secteur.get("apercu", {})
+    if "couleurs" in ap:
+        coul = {k: tuple(v) for k, v in ap["couleurs"].items()}
+    rayons = ap.get("rayons", {"nat_chene_monarques": 16.5, "nat_chene_prairie_a": 8.5, "nat_chene_prairie_b": 7, "nat_peuplier_a": 4.5})
     for nom, (a, _) in r["copies"].items():
         c = next((v for k, v in coul.items() if k in nom), None)
         if c is None:
@@ -287,12 +298,12 @@ def apercu(secteur, r, fichier, px=2.0):
     for f in r["fils"]:
         d.line([P(p[0], p[1]) for p in f], fill=(60, 46, 30), width=1)
     for nom, x_, y_, z, cap, e, rt in r["arbres"]:
-        R = {"nat_chene_monarques": 16.5, "nat_chene_prairie_a": 8.5, "nat_chene_prairie_b": 7, "nat_peuplier_a": 4.5}.get(nom, 2.7) * e
+        R = rayons.get(nom, 2.7) * e
         a, b = P(x_, y_)
         d.ellipse([a - R * px, b - R * px, a + R * px, b + R * px], outline=(20, 50, 10), width=3,
                   fill=(232, 134, 42) if "monarques" in nom else (50, 90, 30))
     d.rectangle([*P(x0, y1), *P(x1, y0)], outline=(255, 255, 255))
-    for nom, xy in (("chêne aux monarques", (-2136, -915)), ("chiens de prairie", (-2095, -1052)), ("mare", (-2105, -808))):
+    for nom, xy in ap.get("etiquettes", (("chêne aux monarques", (-2136, -915)), ("chiens de prairie", (-2095, -1052)), ("mare", (-2105, -808)))):
         d.text(P(*xy), nom, fill=(255, 255, 255))
     im.save(fichier)
 

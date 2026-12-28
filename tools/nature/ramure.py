@@ -19,6 +19,11 @@ ESPECES = {
     "pommier": dict(L=(0.050, 0.075), w=0.33, R=0.28, n=64, c=((0.045, 0.085, 0.022), (0.085, 0.140, 0.038), (0.140, 0.210, 0.055), (0.062, 0.110, 0.030))),
     "rosier": dict(L=(0.028, 0.044), w=0.30, R=0.17, n=58, c=((0.026, 0.058, 0.018), (0.052, 0.100, 0.030), (0.100, 0.150, 0.040), (0.040, 0.078, 0.024))),
     "sumac": dict(L=(0.085, 0.130), w=0.13, R=0.30, n=54, c=((0.040, 0.085, 0.020), (0.085, 0.145, 0.030), (0.150, 0.200, 0.040), (0.062, 0.115, 0.025))),
+    # séquoia à feuilles d'if : des rameaux plats, aiguilles en deux rangs (L : longueur d'une aiguille ; n : par rameau)
+    "sequoia": dict(L=(0.060, 0.090), w=0.19, R=0.74, n=300, forme="aiguilles", c=((0.014, 0.034, 0.011), (0.030, 0.064, 0.018), (0.066, 0.112, 0.026), (0.022, 0.048, 0.015))),
+    "erable": dict(L=(0.130, 0.210), w=0.46, R=0.46, n=40, c=((0.050, 0.100, 0.018), (0.105, 0.185, 0.030), (0.200, 0.290, 0.050), (0.075, 0.140, 0.022))),
+    "myrtillier": dict(L=(0.018, 0.028), w=0.33, R=0.20, n=110, c=((0.060, 0.135, 0.028), (0.110, 0.220, 0.040), (0.200, 0.310, 0.060), (0.085, 0.175, 0.032))),
+    "rhodo": dict(L=(0.090, 0.150), w=0.17, R=0.30, n=44, c=((0.018, 0.050, 0.018), (0.035, 0.085, 0.026), (0.075, 0.140, 0.035), (0.026, 0.065, 0.022))),
 }
 VARIANTES = 4          # une par couleur : 0 cœur sombre ... 2 jeunes pousses claires
 _G = {}
@@ -43,6 +48,11 @@ def gerbe(espece, k, loin, M, mats):
     x = M()
     R = E["R"]
     base = np.array(E["c"][k])
+    if E.get("forme") == "aiguilles":
+        _rameaux_plats(x, E, rng, base, loin)
+        ob = x.objet("nat_rameau_%s_%d%s" % (espece, k, "_loin" if loin else ""), mats, False)
+        _G[cle] = ob
+        return ob
     brins = []
     for b in range(5):
         a = b * 1.2566 + rng.uniform(-0.4, 0.4)
@@ -72,6 +82,40 @@ def gerbe(espece, k, loin, M, mats):
     ob = x.objet("nat_rameau_%s_%d%s" % (espece, k, "_loin" if loin else ""), mats, False)
     _G[cle] = ob
     return ob
+
+
+def _rameaux_plats(x, E, rng, base, loin):
+    """Une touffe de résineux : des rameaux plats en éventail, un peu retombants, chacun une côte et deux rangs d'aiguilles."""
+    R = E["R"]
+    n = 7
+    paires = max(4, E["n"] // (2 * n))
+    for b in range(n):
+        a = b * 6.2832 / n + rng.uniform(-0.45, 0.45)
+        d = np.array((math.cos(a), math.sin(a), rng.uniform(-0.12, 0.34)))
+        d /= np.linalg.norm(d)
+        t = np.cross(d, (0, 0, 1.0))
+        t /= np.linalg.norm(t) + 1e-9
+        L = R * rng.uniform(0.65, 1.12)
+        z0 = rng.normal(0, 0.07)
+        P = lambda q: d * L * q + np.array((0, 0, z0 - 0.30 * L * q * q))
+        ton = base * rng.uniform(0.8, 1.22)
+        if loin:
+            w = L * 0.36
+            x.ajoute([P(0.02), P(0.5) + t * w - (0, 0, w * 0.15), P(1.05), P(0.5) - t * w - (0, 0, w * 0.15)], [(0, 1, 2), (0, 2, 3)], ton, 0)
+            continue
+        x.tube([P(0), P(0.5), P(1.0)], [0.006, 0.004, 0.0015], 3, np.array((0.055, 0.032, 0.020)), 1)
+        for i in range(paires):
+            q = 0.07 + 0.93 * (i + rng.uniform(0.2, 0.8)) / paires
+            p = P(q)
+            e = P(min(q + 0.05, 1.05)) - p
+            e /= np.linalg.norm(e) + 1e-9
+            for s in (1, -1):
+                l = rng.uniform(*E["L"]) * (1.15 - 0.55 * q) * 1.35
+                u = t * s * 0.82 + e * 0.57 + np.array((0, 0, rng.normal(-0.05, 0.14)))
+                u /= np.linalg.norm(u)
+                w = e * l * E["w"]
+                x.ajoute([p - w, p + w, p + u * l], [(0, 1, 2)], ton * rng.uniform(0.85, 1.18) * (1.18 if q > 0.78 else 1.0), 0)
+        x.ajoute([P(0.95) - t * 0.012, P(0.95) + t * 0.012, P(1.10)], [(0, 1, 2)], ton * 1.35, 0)
 
 
 def feuillage(ob, espece, loin, poses, M, mats):

@@ -9,10 +9,12 @@ from nature.terrain import lisse
 
 class Taches:
     def __init__(self, secteur, boite):
-        t = secteur["taches"]
-        self.noms = list(t["couleurs"])
+        t = secteur.get("taches")
+        self.noms = list(t["couleurs"]) if t else []
         self.graine = graine_de(secteur["graine"], "taches")
         self.liste = []                                   # (x, y, grand, petit, cap, indice, force)
+        if not t:                                         # pas de coulées de fleurs (forêt, roche...)
+            return
         pas = t["pas"]
         cum = np.cumsum([t["couleurs"][n] for n in self.noms], dtype=float)
         cum /= cum[-1]

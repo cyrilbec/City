@@ -91,7 +91,11 @@ def calc(t, op, a, b=0.0):
     return n.outputs[0]
 
 
-def mat_sol(fichier, emprise):
+PRAIRIE = {"herbe": ("montagne/textures/aerial_grass_rock", 3.1, 0.16), "nue": ("montagne/textures/rocky_trail_02", 2.4, 0.14),
+           "grain": ("textures/leafy_grass", 1.9, (4.3, 5.0, 8.2))}
+
+
+def mat_sol(fichier, emprise, textures=None):
     """Couleur peinte (image en mètres de la carte) ; le grain vient des photos, herbe ou terre selon la part de terre nue."""
     m, t, b = MD._neuf("sol")
     geo = t.nodes.new("ShaderNodeNewGeometry")
@@ -131,8 +135,9 @@ def mat_sol(fichier, emprise):
         h = MD._image(t, dossier / "disp.jpg", False, m2.outputs[0])
         return calc(t, "DIVIDE", lum.outputs[0], moyenne), h
 
-    herbe, h1 = detail(ASSETS / "montagne" / "textures" / "aerial_grass_rock", 3.1, 0.16)
-    nue, h2 = detail(ASSETS / "montagne" / "textures" / "rocky_trail_02", 2.4, 0.14)
+    tx = dict(PRAIRIE, **(textures or {}))              # par secteur : [dossier sous assets/, taille (m), moyenne linéaire]
+    herbe, h1 = detail(ASSETS / tx["herbe"][0], tx["herbe"][1], tx["herbe"][2])
+    nue, h2 = detail(ASSETS / tx["nue"][0], tx["nue"][1], tx["nue"][2])
     d = MD._mel(t, terre, herbe, nue)
 
     def photo(dossier, taille, angle):
@@ -142,9 +147,9 @@ def mat_sol(fichier, emprise):
         t.links.new(pos, m2.inputs[0])
         return MD._image(t, dossier / "diff.jpg", True, m2.outputs[0])
 
-    lm = ASSETS / "textures" / "leafy_grass"
-    grain = MD._mel(t, 0.5, photo(lm, 1.9, 0.0), photo(lm, 3.7, 1.1))
-    grain = MD._mel(t, terre, grain, photo(ASSETS / "montagne" / "textures" / "rocky_trail_02", 1.7, 0.4))
+    lm, taille, inverse = ASSETS / tx["grain"][0], tx["grain"][1], tx["grain"][2]
+    grain = MD._mel(t, 0.5, photo(lm, taille, 0.0), photo(lm, taille * 1.95, 1.1))
+    grain = MD._mel(t, terre, grain, photo(ASSETS / tx["nue"][0], 1.7, 0.4))
     cam = t.nodes.new("ShaderNodeCameraData")
     loin = t.nodes.new("ShaderNodeMapRange")
     loin.inputs["From Min"].default_value, loin.inputs["From Max"].default_value = 25.0, 140.0
@@ -156,7 +161,7 @@ def mat_sol(fichier, emprise):
     pres.inputs["From Min"].default_value, pres.inputs["From Max"].default_value = 12.0, 75.0
     pres.inputs["To Min"].default_value, pres.inputs["To Max"].default_value = 0.72, 0.0
     t.links.new(cam.outputs["View Distance"], pres.inputs["Value"])
-    teinte = MD._mel(t, 1.0, grain, MD._mel(t, 0.55, (1.0, 1.0, 1.0), MD._mel(t, 1.0, col, (4.3, 5.0, 8.2), "MULTIPLY")), "MULTIPLY")
+    teinte = MD._mel(t, 1.0, grain, MD._mel(t, 0.55, (1.0, 1.0, 1.0), MD._mel(t, 1.0, col, tuple(inverse), "MULTIPLY")), "MULTIPLY")
     c = MD._mel(t, pres.outputs[0], c, teinte)
     nuance = t.nodes.new("ShaderNodeMapRange")
     nuance.inputs["From Min"].default_value, nuance.inputs["From Max"].default_value = 0.35, 0.65
@@ -321,8 +326,36 @@ def copies(nom, enfant, P, rot, ech):
 GROUPES = {}
 
 
+def lampe_soleil(azimut, hauteur, force, couleur):
+    """Soleil d'appoint, plus bas que celui du ciel : les rayons entre les troncs (degrés, azimut depuis l'est)."""
+    l = bpy.data.lights.new("soleil", "SUN")
+    l.energy, l.angle, l.color = force, math.radians(0.6), couleur
+    o = lien(bpy.data.objects.new("soleil", l))
+    a, h = math.radians(azimut), math.radians(hauteur)
+    o.rotation_euler = Vector((-math.cos(a) * math.cos(h), -math.sin(a) * math.cos(h), -math.sin(h))).to_track_quat("-Z", "Y").to_euler()
+
+
+def brume_volume(q, O, boite, z0):
+    """Brume matinale : un volume sur le secteur, du sol jusqu'à « hauteur_m » ; le soleil y découpe des rayons."""
+    m = bpy.data.materials.new("brume_volume")
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.remove(t.nodes["Principled BSDF"])
+    v = t.nodes.new("ShaderNodeVolumePrincipled")
+    v.inputs["Color"].default_value = (*q.get("couleur", (0.92, 0.94, 0.95)), 1)
+    v.inputs["Density"].default_value = q["densite"]
+    v.inputs["Anisotropy"].default_value = q.get("anisotropie", 0.6)
+    t.links.new(v.outputs[0], t.nodes["Material Output"].inputs["Volume"])
+    g = q.get("marge_m", 150.0)
+    x0, y0, x1, y1 = boite[0] - O[0] - g, boite[1] - O[1] - g, boite[2] - O[0] + g, boite[3] - O[1] + g
+    za, zb = z0 - 40.0, z0 + q.get("hauteur_m", 60.0)
+    V = [(x0, y0, za), (x1, y0, za), (x1, y1, za), (x0, y1, za), (x0, y0, zb), (x1, y0, zb), (x1, y1, zb), (x0, y1, zb)]
+    F = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
+    return maillage("brume", V, F, [m], lisse=False)
+
+
 # ------------------------------------------------------------------ scène
-def ciel(azimut_voulu):
+def ciel(azimut_voulu, force=1.0):
     """Ciel à cumulus (Poly Haven), tourné pour que le soleil soit à l'azimut voulu (degrés depuis l'est, sens direct)."""
     w = bpy.data.worlds.new("ciel")
     bpy.context.scene.world = w
@@ -345,7 +378,7 @@ def ciel(azimut_voulu):
     t.links.new(mp.outputs[0], env.inputs[0])
     bg = t.nodes["Background"]
     t.links.new(env.outputs[0], bg.inputs["Color"])
-    bg.inputs["Strength"].default_value = 1.0
+    bg.inputs["Strength"].default_value = force
     log("soleil du ciel : hauteur %.0f°" % elev)
 
 
@@ -535,7 +568,8 @@ def main():
     fine = sol["fine"]
     Z = sol["z"].astype(float)
     xs, ys = np.arange(fine[0], fine[2] + 0.5) - O[0], np.arange(fine[1], fine[3] + 0.5) - O[1]
-    ms = mat_sol(base / "rendu" / "sol.png", (fine[0] - O[0], fine[1] - O[1], fine[2] - O[0], fine[3] - O[1]))
+    reglages = secteur.get("rendu", {})
+    ms = mat_sol(base / "rendu" / "sol.png", (fine[0] - O[0], fine[1] - O[1], fine[2] - O[0], fine[3] - O[1]), reglages.get("textures_sol"))
     grille("sol", xs, ys, Z, [ms])
     mc = mat_couleur("alentour", bosse=0.25, ech=0.7)
     az, al, ac = sol["az"], sol["al"], sol["ac"]
@@ -597,7 +631,16 @@ def main():
     if len(B):
         copies("bande", faits["nat_bordure_a"][0], B[:, :3] - O, B[:, 3], np.column_stack([B[:, 4], B[:, 4], B[:, 4] * 0.9]))
 
-    ciel(232.0)                                        # après-midi de printemps : soleil au sud-ouest
+    ciel(reglages.get("ciel_azimut", 232.0), reglages.get("ciel_force", 1.0))       # prairie : après-midi, soleil au sud-ouest
+    if "soleil" in reglages:
+        q = reglages["soleil"]
+        lampe_soleil(q["azimut"], q["hauteur"], q["force"], q.get("couleur", (1.0, 0.92, 0.80)))
+    volume = None
+    if "brume" in reglages:
+        q = reglages["brume"]
+        volume = brume_volume(q, O, secteur["boite"], float(np.median(Z)))
+    expo = reglages.get("exposition", 0.15)
+    rebonds = (sc.cycles.max_bounces, sc.cycles.diffuse_bounces)
     cam = bpy.data.cameras.new("cam")
     cam.clip_end = 20000
     c = lien(bpy.data.objects.new("cam", cam))
@@ -609,7 +652,10 @@ def main():
             continue
         debut = time.time()
         v = vues[nom]
-        bpy.context.scene.view_settings.exposure = 0.15 + v.get("exposition", 0.0)      # l'œil s'adapte sous la ramure
+        bpy.context.scene.view_settings.exposure = expo + v.get("exposition", 0.0)      # l'œil s'adapte sous la ramure
+        sc.cycles.max_bounces, sc.cycles.diffuse_bounces = v.get("rebonds", rebonds)
+        if volume:                                      # « brume » d'une vue : part de la densité (vue haute, ciel)
+            volume.data.materials[0].node_tree.nodes["Principled Volume"].inputs["Density"].default_value = reglages["brume"]["densite"] * v.get("brume", 1.0)
         de, vers = np.array(v["de"]), np.array(v["vers"])
         cam.lens = v["focale"]
         c.location = tuple(de - O)
@@ -624,7 +670,8 @@ def main():
             p, l = catalogue[n]["proche"], catalogue[n]["loin"]
             l = 1e9 if l is None else l
             gros = catalogue[n]["rayon"]
-            vu = (ecart < champ + 0.08 + np.arctan2(gros * 1.5 + 2.0, r + 1e-3)) | (r < 14 + gros)
+            # « ombre_m » : un grand arbre hors du champ jette encore son ombre dans l'image
+            vu = (ecart < champ + 0.08 + np.arctan2(gros * 1.5 + 2.0, r + 1e-3)) | (r < 14 + gros) | (r < catalogue[n].get("ombre_m", 0.0))
             pres = vu & (r < p + (60 if nom in ("haute",) else 0))
             loin = vu & ~pres & (r < max(l, p))
             ob, obl, _ = faits[n]

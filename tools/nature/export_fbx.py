@@ -57,10 +57,11 @@ def realise(ob):
     g.links.new(r.outputs[0], sortie.inputs[0])
 
 
-def une(ob, nom, ue, fiche_m, cle):
+def une(ob, nom, ue, fiche_m, cle, realiser=False):
     """Écrit un niveau de détail ; renvoie les triangles du FBX."""
     n = MD.triangles(ob)
-    if ob.get("tris_rameaux", 0) and n > REALISE_AU_PLUS:
+    # « realise » (catalogue) : un arbre de forêt, semé par centaines, part en un seul maillage (Nanite) et non en rameaux
+    if ob.get("tris_rameaux", 0) and n > REALISE_AU_PLUS and not realiser:
         espece, plat = ob["espece"], list(ob["poses"])
         poses = [[round(float(v), 3) for v in plat[i:i + 8]] for i in range(0, len(plat), 8)]
         ob.modifiers.remove(ob.modifiers["ramure"])
@@ -94,8 +95,13 @@ def main():
     catalogue = json.loads(catalogue_chemin.read_text(encoding="utf-8"))["modeles"]
     semes = json.loads((sortie / "donnees" / "secteur.json").read_text(encoding="utf-8"))
     noms = opt("--modeles", None)
-    noms = noms.split(",") if noms else sorted(n for n in catalogue if '"%s"' % n in json.dumps(semes)) + list(PAPILLONS)
-    age = max(p.stat().st_mtime for p in (ICI / "modeles.py", ICI / "ramure.py", catalogue_chemin, ICI / "export_fbx.py"))
+    if noms:
+        noms = noms.split(",")
+    else:
+        noms = sorted(n for n in catalogue if '"%s"' % n in json.dumps(semes))
+        if any(catalogue[n]["fab"] == "chene_monarques" for n in noms):      # les papillons n'accompagnent que leur chêne
+            noms += list(PAPILLONS)
+    age = max(p.stat().st_mtime for p in (ICI / "modeles.py", ICI / "foret.py", ICI / "ramure.py", catalogue_chemin, ICI / "export_fbx.py"))
     manifeste_chemin = ue / "manifeste.json"
     manifeste = json.loads(manifeste_chemin.read_text(encoding="utf-8")) if manifeste_chemin.exists() else {"modeles": {}}
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -123,9 +129,9 @@ def main():
             fiche = catalogue[nom]
             f.update({"proche_m": fiche["proche"], "loin_m": fiche["loin"], "aligne_sur_la_pente": bool(fiche.get("aligne"))})
             ob, loin, _ = MD.build(nom, fiche)
-            une(ob, nom, ue, f, "fbx")
+            une(ob, nom, ue, f, "fbx", fiche.get("realise", False))
             if loin is not None:
-                une(loin, nom + "_loin", ue, f, "fbx_loin")
+                une(loin, nom + "_loin", ue, f, "fbx_loin", fiche.get("realise", False))
         manifeste["modeles"][nom] = f
         manifeste_chemin.write_text(json.dumps(manifeste, ensure_ascii=False, indent=1), encoding="utf-8")
         print("[export %5.1f s] %s %s" % (time.time() - T0, nom, {k: v for k, v in f.items() if k.startswith("tri")}), flush=True)

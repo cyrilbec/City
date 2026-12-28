@@ -6,7 +6,7 @@ au-delà ne sert qu'aux images (rendu/fond_hors_zone.json), les zones voisines n
 """
 import numpy as np
 
-from .semis import graine_de, hache
+from .semis import bruit, cases, graine_de, hache
 
 
 def lointains(secteur, t, sec=None):
@@ -17,6 +17,8 @@ def lointains(secteur, t, sec=None):
     g = graine_de(secteur["graine"], "fond")
     x0, y0, x1, y1 = secteur["boite"]
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    if "grilles" in f:
+        return grilles(secteur, t, sec)
     R, P = f["rayon_m"], f["parcelle_m"]
     pts = []                                                   # x, y, tirage du modèle, échelle, cap, est une haie
     n = int(R / P) + 1
@@ -68,6 +70,37 @@ def lointains(secteur, t, sec=None):
             ech = f["echelle"][0] + (f["echelle"][1] - f["echelle"][0]) * s[:, 3]
             a = np.column_stack([s[:, 0], s[:, 1], t.z(s[:, 0], s[:, 1]) - 0.15, s[:, 4], ech])
             res.setdefault(nom, []).append(a)
+    return {nom: np.round(np.concatenate(l), 2) for nom, l in res.items()}
+
+
+def grilles(secteur, t, sec=None):
+    """Fond boisé : des arbres partout autour du secteur, par grilles {pas_m, proba, bruit: [échelle, seuil], modeles,
+    echelle, enfonce} ; clairières au gré du bruit, rien sur les chemins ni les parois."""
+    f = secteur["fond"]
+    x0, y0, x1, y1 = secteur["boite"]
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    R, d = f["rayon_m"], f.get("retrait_m", 0.0)
+    res = {}
+    for n, c in enumerate(f["grilles"]):
+        g = graine_de(secteur["graine"], "fond", n)
+        x, y, i, j = cases((mx - R, my - R, mx + R, my + R), c["pas_m"], g)
+        garde = (np.hypot(x - mx, y - my) < R) & ~((x > x0 - d) & (x < x1 + d) & (y > y0 - d) & (y < y1 + d))
+        garde &= hache(i, j, g, 3) < c.get("proba", 1.0)
+        if "bruit" in c:
+            garde &= bruit(x, y, c["bruit"][0], g + 3) > c["bruit"][1]
+        x, y, i, j = x[garde], y[garde], i[garde], j[garde]
+        garde = (t.chemin(x, y) > c.get("chemin_m", 4.0)) & (t.pente(x, y) < f.get("pente_max", 1.3))
+        if sec is not None:
+            garde &= sec(x, y)
+        x, y, i, j = x[garde], y[garde], i[garde], j[garde]
+        cum = np.cumsum([w for _, w in c["modeles"]], dtype=float)
+        k = np.searchsorted(cum / cum[-1], hache(i, j, g, 4), side="right")
+        e = c["echelle"][0] + (c["echelle"][1] - c["echelle"][0]) * hache(i, j, g, 5)
+        z = t.z(x, y) - c.get("enfonce", 0.4) - t.pente(x, y) * c.get("assise", 1.0) * e * 0.5
+        a = np.column_stack([x, y, z, hache(i, j, g, 6) * 2 * np.pi, e])
+        for m, (nom, _) in enumerate(c["modeles"]):
+            if (k == m).any():
+                res.setdefault(nom, []).append(a[k == m])
     return {nom: np.round(np.concatenate(l), 2) for nom, l in res.items()}
 
 

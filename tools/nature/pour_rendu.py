@@ -72,7 +72,36 @@ def couleurs(r, X, Y, fleurs=1.0):
     return col, np.clip(terre, 0, 1)
 
 
+def couleurs_libres(secteur, r, X, Y, p):
+    """Le sol décrit par le secteur (clé « sol_rendu ») : fond à deux tons, plaques par bruit, aires nommées, chemins."""
+    t, ctx = r["t"], r["ctx"]
+    n1, n2, n3 = bruit(X, Y, 23.0, 501, 3), bruit(X, Y, 5.0, 502, 3), bruit(X, Y, 1.3, 503, 2)
+    col = mel(np.zeros(X.shape + (3,)) + p["base"][0], p["base"][1], np.clip(n1 * 1.3 + 0.5, 0, 1))
+    terre = np.zeros(X.shape)
+
+    def pose(c, w, part):
+        nonlocal col, terre
+        col = mel(col, c, w)
+        terre = terre * (1 - w) + w * part
+
+    for k, q in enumerate(p.get("taches", [])):
+        b = bruit(X, Y, q["echelle"], 520 + k, 3) + n3 * 0.35
+        pose(q["couleur"], np.clip((b - q.get("seuil", 0.0)) * 2.5, 0, 1) * q.get("part", 1.0), q.get("terre", 0.0))
+    for nom, q in p.get("aires", {}).items():
+        pose(q["couleur"], aires(ctx, X, Y, nom) * np.clip(0.7 + n2 * 0.6 + n3 * 0.4, 0, 1) * q.get("part", 1.0), q.get("terre", 0.0))
+    pose((0.045, 0.036, 0.022), np.clip((r["eau"](X, Y) + 0.10) * 6, 0, 1), 1.0)
+    for genre, q in p.get("chemins", {}).items():
+        if genre not in t.chemins:
+            continue
+        d = t.chemin(X, Y, genre) + n2 * 0.35 + n3 * 0.2
+        pose(q["couleur"], np.clip((0.05 - d - bruit(X, Y, 0.45, 504, 2) * 0.34) / 0.22, 0, 1) * q.get("part", 0.92), q.get("terre", 1.0))
+    col *= (1 + n3 * p.get("grain", 0.22))[..., None]
+    return col, np.clip(terre, 0, 1)
+
+
 def exporter(secteur, r, dossier):
+    libre = secteur.get("sol_rendu")
+    peindre = (lambda X, Y, f: couleurs_libres(secteur, r, X, Y, libre)) if libre else (lambda X, Y, f: couleurs(r, X, Y, f))
     d = dossier / "rendu"
     d.mkdir(parents=True, exist_ok=True)
     t = r["t"]
@@ -86,14 +115,14 @@ def exporter(secteur, r, dossier):
     cx, cy = np.arange(fx0 + px / 2, fx1, px), np.arange(fy0 + px / 2, fy1, px)
     CX, CY = np.meshgrid(cx, cy)
     for fichier, f in (("sol.png", 0.07), ("sol_loin.png", 1.0)):          # de près le sol sous les fleurs, de loin les coulées
-        col, terre = couleurs(r, CX, CY, f)
+        col, terre = peindre(CX, CY, f)
         img = np.round(np.dstack([srgb(col), terre]) * 255).astype(np.uint8)[::-1]        # nord en haut
         Image.fromarray(img, "RGBA").save(d / fichier)
     # alentour : le terrain du socle à 8 m, jusqu'à 250 m ; lointains : la carte entière à 24 m
     ax, ay = np.arange(fx0 - 120, fx1 + 121, 8.0), np.arange(fy0 - 120, fy1 + 121, 8.0)
     AX, AY = np.meshgrid(ax, ay)
     az = t.z(AX, AY)
-    ac, _ = couleurs(r, AX, AY, 0.25)
+    ac, _ = peindre(AX, AY, 0.25)
     monde = json.loads((RACINE / "out/carte/monde.json").read_text(encoding="utf-8"))
     carte = np.load(RACINE / "out/carte/monde.npz")
     X0, Y0, P = *monde["boite"][:2], monde["pas"]
@@ -124,6 +153,11 @@ def exporter(secteur, r, dossier):
     bc *= (1 - 0.45 * rav + bruit(BX, BY, 45.0, 617, 3) * 0.35 * np.clip((pente - 0.15) * 4, 0, 1))[..., None]
     dist = np.maximum(np.maximum(ax[0] + 24 - BX, BX - ax[-1] + 24), np.maximum(ay[0] + 24 - BY, BY - ay[-1] + 24))
     bz = np.where(dist < 0, bz - 12.0, bz - 0.8)
+    if libre and "lointains" in libre:                                    # versants boisés et roche des parois
+        q = libre["lointains"]
+        bc = mel(np.zeros(BX.shape + (3,)) + q["bois"][0], q["bois"][1], np.clip(bruit(BX, BY, 140.0, 615, 4) * 1.5 + 0.5, 0, 1))
+        bc = mel(bc, q["roche"], np.clip((pente - q.get("pente_roche", 1.0)) * 2.5, 0, 1))
+        bc *= (1 + bruit(BX, BY, 30.0, 616, 3) * 0.6)[..., None]
     eau = ndi.map_coordinates(np.nan_to_num(carte["eau"], nan=-999.0).astype(np.float64), ij, order=0, mode="nearest")
     bc[eau > -900] = (0.05, 0.09, 0.14)
     bz = np.where(eau > -900, np.maximum(bz, eau), bz)
@@ -147,6 +181,9 @@ def exporter(secteur, r, dossier):
         de = [v["de"][0], v["de"][1], float(t.z(*v["de"])) + v.get("h", 1.7)]
         vers = [v["vers"][0], v["vers"][1], float(t.z(*v["vers"][:2])) + v["vers"][2]]
         vues[nom] = {"de": de, "vers": vers, "focale": v.get("focale", 32), "exposition": v.get("exposition", 0.0)}
+        for cle in ("rebonds", "brume"):
+            if cle in v:
+                vues[nom][cle] = v[cle]
     np.savez_compressed(d / "sol.npz", z=z.astype(np.float32), fine=np.array([fx0, fy0, fx1, fy1]), az=(az - 0.05).astype(np.float32),
                         ac=ac.astype(np.float32), al=np.array([ax[0], ay[0], 8.0]), bz=bz.astype(np.float32), bc=bc.astype(np.float32),
                         bl=np.array([bx[0], by[0], 24.0]), bande=np.array(bande, np.float32))

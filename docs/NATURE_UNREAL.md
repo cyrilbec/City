@@ -80,3 +80,51 @@ MSYS_NO_PATHCONV=1 python unreal/scripts/nature_vues.py monde_1 --mesure --carte
 
 Mesures dans `L_Monde` (3440x1440, préréglage 1) : arrivée 46, sous le chêne 44, fleurs 50, mare 49, piste 51, vue haute 48, sentier 47 images/s ; mémoire vidéo 8,7 Go au plus.
 Le trait sombre entre deux blocs se voit aussi dans `L_Monde`, de haut seulement.
+
+## Forêt des géants (03)
+
+Premier secteur de la zone 03, « La clairière des anciens » : 350 x 300 m, boîte `[-3750, 2060, -3400, 2360]`, dans un fond de vallée plat que traverse le sentier de la carte.
+Clairière au pied de séquoias de 64 à 80 m (troncs de 5 à 8 m, contreforts, écorce cannelée, cicatrices de feu), tronc couché creux de 20 m posé sur le sentier et
+traversable, souches, grumes, fougères-épées, oxalis, rhododendrons, myrtilliers rouges, érables, jeunes séquoias et cépées, humus d'aiguilles. **Rien n'est encore importé
+dans Unreal.** `monde/zones/03_foret_des_geants/nature/unreal.json` porte `monde.actif: false` : le socle ne change pas.
+
+```bash
+S=monde/zones/03_foret_des_geants/nature/anciens.json
+python tools/nature_zone.py $S --verifie
+blender -b --factory-startup --python-exit-code 1 -P tools/nature/rendu.py -- $S --passe 11 --vues clairiere,sentier,entree_tronc,dans_le_tronc,rayons --echantillons 48 --duree 400
+# vues : clairiere, sentier, entree_tronc, dans_le_tronc, rayons, contre_plongee, pied_geant, ecorce, fougeres, haute
+blender -b --factory-startup --python-exit-code 1 -P tools/nature/export_fbx.py -- $S --duree 500     # relancer tant qu'il annonce « restent : ... »
+blender -b --factory-startup --python-exit-code 1 -P tools/nature/export_ouvrages.py -- $S
+python tools/nature/pour_unreal.py $S
+```
+
+Export vérifié le 28/12/2026 (sans import) : 29 modèles, 385 Mo de FBX dans `out/zones/03/ue/fbx` ; `pour_unreal.py` pose 119 282 copies (115 868 du secteur, le reste en fond).
+
+Images : `out/zones/03/passe_N/` (passes 1 et 2 : modèles seuls ; 3 à 11 : la scène ; `defauts.txt` dans chaque dossier), planche finale `out/zones/03/passe_11/planche.jpg`.
+
+Les modèles de forêt sont dans `tools/nature/foret.py` (séquoia, cépée, tronc creux, souche, grume, fougère, oxalis, trille, litière, mousse, rocher moussu),
+réutilisables par toute zone boisée : les tailles viennent du catalogue `monde/commun/nature_modeles.json` (`nat_sequoia_*`, `nat_tronc_creux_a`, `nat_souche_*`, ...).
+
+Clés facultatives ajoutées aux outils communs (absentes, la zone 09 se génère à l'identique, vérifié fichier par fichier) :
+
+| Clé | Effet |
+|---|---|
+| couche `obstacle`, `assise` | les copies d'une couche écartent les suivantes ; largeur au sol distincte du rayon qui écarte des chemins |
+| secteur `obstacles` | emprises allongées (tronc couché) ; `sauf` : couches admises dedans |
+| secteur `controle_au_centre` | pentes raides : « flottant » mesuré au pied |
+| arbre `z_de`, `enfonce` | un objet long se pose à la moyenne du sol en ces points |
+| secteur `sol_rendu` | couleurs du sol, chemins et lointains (sinon celles des prairies) |
+| secteur `rendu` | photos du sol, azimut du ciel, soleil d'appoint, brume en volume, exposition ; par vue `brume`, `rebonds` |
+| secteur `fond.grilles` | fond boisé par grilles au lieu des haies de parcelles |
+| secteur `apercu`, `budget_vues` | plan vu de dessus et points de mesure |
+| modèle `traversable`, `ombre_m`, `realise` | admis sur un chemin ; ombre portée hors champ ; exporté d'un seul maillage (Nanite) au lieu de bois et rameaux |
+
+### Limites (à traiter avant ou pendant l'import)
+
+- Collisions, silhouettes lointaines (`SOLIDES`, `ARBRES`) et photos du sol (`matieres.sol_photos` dans `unreal.json`) : réglées dans `nature.py` le 28/12.
+- Lumière : les rayons dans la brume sont un volume Blender ; dans Unreal le brouillard volumétrique est coupé par `lumiere()`. À rétablir pour cette zone, sinon pas de rayons.
+  Le soleil de la carte d'essai suit celui des images (azimut 300).
+- Intérieur du tronc creux sombre (exposition +3 au rendu) ; à juger avec Lumen et l'exposition automatique.
+- Poids : les géants font 1 à 1,6 million de triangles chacun et sont semés par dizaines ; aucune mesure faite dans Unreal (Nanite indispensable).
+- Pas d'eau (le fond de vallée n'a pas de ruisseau à cet endroit), pas d'animaux ni de sons posés (seulement déclarés dans le secteur).
+- Fond boisé (`donnees/fond.json`) limité à la boîte `zone_boite` ; au-delà, le socle de la carte.

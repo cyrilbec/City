@@ -45,8 +45,9 @@ DOUBLER_LOIN = 1                # et autant de pieds de plus, à côté (ils co�
 MODELES = {"nat_couchee_a": dict(ez=.4)}
 FIN = 100_000_000               # « toujours affiché » (une distance de fin est nécessaire pour qu'une distance de début agisse)
 # arbres et objets qu'on heurte (le reste se traverse)
-SOLIDES = ("nat_chene", "nat_peuplier", "nat_piquet", "nat_poteau", "nat_caillou", "nat_butte")
-ARBRES = ("nat_chene", "nat_peuplier", "nat_aubepine", "nat_sumac")
+SOLIDES = ("nat_chene", "nat_peuplier", "nat_piquet", "nat_poteau", "nat_caillou", "nat_butte",
+           "nat_sequoia", "nat_cepee", "nat_tronc_creux", "nat_souche", "nat_grume", "nat_roc")
+ARBRES = ("nat_chene", "nat_peuplier", "nat_aubepine", "nat_sumac", "nat_sequoia", "nat_cepee", "nat_erable")
 
 
 def log(*a):
@@ -356,6 +357,12 @@ def materiaux():
         ch = importe_image(POSE / (f + ".png"), ZDIR, "T_" + f, srgb=True, compression_settings=TC.TC_BC7,
                            address_x=unreal.TextureAddress.TA_CLAMP, address_y=unreal.TextureAddress.TA_CLAMP)
         MEL.set_material_instance_texture_parameter_value(mi, k, unreal.load_asset(ch))
+    # photos du sol propres à la zone : {"H1": "montagne/textures/forest_leaves_04"...}, clés de maitre_sol ; NH et NT prennent la normale
+    for k, d in reglages.get("sol_photos", {}).items():
+        f = next((q for q in ((RACINE / "assets" / d / n) for n in (("nor_dx.jpg", "nor.jpg") if k in ("NH", "NT") else ("diff.jpg",))) if q.exists()), None)
+        if f:
+            q = dict(srgb=False, compression_settings=TC.TC_NORMALMAP, flip_green_channel="nor_dx" not in f.name) if k in ("NH", "NT") else dict(srgb=True)
+            MEL.set_material_instance_texture_parameter_value(mi, k, unreal.load_asset(importe_image(f, TEX, "T_" + f.parent.name + "_" + f.stem, **q)))
     Rp = p["repere"]
     for k, v in (("Emprise", p["emprise_sol"]), ("Ville", [*Rp["c_ville"], 0, 0]), ("Carte", [*Rp["c_carte"], 0, 0])):
         MEL.set_material_instance_vector_parameter_value(mi, k, unreal.LinearColor(*v))

@@ -1,0 +1,39 @@
+{
+ "_": "Retouches propres à la zone pour unreal/scripts/nature.py (facultatives). monde actif : faux tant que le secteur n'a pas été importé et jugé ; « remplace » nomme les modèles du socle à retirer dans la boîte.",
+ "monde": {
+  "actif": true,
+  "remplace": [
+   "sequoia",
+   "sapin",
+   "pin_haut",
+   "chene",
+   "bouleau",
+   "arbre_mort",
+   "fougere",
+   "genevrier",
+   "rose"
+  ]
+ },
+ "lumiere": {
+  "brume": 0.012,
+  "soleil_hauteur": 44.0,
+  "soleil_azimut_carte": 300.0,
+  "nuages": {
+   "base_km": 1.3,
+   "epaisseur_km": 2.2,
+   "parametres": {
+    "Cloud_GlobalCoverage": -0.04,
+    "Cloud_GlobalDensity": 0.03,
+    "Layout_CloudGlobalScale": 150.0
+   }
+  }
+ },
+ "matieres": {
+  "sol_photos": {
+   "G": "montagne/textures/forrest_ground_01",
+   "H1": "montagne/textures/forest_leaves_04",
+   "H2": "montagne/textures/forrest_ground_01",
+   "NH": "montagne/textures/forest_leaves_04"
+  }
+ }
+}
