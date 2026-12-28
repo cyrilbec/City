@@ -39,8 +39,8 @@
   },
   {
    "id": "tentative",
-   "cas": "Tuer Virgil, puis tomber sous la gaffe d'Orrin.",
-   "attendu": "Reprise sur la rive ; Virgil vivant.",
+   "cas": "Tuer {virgil_sligh}, puis tomber sous la gaffe {de orrin_sligh}.",
+   "attendu": "Reprise sur la rive ; {virgil_sligh} vivant.",
    "verifie": [
     "mort.virgil_sligh"
    ]
@@ -56,7 +56,7 @@
   "regles": [
    {
     "id": "quoi",
-    "regle": "S'enregistrent : toutes les variables du registre marquées « sauvegardee », les morts, les savoirs appris, les nœuds faits, l'état et le porteur de chaque objet du registre, la place d'Abel."
+    "regle": "S'enregistrent : toutes les variables du registre marquées « sauvegardee », les morts, les savoirs appris, les nœuds faits, l'état et le porteur de chaque objet du registre, la place {de abel}."
    },
    {
     "id": "quand",
@@ -72,7 +72,7 @@
    },
    {
     "id": "tentative",
-    "regle": "Si Abel tombe, on revient au dernier point : rien de la tentative n'est gardé."
+    "regle": "Si {abel} tombe, on revient au dernier point : rien de la tentative n'est gardé."
    },
    {
     "id": "une_seule",

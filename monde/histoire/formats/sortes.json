@@ -33,6 +33,7 @@
    "interface"
   ],
   "registre": [
+   "registre_globales",
    "registre_personnages",
    "registre_lieux",
    "registre_objets",
@@ -81,7 +82,8 @@
   "registre_sequences": "registre_sequences",
   "registre_budget": "registre_budget",
   "registre_questions": "registre_questions",
-  "registre_lots": "registre_lots"
+  "registre_lots": "registre_lots",
+  "registre_globales": "registre_globales"
  },
  "parent": {
   "histoire": null,

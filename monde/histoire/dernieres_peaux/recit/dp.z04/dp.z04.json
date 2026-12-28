@@ -36,7 +36,7 @@
   "ouverte_pendant": [
    "dp.c1"
   ],
-  "ce_qui_retient": "Le pays où il est connu : castors de Crow Lake, sorgho, moulin, chapelle, les Tull, Tackett, le bal du moulin où il n'entre pas.",
+  "ce_qui_retient": "Le pays où il est connu : castors {de lieu:lac_aux_corbeaux}, sorgho, moulin, chapelle, les {hester_tull.famille}, {lyle_tackett.famille}, le bal du moulin où il n'entre pas.",
   "activites": []
  }
 }

@@ -6,7 +6,7 @@
  "parent": null,
  "enfants": [],
  "titre": "Les variables",
- "resume": "Tout ce que le jeu retient : les huit nœuds, les choix de second rang, le ballot, le camp, ce que le pays sait d'Abel. Les morts (mort.<personnage>), les nœuds joués (fait.<nœud>) et les savoirs (sait.<qui>.<quoi>) existent sans être déclarés.",
+ "resume": "Tout ce que le jeu retient : les huit nœuds, les choix de second rang, le ballot, le camp, ce que le pays sait {de abel}. Les morts (mort.<personnage>), les nœuds joués (fait.<nœud>) et les savoirs (sait.<qui>.<quoi>) existent sans être déclarés.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -31,7 +31,7 @@
    {
     "id": "n1_lignes",
     "sorte": "choix",
-    "quoi": "N1 : ce qu'Abel fait de ses lignes",
+    "quoi": "N1 : ce {que abel} fait de ses lignes",
     "valeurs": [
      "donner",
      "louer",
@@ -62,7 +62,7 @@
    {
     "id": "n3_isaiah",
     "sorte": "choix",
-    "quoi": "N3 : la dette d'Isaiah",
+    "quoi": "N3 : la dette {de isaiah_moss}",
     "valeurs": [
      "passer",
      "racheter",
@@ -193,7 +193,7 @@
    {
     "id": "p2_sligh",
     "sorte": "choix",
-    "quoi": "Ce qu'il a fait face aux frères Sligh sur la glace",
+    "quoi": "Ce qu'il a fait face aux frères {virgil_sligh.famille} sur la glace",
     "valeurs": [
      "laisse",
      "moitie",
@@ -209,7 +209,7 @@
    {
     "id": "p2_peaux_reprises",
     "sorte": "compteur",
-    "quoi": "Peaux de la ligne reprises aux Sligh (sur douze) ; elles vont au compte de Toby",
+    "quoi": "Peaux de la ligne reprises aux {virgil_sligh.famille} (sur douze) ; elles vont au compte {de toby_harlan}",
     "valeurs": "entier",
     "defaut": 0,
     "sauvegardee": true,
@@ -220,7 +220,7 @@
    {
     "id": "c2_cavaliers",
     "sorte": "choix",
-    "quoi": "Ce qu'il a répondu aux cavaliers de Rainey",
+    "quoi": "Ce qu'il a répondu aux cavaliers {de dell_rainey.famille}",
     "valeurs": [
      "livre",
      "menti",
@@ -236,7 +236,7 @@
    {
     "id": "c3_dit_qui_a_parle",
     "sorte": "choix",
-    "quoi": "S'il dit à Toby qui a parlé de la haute ligne",
+    "quoi": "S'il dit à {toby_harlan} qui a parlé de la haute ligne",
     "valeurs": [
      "dit",
      "tu"
@@ -313,7 +313,7 @@
    {
     "id": "page_abel",
     "sorte": "etat",
-    "quoi": "La page « Abel » du cahier de crédit",
+    "quoi": "La page « {abel} » du cahier de crédit",
     "valeurs": [
      "ouverte",
      "barree"
@@ -384,7 +384,7 @@
    {
     "id": "violence.premiere_faite",
     "sorte": "etat",
-    "quoi": "Abel a frappé ou tué au moins une fois : le camp propose la lettre de 1908",
+    "quoi": "{abel} a frappé ou tué au moins une fois : le camp propose la lettre de {g:annee-18}",
     "valeurs": "booléen",
     "defaut": false,
     "sauvegardee": true,
@@ -411,7 +411,7 @@
    {
     "id": "pays.hautes_montagnes",
     "sorte": "pays",
-    "quoi": "Ce que le haut pays dit d'Abel",
+    "quoi": "Ce que le haut pays dit {de abel}",
     "valeurs": [
      "rien",
      "a_cede",
@@ -439,7 +439,7 @@
    {
     "id": "hm_crane",
     "sorte": "choix",
-    "quoi": "Rencontre de l'Ore Tramway : Silas Crane et la mule",
+    "quoi": "Rencontre de l'{lieu:z01_telepherique_minerai} : {silas_crane.complet} et la mule",
     "valeurs": [
      "non_vu",
      "evite",

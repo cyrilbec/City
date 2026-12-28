@@ -20,7 +20,7 @@
   "dp.c3.13"
  ],
  "titre": "Chapitre 3. La piste",
- "resume": "Il suit vers l'ouest la mule ferrée de trois pieds, en parlant à tout le monde par besoin. À Mossback, il trouve un foyer là où il avait une cabane, et accroche ses raquettes.",
+ "resume": "Il suit vers l'ouest la mule ferrée de trois pieds, en parlant à tout le monde par besoin. À {lieu:trappeurs.court}, il trouve un foyer là où il avait une cabane, et accroche ses raquettes.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -81,8 +81,8 @@
    3,
    1
   ],
-  "ce_qui_change": "Il suit un voleur comme il suivrait un lynx et parle à tout le monde, par besoin, pour la première fois. À Mossback, il comprend qu'il n'a plus de maison là-haut, et il ne remontera plus.",
-  "etat_du_monde_fin": "Le lac est haut ; le camp de térébenthine garde la trace de N3 ; la cabane de la haute ligne est vide ; Mossback est le foyer d'un autre.",
+  "ce_qui_change": "Il suit un voleur comme il suivrait un lynx et parle à tout le monde, par besoin, pour la première fois. À {lieu:trappeurs.court}, il comprend qu'il n'a plus de maison là-haut, et il ne remontera plus.",
+  "etat_du_monde_fin": "Le lac est haut ; le camp de térébenthine garde la trace de N3 ; la cabane de la haute ligne est vide ; {lieu:trappeurs.court} est le foyer d'un autre.",
   "ce_qui_attire": [
    {
     "moyen": "trace",
@@ -114,6 +114,6 @@
   "regime_solitude": "Celui qui suit une piste : il interroge tout le monde, par besoin. Quatre années manquent au camp et ne répondent pas.",
   "repere_histoire": "La piste du voleur, vers l'ouest.",
   "etat_crue": "Le Grand lac haut et brun, débarcadère noyé.",
-  "ce_qui_ne_revient_pas": "Les raquettes au mur de Mossback ; la cabane de la haute ligne vide ; le débarcadère du lac noyé."
+  "ce_qui_ne_revient_pas": "Les raquettes au mur {de lieu:trappeurs.court} ; la cabane de la haute ligne vide ; le débarcadère du lac noyé."
  }
 }

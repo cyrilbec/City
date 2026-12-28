@@ -9,7 +9,7 @@
   "dp.z01.releve.e3.m2"
  ],
  "titre": "Les cinq perches",
- "resume": "Abel lit les cinq perches et taille chaque chiffre au couteau sur une latte. La dernière est plantée contre sa cabane de 1912. Au retour, il donne la latte ou écrit lui-même.",
+ "resume": "{abel} lit les cinq perches et taille chaque chiffre au couteau sur une latte. La dernière est plantée contre sa cabane de {g:annee-14}. Au retour, il donne la latte ou écrit lui-même.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -58,7 +58,7 @@
   "declencheur": {
    "sorte": "fin_de",
    "noeud": "dp.z01.releve.e2",
-   "detail": "Abel sort de la station, une latte à la main.",
+   "detail": "{abel} sort de la station, une latte à la main.",
    "si": {
     "non": {
      "var": "hm_releve",
@@ -122,7 +122,7 @@
      "op": "=",
      "valeur": "non_fait"
     },
-    "quoi": "S'il revient avec moins de cinq encoches, Finch les compte et dit qu'il en manque une ; rien ne s'écrit, les perches attendent."
+    "quoi": "S'il revient avec moins de cinq encoches, {lowell_finch.famille} les compte et dit qu'il en manque une ; rien ne s'écrit, les perches attendent."
    }
   ],
   "appats": [
@@ -135,10 +135,10 @@
   ],
   "reprise": "À la dernière perche lue.",
   "niveau": {
-   "depart": "la Snow Station",
-   "arrivee": "la Snow Station, après un aller et retour",
+   "depart": "la {lieu:z01_station_neiges}",
+   "arrivee": "la {lieu:z01_station_neiges}, après un aller et retour",
    "distance_m": 4100,
-   "parcours": "D'ouest en est : la station, Perched Rock (600 m), Logbook Cairn (300 m), la halte de la glacière (500 m), Caved-In Cabin (600 m). Retour par le même chemin, ou par le refuge.",
+   "parcours": "D'ouest en est : la station, {lieu:z01_bloc_perche} (600 m), {lieu:z01_cairn_registre} (300 m), la halte de la glacière (500 m), {lieu:z01_cabane_ecrasee} (600 m). Retour par le même chemin, ou par le refuge.",
    "reperes": [
     "le bloc clair",
     "le cairn",
@@ -151,7 +151,7 @@
    "poses": [
     "perche 4 : au bout du quai de la glacière, côté lac",
     "perche 5 : contre le mur ouest de la cabane écrasée, à demi cachée par la congère",
-    "planche à peaux pendue à un clou, mur ouest, à hauteur de poitrine : 55 cm, une martre ; la forme d'une main plus large que celle d'Abel aujourd'hui, usée dans le bois"
+    "planche à peaux pendue à un clou, mur ouest, à hauteur de poitrine : 55 cm, une martre ; la forme d'une main plus large que celle {de abel} aujourd'hui, usée dans le bois"
    ],
    "points": [
     {

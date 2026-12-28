@@ -89,7 +89,7 @@
     "sequences": [
      "dp.z01.crane"
     ],
-    "histoire": "La concession morte de Silas Crane ; une mule de Kittredge y est « saisie »."
+    "histoire": "La concession morte {de silas_crane.complet} ; une mule {de enoch_kittredge.famille} y est « saisie »."
    },
    {
     "id": "z01_cabane_ecrasee",
@@ -99,7 +99,7 @@
     "sequences": [
      "dp.z01.releve"
     ],
-    "histoire": "Sa première cabane du côté est, celle de 1912 : le toit crevé, une planche à peaux à sa taille de main (section 10, n° 2)."
+    "histoire": "Sa première cabane du côté est, celle de {g:annee-14} : le toit crevé, une planche à peaux à sa taille de main (section 10, n° 2)."
    },
    {
     "id": "z01_bloc_perche",
@@ -147,7 +147,7 @@
     "sequences": [
      "dp.p.2"
     ],
-    "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des Sligh."
+    "histoire": "Liberté du prologue : la pêche au trou ; d'ici part le traîneau des {virgil_sligh.famille}."
    },
    {
     "id": "z01_cascade_prise",
@@ -233,7 +233,7 @@
     "sequences": [
      "dp.c1.8"
     ],
-    "histoire": "Citée avec Fiddler's Mill en 1.8 ; la carte la place dans les Pinèdes (question Q06)."
+    "histoire": "Citée avec {lieu:b_clairebrume} en 1.8 ; la carte la place dans les Pinèdes (question Q06)."
    },
    {
     "id": "z04_alambic",
@@ -241,7 +241,7 @@
     "zone": 4,
     "carte": "points",
     "sequences": [],
-    "histoire": "Cold Still : peut servir de creux des Tull (section 14)."
+    "histoire": "Cold Still : peut servir de creux des {hester_tull.famille} (section 14)."
    },
    {
     "id": "hameau",
@@ -249,7 +249,7 @@
     "zone": 4,
     "carte": "points",
     "sequences": [],
-    "histoire": "Lakehead Forge : troc d'exemple de la section 13 (Mrs. Greer)."
+    "histoire": "Lakehead Forge : troc d'exemple de la section 13 (Mrs. {opal_greer.famille})."
    },
    {
     "id": "lac_aux_corbeaux",
@@ -257,7 +257,7 @@
     "zone": 4,
     "carte": "secteurs",
     "sequences": [],
-    "histoire": "Crow Lake : castors à piéger après le verdict (liberté du chapitre 1), canoë vert de Tackett."
+    "histoire": "Crow Lake : castors à piéger après le verdict (liberté du chapitre 1), canoë vert {de lyle_tackett.famille}."
    },
    {
     "id": "village_fjords",
@@ -276,7 +276,8 @@
     "sequences": [
      "dp.c2.2",
      "dp.c2.6"
-    ]
+    ],
+    "court": "Graypass"
    },
    {
     "id": "z02_ferme_renards",
@@ -332,7 +333,7 @@
     "zone": 15,
     "carte": "points",
     "sequences": [],
-    "histoire": "D'ici l'on voit les fanions de Decima Point ; au-delà, le bayou en crue ferme le sud tant que les quatre manquent."
+    "histoire": "D'ici l'on voit les fanions {de lieu:h_pointe_decima} ; au-delà, le bayou en crue ferme le sud tant que les quatre manquent."
    },
    {
     "id": "scierie",
@@ -453,7 +454,8 @@
      "dp.c3.12",
      "dp.c3.13"
     ],
-    "enfants_y_vivent": true
+    "enfants_y_vivent": true,
+    "court": "Mossback"
    },
    {
     "id": "z03_tour_guet",
@@ -471,7 +473,8 @@
     "carte": "points",
     "sequences": [
      "dp.c4.2"
-    ]
+    ],
+    "court": "Redjack"
    },
    {
     "id": "z06_bourg_adobe",
@@ -526,7 +529,7 @@
     "sequences": [
      "dp.c4.7"
     ],
-    "histoire": "Played-Out Mine : le puits où les bergers jettent Cobb (N4)."
+    "histoire": "Played-Out Mine : le puits où les bergers jettent {earl_cobb.famille} (N4)."
    },
    {
     "id": "f06_04",
@@ -553,7 +556,7 @@
     "zone": 6,
     "carte": "points",
     "sequences": [],
-    "histoire": "Peut servir de parc à Dutch Yoder (section 14)."
+    "histoire": "Peut servir de parc à {dutch_yoder.complet} (section 14)."
    },
    {
     "id": "z06_mare_mustangs",
@@ -561,7 +564,7 @@
     "zone": 6,
     "carte": "points",
     "sequences": [],
-    "histoire": "Le point d'eau que tiennent les rabatteurs de Yoder."
+    "histoire": "Le point d'eau que tiennent les rabatteurs {de dutch_yoder.famille}."
    },
    {
     "id": "z06_gue_sable",
@@ -569,7 +572,7 @@
     "zone": 6,
     "carte": "points",
     "sequences": [],
-    "histoire": "Peut servir de gué où Nell retrouve son père après le Géant (section 14, à vérifier sur la carte)."
+    "histoire": "Peut servir de gué où {nell_cobb} retrouve son père après le Géant (section 14, à vérifier sur la carte)."
    },
    {
     "id": "z09_pompes_riz",
@@ -650,7 +653,7 @@
     "zone": 11,
     "carte": "points",
     "sequences": [],
-    "histoire": "Bird Island : en 1903, Abel y a tué Ulysse Verret. Dans le Delta, à cinq kilomètres de Feather Island."
+    "histoire": "Bird Island : en {g:annee-23}, {abel} y a tué {ulysse_verret.complet}. Dans le Delta, à cinq kilomètres {de lieu:ile_plumes}."
    },
    {
     "id": "z11_gloriette_gardien",
@@ -881,7 +884,7 @@
     "sequences": [
      "dp.c6.9"
     ],
-    "histoire": "Les casemates de Powder Key, où le grain jette le lougre (6.9)."
+    "histoire": "Les casemates {de lieu:ile_poudre}, où le grain jette le lougre (6.9)."
    },
    {
     "id": "ile_valse",
@@ -925,7 +928,7 @@
     "zone": 18,
     "carte": "points",
     "sequences": [],
-    "histoire": "Le phare de Lantern Island."
+    "histoire": "Le phare {de lieu:ile_lanterne}."
    },
    {
     "id": "ile_coquilles",
@@ -933,7 +936,7 @@
     "zone": 18,
     "carte": "iles",
     "sequences": [],
-    "histoire": "Hors du fil : les gardiens sans titre de Hollow Horn Camp."
+    "histoire": "Hors du fil : les gardiens sans titre {de lieu:f18_03}."
    },
    {
     "id": "ile_tertres",
@@ -941,7 +944,7 @@
     "zone": 18,
     "carte": "points",
     "sequences": [],
-    "histoire": "Les tertres de Shell Mound Island."
+    "histoire": "Les tertres {de lieu:ile_coquilles}."
    },
    {
     "id": "f18_03",
@@ -957,7 +960,7 @@
     "zone": 18,
     "carte": "iles",
     "sequences": [],
-    "histoire": "Hors du fil : c'est là qu'il a passé l'été de 1911, à ne pas rentrer (calendrier de 1911, moufles à sa taille)."
+    "histoire": "Hors du fil : c'est là qu'il a passé l'été de {g:annee-15}, à ne pas rentrer (calendrier de {g:annee-15}, moufles à sa taille)."
    },
    {
     "id": "ile_pelicans",
@@ -965,7 +968,7 @@
     "zone": 18,
     "carte": "iles",
     "sequences": [],
-    "histoire": "Hors du fil : le vapeur échoué, dépôt de Mayeux."
+    "histoire": "Hors du fil : le vapeur échoué, dépôt {de theophile_mayeux.famille}."
    },
    {
     "id": "z14_halle_maraichers",
@@ -973,7 +976,7 @@
     "zone": 14,
     "carte": "points",
     "sequences": [],
-    "histoire": "Truck Farmers' Shed : Lucien Garsaud y achète poil et plume."
+    "histoire": "Truck Farmers' Shed : {lucien_garsaud.complet} y achète poil et plume."
    },
    {
     "id": "pilotis",
@@ -981,11 +984,11 @@
     "zone": 10,
     "carte": "points",
     "sequences": [],
-    "histoire": "Waltz Pilings : troc d'exemple de la section 13 (Télesphore Boudreaux)."
+    "histoire": "Waltz Pilings : troc d'exemple de la section 13 ({telesphore_boudreaux.complet})."
    },
    {
     "id": "cabane_abel",
-    "nom": "La cabane d'Abel",
+    "nom": "La cabane {de abel}",
     "zone": 1,
     "carte": "à créer",
     "sequences": [
@@ -1023,28 +1026,28 @@
    },
    {
     "id": "creux_tull",
-    "nom": "Le creux des Tull",
+    "nom": "Le creux des {hester_tull.famille}",
     "zone": 4,
     "carte": "à créer",
     "sequences": [
      "dp.c1.9"
     ],
     "a_creer": {
-     "quoi": "Ferme et séchoir dans un creux au-dessus de Crow Lake ; clochettes à vache en travers du sentier. Ou rattacher à Cold Still.",
+     "quoi": "Ferme et séchoir dans un creux au-dessus {de lieu:lac_aux_corbeaux} ; clochettes à vache en travers du sentier. Ou rattacher à {lieu:z04_alambic}.",
      "pres_de": "z04_alambic"
     },
     "enfants_y_vivent": true
    },
    {
     "id": "comptoir_stroud",
-    "nom": "Le comptoir de Stroud",
+    "nom": "Le comptoir {de hiram_stroud.famille}",
     "zone": 4,
     "carte": "à créer",
     "sequences": [
      "dp.c1.6"
     ],
     "a_creer": {
-     "quoi": "Magasin et comptoir de fourrures de Fiddler's Mill : la fenêtre où il tourne les peaux, l'arrière-boutique et la balance du gendre, le guichet du télégraphe.",
+     "quoi": "Magasin et comptoir de fourrures {de lieu:b_clairebrume} : la fenêtre où il tourne les peaux, l'arrière-boutique et la balance du gendre, le guichet du télégraphe.",
      "pres_de": "b_clairebrume"
     },
     "dans": "b_clairebrume"
@@ -1064,7 +1067,7 @@
    },
    {
     "id": "pension_mullet",
-    "nom": "La pension de Mullet Harbor",
+    "nom": "La pension {de lieu:port}",
     "zone": 8,
     "carte": "à créer",
     "sequences": [
@@ -1072,7 +1075,7 @@
      "dp.c2.9"
     ],
     "a_creer": {
-     "quoi": "Pension de port où Cobb mène Abel : la salle, la table, la chambre du vol.",
+     "quoi": "Pension de port où {earl_cobb.famille} mène {abel} : la salle, la table, la chambre du vol.",
      "pres_de": "port"
     },
     "dans": "port"
@@ -1086,7 +1089,7 @@
      "dp.c2.8"
     ],
     "a_creer": {
-     "quoi": "Guichet du télégraphe et de la poste de Mullet Harbor.",
+     "quoi": "Guichet du télégraphe et de la poste {de lieu:port}.",
      "pres_de": "port"
     },
     "dans": "port"
@@ -1098,20 +1101,20 @@
     "carte": "à créer",
     "sequences": [],
     "a_creer": {
-     "quoi": "Cabane de ligne de Toby Harlan au-dessus de Mossback, vidée par Cobb.",
+     "quoi": "Cabane de ligne {de toby_harlan.complet} au-dessus {de lieu:trappeurs.court}, vidée par {earl_cobb.famille}.",
      "pres_de": "trappeurs"
     }
    },
    {
     "id": "cimetiere_two_step",
-    "nom": "Le cimetière de Two-Step Crossing",
+    "nom": "Le cimetière {de lieu:z09_carrefour_bal}",
     "zone": 9,
     "carte": "à créer",
     "sequences": [
      "dp.c5.4"
     ],
     "a_creer": {
-     "quoi": "La tombe de sa mère et une croix « Abel Thibodeaux, 1868 – », peinture refaite.",
+     "quoi": "La tombe de sa mère et une croix « {abel.complet}, {g:annee-58} – », peinture refaite.",
      "pres_de": "z09_carrefour_bal"
     },
     "dans": "z09_carrefour_bal"
@@ -1147,7 +1150,7 @@
    },
    {
     "id": "marais_decima",
-    "nom": "Le marais loué de Decima Point",
+    "nom": "Le marais loué {de lieu:h_pointe_decima}",
     "zone": 15,
     "carte": "à créer",
     "sequences": [
@@ -1161,7 +1164,7 @@
    },
    {
     "id": "maison_doucet",
-    "nom": "La maison des Doucet",
+    "nom": "La maison des {philomene_doucet.famille}",
     "zone": 17,
     "carte": "à créer",
     "sequences": [
@@ -1171,7 +1174,7 @@
      "dp.e.3"
     ],
     "a_creer": {
-     "quoi": "Maison à galerie de Pecan Shade Porches : le perron, la barrière, la table sous les pacaniers, la fenêtre au mannequin.",
+     "quoi": "Maison à galerie {de lieu:faubourg} : le perron, la barrière, la table sous les pacaniers, la fenêtre au mannequin.",
      "pres_de": "faubourg"
     },
     "dans": "faubourg"

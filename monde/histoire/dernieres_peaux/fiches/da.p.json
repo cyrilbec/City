@@ -66,7 +66,7 @@
    {
     "nom": "rouge du mackinaw",
     "couleur": "#9B2D25",
-    "usage": "La seule couleur chaude du cadre : Abel. Rien d'autre n'est rouge, sauf la tuque de Dewey Sligh."
+    "usage": "La seule couleur chaude du cadre : {abel}. Rien d'autre n'est rouge, sauf la tuque {de dewey_sligh.complet}."
    },
    {
     "nom": "noir du carreau",
@@ -91,12 +91,12 @@
    {
     "nom": "feu",
     "couleur": "#E08A3C",
-    "usage": "Poêle, feu de Toby, lampe : toujours petit dans le cadre."
+    "usage": "Poêle, feu {de toby_harlan}, lampe : toujours petit dans le cadre."
    },
    {
     "nom": "bois frais",
     "couleur": "#D9C39A",
-    "usage": "Les entailles, les niches refaites par Toby, l'appentis : ce qui est neuf."
+    "usage": "Les entailles, les niches refaites par {toby_harlan}, l'appentis : ce qui est neuf."
    }
   ],
   "lumiere": [
@@ -143,7 +143,7 @@
   "cadre": [
    "L'appareil à son épaule, à hauteur d'homme ; il ne s'élève jamais au-dessus des arbres.",
    "Les mains sont souvent le sujet : pièges, nœuds, peaux.",
-   "Le visage d'Abel de face est rare, et jamais pendant qu'il parle de sa fille.",
+   "Le visage {de abel} de face est rare, et jamais pendant qu'il parle de sa fille.",
    "Les autres sont vus de loin avant d'être vus de près."
   ],
   "references_epoque": [
@@ -166,8 +166,8 @@
   ],
   "consignes": {
    "modeles": [
-    "Tout objet d'Abel est usé et entretenu : reprisé, graissé, affûté.",
-    "Ce que Toby a refait est en bois clair.",
+    "Tout objet {de abel} est usé et entretenu : reprisé, graissé, affûté.",
+    "Ce {que toby_harlan} a refait est en bois clair.",
     "Règle des quatre passes pour tout modèle, images gardées."
    ],
    "textures": [
@@ -176,10 +176,10 @@
    ],
    "tenues": [
     "Voir perso.abel et perso.toby_harlan.",
-    "Les Sligh : dépareillés, trop minces pour la saison ; une seule tache de couleur, la tuque."
+    "Les {dewey_sligh.famille} : dépareillés, trop minces pour la saison ; une seule tache de couleur, la tuque."
    ],
    "animations": [
-    "Abel est économe : aucun geste d'appoint, aucun balancement d'attente.",
+    "{abel} est économe : aucun geste d'appoint, aucun balancement d'attente.",
     "Les jeunes bougent plus que lui.",
     "Toute animation est jugée en mouvement sous deux angles, quatre passes."
    ],

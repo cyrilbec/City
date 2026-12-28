@@ -67,6 +67,7 @@
     "son",
     "systeme",
     "interface",
+    "registre_globales",
     "registre_personnages",
     "registre_lieux",
     "registre_objets",
@@ -403,6 +404,35 @@
   },
   "contenu": {
    "type": "object"
+  },
+  "tient_au_nom": {
+   "type": "array",
+   "description": "Passages de ce fichier qui tiennent au nom lui-même (jeu de mots, sonorité, initiales, accord) : à relire à la main si la référence change de valeur.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ref",
+     "passage",
+     "pourquoi"
+    ],
+    "properties": {
+     "ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "la référence, sans accolades : abel, abel.famille, lieu:refuge, g:annee"
+     },
+     "passage": {
+      "type": "string",
+      "minLength": 1,
+      "description": "extrait exact du fichier, tel qu'écrit"
+     },
+     "pourquoi": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
   }
  },
  "definitions": {

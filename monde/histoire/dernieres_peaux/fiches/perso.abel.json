@@ -5,8 +5,8 @@
  "sorte": "personnage",
  "parent": null,
  "enfants": [],
- "titre": "Abel Thibodeaux",
- "resume": "Le héros : un vieux trappeur cadien, bel homme, bourru et poli, qui descend porter vingt ans de peaux à sa fille. Il se bat mieux qu'un trappeur ne devrait.",
+ "titre": "{abel.complet}",
+ "resume": "Le héros : un vieux trappeur cadien, bel homme, bourru et poli, qui descend porter {g:absence_ans:lettres} ans de peaux à sa fille. Il se bat mieux qu'un trappeur ne devrait.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -75,27 +75,39 @@
   },
   {
    "metier": "voix",
-   "quoi": "La voix d'Abel, deux registres : l'anglais raide du Nord, le français retrouvé du Sud.",
+   "quoi": "La voix {de abel}, deux registres : l'anglais raide du Nord, le français retrouvé du Sud.",
    "fait_quand": "Sur les sept exemples de la fiche, aucun n'est joué triste ni menaçant.",
    "production": [
     "voix_abel"
    ]
   }
  ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.famille",
+   "passage": "cadien",
+   "pourquoi": "La communauté et la langue du héros vont avec un nom de famille cadien."
+  },
+  {
+   "ref": "abel.surnom",
+   "passage": "{abel.surnom}",
+   "pourquoi": "Les trois surnoms de la fiche sont ceux des données globales : deux diminutifs du prénom, une déformation du nom."
+  }
+ ],
  "contenu": {
   "identite": {
-   "nom": "Abel Thibodeaux",
-   "age": 58,
-   "ne": "1868, à ce qui n'était pas encore Two-Step Crossing, Prairies fleuries",
+   "nom": "{abel.complet}",
+   "age": "{abel.age}",
+   "ne": "{abel.naissance}, à ce qui n'était pas encore {lieu:z09_carrefour_bal}, Prairies fleuries",
    "communaute": "cadien",
    "langue": "français cadien ; un anglais appris tard, qu'il lit lettre à lettre",
-   "metier": "trappeur de montagne depuis 1906 ; avant, chasseur pour le marché et chasseur de plumes",
+   "metier": "trappeur de montagne depuis {g:annee_montee} ; avant, chasseur pour le marché et chasseur de plumes",
    "surnoms": [
-    "Abe",
-    "Old Abe",
-    "Tibbadoe"
+    "{abel.surnom}",
+    "{abel.surnom.2}",
+    "{abel.surnom.3}"
    ],
-   "famille": "Veuf de Céleste Aubert (morte en 1905). Une fille, Odile, 24 ans, élevée par Philomène et Ernest Doucet. Un neveu, Clovis."
+   "famille": "Veuf {de celeste_aubert.complet} (morte en {g:annee-21}). Une fille, {odile_thibodeaux}, {odile_thibodeaux.age} ans, élevée par {philomene_doucet} et {ernest_doucet.complet}. Un neveu, {clovis_thibodeaux}."
   },
   "role": "Le joueur. Tout se voit de son épaule ; il ne dit jamais ce qu'il sent, et personne ne le dit pour lui.",
   "apparence": {
@@ -125,7 +137,7 @@
     "production": "ten_abel_depart"
    },
    {
-    "quand": "après Mossback (3.13)",
+    "quand": "après {lieu:trappeurs.court} (3.13)",
     "pieces": [
      "la même, sans les raquettes ni la casquette de fourrure"
     ],
@@ -136,7 +148,7 @@
     }
    },
    {
-    "quand": "après Redjack (4.2)",
+    "quand": "après {lieu:b_pierrerousse.court} (4.2)",
     "pieces": [
      "pantalon de toile de mineur, brodequins cloutés ; le drap de laine emballe les peaux"
     ],
@@ -147,7 +159,7 @@
     }
    },
    {
-    "quand": "après Picture-Show Street (4.6), s'il l'a échangé",
+    "quand": "après {lieu:z06_decor_cinema} (4.6), s'il l'a échangé",
     "pieces": [
      "sans le mackinaw : en chemise de flanelle et bretelles"
     ],
@@ -160,9 +172,9 @@
     }
    },
    {
-    "quand": "au bac d'Artichoke Landing (5.10)",
+    "quand": "au bac {de lieu:z00_bourg_du_bac} (5.10)",
     "pieces": [
-     "chemise de cotonnade bleue d'Azélie"
+     "chemise de cotonnade bleue {de azelie_thibodeaux}"
     ],
     "ce_que_cela_dit": "Il est habillé comme son père, et la poche n'est pas vide.",
     "noeud": "dp.c5.10",
@@ -171,7 +183,7 @@
     }
    },
    {
-    "quand": "après Bayou Oldbank (6.7)",
+    "quand": "après {lieu:h_vieille_rive} (6.7)",
     "pieces": [
      "chapeau de latanier tressé à la place du feutre"
     ],
@@ -392,7 +404,7 @@
     },
     "menacer": {
      "possible": true,
-     "suite": "Lever la carabine suffit : les gens réagissent (fiche sys.mains). Jamais devant les siens, ni Cobb avant le vol : la touche ne répond pas, et la scène dit pourquoi ses mains sont prises."
+     "suite": "Lever la carabine suffit : les gens réagissent (fiche sys.mains). Jamais devant les siens, ni {earl_cobb.famille} avant le vol : la touche ne répond pas, et la scène dit pourquoi ses mains sont prises."
     },
     "frapper": {
      "possible": true,
@@ -408,8 +420,8 @@
     }
    }
   ],
-  "arc": "Il part en croyant qu'il est invité et riche. Il apprend que ses peaux sont brûlées, qu'on l'a remplacé là-haut, qu'on ne l'attend pas en bas. Il arrive à la table avec ce qui reste, et il obtient ce qu'un homme absent vingt ans peut obtenir : une marche, le dimanche.",
-  "derniere_apparition": "Sur la marche du perron des Doucet, le dimanche (fin A) ; ou sa ligne du marais, sans dimanches (fins B et C) ; ou le banc d'Artichoke Landing (fin D).",
+  "arc": "Il part en croyant qu'il est invité et riche. Il apprend que ses peaux sont brûlées, qu'on l'a remplacé là-haut, qu'on ne l'attend pas en bas. Il arrive à la table avec ce qui reste, et il obtient ce qu'un homme absent {g:absence_ans:lettres} ans peut obtenir : une marche, le dimanche.",
+  "derniere_apparition": "Sur la marche du perron des {philomene_doucet.famille}, le dimanche (fin A) ; ou sa ligne du marais, sans dimanches (fins B et C) ; ou le banc {de lieu:z00_bourg_du_bac} (fin D).",
   "consignes_modele": [
    "Un bel homme âgé : c'est la première chose que les gens voient.",
    "Les mains comptent autant que le visage : larges, cuites, ongles courts, deux doigts courts à gauche.",

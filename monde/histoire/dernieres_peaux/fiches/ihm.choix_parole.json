@@ -6,7 +6,7 @@
  "parent": null,
  "enfants": [],
  "titre": "Les choix de parole",
- "resume": "Comment le joueur choisit ce qu'Abel dit, ou qu'il se taise, sans arrêter le jeu.",
+ "resume": "Comment le joueur choisit ce {que abel} dit, ou qu'il se taise, sans arrêter le jeu.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [

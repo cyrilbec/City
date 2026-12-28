@@ -37,7 +37,7 @@
    "dp.c3",
    "dp.c4"
   ],
-  "ce_qui_retient": "Les géants, les bûcherons de Big Stump, Shingle Ring et ses ardoises, les feux de 1906 sous les arbres.",
+  "ce_qui_retient": "Les géants, les bûcherons de Big Stump, {lieu:h_bardeaux} et ses ardoises, les feux de {g:annee_montee} sous les arbres.",
   "activites": []
  }
 }

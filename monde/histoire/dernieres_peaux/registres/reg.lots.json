@@ -319,7 +319,7 @@
      "objet"
     ],
     "etat": "libre",
-    "taille": "les vingt années, les dix-sept lettres, le télégramme, les objets qui changent de mains"
+    "taille": "les {g:absence_ans:lettres} années, les dix-sept lettres, le télégramme, les objets qui changent de mains"
    },
    {
     "id": "systemes",
@@ -329,7 +329,7 @@
      "ihm"
     ],
     "etat": "pris",
-    "taille": "ballot, camp, piste et pièges, troc, travail, combat, nouvelle, sauvegarde ; phrase d'Abel, choix de parole, écran du ballot, lettres"
+    "taille": "ballot, camp, piste et pièges, troc, travail, combat, nouvelle, sauvegarde ; phrase {de abel}, choix de parole, écran du ballot, lettres"
    },
    {
     "id": "direction",

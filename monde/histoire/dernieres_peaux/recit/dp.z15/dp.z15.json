@@ -38,7 +38,7 @@
    "dp.c6",
    "dp.e"
   ],
-  "ce_qui_retient": "La côte : Decima Point, les Dalmates de Whiteshell, le lazaret, la station de sauvetage.",
+  "ce_qui_retient": "La côte : {lieu:h_pointe_decima}, les Dalmates de Whiteshell, le lazaret, la station de sauvetage.",
   "activites": []
  }
 }

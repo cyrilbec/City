@@ -36,7 +36,7 @@
  ],
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "a_produire": [
@@ -69,7 +69,7 @@
   {
    "metier": "voix",
    "quoi": "Deux répliques.",
-   "fait_quand": "Kittredge ne lève pas la voix et ne regarde pas Abel.",
+   "fait_quand": "{enoch_kittredge.famille} ne lève pas la voix et ne regarde pas {abel}.",
    "production": [
     "voix_kittredge",
     "voix_abel"
@@ -127,7 +127,7 @@
     "id": "lard",
     "qui": "enoch_kittredge",
     "texte": "Le petit de la station est pas venu chercher son lard. Trois semaines.",
-    "quand": "Abel est dans le refuge, pendant la liberté du prologue",
+    "quand": "{abel} est dans le refuge, pendant la liberté du prologue",
     "si": {
      "vivant": "enoch_kittredge"
     },

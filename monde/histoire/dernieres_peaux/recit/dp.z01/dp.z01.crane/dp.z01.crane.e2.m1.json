@@ -6,7 +6,7 @@
  "parent": "dp.z01.crane.e2",
  "enfants": [],
  "titre": "La fenêtre et la manivelle",
- "resume": "Ce que fait Crane, seul, et ce que fait la mule.",
+ "resume": "Ce que fait {silas_crane.famille}, seul, et ce que fait la mule.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -44,7 +44,7 @@
  "a_produire": [
   {
    "metier": "programmation",
-   "quoi": "L'automate de Crane et celui de la mule.",
+   "quoi": "L'automate {de silas_crane.famille} et celui de la mule.",
    "fait_quand": "Sur dix montées par le couloir chronométrées sur douze secondes, la mule est détachée sans alerte ; sur la pente nue, jamais sans deux balles d'avertissement.",
    "production": [
     "code_automates"
@@ -52,7 +52,7 @@
   },
   {
    "metier": "animation",
-   "quoi": "Crane : guet à la fenêtre, manivelle à deux mains, assis contre la poulie. La mule menée à la longe en descente.",
+   "quoi": "{silas_crane.famille} : guet à la fenêtre, manivelle à deux mains, assis contre la poulie. La mule menée à la longe en descente.",
    "fait_quand": "La longe reste tendue entre la main et le licol dans la pente, sous deux angles ; les sabots ne glissent pas. Quatre passes chacune.",
    "production": [
     "anim_crane_fenetre",
@@ -63,7 +63,7 @@
   },
   {
    "metier": "personnages",
-   "quoi": "Silas Crane.",
+   "quoi": "{silas_crane.complet}.",
    "fait_quand": "Soixante ans, maigre, une barbe jaune, trois vestes l'une sur l'autre ; de la fenêtre on ne voit que le chapeau et le canon.",
    "production": [
     "mod_crane",
@@ -140,7 +140,7 @@
        },
        {
         "etat": "tire",
-        "quand": "il a le fusil et voit Abel"
+        "quand": "il a le fusil et voit {abel}"
        }
       ],
       "anim": [
@@ -149,7 +149,7 @@
      },
      {
       "id": "desarme",
-      "fait": "S'assoit par terre contre la poulie. Parle à la benne. Ne se relève pas tant qu'Abel est dans la station.",
+      "fait": "S'assoit par terre contre la poulie. Parle à la benne. Ne se relève pas tant {que abel} est dans la station.",
       "parole": "ils_montent",
       "anim": [
        "anim_crane_assis"
@@ -171,7 +171,7 @@
    {
     "qui": "mule_kittredge",
     "but": "Rentrer.",
-    "percoit": "Reconnaît le sifflement d'un muletier ; Abel ne siffle pas comme Kittredge.",
+    "percoit": "Reconnaît le sifflement d'un muletier ; {abel} ne siffle pas comme {enoch_kittredge.famille}.",
     "etats": [
      {
       "id": "attachee",
@@ -179,7 +179,7 @@
       "passe_a": [
        {
         "etat": "tenue",
-        "quand": "Abel défait la longe et la tient"
+        "quand": "{abel} défait la longe et la tient"
        }
       ],
       "anim": [
@@ -195,7 +195,7 @@
       "passe_a": [
        {
         "etat": "libre",
-        "quand": "Abel lâche la longe"
+        "quand": "{abel} lâche la longe"
        },
        {
         "etat": "a_la_barre",
@@ -234,11 +234,11 @@
    }
   ],
   "regles_communes": [
-   "Le cycle fenêtre–manivelle tourne tant que Crane vit et n'est pas désarmé.",
+   "Le cycle fenêtre–manivelle tourne tant {que silas_crane.famille} vit et n'est pas désarmé.",
    "Chaque parole citée est dans le moment m2.",
-   "Si Abel tombe : reprise au bas du versant, cycle remis à zéro."
+   "Si {abel} tombe : reprise au bas du versant, cycle remis à zéro."
   ],
-  "sortie": "La mule est détachée et hors des piquets blancs, ou Crane est mort, ou le joueur est redescendu.",
+  "sortie": "La mule est détachée et hors des piquets blancs, ou {silas_crane.famille} est mort, ou le joueur est redescendu.",
   "reglages": {
    "fenetre_s": 25,
    "manivelle_s": 12,

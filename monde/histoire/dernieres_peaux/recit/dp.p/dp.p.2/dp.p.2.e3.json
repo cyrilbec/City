@@ -9,12 +9,12 @@
   "dp.p.2.e3.m2",
   "dp.p.2.e3.m3"
  ],
- "titre": "Krummholz Den",
- "resume": "Dans les pins couchés, un jeune homme retend un piège d'Abel. Il se retourne, la carabine à mi-hauteur.",
+ "titre": "{lieu:z01_pins_couches}",
+ "resume": "Dans les pins couchés, un jeune homme retend un piège {de abel}. Il se retourne, la carabine à mi-hauteur.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
-  "Relecture par le lot ch3 (Toby revient en 3.9 à 3.13)."
+  "Relecture par le lot ch3 ({toby_harlan} revient en 3.9 à 3.13)."
  ],
  "relu_par": [],
  "auteur": "prologue",
@@ -55,18 +55,18 @@
    "sorte": "arrivee",
    "lieu": "z01_pins_couches",
    "rayon_m": 25,
-   "detail": "Abel entre sous la voûte des pins par la trace de raquettes étroites."
+   "detail": "{abel} entre sous la voûte des pins par la trace de raquettes étroites."
   },
   "deroule": [
    "La trace étroite entre sous les pins. Un feu de trois branches, une gamelle, une claie posée : un bivouac d'une nuit.",
    "Un homme à genoux, de dos, noue le lien d'un piège. Le joueur peut approcher, s'arrêter, ou faire craquer la neige.",
    "À huit pas, l'homme se retourne : séquence filmée (m3), sur le dialogue m2.",
-   "Le joueur reprend la main. Toby ramasse sa claie et marche devant, vers l'est."
+   "Le joueur reprend la main. {toby_harlan} ramasse sa claie et marche devant, vers l'est."
   ],
   "issues": [
    {
     "id": "avec_toby",
-    "titre": "Toby marche devant",
+    "titre": "{toby_harlan} marche devant",
     "comment": "Laisser la séquence aller à son terme.",
     "effets": [
      {
@@ -103,10 +103,10 @@
    },
    {
     "id": "toby_tue",
-    "titre": "Toby est mort",
+    "titre": "{toby_harlan} est mort",
     "comment": "Après la séquence, lever la carabine sur lui et tirer. Rien n'y invite.",
     "violente": true,
-    "prix": "Personne ne dit qui sont les Sligh ; P3 se joue dans une cabane chaude et vide (question Q02) ; Ruth tient Mossback avec Dale.",
+    "prix": "Personne ne dit qui sont les {virgil_sligh.famille} ; P3 se joue dans une cabane chaude et vide (question Q02) ; {ruth_harlan} tient {lieu:trappeurs.court} avec {dale_harlan}.",
     "effets": [
      {
       "tue": "toby_harlan"
@@ -131,7 +131,7 @@
     "suites": [
      {
       "ou": "dp.c3.11",
-      "quoi": "Mossback sans homme qui rentre : Ruth et Dale."
+      "quoi": "{lieu:trappeurs.court} sans homme qui rentre : {ruth_harlan} et {dale_harlan}."
      }
     ]
    }
@@ -156,15 +156,15 @@
    "depart": "lisière sud des pins couchés",
    "arrivee": "le quatrième piège, au centre de la voûte",
    "distance_m": 30,
-   "parcours": "Une voûte de pins d'un mètre et demi ; Abel s'y tient courbé. Une seule entrée praticable, par la trace.",
+   "parcours": "Une voûte de pins d'un mètre et demi ; {abel} s'y tient courbé. Une seule entrée praticable, par la trace.",
    "reperes": [
-    "le feu de Toby, à gauche de l'entrée",
+    "le feu {de toby_harlan}, à gauche de l'entrée",
     "le quatrième piège, au pied du plus gros tronc"
    ],
    "poses": [
-    "bivouac : feu, gamelle, claie de Toby avec neuf peaux liées en deux paquets, carabine de Toby appuyée à portée de sa main droite",
+    "bivouac : feu, gamelle, claie {de toby_harlan} avec neuf peaux liées en deux paquets, carabine {de toby_harlan} appuyée à portée de sa main droite",
     "quatrième piège, dans la litière d'aiguilles",
-    "marques de mise en scène : Toby à genoux face au nord ; Abel s'arrête à huit pas au sud ; l'appareil à l'est, dos au lac"
+    "marques de mise en scène : {toby_harlan} à genoux face au nord ; {abel} s'arrête à huit pas au sud ; l'appareil à l'est, dos au lac"
    ]
   }
  }

@@ -9,7 +9,7 @@
   "dp.z01.crane.e2.m2"
  ],
  "titre": "La mule",
- "resume": "Crane va de sa fenêtre à sa manivelle. La mule est sous le plancher. Le joueur la reprend, ou non.",
+ "resume": "{silas_crane.famille} va de sa fenêtre à sa manivelle. La mule est sous le plancher. Le joueur la reprend, ou non.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -51,7 +51,7 @@
  },
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "contenu": {
@@ -67,11 +67,11 @@
    }
   },
   "deroule": [
-   "Crane tire de la fenêtre, puis va à la manivelle faire bouger la benne, puis revient. À la manivelle il tourne le dos à la pente.",
+   "{silas_crane.famille} tire de la fenêtre, puis va à la manivelle faire bouger la benne, puis revient. À la manivelle il tourne le dos à la pente.",
    "Par le couloir, le joueur arrive sous le plancher sans être vu. Par la pente, il lui faut courir entre deux retours à la fenêtre.",
    "La longe se défait d'une main. La mule suit si on la tient ; lâchée, elle descend seule et rentre.",
-   "Ou bien le joueur monte dans la station : Crane a son fusil sur lui. Le geste est le même que sur la glace.",
-   "Au refuge, Kittredge regarde la mule, pas Abel."
+   "Ou bien le joueur monte dans la station : {silas_crane.famille} a son fusil sur lui. Le geste est le même que sur la glace.",
+   "Au refuge, {enoch_kittredge.famille} regarde la mule, pas {abel}."
   ],
   "issues": [
    {
@@ -96,7 +96,7 @@
    },
    {
     "id": "tue",
-    "titre": "Crane est mort",
+    "titre": "{silas_crane.famille} est mort",
     "comment": "Tirer, ou frapper un homme à terre.",
     "violente": true,
     "effets": [

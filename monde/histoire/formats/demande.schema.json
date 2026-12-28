@@ -34,6 +34,7 @@
      },
      "registre": {
       "enum": [
+       "globales",
        "personnages",
        "lieux",
        "objets",

@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e6",
  "enfants": [],
  "titre": "« Où t'as appris ça ? »",
- "resume": "Toby demande. Abel répond « En bas. », puis « Si tu veux. »",
+ "resume": "{toby_harlan} demande. {abel} répond « En bas. », puis « Si tu veux. »",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -49,11 +49,11 @@
   "filme": true,
   "langue": "anglais, rendu en français neutre et raide",
   "qui_sait_quoi": [
-   "Toby vient de voir un vieux prendre un fusil à un homme de trente ans.",
-   "Abel sait où il a appris, et ne le dira pas.",
+   "{toby_harlan} vient de voir un vieux prendre un fusil à un homme de trente ans.",
+   "{abel} sait où il a appris, et ne le dira pas.",
    "Le joueur ne sait pas encore ce qu'« en bas » veut dire."
   ],
-  "mise_en_place": "Le traîneau entre eux. Toby a les paquets dans les mains.",
+  "mise_en_place": "Le traîneau entre eux. {toby_harlan} a les paquets dans les mains.",
   "debut": [
    "fusil_rendu",
    "douze",
@@ -107,7 +107,7 @@
     "qui": "toby_harlan",
     "texte": "Où t'as appris ça ?",
     "ton": "bas, vite",
-    "jeu": "Il regarde les mains d'Abel, pas sa figure.",
+    "jeu": "Il regarde les mains {de abel}, pas sa figure.",
     "duree_s": 2,
     "suppose": [
      {
@@ -148,6 +148,6 @@
     "duree_s": 2
    }
   ],
-  "apres": "Toby charge les paquets sans rien ajouter. Abel marche devant."
+  "apres": "{toby_harlan} charge les paquets sans rien ajouter. {abel} marche devant."
  }
 }

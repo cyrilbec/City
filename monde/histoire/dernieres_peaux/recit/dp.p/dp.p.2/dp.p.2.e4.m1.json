@@ -56,7 +56,7 @@
   },
   {
    "metier": "animation",
-   "quoi": "Les Sligh au loin : deux qui tirent, un qui pousse, à-coups du traîneau.",
+   "quoi": "Les {virgil_sligh.famille} au loin : deux qui tirent, un qui pousse, à-coups du traîneau.",
    "fait_quand": "Lisible à 600 m comme trois hommes et un traîneau, sans saccade d'affichage ; quatre passes.",
    "production": [
     "anim_sligh_traineau"
@@ -65,7 +65,7 @@
   {
    "metier": "conception des niveaux",
    "quoi": "L'avancée du dixième piège.",
-   "fait_quand": "De là, on voit à la fois les Sligh, la découpe de Lake Ice Cut et la rive est."
+   "fait_quand": "De là, on voit à la fois les {virgil_sligh.famille}, la découpe {de lieu:z01_scie_glace} et la rive est."
   }
  ],
  "contenu": {
@@ -73,7 +73,7 @@
   "heure": "début d'après-midi ; les scieurs de la halte sont partis à midi (carte : rail_glaciere)",
   "meteo": "le vent se lève de l'ouest ; ciel toujours dégagé",
   "lumiere": "soleil de côté, rasant sur le lac : chaque trace a son ombre",
-  "camera": "à l'épaule ; quand Abel s'accroupit sur une trace, elle descend et regarde le long de la piste, vers la glace",
+  "camera": "à l'épaule ; quand {abel} s'accroupit sur une trace, elle descend et regarde le long de la piste, vers la glace",
   "gestes": [
    {
     "id": "lire_piege_vide",
@@ -98,7 +98,7 @@
     "id": "retendre_quand_meme",
     "geste": "retendre un des pièges vidés",
     "commande": "poser, maintenu",
-    "ce_que_fait_abel": "Il refait la niche, vite, moins bien que Toby.",
+    "ce_que_fait_abel": "Il refait la niche, vite, moins bien {que toby_harlan}.",
     "anim": [
      "anim_abel_retend_piege"
     ]
@@ -117,7 +117,7 @@
    "Les mâchoires fermées sur trois poils. La niche ouverte à coups de pied, les branches jetées.",
    "Trois empreintes l'une dans l'autre : la première large, la deuxième qui traîne le talon gauche, la troisième petite, qui sort de la file aux tournants.",
    "Les deux rails du traîneau : celui de droite mord d'un doigt de plus.",
-   "Du dixième piège : trois silhouettes et un traîneau au milieu du lac, à six cents mètres, vers la découpe de Lake Ice Cut. Une tuque rouge, derrière."
+   "Du dixième piège : trois silhouettes et un traîneau au milieu du lac, à six cents mètres, vers la découpe {de lieu:z01_scie_glace}. Une tuque rouge, derrière."
   ],
   "ce_qu_on_entend": [
    "Le vent, qui se lève.",
@@ -136,8 +136,8 @@
    {
     "id": "les_sligh",
     "qui": "toby_harlan",
-    "texte": "Les Sligh. Virgil, Orrin, et le petit. Un fusil pour trois.",
-    "quand": "Abel a regardé les traces",
+    "texte": "Les {virgil_sligh.famille}. {virgil_sligh}, {orrin_sligh}, et le petit. Un fusil pour trois.",
+    "quand": "{abel} a regardé les traces",
     "si": {
      "vivant": "toby_harlan"
     },
@@ -176,14 +176,14 @@
     "une_fois": true
    }
   ],
-  "sortie": "Le joueur descend de l'avancée vers la glace, ou reste à regarder : dans les deux cas l'étape 5 commence quand les Sligh sont en vue.",
+  "sortie": "Le joueur descend de l'avancée vers la glace, ou reste à regarder : dans les deux cas l'étape 5 commence quand les {virgil_sligh.famille} sont en vue.",
   "apprentissage": [
    "L'âge d'une trace se lit à son bord.",
    "On peut entendre avant de voir : s'arrêter, c'est écouter."
   ],
   "autres": [
-   "Toby marche dix pas devant jusqu'au huitième piège, puis derrière Abel. Il ôte sa carabine de l'épaule au neuvième.",
-   "Les Sligh tirent le traîneau vers l'est sans se retourner ; ils sont trop loin pour voir la rive."
+   "{toby_harlan} marche dix pas devant jusqu'au huitième piège, puis derrière {abel}. Il ôte sa carabine de l'épaule au neuvième.",
+   "Les {virgil_sligh.famille} tirent le traîneau vers l'est sans se retourner ; ils sont trop loin pour voir la rive."
   ],
   "affichage": [
    "Rien."

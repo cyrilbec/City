@@ -36,7 +36,7 @@
   "ouverte_pendant": [
    "dp.c6"
   ],
-  "ce_qui_retient": "Le bayou en crue : pirogues, nasses, Houmas de Bayou Oldbank, Waltz Pilings, la voûte des cyprès.",
+  "ce_qui_retient": "Le bayou en crue : pirogues, nasses, Houmas {de lieu:h_vieille_rive}, {lieu:pilotis}, la voûte des cyprès.",
   "activites": []
  }
 }

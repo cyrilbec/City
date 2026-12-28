@@ -36,7 +36,7 @@
   "ouverte_pendant": [
    "dp.c4"
   ],
-  "ce_qui_retient": "La vieille route : feux de 1906, relais, mustangs, bergers, le décor de cinéma, le feu de 1911.",
+  "ce_qui_retient": "La vieille route : feux de {g:annee_montee}, relais, mustangs, bergers, le décor de cinéma, le feu de {g:annee-15}.",
   "activites": []
  }
 }

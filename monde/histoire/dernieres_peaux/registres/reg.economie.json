@@ -6,7 +6,7 @@
  "parent": null,
  "enfants": [],
  "titre": "L'économie du ballot",
- "resume": "Trente peaux courantes et vingt années au départ ; les prix par zone ; tout ce qui peut entrer ou sortir, par séquence ; les deux chemins de la bible, que le contrôle rejoue.",
+ "resume": "Trente peaux courantes et {g:absence_ans:lettres} années au départ ; les prix par zone ; tout ce qui peut entrer ou sortir, par séquence ; les deux chemins de la bible, que le contrôle rejoue.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -29,7 +29,7 @@
   "Q05"
  ],
  "contenu": {
-  "note": "Un mouvement rattaché à un chapitre (dp.c1) est une dépense de pays : sac de vivres, toit, rencontre hors du fil. Les chemins nomment les années qui sortent : le contrôle refuse qu'une année sorte deux fois ou que l'hermine de 1925 soit dépensée.",
+  "note": "Un mouvement rattaché à un chapitre (dp.c1) est une dépense de pays : sac de vivres, toit, rencontre hors du fil. Les chemins nomment les années qui sortent : le contrôle refuse qu'une année sorte deux fois ou que l'hermine de {g:annee-1} soit dépensée.",
   "depart": {
    "courantes": 30,
    "annees": 20
@@ -118,14 +118,14 @@
     "cout": "une courante les dix mots, deux au-delà"
    },
    {
-    "quoi": "pantalon et brodequins de Redjack",
+    "quoi": "pantalon et brodequins {de lieu:b_pierrerousse.court}",
     "zones": [
      5
     ],
     "cout": "trois courantes ou une année"
    },
    {
-    "quoi": "ardoise des Harlan",
+    "quoi": "ardoise des {toby_harlan.famille}",
     "zones": [
      3
     ],
@@ -136,7 +136,7 @@
     "zones": [
      16
     ],
-    "cout": "une peau sur cinq de celles qu'Odile a retenues, ou dix dollars"
+    "cout": "une peau sur cinq de celles {que odile_thibodeaux} a retenues, ou dix dollars"
    },
    {
     "quoi": "costume de confection",
@@ -146,7 +146,7 @@
     "cout": "une année apprêtée"
    },
    {
-    "quoi": "rançon chez Yoder",
+    "quoi": "rançon chez {dutch_yoder.famille}",
     "zones": [
      6
     ],
@@ -167,24 +167,24 @@
      1,
      4
     ],
-    "cout": "ne se vend pas : deux dollars chez Stroud"
+    "cout": "ne se vend pas : deux dollars chez {hiram_stroud.famille}"
    },
    {
     "quoi": "une année brûlée",
     "zones": [
      9
     ],
-    "cout": "cinquante cents à Hatcher's Switch"
+    "cout": "cinquante cents à {lieu:gare}"
    },
    {
-    "quoi": "la dette d'Isaiah",
+    "quoi": "la dette {de isaiah_moss}",
     "zones": [
      8
     ],
-    "cout": "trente-huit dollars : six courantes au prix de Rainey"
+    "cout": "trente-huit dollars : six courantes au prix {de dell_rainey.famille}"
    },
    {
-    "quoi": "le bail de Celestino",
+    "quoi": "le bail {de celestino_morales}",
     "zones": [
      15
     ],
@@ -234,13 +234,13 @@
      },
      {
       "id": "tackett",
-      "quoi": "Tackett, « de la main à la main »",
+      "quoi": "{lyle_tackett.famille}, « de la main à la main »",
       "courantes": -1,
       "annees": 0
      },
      {
       "id": "castor_crow_lake",
-      "quoi": "un castor piégé à Crow Lake",
+      "quoi": "un castor piégé à {lieu:lac_aux_corbeaux}",
       "courantes": 1,
       "annees": 0
      }
@@ -279,7 +279,7 @@
     "mouvements": [
      {
       "id": "peage_tull",
-      "quoi": "le péage des Tull",
+      "quoi": "le péage des {hester_tull.famille}",
       "courantes": -1,
       "annees": 0
      },
@@ -358,7 +358,7 @@
     "mouvements": [
      {
       "id": "vol",
-      "quoi": "Cobb emporte les quatre qui tiennent",
+      "quoi": "{earl_cobb.famille} emporte les quatre qui tiennent",
       "courantes": 0,
       "annees": -4
      }
@@ -380,7 +380,7 @@
     "mouvements": [
      {
       "id": "n3_racheter",
-      "quoi": "N3 « racheter » : six courantes au prix de Rainey",
+      "quoi": "N3 « racheter » : six courantes au prix {de dell_rainey.famille}",
       "courantes": -6,
       "annees": 0
      }
@@ -391,13 +391,13 @@
     "mouvements": [
      {
       "id": "ardoise_courantes",
-      "quoi": "l'ardoise des Harlan, onze dollars",
+      "quoi": "l'ardoise des {toby_harlan.famille}, onze dollars",
       "courantes": -2,
       "annees": 0
      },
      {
       "id": "ardoise_annee",
-      "quoi": "l'ardoise des Harlan, payée d'une année",
+      "quoi": "l'ardoise des {toby_harlan.famille}, payée d'une année",
       "courantes": 0,
       "annees": -1
      }
@@ -414,7 +414,7 @@
      },
      {
       "id": "yoder_rancon",
-      "quoi": "la rançon des chevaux chez Yoder",
+      "quoi": "la rançon des chevaux chez {dutch_yoder.famille}",
       "courantes": 0,
       "annees": -1
      },
@@ -448,7 +448,7 @@
     "mouvements": [
      {
       "id": "kranz_mackinaw",
-      "quoi": "le lynx de 1923 rendu contre le mackinaw",
+      "quoi": "le lynx de {g:annee-3} rendu contre le mackinaw",
       "courantes": 0,
       "annees": 1
      }
@@ -465,7 +465,7 @@
      },
      {
       "id": "arche_parler",
-      "quoi": "N4 « parler » : Cobb en rend deux",
+      "quoi": "N4 « parler » : {earl_cobb.famille} en rend deux",
       "courantes": 0,
       "annees": 2
      }
@@ -527,13 +527,13 @@
     "mouvements": [
      {
       "id": "bac_castor",
-      "quoi": "le bac d'Artichoke Landing : le dernier castor",
+      "quoi": "le bac {de lieu:z00_bourg_du_bac} : le dernier castor",
       "courantes": -1,
       "annees": 0
      },
      {
       "id": "bac_annee",
-      "quoi": "le bac d'Artichoke Landing, payé d'une année",
+      "quoi": "le bac {de lieu:z00_bourg_du_bac}, payé d'une année",
       "courantes": 0,
       "annees": -1
      }
@@ -892,11 +892,11 @@
    }
   ],
   "regles": [
-   "Tout se paie en peaux ou en travail ; les prix sont dits en dollars, qu'Abel n'a presque jamais.",
+   "Tout se paie en peaux ou en travail ; les prix sont dits en dollars, {que abel} n'a presque jamais.",
    "Le cours baisse avec la latitude : à partir des Terres rouges, plus personne ne prend une courante, sauf les passeurs, le magasin de la mine et les maisons de fourrures du port.",
-   "Une année brûlée ne se vend pas : elle se donne, se coupe ou se sacrifie, et dans les trois cas elle est perdue pour Odile.",
-   "Odile ne retient que les deux tiers au plus de ce qu'il apporte ; l'apprêteur garde une peau sur cinq, à moins d'être payé dix dollars.",
-   "Le chemin dépensier paie Redjack d'une année et obtient deux années à l'Arche : c'est la seule lecture du tableau de la section 11 qui donne 3 courantes et 13 années à la fin du chapitre 4."
+   "Une année brûlée ne se vend pas : elle se donne, se coupe ou se sacrifie, et dans les trois cas elle est perdue pour {odile_thibodeaux}.",
+   "{odile_thibodeaux} ne retient que les deux tiers au plus de ce qu'il apporte ; l'apprêteur garde une peau sur cinq, à moins d'être payé dix dollars.",
+   "Le chemin dépensier paie {lieu:b_pierrerousse.court} d'une année et obtient deux années à l'Arche : c'est la seule lecture du tableau de la section 11 qui donne 3 courantes et 13 années à la fin du chapitre 4."
   ]
  }
 }

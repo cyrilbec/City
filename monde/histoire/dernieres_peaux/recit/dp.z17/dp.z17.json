@@ -37,7 +37,7 @@
    "dp.c6",
    "dp.e"
   ],
-  "ce_qui_retient": "Les Faubourgs : la rue des Doucet, la couverture de lapin sur une galerie ; il y rôde sans entrer.",
+  "ce_qui_retient": "Les Faubourgs : la rue des {philomene_doucet.famille}, la couverture de lapin sur une galerie ; il y rôde sans entrer.",
   "activites": []
  }
 }

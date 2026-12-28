@@ -12,7 +12,7 @@
   "dp.p.5"
  ],
  "titre": "Prologue. La débâcle",
- "resume": "Abel se relève de six semaines de lit, retrouve ses lignes tenues par un autre, fait son ballot et passe le col. Il part en croyant qu'il est invité.",
+ "resume": "{abel} se relève de six semaines de lit, retrouve ses lignes tenues par un autre, fait son ballot et passe le col. Il part en croyant qu'il est invité.",
  "etat": "détaillée",
  "passe": 2,
  "passe_suivante": [
@@ -74,15 +74,15 @@
   "ordre_de_jeu": "Linéaire : c'est l'apprentissage. P1, P2, P3, P4, puis la liberté, puis P5.",
   "liberte": {
    "ouvre": "Le ballot est fait (P4) : il peut dire adieu aussi longtemps qu'il veut.",
-   "contenu": "Le haut pays : la grotte de glace, la pêche au trou, les mouflons de la pierre à sel ; du côté de l'Ore Tramway, une benne se balance sans vent (Silas Crane) ; à la Snow Station, un jeune observateur qui ne sort plus (« Le relevé »).",
+   "contenu": "Le haut pays : la grotte de glace, la pêche au trou, les mouflons de la pierre à sel ; du côté de l'{lieu:z01_telepherique_minerai}, une benne se balance sans vent ({silas_crane.complet}) ; à la {lieu:z01_station_neiges}, un jeune observateur qui ne sort plus (« Le relevé »).",
    "ferme": "Son geste : écrire au cahier du cairn (P5)."
   },
   "regime_solitude": "Seul chez lui : silence, neige, gestes sûrs. Il sait tout faire, il ne parle qu'aux années.",
   "repere_histoire": "La débâcle là-haut ; il se lève.",
   "etat_crue": "La glace du lac chante.",
-  "ce_qui_ne_revient_pas": "Les nœuds de Toby sur toute la ligne ; la cabane habitée.",
+  "ce_qui_ne_revient_pas": "Les nœuds {de toby_harlan} sur toute la ligne ; la cabane habitée.",
   "tenue_abel": "Tenue de départ complète : feutre gris (casquette de rat musqué par grand froid), mackinaw, foulard bleu, drap de laine, shoepacs, moufles au cordon.",
-  "ballot": "Fait en P4 : vingt années, trente courantes (trente-six si N1 « louer »).",
+  "ballot": "Fait en P4 : {g:absence_ans:lettres} années, trente courantes (trente-six si N1 « louer »).",
   "da": "da.p",
   "son": "son.p"
  }

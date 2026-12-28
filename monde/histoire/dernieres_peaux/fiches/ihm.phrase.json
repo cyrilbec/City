@@ -5,7 +5,7 @@
  "sorte": "interface",
  "parent": null,
  "enfants": [],
- "titre": "La phrase d'Abel",
+ "titre": "La phrase {de abel}",
  "resume": "La seule indication d'objectif du jeu : une phrase qu'il dit quand le joueur la lui demande.",
  "etat": "complète",
  "passe": 3,
@@ -61,7 +61,7 @@
   "elements": [
    {
     "id": "phrase",
-    "quoi": "La phrase courante d'Abel, dite à voix basse et écrite une ligne au bas de l'écran pendant qu'il la dit.",
+    "quoi": "La phrase courante {de abel}, dite à voix basse et écrite une ligne au bas de l'écran pendant qu'il la dit.",
     "quand_visible": "Quand le joueur presse la touche « se demander », immobile. Quatre secondes.",
     "contenu": "Le champ « objectif_joueur » de l'étape en cours ; à défaut celui de la quête ; hors de toute quête : « Descendre. »",
     "place": "bas de l'écran, centré",

@@ -9,7 +9,7 @@
   "dp.z01.crane.e2"
  ],
  "titre": "La benne",
- "resume": "À l'Ore Tramway, un prospecteur garde une concession morte et tire sur ce qui approche. Il a « saisi » une mule de Kittredge.",
+ "resume": "À l'{lieu:z01_telepherique_minerai}, un prospecteur garde une concession morte et tire sur ce qui approche. Il a « saisi » une mule {de enoch_kittredge.famille}.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -57,11 +57,11 @@
   "bible, section 6 (Silas Crane) et section 13 (les mauvaises rencontres)"
  ],
  "a_verifier": [
-  "La carte dit le lieu désert : la fiche du lieu, quand elle sera écrite, devra dire que Crane y vit jusqu'à sa mort."
+  "La carte dit le lieu désert : la fiche du lieu, quand elle sera écrite, devra dire {que silas_crane.famille} y vit jusqu'à sa mort."
  ],
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "a_produire": [
@@ -73,7 +73,7 @@
   {
    "metier": "écriture",
    "quoi": "Les deux étapes.",
-   "fait_quand": "Crane ne dit rien qui le rende touchant."
+   "fait_quand": "{silas_crane.famille} ne dit rien qui le rende touchant."
   },
   {
    "metier": "tests",
@@ -93,8 +93,8 @@
   },
   {
    "id": "manivelle",
-   "cas": "Détacher la mule pendant que Crane est à la manivelle.",
-   "attendu": "hm_crane = mule_reprise ; Crane vivant ; la mule suit ou rentre seule.",
+   "cas": "Détacher la mule pendant {que silas_crane.famille} est à la manivelle.",
+   "attendu": "hm_crane = mule_reprise ; {silas_crane.famille} vivant ; la mule suit ou rentre seule.",
    "verifie": [
     "hm_crane",
     "mort.silas_crane"
@@ -112,8 +112,8 @@
   },
   {
    "id": "tue",
-   "cas": "Tirer sur Crane.",
-   "attendu": "hm_crane = tue ; au refuge, Kittredge dit sa phrase.",
+   "cas": "Tirer sur {silas_crane.famille}.",
+   "attendu": "hm_crane = tue ; au refuge, {enoch_kittredge.famille} dit sa phrase.",
    "verifie": [
     "hm_crane",
     "pays.morts_connues"
@@ -147,7 +147,7 @@
    {
     "moyen": "vue",
     "quoi": "Une benne de fer qui se balance au bout de son câble, par temps calme.",
-    "depuis": "la rive est du lac et la crête au-dessus de la cabane d'Abel",
+    "depuis": "la rive est du lac et la crête au-dessus de la cabane {de abel}",
     "portee_m": 1500,
     "production": "anim_benne_balance"
    },
@@ -165,7 +165,7 @@
     "portee_m": 300
    }
   ],
-  "ce_qui_se_passe": "Deux étapes. Le joueur approche : une balle dans la neige devant lui, puis une voix. Sous la station haute, une mule est attachée, bâtée d'un bât du refuge. Crane va et vient entre son fusil et une manivelle qui fait bouger la benne. Le joueur passe au large, ou reprend la mule.",
+  "ce_qui_se_passe": "Deux étapes. Le joueur approche : une balle dans la neige devant lui, puis une voix. Sous la station haute, une mule est attachée, bâtée d'un bât du refuge. {silas_crane.famille} va et vient entre son fusil et une manivelle qui fait bouger la benne. Le joueur passe au large, ou reprend la mule.",
   "issues": [
    {
     "id": "evite",
@@ -220,7 +220,7 @@
       "valeur": true
      }
     ],
-    "prix": "Personne ne le réclame. Kittredge l'enterre."
+    "prix": "Personne ne le réclame. {enoch_kittredge.famille} l'enterre."
    }
   ],
   "variantes": [
@@ -232,21 +232,21 @@
     "quoi": "La mule n'a plus de maître : détachée, elle descend seule vers les Monts. Aucune parole au refuge."
    }
   ],
-  "echec": "Si Abel est touché, le jeu reprend au bas du versant, la benne immobile. Crane ne poursuit jamais au-delà du dernier pylône.",
+  "echec": "Si {abel} est touché, le jeu reprend au bas du versant, la benne immobile. {silas_crane.famille} ne poursuit jamais au-delà du dernier pylône.",
   "rencontre": {
    "sorte_de_danger": "isolé",
    "veut": "Garder une concession morte.",
    "comment": "Il tire sur ce qui approche : d'abord dans la neige, puis plus près. Il fait bouger la benne à la manivelle et a habillé les pylônes pour qu'on le croie nombreux.",
-   "prend_ou_menace": "Rien de ce qu'Abel porte. Il tient une bête qui est à un autre.",
+   "prend_ou_menace": "Rien de ce {que abel} porte. Il tient une bête qui est à un autre.",
    "signe_de_loin": "La benne qui se balance sans vent ; des manteaux bourrés de paille sur les pylônes.",
    "a_des_raisons": false,
    "lien": "Aucun : la montagne a aussi ses fous.",
    "si_tue": {
-    "porte_la_nouvelle": "Personne. Kittredge le trouve en montant chercher sa mule, et l'enterre.",
+    "porte_la_nouvelle": "Personne. {enoch_kittredge.famille} le trouve en montant chercher sa mule, et l'enterre.",
     "porte_fermee": "Aucune."
    },
    "phrase_du_temoin": {
-    "temoin": "Enoch Kittredge, devant la mule, si Crane est mort",
+    "temoin": "{enoch_kittredge.complet}, devant la mule, si {silas_crane.famille} est mort",
     "texte": "Il m'a rendu la mule, alors."
    }
   },

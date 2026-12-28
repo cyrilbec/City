@@ -36,7 +36,7 @@
   "ouverte_pendant": [
    "dp.c2"
   ],
-  "ce_qui_retient": "L'attente des barils : phoques, pêche de ligne, la vire de Sea Veil Falls, le bac de Graypass, les maisons rouges.",
+  "ce_qui_retient": "L'attente des barils : phoques, pêche de ligne, la vire {de lieu:cascade_fjord}, le bac {de lieu:z02_saurisserie.court}, les maisons rouges.",
   "activites": []
  }
 }

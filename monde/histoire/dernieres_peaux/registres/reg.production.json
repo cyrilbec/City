@@ -42,7 +42,7 @@
    {
     "id": "acc_cahier_releves",
     "sorte": "accessoire",
-    "quoi": "Cahier des relevés de la Snow Station : sept colonnes, trois semaines de la même encre ; état à deux écritures",
+    "quoi": "Cahier des relevés de la {lieu:z01_station_neiges} : sept colonnes, trois semaines de la même encre ; état à deux écritures",
     "metier": "accessoires",
     "pour": [
      "dp.z01.releve",
@@ -56,7 +56,7 @@
    {
     "id": "acc_carabine",
     "sorte": "accessoire",
-    "quoi": "Carabine à levier .30-30 d'Abel, acier blanchi au pontet",
+    "quoi": "Carabine à levier .30-30 {de abel}, acier blanchi au pontet",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1.m1"
@@ -84,7 +84,7 @@
    {
     "id": "acc_fusil_sligh",
     "sorte": "accessoire",
-    "quoi": "Fusil à un coup des Sligh, fût fendu cerclé de fil de fer",
+    "quoi": "Fusil à un coup des {virgil_sligh.famille}, fût fendu cerclé de fil de fer",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e5.m2",
@@ -125,7 +125,7 @@
    {
     "id": "acc_noeud_toby",
     "sorte": "accessoire",
-    "quoi": "Deux nœuds de lien de piège : celui de Toby (deux tours, une boucle), celui d'Abel (un tour, deux demi-clefs)",
+    "quoi": "Deux nœuds de lien de piège : celui {de toby_harlan} (deux tours, une boucle), celui {de abel} (un tour, deux demi-clefs)",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1.m1",
@@ -166,7 +166,7 @@
    {
     "id": "acc_piege_martre",
     "sorte": "accessoire",
-    "quoi": "Piège à mâchoires n° 1, chaîne, perche ; niche de branches (deux factures : Abel, Toby) ; états tendu, pris, fermé à vide",
+    "quoi": "Piège à mâchoires n° 1, chaîne, perche ; niche de branches (deux factures : {abel}, {toby_harlan}) ; états tendu, pris, fermé à vide",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1",
@@ -191,7 +191,7 @@
    {
     "id": "acc_raquettes",
     "sorte": "accessoire",
-    "quoi": "Raquettes « pattes d'ours » d'Abel ; raquettes étroites de Toby",
+    "quoi": "Raquettes « pattes d'ours » {de abel} ; raquettes étroites {de toby_harlan}",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1.m1"
@@ -215,7 +215,7 @@
    {
     "id": "acc_traineau_sligh",
     "sorte": "accessoire",
-    "quoi": "Traîneau de bois des Sligh, corde de trait, patin droit usé",
+    "quoi": "Traîneau de bois des {virgil_sligh.famille}, corde de trait, patin droit usé",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e4.m1",
@@ -228,7 +228,7 @@
    {
     "id": "acc_tuque_rouge",
     "sorte": "accessoire",
-    "quoi": "Tuque de laine rouge de Dewey Sligh, qui peut tomber",
+    "quoi": "Tuque de laine rouge {de dewey_sligh.complet}, qui peut tomber",
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e4",
@@ -242,7 +242,7 @@
    {
     "id": "anim_abel_cartouche",
     "sorte": "animation",
-    "quoi": "Abel sort une cartouche de sa poche, la regarde, la remet",
+    "quoi": "{abel} sort une cartouche de sa poche, la regarde, la remet",
     "metier": "animation",
     "pour": [
      "dp.p.2.e6.m2"
@@ -264,7 +264,7 @@
    {
     "id": "anim_abel_charge_paquet",
     "sorte": "animation",
-    "quoi": "Abel soulève un paquet de peaux par son lien et le pose sur l'épaule",
+    "quoi": "{abel} soulève un paquet de peaux par son lien et le pose sur l'épaule",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4"
@@ -286,7 +286,7 @@
    {
     "id": "anim_abel_chausse_raquettes",
     "sorte": "animation",
-    "quoi": "Abel chausse ses raquettes assis, serre une lanière aux dents",
+    "quoi": "{abel} chausse ses raquettes assis, serre une lanière aux dents",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1"
@@ -309,7 +309,7 @@
    {
     "id": "anim_abel_coup_crosse",
     "sorte": "animation",
-    "quoi": "Abel : un pas de côté, un coup de crosse, une fois",
+    "quoi": "{abel} : un pas de côté, un coup de crosse, une fois",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4",
@@ -333,7 +333,7 @@
    {
     "id": "anim_abel_desarme",
     "sorte": "animation",
-    "quoi": "Abel prend un fusil à un homme qui le tient en joue (animation à deux, une demi-seconde)",
+    "quoi": "{abel} prend un fusil à un homme qui le tient en joue (animation à deux, une demi-seconde)",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4",
@@ -358,7 +358,7 @@
    {
     "id": "anim_abel_detache_mule",
     "sorte": "animation",
-    "quoi": "Abel défait une longe d'une main ; claque sur la croupe",
+    "quoi": "{abel} défait une longe d'une main ; claque sur la croupe",
     "metier": "animation",
     "pour": [
      "dp.z01.crane.e2.m2"
@@ -381,7 +381,7 @@
    {
     "id": "anim_abel_ecoute",
     "sorte": "animation",
-    "quoi": "Abel s'arrête, ôte un rabat, plisse les yeux",
+    "quoi": "{abel} s'arrête, ôte un rabat, plisse les yeux",
     "metier": "animation",
     "pour": [
      "dp.p.2.e4.m1",
@@ -401,7 +401,7 @@
    {
     "id": "anim_abel_ecrit_crayon",
     "sorte": "animation",
-    "quoi": "Abel écrit des chiffres au crayon, lentement, debout penché sur une table",
+    "quoi": "{abel} écrit des chiffres au crayon, lentement, debout penché sur une table",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e3.m2"
@@ -425,7 +425,7 @@
    {
     "id": "anim_abel_epaule_tire",
     "sorte": "animation",
-    "quoi": "Abel épaule la carabine et tire, sans hâte",
+    "quoi": "{abel} épaule la carabine et tire, sans hâte",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4",
@@ -448,7 +448,7 @@
    {
     "id": "anim_abel_essaie_piege",
     "sorte": "animation",
-    "quoi": "Abel accroupi essaie la palette d'un piège du pouce ; se relève une main au genou",
+    "quoi": "{abel} accroupi essaie la palette d'un piège du pouce ; se relève une main au genou",
     "metier": "animation",
     "pour": [
      "dp.p.2.e3.m3"
@@ -470,7 +470,7 @@
    {
     "id": "anim_abel_frappe_porte",
     "sorte": "animation",
-    "quoi": "Abel frappe du plat de la main, attend",
+    "quoi": "{abel} frappe du plat de la main, attend",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e1.m1"
@@ -492,7 +492,7 @@
    {
     "id": "anim_abel_lit_perche",
     "sorte": "animation",
-    "quoi": "Abel casse le givre du pouce et lit une graduation",
+    "quoi": "{abel} casse le givre du pouce et lit une graduation",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e1.m1",
@@ -515,7 +515,7 @@
    {
     "id": "anim_abel_lit_trace",
     "sorte": "animation",
-    "quoi": "Abel s'accroupit sur une trace, la touche, regarde le long de la piste",
+    "quoi": "{abel} s'accroupit sur une trace, la touche, regarde le long de la piste",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1",
@@ -539,7 +539,7 @@
    {
     "id": "anim_abel_main_planche",
     "sorte": "animation",
-    "quoi": "Abel décroche une planche, y pose la main gauche à plat, la raccroche",
+    "quoi": "{abel} décroche une planche, y pose la main gauche à plat, la raccroche",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e3.m1"
@@ -562,7 +562,7 @@
    {
     "id": "anim_abel_marche_courbe",
     "sorte": "animation",
-    "quoi": "Abel marche courbé, une main en avant",
+    "quoi": "{abel} marche courbé, une main en avant",
     "metier": "animation",
     "pour": [
      "dp.p.2.e3.m1",
@@ -582,7 +582,7 @@
    {
     "id": "anim_abel_marche_glace",
     "sorte": "animation",
-    "quoi": "Abel marche à pas courts sur la glace vive, bras un peu écartés",
+    "quoi": "{abel} marche à pas courts sur la glace vive, bras un peu écartés",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4"
@@ -601,7 +601,7 @@
    {
     "id": "anim_abel_ote_raquettes",
     "sorte": "animation",
-    "quoi": "Abel défait ses raquettes debout et les plante dans la neige",
+    "quoi": "{abel} défait ses raquettes debout et les plante dans la neige",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4"
@@ -623,7 +623,7 @@
    {
     "id": "anim_abel_prend_carabine",
     "sorte": "animation",
-    "quoi": "Abel décroche la carabine, entrouvre le levier, la passe en bandoulière",
+    "quoi": "{abel} décroche la carabine, entrouvre le levier, la passe en bandoulière",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1"
@@ -646,7 +646,7 @@
    {
     "id": "anim_abel_raquettes",
     "sorte": "animation",
-    "quoi": "Abel marche en raquettes, ballot ou non, sur neige profonde et sur croûte",
+    "quoi": "{abel} marche en raquettes, ballot ou non, sur neige profonde et sur croûte",
     "metier": "animation",
     "pour": [
      "perso.abel"
@@ -668,7 +668,7 @@
    {
     "id": "anim_abel_recouvre_neige",
     "sorte": "animation",
-    "quoi": "Abel pousse la neige du bord de la raquette et tasse",
+    "quoi": "{abel} pousse la neige du bord de la raquette et tasse",
     "metier": "animation",
     "pour": [
      "dp.p.2.e2.m1"
@@ -690,7 +690,7 @@
    {
     "id": "anim_abel_releve_piege",
     "sorte": "animation",
-    "quoi": "Abel à genoux relève un piège pris et passe la bête à sa ceinture",
+    "quoi": "{abel} à genoux relève un piège pris et passe la bête à sa ceinture",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1",
@@ -714,7 +714,7 @@
    {
     "id": "anim_abel_retend_piege",
     "sorte": "animation",
-    "quoi": "Abel à genoux retend un piège et refait la niche",
+    "quoi": "{abel} à genoux retend un piège et refait la niche",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1",
@@ -739,7 +739,7 @@
    {
     "id": "anim_abel_souffle_court",
     "sorte": "animation",
-    "quoi": "Abel s'arrête dans une montée, une main sur la cuisse",
+    "quoi": "{abel} s'arrête dans une montée, une main sur la cuisse",
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1",
@@ -759,7 +759,7 @@
    {
     "id": "anim_abel_taille_latte",
     "sorte": "animation",
-    "quoi": "Abel taille une encoche au couteau dans une latte",
+    "quoi": "{abel} taille une encoche au couteau dans une latte",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e3.m1"
@@ -782,7 +782,7 @@
    {
     "id": "anim_abel_vide_fusil",
     "sorte": "animation",
-    "quoi": "Abel ouvre la culasse d'un fusil à un coup, ôte la cartouche ; rend l'arme par le canon, ou la lance à plat",
+    "quoi": "{abel} ouvre la culasse d'un fusil à un coup, ôte la cartouche ; rend l'arme par le canon, ou la lance à plat",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m4"
@@ -849,7 +849,7 @@
    {
     "id": "anim_crane_assis",
     "sorte": "animation",
-    "quoi": "Crane assis contre la poulie, qui parle à la benne",
+    "quoi": "{silas_crane.famille} assis contre la poulie, qui parle à la benne",
     "metier": "animation",
     "pour": [
      "dp.z01.crane.e2.m1"
@@ -868,7 +868,7 @@
    {
     "id": "anim_crane_fenetre",
     "sorte": "animation",
-    "quoi": "Crane au guet à la fenêtre, fusil sur un sac de sable ; tire",
+    "quoi": "{silas_crane.famille} au guet à la fenêtre, fusil sur un sac de sable ; tire",
     "metier": "animation",
     "pour": [
      "dp.z01.crane.e2.m1"
@@ -891,7 +891,7 @@
    {
     "id": "anim_crane_manivelle",
     "sorte": "animation",
-    "quoi": "Crane tourne une manivelle à deux mains, de dos",
+    "quoi": "{silas_crane.famille} tourne une manivelle à deux mains, de dos",
     "metier": "animation",
     "pour": [
      "dp.z01.crane.e2.m1"
@@ -913,7 +913,7 @@
    {
     "id": "anim_finch_poele",
     "sorte": "animation",
-    "quoi": "Finch charge et tisonne un poêle, de dos ; se retourne une fois",
+    "quoi": "{lowell_finch.famille} charge et tisonne un poêle, de dos ; se retourne une fois",
     "metier": "animation",
     "pour": [
      "dp.z01.releve.e2.m1"
@@ -1176,7 +1176,7 @@
    {
     "id": "anim_toby_suit_glace",
     "sorte": "animation",
-    "quoi": "Toby marche sur la glace, carabine basse, et s'arrête net",
+    "quoi": "{toby_harlan} marche sur la glace, carabine basse, et s'arrête net",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1198,7 +1198,7 @@
    {
     "id": "anim_toby_remet_moufle",
     "sorte": "animation",
-    "quoi": "Toby remet sa moufle, regarde au loin",
+    "quoi": "{toby_harlan} remet sa moufle, regarde au loin",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1220,7 +1220,7 @@
    {
     "id": "anim_toby_tire_haut",
     "sorte": "animation",
-    "quoi": "Toby tire une fois, trop haut, et reste à genoux",
+    "quoi": "{toby_harlan} tire une fois, trop haut, et reste à genoux",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1242,7 +1242,7 @@
    {
     "id": "anim_toby_fige",
     "sorte": "animation",
-    "quoi": "Toby immobile, le regard à hauteur de mains",
+    "quoi": "{toby_harlan} immobile, le regard à hauteur de mains",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1264,7 +1264,7 @@
    {
     "id": "anim_toby_compte_peaux",
     "sorte": "animation",
-    "quoi": "Toby penché sur le traîneau compte les peaux du doigt et regarde ses nœuds",
+    "quoi": "{toby_harlan} penché sur le traîneau compte les peaux du doigt et regarde ses nœuds",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2"
@@ -1287,7 +1287,7 @@
    {
     "id": "anim_crane_court_fusil",
     "sorte": "animation",
-    "quoi": "Crane lâche la manivelle et court à son fusil",
+    "quoi": "{silas_crane.famille} lâche la manivelle et court à son fusil",
     "metier": "animation",
     "pour": [
      "dp.z01.crane.e2.m1"
@@ -1355,7 +1355,7 @@
    {
     "id": "anim_toby_epaule",
     "sorte": "animation",
-    "quoi": "Toby ôte une moufle, met un genou en terre, épaule ; ses mains ne sont pas sûres",
+    "quoi": "{toby_harlan} ôte une moufle, met un genou en terre, épaule ; ses mains ne sont pas sûres",
     "metier": "animation",
     "pour": [
      "dp.p.2.e5.m2",
@@ -1379,7 +1379,7 @@
    {
     "id": "anim_toby_noue",
     "sorte": "animation",
-    "quoi": "Toby noue un lien de piège mains nues, de dos",
+    "quoi": "{toby_harlan} noue un lien de piège mains nues, de dos",
     "metier": "animation",
     "pour": [
      "dp.p.2.e3.m1",
@@ -1404,7 +1404,7 @@
    {
     "id": "anim_toby_sursaut",
     "sorte": "animation",
-    "quoi": "Toby se retourne sur un genou, carabine à mi-hauteur ; la pose contre un tronc en parlant",
+    "quoi": "{toby_harlan} se retourne sur un genou, carabine à mi-hauteur ; la pose contre un tronc en parlant",
     "metier": "animation",
     "pour": [
      "dp.p.2.e3.m3",
@@ -1555,7 +1555,7 @@
    {
     "id": "dec_station_haute",
     "sorte": "decor",
-    "quoi": "Intérieur de la station haute de l'Ore Tramway : paillasse, manivelle, carte aux croix",
+    "quoi": "Intérieur de la station haute de l'{lieu:z01_telepherique_minerai} : paillasse, manivelle, carte aux croix",
     "metier": "décors",
     "pour": [
      "dp.z01.crane.e2.m2"
@@ -1567,7 +1567,7 @@
    {
     "id": "dec_station_interieur",
     "sorte": "decor",
-    "quoi": "Intérieur de la Snow Station : poêle, table, baromètre, calendrier barré",
+    "quoi": "Intérieur de la {lieu:z01_station_neiges} : poêle, table, baromètre, calendrier barré",
     "metier": "décors",
     "pour": [
      "dp.z01.releve.e2",
@@ -1606,7 +1606,7 @@
    {
     "id": "fx_fumee_cabane",
     "sorte": "effet",
-    "quoi": "Fumée de poêle au-dessus de la cabane d'Abel, visible à neuf cents mètres",
+    "quoi": "Fumée de poêle au-dessus de la cabane {de abel}, visible à neuf cents mètres",
     "metier": "décors",
     "pour": [
      "dp.p.2"
@@ -1662,7 +1662,7 @@
    {
     "id": "ihm_phrase",
     "sorte": "interface",
-    "quoi": "Ligne de la phrase d'Abel ; écran de pause",
+    "quoi": "Ligne de la phrase {de abel} ; écran de pause",
     "metier": "interface",
     "pour": [
      "ihm.phrase"
@@ -1674,7 +1674,7 @@
    {
     "id": "mod_abel",
     "sorte": "modele",
-    "quoi": "Abel : corps, visage, mains",
+    "quoi": "{abel} : corps, visage, mains",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
@@ -1704,7 +1704,7 @@
    {
     "id": "mod_crane",
     "sorte": "modele",
-    "quoi": "Silas Crane : soixante ans, maigre, barbe jaune",
+    "quoi": "{silas_crane.complet} : soixante ans, maigre, barbe jaune",
     "metier": "personnages",
     "pour": [
      "dp.z01.crane",
@@ -1718,7 +1718,7 @@
    {
     "id": "mod_finch",
     "sorte": "modele",
-    "quoi": "Lowell Finch : vingt-deux ans, une barbe qui ne vient pas",
+    "quoi": "{lowell_finch.complet} : {lowell_finch.age:lettres} ans, une barbe qui ne vient pas",
     "metier": "personnages",
     "pour": [
      "dp.z01.releve",
@@ -1731,7 +1731,7 @@
    {
     "id": "mod_freres_sligh",
     "sorte": "modele",
-    "quoi": "Virgil, Orrin et Dewey Sligh : trois silhouettes distinctes à six cents mètres",
+    "quoi": "{virgil_sligh}, {orrin_sligh} et {dewey_sligh.complet} : trois silhouettes distinctes à six cents mètres",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
@@ -1761,7 +1761,7 @@
    {
     "id": "mod_toby",
     "sorte": "modele",
-    "quoi": "Toby Harlan : corps, visage, mains gercées",
+    "quoi": "{toby_harlan.complet} : corps, visage, mains gercées",
     "metier": "personnages",
     "pour": [
      "dp.p.2",
@@ -1776,7 +1776,7 @@
    {
     "id": "mus_air_siffle",
     "sorte": "musique",
-    "quoi": "L'air qu'Abel sifflote : seize mesures, sifflées (préparation P3)",
+    "quoi": "L'air {que abel} sifflote : seize mesures, sifflées (préparation P3)",
     "metier": "musique",
     "pour": [
      "dp.p.2.e6.m2",
@@ -1870,7 +1870,7 @@
    {
     "id": "ten_abel_depart",
     "sorte": "tenue",
-    "quoi": "Tenue de départ d'Abel (fiche perso.abel)",
+    "quoi": "Tenue de départ {de abel} (fiche perso.abel)",
     "metier": "tenues",
     "pour": [
      "dp.p.2",
@@ -1907,7 +1907,7 @@
    {
     "id": "ten_toby_hiver",
     "sorte": "tenue",
-    "quoi": "Tenue d'hiver de Toby (fiche perso.toby_harlan)",
+    "quoi": "Tenue d'hiver {de toby_harlan} (fiche perso.toby_harlan)",
     "metier": "tenues",
     "pour": [
      "dp.p.2.e3",
@@ -1920,7 +1920,7 @@
    {
     "id": "voix_abel",
     "sorte": "voix",
-    "quoi": "Voix d'Abel",
+    "quoi": "Voix {de abel}",
     "metier": "voix",
     "pour": [
      "dp.p.2.e3.m2",
@@ -1941,7 +1941,7 @@
    {
     "id": "voix_crane",
     "sorte": "voix",
-    "quoi": "Voix de Silas Crane",
+    "quoi": "Voix {de silas_crane.complet}",
     "metier": "voix",
     "pour": [
      "dp.z01.crane.e1.m1",
@@ -1954,7 +1954,7 @@
    {
     "id": "voix_finch",
     "sorte": "voix",
-    "quoi": "Voix de Lowell Finch",
+    "quoi": "Voix {de lowell_finch.complet}",
     "metier": "voix",
     "pour": [
      "dp.z01.releve.e2.m1",
@@ -1967,7 +1967,7 @@
    {
     "id": "voix_kittredge",
     "sorte": "voix",
-    "quoi": "Voix d'Enoch Kittredge",
+    "quoi": "Voix {de enoch_kittredge.complet}",
     "metier": "voix",
     "pour": [
      "dp.z01.crane.e2.m2",
@@ -1980,7 +1980,7 @@
    {
     "id": "voix_sligh",
     "sorte": "voix",
-    "quoi": "Voix des trois frères Sligh",
+    "quoi": "Voix des trois frères {virgil_sligh.famille}",
     "metier": "voix",
     "pour": [
      "dp.p.2.e5.m3"
@@ -1992,7 +1992,7 @@
    {
     "id": "voix_toby",
     "sorte": "voix",
-    "quoi": "Voix de Toby Harlan",
+    "quoi": "Voix {de toby_harlan.complet}",
     "metier": "voix",
     "pour": [
      "dp.p.2.e3.m2",

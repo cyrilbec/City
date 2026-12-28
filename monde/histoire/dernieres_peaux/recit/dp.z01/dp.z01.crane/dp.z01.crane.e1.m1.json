@@ -56,12 +56,19 @@
   },
   {
    "metier": "voix",
-   "quoi": "Deux cris de Crane, une phrase d'Abel.",
-   "fait_quand": "On ne voit jamais Crane pendant qu'il crie.",
+   "quoi": "Deux cris {de silas_crane.famille}, une phrase {de abel}.",
+   "fait_quand": "On ne voit jamais {silas_crane.famille} pendant qu'il crie.",
    "production": [
     "voix_crane",
     "voix_abel"
    ]
+  }
+ ],
+ "tient_au_nom": [
+  {
+   "ref": "lieu:refuge",
+   "passage": "Il lit les initiales du bât en remuant les lèvres.",
+   "pourquoi": "Mêmes initiales que dans l'étape : celles du nom du refuge."
   }
  ],
  "contenu": {
@@ -146,7 +153,7 @@
    {
     "id": "a_kittredge",
     "qui": "abel",
-    "texte": "C'est le bât de Kittredge.",
+    "texte": "C'est le bât {de enoch_kittredge.famille}.",
     "quand": "il a regardé la mule",
     "ton": "bas",
     "une_fois": true
@@ -154,7 +161,7 @@
   ],
   "sortie": "Le joueur redescend, ou il atteint le troisième pylône ou le haut du couloir.",
   "autres": [
-   "Voir dp.z01.crane.e2.m1 : l'automate de Crane commence dès cette étape."
+   "Voir dp.z01.crane.e2.m1 : l'automate {de silas_crane.famille} commence dès cette étape."
   ],
   "affichage": [
    "Rien."

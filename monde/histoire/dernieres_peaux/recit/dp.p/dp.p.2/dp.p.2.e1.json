@@ -8,7 +8,7 @@
   "dp.p.2.e1.m1"
  ],
  "titre": "La première boîte",
- "resume": "Abel reprend sa carabine au clou, chausse les raquettes et relève ses trois premiers pièges. Ils ont été retendus par un autre.",
+ "resume": "{abel} reprend sa carabine au clou, chausse les raquettes et relève ses trois premiers pièges. Ils ont été retendus par un autre.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -57,15 +57,15 @@
   "declencheur": {
    "sorte": "fin_de",
    "noeud": "dp.p.1",
-   "detail": "Abel a posé la hache. La porte du refuge est ouverte sur le lac."
+   "detail": "{abel} a posé la hache. La porte du refuge est ouverte sur le lac."
   },
   "deroule": [
-   "Dans le refuge : la carabine au clou, les raquettes sous le banc. Le joueur les prend ; sans elles, Abel s'arrête à la porte.",
+   "Dans le refuge : la carabine au clou, les raquettes sous le banc. Le joueur les prend ; sans elles, {abel} s'arrête à la porte.",
    "Dehors, pas une trace de lui : six semaines de neige par-dessus.",
    "Premier piège, à cent cinquante pas : la niche est refaite, le piège tendu, une martre prise et raide. Le joueur la relève et retend.",
    "Le lien qui tient le piège à sa perche n'est pas noué comme les siens.",
-   "Deuxième et troisième pièges : même nœud. Au troisième, une montée : Abel s'arrête et souffle.",
-   "Du troisième piège, une fumée au-dessus de Krummholz Den."
+   "Deuxième et troisième pièges : même nœud. Au troisième, une montée : {abel} s'arrête et souffle.",
+   "Du troisième piège, une fumée au-dessus {de lieu:z01_pins_couches}."
   ],
   "issues": [],
   "variantes": [],
@@ -80,16 +80,16 @@
   "reprise": "À la porte du refuge, équipé.",
   "niveau": {
    "depart": "porte du refuge (carte : refuge)",
-   "arrivee": "troisième piège, sur la bosse au nord-ouest du refuge, en vue de Krummholz Den",
+   "arrivee": "troisième piège, sur la bosse au nord-ouest du refuge, en vue {de lieu:z01_pins_couches}",
    "distance_m": 300,
    "parcours": "Du refuge vers le nord-ouest, en montant un peu, entre des blocs et des sapins isolés ; la rive du lac reste à main droite.",
    "reperes": [
     "le toit de tôle du refuge, derrière",
-    "les pins couchés de Krummholz Den, devant",
+    "les pins couchés {de lieu:z01_pins_couches}, devant",
     "la glace du lac, à droite, bleue là où le vent l'a balayée"
    ],
    "obstacles": [
-    "une congère d'un mètre avant le premier piège : sans raquettes, Abel enfonce jusqu'à la cuisse et avance au tiers de son pas",
+    "une congère d'un mètre avant le premier piège : sans raquettes, {abel} enfonce jusqu'à la cuisse et avance au tiers de son pas",
     "la montée du troisième piège, douze mètres de dénivelé : arrêt du souffle court"
    ],
    "poses": [

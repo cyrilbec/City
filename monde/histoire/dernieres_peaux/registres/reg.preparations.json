@@ -86,7 +86,7 @@
    },
    {
     "id": "P5",
-    "element": "Le nom de Jonas Rudd",
+    "element": "Le nom {de jonas_rudd.complet}",
     "pose": [
      "dp.c1.3"
     ],
@@ -98,7 +98,7 @@
    },
    {
     "id": "P6",
-    "element": "La toile cirée de Stroud",
+    "element": "La toile cirée {de hiram_stroud.famille}",
     "pose": [
      "dp.c1.8"
     ],
@@ -111,7 +111,7 @@
    },
    {
     "id": "P7",
-    "element": "Le renard argenté de 1910",
+    "element": "Le renard argenté de {g:annee-16}",
     "pose": [
      "dp.p.4",
      "dp.c1.6",
@@ -137,7 +137,7 @@
    },
    {
     "id": "P9",
-    "element": "Le manchon de 1911",
+    "element": "Le manchon de {g:annee-15}",
     "pose": [
      "dp.c4.4"
     ],
@@ -148,7 +148,7 @@
    },
    {
     "id": "P10",
-    "element": "La lettre de 1914",
+    "element": "La lettre de {g:annee-12}",
     "pose": [
      "dp.c2.5"
     ],
@@ -265,7 +265,7 @@
    },
    {
     "id": "P19",
-    "element": "La page « Abel » du cahier",
+    "element": "La page « {abel} » du cahier",
     "pose": [
      "dp.c5.3"
     ],
@@ -358,7 +358,7 @@
    },
    {
     "id": "P27",
-    "element": "Le nœud de Toby sur des peaux volées",
+    "element": "Le nœud {de toby_harlan} sur des peaux volées",
     "pose": [
      "dp.p.2"
     ],
@@ -392,7 +392,7 @@
    },
    {
     "id": "P30",
-    "element": "Les étiquettes semées par Nell",
+    "element": "Les étiquettes semées par {nell_cobb}",
     "pose": [
      "dp.c3.10"
     ],

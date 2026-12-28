@@ -6,7 +6,7 @@
  "parent": "dp.z01.releve.e2",
  "enfants": [],
  "titre": "« Je les ai faits d'après l'an dernier »",
- "resume": "Finch dit ce qu'il a fait, le dos tourné, et propose à Abel de lire les perches pour lui.",
+ "resume": "{lowell_finch.famille} dit ce qu'il a fait, le dos tourné, et propose à {abel} de lire les perches pour lui.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -34,7 +34,7 @@
   {
    "metier": "voix",
    "quoi": "Huit répliques.",
-   "fait_quand": "Finch dit f4 sans une hésitation, comme une chose répétée ; il ne s'excuse dans aucune prise.",
+   "fait_quand": "{lowell_finch.famille} dit f4 sans une hésitation, comme une chose répétée ; il ne s'excuse dans aucune prise.",
    "production": [
     "voix_finch",
     "voix_abel"
@@ -51,8 +51,8 @@
   },
   {
    "metier": "animation",
-   "quoi": "Finch au poêle, de dos, qui s'occupe les mains ; il se retourne une fois.",
-   "fait_quand": "Il ne regarde jamais Abel avant f5 ; la bûche entre dans le poêle sans traverser la porte. Quatre passes.",
+   "quoi": "{lowell_finch.famille} au poêle, de dos, qui s'occupe les mains ; il se retourne une fois.",
+   "fait_quand": "Il ne regarde jamais {abel} avant f5 ; la bûche entre dans le poêle sans traverser la porte. Quatre passes.",
    "production": [
     "anim_finch_poele"
    ]
@@ -68,13 +68,13 @@
  ],
  "contenu": {
   "filme": false,
-  "langue": "anglais, rendu en français neutre et raide ; Finch a de l'école et fait des phrases entières",
+  "langue": "anglais, rendu en français neutre et raide ; {lowell_finch.famille} a de l'école et fait des phrases entières",
   "qui_sait_quoi": [
-   "Finch sait que son cahier est faux depuis trois semaines ; personne d'autre.",
-   "Abel a lu la neige : il sait que personne n'est allé aux perches.",
-   "Finch ne sait pas qui est ce vieux ; il le prend pour un homme du refuge."
+   "{lowell_finch.famille} sait que son cahier est faux depuis trois semaines ; personne d'autre.",
+   "{abel} a lu la neige : il sait que personne n'est allé aux perches.",
+   "{lowell_finch.famille} ne sait pas qui est ce vieux ; il le prend pour un homme du refuge."
   ],
-  "mise_en_place": "Manette en main : le joueur peut marcher dans la pièce, regarder le cahier, sortir. Finch reste au poêle et ne se retourne qu'à la dernière réplique.",
+  "mise_en_place": "Manette en main : le joueur peut marcher dans la pièce, regarder le cahier, sortir. {lowell_finch.famille} reste au poêle et ne se retourne qu'à la dernière réplique.",
   "debut": [
    "f1"
   ],
@@ -142,7 +142,7 @@
     "qui": "lowell_finch",
     "texte": "Si vous me lisiez les cinq, je recopierais. Personne n'y verrait rien.",
     "ton": "plus bas",
-    "jeu": "Il se retourne enfin. Il a vingt-deux ans et une barbe qui ne vient pas.",
+    "jeu": "Il se retourne enfin. Il a {lowell_finch.age:lettres} ans et une barbe qui ne vient pas.",
     "choix": [
      {
       "id": "c_baguette",
@@ -163,7 +163,7 @@
     "qui": "lowell_finch",
     "texte": "Une baguette ?",
     "ton": "il ne comprend pas",
-    "jeu": "Abel prend une latte dans la caisse à petit bois et sort son couteau."
+    "jeu": "{abel} prend une latte dans la caisse à petit bois et sort son couteau."
    },
    {
     "id": "f6_non",
@@ -173,6 +173,6 @@
     "jeu": "Il retourne au poêle."
    }
   ],
-  "apres": "Si Abel a accepté, il sort avec la latte. Finch reste à la fenêtre, dans le rond essuyé."
+  "apres": "Si {abel} a accepté, il sort avec la latte. {lowell_finch.famille} reste à la fenêtre, dans le rond essuyé."
  }
 }

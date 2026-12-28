@@ -97,7 +97,7 @@
    19
   ],
   "ce_qui_change": "Il découvre où finit son métier. Il doit décider à qui vont les dernières années, puis s'il dit son nom.",
-  "etat_du_monde_fin": "Le fleuve est au ras de la levée ; selon N7, le marais des Morales est payé, vendu à Mayeux ou brûlé ; les trois bans sont lus.",
+  "etat_du_monde_fin": "Le fleuve est au ras de la levée ; selon N7, le marais des {celestino_morales.famille} est payé, vendu à {theophile_mayeux.famille} ou brûlé ; les trois bans sont lus.",
   "ce_qui_attire": [
    {
     "moyen": "son",
@@ -109,22 +109,22 @@
    },
    {
     "moyen": "besoin",
-    "quoi": "Donné par Odile elle-même : des peaux fraîches pour doubler, du sel pour celles qui tournent, des boutons de nacre."
+    "quoi": "Donné par {odile_thibodeaux} elle-même : des peaux fraîches pour doubler, du sel pour celles qui tournent, des boutons de nacre."
    },
    {
     "moyen": "vue",
-    "quoi": "Hors de la ville : les fanions du mât de Decima Point, le grand phare la nuit, le fanal de la veuve."
+    "quoi": "Hors de la ville : les fanions du mât {de lieu:h_pointe_decima}, le grand phare la nuit, le fanal de la veuve."
    },
    {
     "moyen": "son",
-    "quoi": "La cloche de l'hôtel, montée sur un mât à Gull Stilts."
+    "quoi": "La cloche de l'hôtel, montée sur un mât à {lieu:h_pilotis_houle}."
    },
    {
     "moyen": "vient_au_joueur",
     "quoi": "Le deuxième ban est annoncé par quelqu'un qui revient de la messe, où que soit le joueur."
    }
   ],
-  "ordre_de_jeu": "6.1 obligé ; 6.2 à 6.4 dans l'ordre qu'on veut ; 6.5 ouvre l'attente ; de 6.6 à 6.11 tout est à l'arrivée, sauf 6.8 que le besoin de peaux fraîches amène ; 6.12 au retour à Decima Point ; 6.13 à 6.16 obligés.",
+  "ordre_de_jeu": "6.1 obligé ; 6.2 à 6.4 dans l'ordre qu'on veut ; 6.5 ouvre l'attente ; de 6.6 à 6.11 tout est à l'arrivée, sauf 6.8 que le besoin de peaux fraîches amène ; 6.12 au retour à {lieu:h_pointe_decima} ; 6.13 à 6.16 obligés.",
   "liberte": {
    "ouvre": "L'apprêteur dit : « Revenez dans quinze jours. »",
    "contenu": "La plus longue du jeu : tout le sud-est est ouvert, à pied et en barque, y compris les îles où l'histoire ne va pas.",
@@ -133,6 +133,6 @@
   "regime_solitude": "L'inconnu : la ville, sa fille qui ne sait pas. La pire : assis en face d'elle sous un faux nom.",
   "repere_histoire": "Premier, deuxième, troisième ban ; le mariage.",
   "etat_crue": "Le fleuve au ras de la levée devant la ville.",
-  "ce_qui_ne_revient_pas": "Les piquets rouges du marais, arrachés, repeints ou noircis ; le fanal allumé ou non ; les barques de Gull Stilts."
+  "ce_qui_ne_revient_pas": "Les piquets rouges du marais, arrachés, repeints ou noircis ; le fanal allumé ou non ; les barques {de lieu:h_pilotis_houle}."
  }
 }

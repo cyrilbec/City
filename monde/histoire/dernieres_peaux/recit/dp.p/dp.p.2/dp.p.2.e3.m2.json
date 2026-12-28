@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e3",
  "enfants": [],
  "titre": "« C'est compté »",
- "resume": "Toby a cru Abel mort et a relevé ses lignes. Il s'excuse trop vite, de tout.",
+ "resume": "{toby_harlan} a cru {abel} mort et a relevé ses lignes. Il s'excuse trop vite, de tout.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -31,7 +31,7 @@
   {
    "metier": "voix",
    "quoi": "Sept répliques, trois variantes de la deuxième.",
-   "fait_quand": "Toby dit t2 d'un seul souffle, sans une respiration ; Abel ne monte jamais la voix ; aucune réplique enregistrée ne s'écarte du texte.",
+   "fait_quand": "{toby_harlan} dit t2 d'un seul souffle, sans une respiration ; {abel} ne monte jamais la voix ; aucune réplique enregistrée ne s'écarte du texte.",
    "production": [
     "voix_abel",
     "voix_toby"
@@ -51,16 +51,23 @@
    ]
   }
  ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.surnom",
+   "passage": "{abel.surnom}.",
+   "pourquoi": "Le premier mot de la réplique est le diminutif anglais du prénom : une réplique d'un seul mot, qui doit rester brève et familière."
+  }
+ ],
  "contenu": {
   "filme": true,
-  "langue": "anglais, rendu en français neutre et raide ; Toby parle vite",
+  "langue": "anglais, rendu en français neutre et raide ; {toby_harlan} parle vite",
   "qui_sait_quoi": [
-   "Toby croyait Abel perdu : Kittredge ne lui a rien dit.",
-   "Toby a relevé les lignes tout l'hiver et tient deux comptes ; Abel le comprend ici.",
-   "Toby sait que les Sligh vident les pièges du bout de la ligne ; Abel l'apprend ici.",
-   "Abel ne sait pas encore que Toby a des enfants ; Toby le dit en passant."
+   "{toby_harlan} croyait {abel} perdu : {enoch_kittredge.famille} ne lui a rien dit.",
+   "{toby_harlan} a relevé les lignes tout l'hiver et tient deux comptes ; {abel} le comprend ici.",
+   "{toby_harlan} sait que les {virgil_sligh.famille} vident les pièges du bout de la ligne ; {abel} l'apprend ici.",
+   "{abel} ne sait pas encore {que toby_harlan} a des enfants ; {toby_harlan} le dit en passant."
   ],
-  "mise_en_place": "Toby se retourne sur un genou, la carabine à mi-hauteur, pas épaulée. Abel est debout à huit pas, les mains visibles, moufles pendues au cordon.",
+  "mise_en_place": "{toby_harlan} se retourne sur un genou, la carabine à mi-hauteur, pas épaulée. {abel} est debout à huit pas, les mains visibles, moufles pendues au cordon.",
   "debut": [
    "t1"
   ],
@@ -68,9 +75,9 @@
    {
     "id": "t1",
     "qui": "toby_harlan",
-    "texte": "Abe.",
+    "texte": "{abel.surnom}.",
     "ton": "sans voix",
-    "jeu": "La carabine ne monte pas et ne descend pas. Il regarde les pieds d'Abel, puis sa figure.",
+    "jeu": "La carabine ne monte pas et ne descend pas. Il regarde les pieds {de abel}, puis sa figure.",
     "duree_s": 2,
     "anim": "sursaut retenu, un genou à terre",
     "choix": [
@@ -106,7 +113,7 @@
    {
     "id": "t2_baisse",
     "qui": "toby_harlan",
-    "texte": "Pardon. Pardon. Kittredge a rien dit, il dit jamais rien.",
+    "texte": "Pardon. Pardon. {enoch_kittredge.famille} a rien dit, il dit jamais rien.",
     "ton": "très vite",
     "jeu": "Il la pose contre le tronc et s'essuie la main sur la cuisse.",
     "duree_s": 4,
@@ -119,7 +126,7 @@
     "qui": "toby_harlan",
     "texte": "J'ai rien pris. Enfin si. Mais c'est compté, c'est à part.",
     "ton": "très vite, puis plus bas",
-    "jeu": "Il suit le regard d'Abel jusqu'au piège et pose la carabine.",
+    "jeu": "Il suit le regard {de abel} jusqu'au piège et pose la carabine.",
     "duree_s": 5,
     "vers": [
      "a3"
@@ -130,7 +137,7 @@
     "qui": "abel",
     "texte": "Ton piège est mieux posé que les miens. Ne le répète pas.",
     "ton": "plat",
-    "jeu": "Il s'est accroupi devant le piège et l'essaie du pouce. Il ne regarde pas Toby.",
+    "jeu": "Il s'est accroupi devant le piège et l'essaie du pouce. Il ne regarde pas {toby_harlan}.",
     "duree_s": 4,
     "anim": "accroupi, pouce sur la palette",
     "vers": [
@@ -140,7 +147,7 @@
    {
     "id": "t4",
     "qui": "toby_harlan",
-    "texte": "Je monte tous les dix jours, Ruth est en bas avec les petits. Passé la glacière, ils sont vides. C'est pas moi. Ils retendent même pas.",
+    "texte": "Je monte tous les dix jours, {ruth_harlan} est en bas avec les petits. Passé la glacière, ils sont vides. C'est pas moi. Ils retendent même pas.",
     "ton": "vite, soulagé d'avoir autre chose à dire",
     "jeu": "Il montre l'est du menton.",
     "duree_s": 7,
@@ -163,6 +170,6 @@
     "duree_s": 1
    }
   ],
-  "apres": "Toby charge sa claie et passe devant. Il se retourne tous les vingt pas pour voir si le vieux suit."
+  "apres": "{toby_harlan} charge sa claie et passe devant. Il se retourne tous les vingt pas pour voir si le vieux suit."
  }
 }

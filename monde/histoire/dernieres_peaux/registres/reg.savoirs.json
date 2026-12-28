@@ -25,12 +25,19 @@
  "sources": [
   "bible, section 4"
  ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.famille",
+   "passage": "Le vieux s'appelle {abel.famille}, comme la fiancée",
+   "pourquoi": "Le savoir tient à ce que le père et la fille portent le même nom de famille."
+  }
+ ],
  "contenu": {
   "note": "Une réplique qui suppose un savoir (« suppose ») n'est permise que si celui qui parle le sait au départ, l'apprend à coup sûr avant, ou si la réplique est gardée par une condition « sait ».",
   "entrees": [
    {
     "id": "abel_debout",
-    "quoi": "Abel est vivant et debout",
+    "quoi": "{abel} est vivant et debout",
     "sus_au_depart": [
      "abel",
      "enoch_kittredge"
@@ -44,7 +51,7 @@
    },
    {
     "id": "toby_releve_lignes",
-    "quoi": "Toby a relevé les lignes d'Abel tout l'hiver",
+    "quoi": "{toby_harlan} a relevé les lignes {de abel} tout l'hiver",
     "sus_au_depart": [
      "toby_harlan",
      "ruth_harlan",
@@ -63,7 +70,7 @@
    },
    {
     "id": "sligh_pillent",
-    "quoi": "Les frères Sligh vident les lignes des autres",
+    "quoi": "Les frères {virgil_sligh.famille} vident les lignes des autres",
     "sus_au_depart": [
      "virgil_sligh",
      "orrin_sligh",
@@ -84,7 +91,7 @@
    },
    {
     "id": "mains_d_en_bas",
-    "quoi": "Abel se bat trop bien pour un trappeur",
+    "quoi": "{abel} se bat trop bien pour un trappeur",
     "sus_au_depart": [
      "abel",
      "philomene_doucet",
@@ -100,7 +107,7 @@
      {
       "qui": "toby_harlan",
       "noeud": "dp.p.2.e5",
-      "si": "s'il s'en mêle et que Toby vit"
+      "si": "s'il s'en mêle et {que toby_harlan} vit"
      },
      {
       "qui": "enoch_kittredge",
@@ -128,7 +135,7 @@
    },
    {
     "id": "cobb_louvetier",
-    "quoi": "C'est Cobb qui empoisonne",
+    "quoi": "C'est {earl_cobb.famille} qui empoisonne",
     "sus_au_depart": [
      "earl_cobb",
      "nell_cobb"
@@ -146,7 +153,7 @@
    },
    {
     "id": "ou_va_abel",
-    "quoi": "Abel descend à la cathédrale pour le mariage de sa fille, à la fin de l'été",
+    "quoi": "{abel} descend à la cathédrale pour le mariage de sa fille, à la fin de l'été",
     "sus_au_depart": [
      "abel"
     ],
@@ -171,7 +178,7 @@
    },
    {
     "id": "haute_ligne",
-    "quoi": "Où sont Mossback et la cabane de la haute ligne de Toby",
+    "quoi": "Où sont {lieu:trappeurs.court} et la cabane de la haute ligne {de toby_harlan}",
     "sus_au_depart": [
      "abel",
      "toby_harlan",
@@ -186,7 +193,7 @@
    },
    {
     "id": "peaux_brulees",
-    "quoi": "Seize des vingt années ne valent presque rien",
+    "quoi": "Seize des {g:absence_ans:lettres} années ne valent presque rien",
     "sus_au_depart": [
      "earl_cobb"
     ],
@@ -239,7 +246,7 @@
    },
    {
     "id": "descente_1911",
-    "quoi": "Il est descendu en 1911 jusqu'à l'Old Stage Stand, et il est remonté",
+    "quoi": "Il est descendu en {g:annee-15} jusqu'à l'{lieu:relais}, et il est remonté",
     "sus_au_depart": [
      "abel",
      "encarnacion_baca"
@@ -264,7 +271,7 @@
    },
    {
     "id": "banc_1914",
-    "quoi": "Odile l'a attendu sur le banc de l'épicerie en 1914",
+    "quoi": "{odile_thibodeaux} l'a attendu sur le banc de l'épicerie en {g:annee-12}",
     "sus_au_depart": [
      "odile_thibodeaux",
      "philomene_doucet",
@@ -284,7 +291,7 @@
    },
    {
     "id": "passe_plumes",
-    "quoi": "Il chassait les plumes, il était le fusil de l'équipe, il tenait la barque la nuit où Naquin a été abattu",
+    "quoi": "Il chassait les plumes, il était le fusil de l'équipe, il tenait la barque la nuit où {prosper_naquin.famille} a été abattu",
     "sus_au_depart": [
      "abel",
      "philomene_doucet",
@@ -299,7 +306,7 @@
      {
       "qui": "rafael_morales",
       "noeud": "dp.c6.12",
-      "si": "si Mayeux parle"
+      "si": "si {theophile_mayeux.famille} parle"
      },
      {
       "qui": "odile_thibodeaux",
@@ -310,7 +317,7 @@
    },
    {
     "id": "mort_verret",
-    "quoi": "Il a tué Ulysse Verret à Bird Island en 1903",
+    "quoi": "Il a tué {ulysse_verret.complet} à {lieu:oiseaux} en {g:annee-23}",
     "sus_au_depart": [
      "abel",
      "augustin_fontenot"
@@ -324,7 +331,7 @@
    },
    {
     "id": "hotel_tombe",
-    "quoi": "L'hôtel de l'île est tombé en 1909",
+    "quoi": "L'hôtel de l'île est tombé en {g:annee-17}",
     "sus_au_depart": [
      "celestino_morales",
      "theophile_mayeux",
@@ -343,7 +350,7 @@
    },
    {
     "id": "nom_abel",
-    "quoi": "Le vieux s'appelle Thibodeaux, comme la fiancée",
+    "quoi": "Le vieux s'appelle {abel.famille}, comme la fiancée",
     "sus_au_depart": [
      "abel",
      "philomene_doucet",
@@ -365,7 +372,7 @@
    },
    {
     "id": "releve_invente",
-    "quoi": "Finch n'est pas sorti lire les perches pendant trois semaines et a inventé ses chiffres",
+    "quoi": "{lowell_finch.famille} n'est pas sorti lire les perches pendant trois semaines et a inventé ses chiffres",
     "sus_au_depart": [
      "lowell_finch"
     ],
@@ -381,13 +388,13 @@
      {
       "qui": "enoch_kittredge",
       "noeud": "dp.z01.releve.e3",
-      "si": "si Abel a écrit les chiffres de sa main"
+      "si": "si {abel} a écrit les chiffres de sa main"
      }
     ]
    },
    {
     "id": "mule_chez_crane",
-    "quoi": "La mule de Kittredge est chez Silas Crane",
+    "quoi": "La mule {de enoch_kittredge.famille} est chez {silas_crane.complet}",
     "sus_au_depart": [
      "enoch_kittredge",
      "silas_crane"

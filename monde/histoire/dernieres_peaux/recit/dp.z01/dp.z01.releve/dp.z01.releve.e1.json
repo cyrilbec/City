@@ -8,7 +8,7 @@
   "dp.z01.releve.e1.m1"
  ],
  "titre": "Une perche que personne ne lit",
- "resume": "Près du cairn, une perche à neige givrée jusqu'en haut. Abel lit la neige autour, puis suit les perches jusqu'à la station.",
+ "resume": "Près du cairn, une perche à neige givrée jusqu'en haut. {abel} lit la neige autour, puis suit les perches jusqu'à la station.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -42,7 +42,7 @@
  },
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "contenu": {
@@ -67,7 +67,7 @@
     "si": {
      "vivant": "enoch_kittredge"
     },
-    "quoi": "Si le joueur passe d'abord au refuge, Kittredge dit sa phrase et la perche du cairn devient le chemin."
+    "quoi": "Si le joueur passe d'abord au refuge, {enoch_kittredge.famille} dit sa phrase et la perche du cairn devient le chemin."
    }
   ],
   "appats": [
@@ -80,12 +80,12 @@
   ],
   "reprise": "Au cairn.",
   "niveau": {
-   "depart": "Logbook Cairn (carte : z01_cairn_registre)",
-   "arrivee": "la porte de la Snow Station",
+   "depart": "{lieu:z01_cairn_registre} (carte : z01_cairn_registre)",
+   "arrivee": "la porte de la {lieu:z01_station_neiges}",
    "distance_m": 920,
-   "parcours": "Vers l'ouest par le replat de Perched Rock, puis six cents mètres à flanc jusqu'à la station.",
+   "parcours": "Vers l'ouest par le replat {de lieu:z01_bloc_perche}, puis six cents mètres à flanc jusqu'à la station.",
    "reperes": [
-    "le bloc clair de Perched Rock",
+    "le bloc clair {de lieu:z01_bloc_perche}",
     "le mât à anémomètre",
     "l'abri blanc à persiennes"
    ],

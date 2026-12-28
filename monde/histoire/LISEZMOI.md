@@ -2,6 +2,8 @@
 
 Document de production de l'histoire « Les Dernières Peaux ». La référence du fond reste la bible
 (`docs/histoire/dernieres_peaux/BIBLE.md`) : ces fichiers la mettent en données, ils ne la changent pas.
+**La bible n'est plus la source des noms, des dates ni des âges** : ils sont au registre des données globales et aux
+registres des personnages et des lieux, et la bible peut porter un nom périmé.
 Un trou ou une contradiction se note au registre des questions ; personne ne tranche à la place de l'auteur.
 
 **État au 28/12/2026 : socle et échantillon.** Registres remplis au niveau de la fiche courte ; une séquence du fil
@@ -13,7 +15,7 @@ Un trou ou une contradiction se note au registre des questions ; personne ne tra
 monde/histoire/
   formats/                    schémas (un par sorte) et sortes.json : ne se modifient que par l'intégrateur
   dernieres_peaux/
-    registres/reg.<nom>.json  une chose définie une fois : personnages, lieux, objets, variables, savoirs, contraintes,
+    registres/reg.<nom>.json  une chose définie une fois : données globales, personnages, lieux, objets, variables, savoirs, contraintes,
                               économie, préparations, production, séquences, budget, questions, lots
     recit/                    l'arbre du récit, un dossier par chapitre ou par zone, un dossier par quête
       dp.json                 l'histoire
@@ -62,6 +64,60 @@ duree, sources, a_verifier, questions, si_mort, a_produire, tests` ; puis `conte
 - **`si_mort`** : pour chaque personnage qui peut être mort à ce point, un remplaçant, une variante, ou comment la scène tient sans lui.
 - **`a_verifier`** : faits d'époque incertains. Rien n'y est tenu pour vrai.
 
+## Noms et données globales : on cite, on n'écrit pas
+
+Un nom propre, une année, un âge, un titre n'est écrit en clair qu'à un endroit ; partout ailleurs, y compris dans les
+résumés, les descriptions, les répliques et les indications de jeu, on le cite entre accolades. Changer la valeur à cet
+endroit la change partout, sans relire les fichiers.
+
+| Ce qui est cité | Où c'est écrit, une seule fois |
+|---|---|
+| titres, année, durée de l'absence, prénom, nom, surnoms et âge du héros | `registres/reg.globales.json` (`valeur`, ou `calcul` depuis d'autres) |
+| prénom, nom de famille, surnoms, âge d'un personnage | son entrée de `reg.personnages` (`prenom`, `famille`, `surnoms`, `age`) |
+| nom d'un lieu, forme abrégée | son entrée de `reg.lieux` (`nom`, `court`) |
+
+| On écrit | On lit (aujourd'hui) |
+|---|---|
+| `{abel}` | Abel (prénom ; à défaut le nom) |
+| `{abel.complet}`, `{abel.famille}`, `{abel.prenom}` | Abel Thibodeaux, Thibodeaux, Abel |
+| `{abel.surnom}`, `{abel.surnom.2}` | Abe, Old Abe |
+| `{abel.age}`, `{abel.naissance}` | 58, 1868 (l'année moins l'âge) |
+| `{de abel}`, `{de toby_harlan}`, `{De abel}` | d'Abel, de Toby, D'Abel : l'élision suit le nom |
+| `{que abel}`, `{à odile_thibodeaux}` | qu'Abel, à Odile |
+| `{abel.famille:maj}` | THIBODEAUX (enseigne) |
+| `{lieu:refuge}`, `{de lieu:z01_telepherique_minerai}`, `{lieu:trappeurs.court}` | Graystone Refuge, d'Ore Tramway, Mossback |
+| `{g:annee}`, `{g:annee_montee}`, `{g:annee-15}` | 1926, 1906, 1911 |
+| `{g:absence_ans:lettres} ans`, `{lowell_finch.age:lettres} ans` | vingt ans, vingt-deux ans |
+| `{g:histoire.titre}` | Les Dernières Peaux |
+
+- Une valeur faite d'une seule référence numérique est un nombre : `"age": "{abel.age}"`, `"annee": "{g:annee-20}"`.
+- Les membres d'une famille citent le nom du premier (`"famille": "{toby_harlan.famille}"`) ; ceux du héros, `{g:heros.famille}`.
+- **Les identifiants ne sont pas des noms** : `abel`, `perso.abel`, `peau_1906`, `cabane_abel` sont des clés. Ils ne
+  s'affichent jamais et ne changent pas quand le nom ou l'année change.
+- Seul le champ `sources` (renvois à la bible) garde des noms en clair. Sous `a_verifier` et `references_epoque`, les
+  années restent en clair : ce sont des faits de l'époque réelle.
+
+```bash
+python tools/histoire_texte.py resolu dp.p.2.e3.m2        # lire un fichier, références remplacées
+python tools/histoire_texte.py resolu tout --sortie DIR   # tout l'arbre résolu : c'est l'export vers le jeu
+python tools/histoire_texte.py convertir --ecrire [id…]   # remplace dans ses fichiers les noms et années écrits en clair
+python tools/histoire_texte.py noms                       # ce qu'il faut relire à la main après un changement
+python tools/histoire_texte.py globales
+```
+
+Par programme : `histoire.charger()` rend `h.fiches` résolu et `h.brut` tel qu'écrit ; `HISTOIRE_RACINE=<dossier>` fait
+lire une copie hors du dépôt (essai d'un renommage).
+
+**Ce qui reste à un relecteur après un changement de nom.** La mécanique suit ; le sens, non. À relire :
+les passages marqués `tient_au_nom` dans l'enveloppe (jeu de mots, sonorité, initiales, enseigne, article devant un
+surnom, réplique qui tient au nom lui-même) et les entrées de `reg.globales` qui portent `relire` ; les accords si un
+personnage ou un lieu change de genre ou de nombre, ou prend un article (« le », « la », « les » ne sont pas gérés :
+seuls « de », « que » et « à » le sont) ; les surnoms et diminutifs, qui se refont à la main ; un nom commençant par
+un h muet (traité comme aspiré : « de Henri ») ; les durées et les âges écrits en toutes lettres autrement que par
+une référence. **Qui écrit un passage qui tient à un nom le marque** :
+`"tient_au_nom": [{"ref": "abel.surnom", "passage": "<extrait exact>", "pourquoi": "…"}]`. La réplique au révérend,
+quand le lot ch5 l'écrira, en est le cas type.
+
 ## Ce qu'on ne recopie jamais
 
 - **Ce que `monde/` décrit déjà** (lieux, matières, saison, bêtes, catalogue) : on cite l'identifiant. Une fiche de lieu ne
@@ -82,7 +138,7 @@ duree, sources, a_verifier, questions, si_mort, a_produire, tests` ; puis `conte
 2. **Découpage.** Le fil principal par chapitre (`prologue`, `ch1`…`ch6`, `epilogue` : `dp.<c>`, `da.<c>`, `son.<c>`).
    Le hors-fil par zone (`zone_01`…`zone_19` : `dp.zNN`). Les fiches par nature (`personnages`, `lieux`, `objets`,
    `systemes`, `direction`). Les registres, `dp.json` et `formats/` : `integrateur`, seul.
-3. **Les registres se lisent, ils ne s'écrivent pas.** Qui a besoin d'un personnage, d'un lieu, d'un objet, d'une variable,
+3. **Les registres se lisent, ils ne s'écrivent pas.** Qui a besoin d'une donnée globale, d'un personnage, d'un lieu, d'un objet, d'une variable,
    d'un savoir, d'une contrainte, d'une préparation, d'un besoin de production, d'un prix, ou d'une suite dans le fichier
    d'un autre lot, l'écrit dans `demandes/<son lot>.json` (exemple : `demandes/zone_01.json`) avec l'entrée complète
    proposée et le motif. En attendant, il ne cite pas l'identifiant demandé dans ses fichiers, ou il laisse sa fiche à
@@ -101,6 +157,7 @@ python tools/histoire_controle.py tableau  # avancement par sorte, par chapitre,
 python tools/histoire_controle.py budget   # heures de jeu écrites et visées
 python tools/histoire_controle.py questions
 python tools/histoire_controle.py demandes
+python tools/histoire_texte.py convertir   # doit répondre « 0 chaînes à convertir »
 ```
 
    Un commit ne touche que les fichiers de son lot (et `demandes/<lot>.json`).
@@ -125,6 +182,8 @@ Chaque défaut porte une lettre.
 | X | une contrainte citée porte jusqu'au nœud qui la cite |
 | L | lots : un fichier, un auteur ; états, passes, relecteur ; `a_produire` et `tests` présents à partir du niveau exigé |
 | A | une animation citée par une fiche complète a sa durée, sa boucle et son nombre de corps ; chaque état d'un automate cite une animation ; points chiffrés dans un lieu du fichier |
+| N | toute référence existe ; aucun nom de personnage ou de lieu, aucune donnée globale, aucune année, ni la durée de l'absence en toutes lettres n'est écrit en clair là où il doit être cité ; un passage marqué `tient_au_nom` est toujours dans le fichier |
+| G | années et âges s'accordent avec les données globales : aucune année en dur, une peau gardée par année d'absence, âge d'une fiche égal à celui du registre |
 | D, T | avis seulement : heures écrites sous le budget ; issue qu'aucune épreuve ne couvre |
 
 ## Ce qu'il ne peut pas juger
@@ -140,3 +199,5 @@ Chaque défaut porte une lettre.
 - Les durées : ce sont des visées, à mesurer en jeu.
 - Les faits d'époque : ce qui est sous `a_verifier` reste à vérifier.
 - Les positions marquées « proposé » : rien ne les compare au relief.
+- Un nom qu'aucun registre ne connaît (personnage non déclaré, nom de zone de la carte, ville réelle) : il passe en clair.
+  Un passage qui tient à un nom et que personne n'a marqué. Un âge ou une durée en toutes lettres, hors celle de l'absence.

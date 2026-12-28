@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e3",
  "enfants": [],
  "titre": "Le jeune homme se retourne",
- "resume": "Huit plans, quarante-quatre secondes : Toby de dos, le nœud, la carabine à mi-hauteur, le vieux qui essaie le piège.",
+ "resume": "Huit plans, quarante-quatre secondes : {toby_harlan} de dos, le nœud, la carabine à mi-hauteur, le vieux qui essaie le piège.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -44,7 +44,7 @@
   },
   {
    "metier": "animation",
-   "quoi": "Toby : le sursaut retenu, la carabine posée en parlant. Abel : accroupi, le pouce sur la palette, le relevé une main au genou.",
+   "quoi": "{toby_harlan} : le sursaut retenu, la carabine posée en parlant. {abel} : accroupi, le pouce sur la palette, le relevé une main au genou.",
    "fait_quand": "Jugées en mouvement sous les angles des plans 3, 6 et 8 : pas de pied qui glisse sur les aiguilles, la carabine ne traverse pas le tronc, la main touche le genou. Quatre passes.",
    "production": [
     "anim_toby_sursaut",
@@ -59,7 +59,7 @@
   {
    "metier": "personnages",
    "quoi": "Les deux visages en plan rapproché.",
-   "fait_quand": "Tenue du gros plan à 65 mm : peau, barbe d'Abel, mains nues et gercées de Toby.",
+   "fait_quand": "Tenue du gros plan à 65 mm : peau, barbe {de abel}, mains nues et gercées {de toby_harlan}.",
    "production": [
     "mod_abel",
     "mod_toby"
@@ -71,29 +71,29 @@
   "duree_s": 44,
   "heure": "midi",
   "meteo": "ciel dégagé ; pas de vent sous les pins",
-  "lumiere": "Soleil haut filtré par les pins : taches dures sur les visages, jamais sur les yeux. La lueur du feu, à gauche, réchauffe le côté de Toby.",
+  "lumiere": "Soleil haut filtré par les pins : taches dures sur les visages, jamais sur les yeux. La lueur du feu, à gauche, réchauffe le côté {de toby_harlan}.",
   "musique": "Aucune.",
-  "entree": "Sans coupe : l'appareil quitte l'épaule d'Abel, passe sous une branche et se pose bas, derrière le feu (plan 1).",
+  "entree": "Sans coupe : l'appareil quitte l'épaule {de abel}, passe sous une branche et se pose bas, derrière le feu (plan 1).",
   "plans": [
    {
     "n": 1,
     "duree_s": 6,
-    "cadre": "Plan large, appareil à cinquante centimètres du sol derrière le feu : Toby de dos au premier plan, Abel en pied au fond, entre deux troncs.",
+    "cadre": "Plan large, appareil à cinquante centimètres du sol derrière le feu : {toby_harlan} de dos au premier plan, {abel} en pied au fond, entre deux troncs.",
     "mouvement": "fixe",
     "a_l_image": [
      "toby_harlan",
      "abel"
     ],
-    "lumiere": "Toby à contre-jour, Abel dans une tache de soleil.",
+    "lumiere": "{toby_harlan} à contre-jour, {abel} dans une tache de soleil.",
     "son": "Le feu ; le sifflement dans les branches.",
-    "gestes": "Toby noue. Abel s'arrête.",
+    "gestes": "{toby_harlan} noue. {abel} s'arrête.",
     "focale": "35 mm",
-    "raccord": "La place d'Abel est celle où le joueur l'a arrêté, ramenée sur la marque à huit pas."
+    "raccord": "La place {de abel} est celle où le joueur l'a arrêté, ramenée sur la marque à huit pas."
    },
    {
     "n": 2,
     "duree_s": 4,
-    "cadre": "Gros plan des mains de Toby sur le lien.",
+    "cadre": "Gros plan des mains {de toby_harlan} sur le lien.",
     "mouvement": "fixe",
     "a_l_image": [
      "toby_harlan"
@@ -106,7 +106,7 @@
    {
     "n": 3,
     "duree_s": 5,
-    "cadre": "Plan rapproché de Toby qui se retourne sur un genou ; l'épaule d'Abel en amorce, floue.",
+    "cadre": "Plan rapproché {de toby_harlan} qui se retourne sur un genou ; l'épaule {de abel} en amorce, floue.",
     "mouvement": "léger recul avec lui",
     "a_l_image": [
      "toby_harlan",
@@ -123,7 +123,7 @@
    {
     "n": 4,
     "duree_s": 6,
-    "cadre": "Contrechamp : Abel à la taille, immobile ; ses mains dans le cadre, les moufles au bout du cordon, deux doigts courts à la gauche.",
+    "cadre": "Contrechamp : {abel} à la taille, immobile ; ses mains dans le cadre, les moufles au bout du cordon, deux doigts courts à la gauche.",
     "mouvement": "fixe",
     "a_l_image": [
      "abel"
@@ -137,7 +137,7 @@
    {
     "n": 5,
     "duree_s": 6,
-    "cadre": "Retour sur Toby, plus serré.",
+    "cadre": "Retour sur {toby_harlan}, plus serré.",
     "mouvement": "fixe",
     "a_l_image": [
      "toby_harlan"
@@ -155,15 +155,15 @@
    {
     "n": 6,
     "duree_s": 6,
-    "cadre": "Plan à deux, de profil : le piège entre eux, Abel accroupi à gauche, Toby à genoux à droite.",
-    "mouvement": "descend avec Abel",
+    "cadre": "Plan à deux, de profil : le piège entre eux, {abel} accroupi à gauche, {toby_harlan} à genoux à droite.",
+    "mouvement": "descend avec {abel}",
     "a_l_image": [
      "abel",
      "toby_harlan"
     ],
     "lumiere": "Le feu derrière eux ; les deux profils découpés.",
     "son": "La palette du piège sous le pouce.",
-    "gestes": "Abel essaie le piège du pouce. Toby regarde le pouce.",
+    "gestes": "{abel} essaie le piège du pouce. {toby_harlan} regarde le pouce.",
     "repliques": [
      "a3"
     ],
@@ -172,7 +172,7 @@
    {
     "n": 7,
     "duree_s": 7,
-    "cadre": "Toby de trois quarts, le lac en fond entre les troncs.",
+    "cadre": "{toby_harlan} de trois quarts, le lac en fond entre les troncs.",
     "mouvement": "fixe",
     "a_l_image": [
      "toby_harlan"
@@ -188,7 +188,7 @@
    {
     "n": 8,
     "duree_s": 4,
-    "cadre": "Abel se relève dans le cadre, de la taille au visage.",
+    "cadre": "{abel} se relève dans le cadre, de la taille au visage.",
     "mouvement": "monte avec lui et passe derrière son épaule",
     "a_l_image": [
      "abel"
@@ -204,8 +204,8 @@
   ],
   "reprise_main": {
    "ou": "Au centre de la voûte, debout, tourné vers l'est.",
-   "comment": "L'appareil finit le plan 8 derrière l'épaule d'Abel : c'est déjà la vue du jeu.",
-   "etat_joueur": "Carabine en bandoulière, libre de tous ses gestes ; Toby charge sa claie à trois pas."
+   "comment": "L'appareil finit le plan 8 derrière l'épaule {de abel} : c'est déjà la vue du jeu.",
+   "etat_joueur": "Carabine en bandoulière, libre de tous ses gestes ; {toby_harlan} charge sa claie à trois pas."
   },
   "variantes": [
    {
@@ -213,17 +213,17 @@
     "si": {
      "vivant": "toby_harlan"
     },
-    "quoi": "Si le joueur avait la carabine levée en entrant, Toby a la sienne épaulée au plan 3 et le choix « Baisse ça. » est remplacé par le geste de baisser la sienne ; le reste est inchangé."
+    "quoi": "Si le joueur avait la carabine levée en entrant, {toby_harlan} a la sienne épaulée au plan 3 et le choix « Baisse ça. » est remplacé par le geste de baisser la sienne ; le reste est inchangé."
    }
   ],
   "regles_de_cadre": [
    "Jamais plus de deux visages à l'image.",
    "L'appareil reste sous la hauteur des pins : pas de vue d'en haut.",
-   "On ne montre pas le visage d'Abel de face avant le plan 8."
+   "On ne montre pas le visage {de abel} de face avant le plan 8."
   ],
   "places": [
-   "Toby : à genoux, au pied du gros tronc, face au nord puis retourné vers le sud.",
-   "Abel : debout à huit pas au sud, puis accroupi à un pas du piège (plan 6).",
+   "{toby_harlan} : à genoux, au pied du gros tronc, face au nord puis retourné vers le sud.",
+   "{abel} : debout à huit pas au sud, puis accroupi à un pas du piège (plan 6).",
    "Appareil : derrière le feu (1), au-dessus des mains (2), côté est pour les plans 3 à 8, sans jamais franchir la ligne qui joint les deux hommes."
   ]
  }

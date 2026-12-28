@@ -37,7 +37,7 @@
    "dp.c5",
    "dp.c6"
   ],
-  "ce_qui_retient": "La rive sud : Artichoke Landing, Jubilee Oaks, le banc d'où l'on voit la cathédrale.",
+  "ce_qui_retient": "La rive sud : {lieu:z00_bourg_du_bac}, {lieu:b_trois_chenes}, le banc d'où l'on voit la cathédrale.",
   "activites": []
  }
 }

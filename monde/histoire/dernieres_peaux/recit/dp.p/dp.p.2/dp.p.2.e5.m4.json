@@ -48,14 +48,14 @@
  ],
  "si_mort": {
   "toby_harlan": {
-   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+   "sans": "{abel} est seul. Personne ne nomme les {virgil_sligh.famille} ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
   }
  },
  "a_produire": [
   {
    "metier": "animation",
    "quoi": "La prise du fusil, à deux personnages : une demi-seconde, sans ralenti. Le coup de crosse. La marche à pas courts sur glace.",
-   "fait_quand": "Vue de derrière l'épaule gauche et de profil sur la carte d'essai : les mains d'Abel sont sur l'arme à chaque image, celles de Virgil la lâchent sans que les doigts se traversent, le canon ne passe dans aucun corps. On ne comprend le geste qu'en le repassant image par image. Quatre passes, garde-fous passés.",
+   "fait_quand": "Vue de derrière l'épaule gauche et de profil sur la carte d'essai : les mains {de abel} sont sur l'arme à chaque image, celles {de virgil_sligh} la lâchent sans que les doigts se traversent, le canon ne passe dans aucun corps. On ne comprend le geste qu'en le repassant image par image. Quatre passes, garde-fous passés.",
    "production": [
     "anim_abel_desarme",
     "anim_abel_coup_crosse",
@@ -68,7 +68,7 @@
   },
   {
    "metier": "accessoires",
-   "quoi": "Le fusil des Sligh ; les deux paquets de six peaux.",
+   "quoi": "Le fusil des {virgil_sligh.famille} ; les deux paquets de six peaux.",
    "fait_quand": "Le fil de fer du fût se voit à deux pas ; le nœud des paquets est celui de l'étape 1.",
    "production": [
     "acc_fusil_sligh",
@@ -125,9 +125,9 @@
    },
    {
     "id": "prise",
-    "geste": "à deux pas de Virgil, faire le geste de prendre",
+    "geste": "à deux pas {de virgil_sligh}, faire le geste de prendre",
     "commande": "prendre",
-    "ce_que_fait_abel": "Sa main gauche écarte le canon, la droite prend l'arme sous la culasse et tourne. Le fusil est contre sa hanche, tourné vers Virgil. Il a juré.",
+    "ce_que_fait_abel": "Sa main gauche écarte le canon, la droite prend l'arme sous la culasse et tourne. Le fusil est contre sa hanche, tourné vers {virgil_sligh}. Il a juré.",
     "si": {
      "vivant": "virgil_sligh"
     },
@@ -146,7 +146,7 @@
    },
    {
     "id": "frapper",
-    "geste": "frapper Orrin qui vient avec la gaffe",
+    "geste": "frapper {orrin_sligh} qui vient avec la gaffe",
     "commande": "frapper",
     "ce_que_fait_abel": "Un pas de côté, la crosse du fusil dans la figure, une fois. Il ne regarde pas l'homme tomber.",
     "violent": true,
@@ -198,7 +198,7 @@
     "effets": [
      {
       "objet": "douze_peaux_ligne",
-      "etat": "reprises en partie ou en tout, liées du nœud de Toby",
+      "etat": "reprises en partie ou en tout, liées du nœud {de toby_harlan}",
       "chez": "abel"
      }
     ],
@@ -208,10 +208,10 @@
    }
   ],
   "ce_qu_on_voit": [
-   "Le fusil de Virgil : un vieux fusil à un coup, le bois fendu et cerclé de fil de fer.",
-   "Les mains de Virgil, ouvertes, une seconde après.",
+   "Le fusil {de virgil_sligh} : un vieux fusil à un coup, le bois fendu et cerclé de fil de fer.",
+   "Les mains {de virgil_sligh}, ouvertes, une seconde après.",
    "Les deux paquets sur le traîneau : six et six, liés de deux tours et une boucle.",
-   "La tuque rouge sur la glace, si Dewey a couru.",
+   "La tuque rouge sur la glace, si {dewey_sligh} a couru.",
    "Si quelqu'un est mort : un homme couché, de loin, la neige qui court dessus. L'appareil ne s'en approche pas."
   ],
   "ce_qu_on_entend": [
@@ -221,15 +221,15 @@
    "Après : des pas qui glissent, qui s'éloignent. Puis la note de la glace, seule."
   ],
   "paroles": [],
-  "sortie": "Les Sligh ne sont plus là ; les paquets repris sont sur l'épaule d'Abel ou restés sur le traîneau.",
+  "sortie": "Les {virgil_sligh.famille} ne sont plus là ; les paquets repris sont sur l'épaule {de abel} ou restés sur le traîneau.",
   "autres": [
    "Voir le moment m2 : les quatre automates.",
-   "Si Toby vit, il arrive au traîneau après tout le monde et compte ses nœuds."
+   "Si {toby_harlan} vit, il arrive au traîneau après tout le monde et compte ses nœuds."
   ],
   "affichage": [
    "Aucune invite pour la prise : la touche de « prendre » répond, c'est tout.",
    "Aucune barre de vie pour personne.",
-   "Si Abel tombe : blanc, puis la rive."
+   "Si {abel} tombe : blanc, puis la rive."
   ]
  }
 }

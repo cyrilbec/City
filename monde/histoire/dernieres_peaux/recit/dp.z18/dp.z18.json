@@ -37,7 +37,7 @@
    "dp.c4",
    "dp.c6"
   ],
-  "ce_qui_retient": "Les îles : Feather Island, Last Waltz, le sel, Powder Key, et les quatre îles hors du fil.",
+  "ce_qui_retient": "Les îles : {lieu:ile_plumes}, Last Waltz, le sel, {lieu:ile_poudre}, et les quatre îles hors du fil.",
   "activites": []
  }
 }

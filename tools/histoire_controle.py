@@ -886,6 +886,58 @@ class Controle:
                 if n not in self.h.fiches and n not in self.sequences and n != "tout":
                     self.defaut("R", "reg.production", "%s : fait pour « %s », qui n'existe pas" % (b, n))
 
+    # ------------------------------------------------------------------ N, G : noms cités, données globales
+    def noms_globales(self):
+        h, n = self.h, self.h.noms
+        if not n.globales:
+            self.defaut("N", "reg.globales", "le registre des données globales manque")
+            return
+        for ou, quoi in n.defauts:
+            self.defaut("N", ou, "référence : " + quoi)
+        vus = set()
+        for ident, chemin, ecrit, ref in H.en_clair(h):
+            if (ident, ecrit) not in vus:
+                vus.add((ident, ecrit))
+                self.defaut("N", ident, "« %s » est écrit en clair (%s) : citer %s" % (ecrit, chemin.lstrip("."), ref))
+        def entiers(v, cle, ident):
+            if isinstance(v, dict):
+                for k, x in v.items():
+                    if k not in H.HORS_NOMS and k not in H.EPOQUE:
+                        entiers(x, k, ident)
+            elif isinstance(v, list):
+                for x in v:
+                    entiers(x, cle, ident)
+            elif isinstance(v, int) and not isinstance(v, bool) and cle in ("annee", "naissance") and ident != "reg.globales":
+                self.defaut("G", ident, "« %s » : %d est écrit en dur, il se calcule depuis les données globales (%s)" % (cle, v, H.annee_en_reference(h, v)))
+        for ident, d in h.brut.items():
+            entiers(d, None, ident)
+            textes = [s for chemin, _, s, _ in H.textes(ident, d) if not chemin.startswith(".tient_au_nom")]
+            for t in d.get("tient_au_nom", []):
+                m = H.REF.fullmatch("{" + t["ref"] + "}")
+                try:
+                    if not m:
+                        raise KeyError("forme inconnue")
+                    n.valeur(m)
+                except KeyError as e:
+                    self.defaut("N", ident, "tient_au_nom : référence « %s » : %s" % (t["ref"], e.args[0]))
+                if not any(t["passage"] in s for s in textes):
+                    self.defaut("N", ident, "tient_au_nom : le passage « %s » n'est plus dans le fichier" % t["passage"][:50])
+        try:
+            annee, absence, montee = n.globale("annee"), n.globale("absence_ans"), n.globale("annee_montee")
+        except KeyError as e:
+            self.defaut("G", "reg.globales", e.args[0])
+            return
+        peaux = sorted(e["annee"] for e in self.objets.values() if e.get("sorte") == "annee" and isinstance(e.get("annee"), int))
+        if peaux != list(range(montee, annee)):
+            self.defaut("G", "reg.objets", "les peaux gardées couvrent %s, les données globales demandent une par année de %d à %d (%d)" % (
+                "%d à %d (%d)" % (peaux[0], peaux[-1], len(peaux)) if peaux else "aucune année", montee, annee - 1, absence))
+        for ident, d in h.fiches.items():
+            if d.get("sorte") == "personnage" and isinstance(d.get("contenu"), dict):
+                p = ident[len("perso."):]
+                age, dit = self.persos.get(p, {}).get("age"), d["contenu"].get("identite", {}).get("age")
+                if age is not None and dit is not None and age != dit:
+                    self.defaut("G", ident, "âge de la fiche (%s) différent de celui du registre (%s) : écrire {%s.age}" % (dit, age, p))
+
     # ------------------------------------------------------------------ A, T : ce que les métiers trouvent dans les fichiers
     def cite_prod(self, v):
         if isinstance(v, str):
@@ -1064,6 +1116,7 @@ class Controle:
         self.filme()
         self.contraintes_portee()
         self.lots_passes()
+        self.noms_globales()
         self.metiers()
         self.durees()
 

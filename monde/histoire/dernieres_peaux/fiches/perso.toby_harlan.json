@@ -5,13 +5,13 @@
  "sorte": "personnage",
  "parent": null,
  "enfants": [],
- "titre": "Toby Harlan",
- "resume": "Jeune trappeur de Mossback qui a relevé les lignes d'Abel en le croyant perdu. Il piège mieux que lui, parle vite et s'excuse trop.",
+ "titre": "{toby_harlan.complet}",
+ "resume": "Jeune trappeur {de lieu:trappeurs.court} qui a relevé les lignes {de abel} en le croyant perdu. Il piège mieux que lui, parle vite et s'excuse trop.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
   "Relecture par un autre lot, puis validation de l'auteur.",
-  "Le lot ch3 complète les stades de Mossback."
+  "Le lot ch3 complète les stades {de lieu:trappeurs.court}."
  ],
  "relu_par": [],
  "auteur": "personnages",
@@ -48,7 +48,7 @@
   {
    "metier": "personnages",
    "quoi": "Corps, visage, mains.",
-   "fait_quand": "À côté d'Abel : plus petit, plus vif ; mains gercées lisibles à 65 mm. Quatre passes.",
+   "fait_quand": "À côté {de abel} : plus petit, plus vif ; mains gercées lisibles à 65 mm. Quatre passes.",
    "production": [
     "mod_toby"
    ]
@@ -56,15 +56,15 @@
   {
    "metier": "tenues",
    "quoi": "La tenue d'hiver.",
-   "fait_quand": "Les raquettes étroites laissent une trace plus étroite que celles d'Abel, mesurable au sol.",
+   "fait_quand": "Les raquettes étroites laissent une trace plus étroite que celles {de abel}, mesurable au sol.",
    "production": [
     "ten_toby_hiver"
    ]
   },
   {
    "metier": "voix",
-   "quoi": "La voix de Toby.",
-   "fait_quand": "Les quatre exemples sont dits plus vite que n'importe quelle réplique d'Abel.",
+   "quoi": "La voix {de toby_harlan}.",
+   "fait_quand": "Les quatre exemples sont dits plus vite que n'importe quelle réplique {de abel}.",
    "production": [
     "voix_toby"
    ]
@@ -72,21 +72,21 @@
  ],
  "contenu": {
   "identite": {
-   "nom": "Toby Harlan",
-   "age": 27,
-   "communaute": "montagnard anglophone de Mossback Trappers' Camp",
+   "nom": "{toby_harlan.complet}",
+   "age": "{toby_harlan.age}",
+   "communaute": "montagnard anglophone {de lieu:trappeurs}",
    "langue": "anglais",
    "metier": "trappeur l'hiver, fendeur de bardeaux l'été",
-   "famille": "Sa femme Ruth, 25 ans ; deux enfants, dont Annie, quatre ans ; un frère, Dale."
+   "famille": "Sa femme {ruth_harlan}, 25 ans ; deux enfants, dont {annie_harlan}, quatre ans ; un frère, {dale_harlan}."
   },
-  "role": "Celui qui l'a déjà remplacé, et bien. Le maître qu'Abel a eu en Jonas, à l'envers : le jeune sait mieux.",
+  "role": "Celui qui l'a déjà remplacé, et bien. Le maître {que abel} a eu en {jonas_rudd}, à l'envers : le jeune sait mieux.",
   "apparence": {
    "corps": "Moyen, sec, vif ; il ne tient pas en place.",
    "visage": "Blond roux, barbe de dix jours, les pommettes brûlées par la neige.",
    "marques": [
     "les mains gercées : il noue sans moufles"
    ],
-   "de_loin": "Des raquettes étroites, une claie haute, un pas plus court et plus rapide que celui d'Abel."
+   "de_loin": "Des raquettes étroites, une claie haute, un pas plus court et plus rapide que celui {de abel}."
   },
   "tenues": [
    {
@@ -98,11 +98,11 @@
      "raquettes étroites, longues",
      "moufles de laine, souvent dans la poche"
     ],
-    "ce_que_cela_dit": "Moins bien équipé qu'Abel, et plus vite.",
+    "ce_que_cela_dit": "Moins bien équipé {que abel}, et plus vite.",
     "production": "ten_toby_hiver"
    },
    {
-    "quand": "chapitre 3, à Shingle Ring",
+    "quand": "chapitre 3, à {lieu:h_bardeaux}",
     "pieces": [
      "chemise, bretelles, tablier de cuir de fendeur"
     ],
@@ -122,12 +122,12 @@
    "facon": "Il s'excuse avant qu'on lui reproche. Il dit les comptes : tant de peaux, tant de jours.",
    "exemples": [
     "J'ai tout compté. Tes pièges, les miens, c'est à part. C'est écrit, je peux te montrer.",
-    "Je peux avoir Virgil d'ici.",
+    "Je peux avoir {virgil_sligh} d'ici.",
     "Où t'as appris ça ?",
     "À la chasse ?"
    ],
    "ne_dit_jamais": [
-    "qu'il piège mieux qu'Abel"
+    "qu'il piège mieux {que abel}"
    ],
    "distribution": "Une voix jeune qui va plus vite que sa pensée. Jamais geignarde."
   },
@@ -135,11 +135,11 @@
    "Noue mains nues : deux tours, une boucle.",
    "Se retourne tous les vingt pas quand il marche devant.",
    "Ôte sa moufle droite avant de dire qu'il peut tirer.",
-   "Regarde les mains d'Abel après la glace, plus jamais sa figure quand il lui parle de ça."
+   "Regarde les mains {de abel} après la glace, plus jamais sa figure quand il lui parle de ça."
   ],
   "veut": "Une maison à lui avant ses trente ans, et ne plus fendre de bardeau l'été.",
   "limites": [
-   "Il ne vole pas : il a compté chaque peau prise sur les pièges d'Abel.",
+   "Il ne vole pas : il a compté chaque peau prise sur les pièges {de abel}.",
    "Sur la glace, il ne tire pas le premier et ne touche personne."
   ],
   "sait": [
@@ -166,7 +166,7 @@
    }
   ],
   "sait_faire": [
-   "piéger mieux qu'Abel",
+   "piéger mieux {que abel}",
    "tenir deux comptes",
    "fendre le bardeau"
   ],
@@ -182,14 +182,14 @@
   "combat": "Il épaule et ses mains ne sont pas sûres. S'il tire, il manque.",
   "ou": [
    {
-    "quand": "P2, avant Krummholz Den",
+    "quand": "P2, avant {lieu:z01_pins_couches}",
     "lieu": "z01_pins_couches",
     "fait": "Bivouaque sous les pins et retend la ligne."
    },
    {
     "quand": "P2, après",
     "lieu": "lac_gele",
-    "fait": "Marche avec Abel le long de la rive.",
+    "fait": "Marche avec {abel} le long de la rive.",
     "si": {
      "vivant": "toby_harlan"
     }
@@ -197,7 +197,7 @@
    {
     "quand": "P3",
     "lieu": "cabane_abel",
-    "fait": "Attend qu'Abel parle (N1).",
+    "fait": "Attend {que abel} parle (N1).",
     "si": {
      "vivant": "toby_harlan"
     }
@@ -223,12 +223,12 @@
    {
     "quand": "chapitre 3 et après",
     "lieu": "trappeurs",
-    "fait": "Chez lui, à Mossback."
+    "fait": "Chez lui, à {lieu:trappeurs.court}."
    }
   ],
   "interactions": [
    {
-    "stade": "P2, à Krummholz Den (dp.p.2.e3)",
+    "stade": "P2, à {lieu:z01_pins_couches} (dp.p.2.e3)",
     "de": "dp.p.2.e3",
     "a": "dp.p.2.e3",
     "parler": {
@@ -274,7 +274,7 @@
     },
     "parler": {
      "possible": true,
-     "suite": "Il nomme les Sligh ; sur la rive, il propose de tirer, et « Non. » le fait baisser."
+     "suite": "Il nomme les {virgil_sligh.famille} ; sur la rive, il propose de tirer, et « Non. » le fait baisser."
     },
     "troquer": {
      "possible": false,
@@ -330,15 +330,15 @@
     },
     "tuer": {
      "possible": true,
-     "suite": "N1 vaut « reprendre » ; Ruth et Dale tiennent Mossback."
+     "suite": "N1 vaut « reprendre » ; {ruth_harlan} et {dale_harlan} tiennent {lieu:trappeurs.court}."
     },
     "voler": {
      "possible": false,
-     "suite": "Les peaux de Toby sont à part : le jeu ne propose pas de les prendre."
+     "suite": "Les peaux {de toby_harlan} sont à part : le jeu ne propose pas de les prendre."
     }
    },
    {
-    "stade": "chapitre 3, Shingle Ring et Mossback",
+    "stade": "chapitre 3, {lieu:h_bardeaux} et {lieu:trappeurs.court}",
     "de": "dp.c3.9",
     "a": "dp.c3.13",
     "si": {
@@ -358,15 +358,15 @@
     },
     "menacer": {
      "possible": false,
-     "suite": "À Mossback, devant les enfants, la touche ne répond pas."
+     "suite": "À {lieu:trappeurs.court}, devant les enfants, la touche ne répond pas."
     },
     "frapper": {
      "possible": false,
-     "suite": "À Mossback, non : les enfants sont là. Ailleurs, à écrire par le lot ch3."
+     "suite": "À {lieu:trappeurs.court}, non : les enfants sont là. Ailleurs, à écrire par le lot ch3."
     },
     "tuer": {
      "possible": false,
-     "suite": "À Mossback, non. Ailleurs, à écrire par le lot ch3."
+     "suite": "À {lieu:trappeurs.court}, non. Ailleurs, à écrire par le lot ch3."
     },
     "voler": {
      "possible": false,
@@ -374,15 +374,15 @@
     }
    }
   ],
-  "arc": "Selon N1 : associé reconnaissant, fermier d'un vieux qui prend sa part, ou bûcheron amer à Shingle Ring. Au chapitre 3 il redescend de la haute ligne, volé de son hiver par un homme à qui Abel a décrit le chemin.",
+  "arc": "Selon N1 : associé reconnaissant, fermier d'un vieux qui prend sa part, ou bûcheron amer à {lieu:h_bardeaux}. Au chapitre 3 il redescend de la haute ligne, volé de son hiver par un homme à qui {abel} a décrit le chemin.",
   "derniere_apparition": "Chapitre 3, quand il redescend de la haute ligne et que sa fille se cache de lui. Épilogue : une peau de martre arrive par la poste pour « la demoiselle », ou un mandat de onze dollars, ou rien.",
   "si_tue": {
-   "quoi": "Ruth tient le camp avec Dale ; les scènes de Mossback se jouent sans homme qui rentre, et c'est Ruth qui dit à Abel qu'il n'a plus de maison là-haut.",
+   "quoi": "{ruth_harlan} tient le camp avec {dale_harlan} ; les scènes {de lieu:trappeurs.court} se jouent sans homme qui rentre, et c'est {ruth_harlan} qui dit à {abel} qu'il n'a plus de maison là-haut.",
    "remplacant": "ruth_harlan",
-   "nouvelle": "Kittredge le trouve ; Ruth l'apprend par lui."
+   "nouvelle": "{enoch_kittredge.famille} le trouve ; {ruth_harlan} l'apprend par lui."
   },
   "consignes_modele": [
-   "Plus petit qu'Abel d'une demi-tête.",
+   "Plus petit {que abel} d'une demi-tête.",
    "Les mains nues et gercées, visibles en gros plan."
   ],
   "animations": [

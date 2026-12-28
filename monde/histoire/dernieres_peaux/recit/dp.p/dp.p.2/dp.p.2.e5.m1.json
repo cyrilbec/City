@@ -69,8 +69,8 @@
   },
   {
    "id": "gardez",
-   "cas": "Descendre, écouter Virgil, choisir « Gardez-les. ».",
-   "attendu": "laisse, 0 ; les Sligh repartent ; Virgil ne tire pas.",
+   "cas": "Descendre, écouter {virgil_sligh}, choisir « Gardez-les. ».",
+   "attendu": "laisse, 0 ; les {virgil_sligh.famille} repartent ; {virgil_sligh} ne tire pas.",
    "verifie": [
     "p2_sligh"
    ],
@@ -84,7 +84,7 @@
   {
    "id": "prise_puis_moitie",
    "cas": "Prendre le fusil, « La moitié. ».",
-   "attendu": "moitie, 6 ; fusil chez Virgil, vide.",
+   "attendu": "moitie, 6 ; fusil chez {virgil_sligh}, vide.",
    "verifie": [
     "p2_sligh",
     "p2_peaux_reprises"
@@ -98,8 +98,8 @@
   },
   {
    "id": "prise_puis_coup",
-   "cas": "Prendre le fusil, « Les douze. », un coup à Orrin.",
-   "attendu": "repris, 12 ; trois Sligh vivants.",
+   "cas": "Prendre le fusil, « Les douze. », un coup à {orrin_sligh}.",
+   "attendu": "repris, 12 ; trois {virgil_sligh.famille} vivants.",
    "verifie": [
     "p2_sligh",
     "mort.orrin_sligh"
@@ -113,7 +113,7 @@
   },
   {
    "id": "deuxieme_coup",
-   "cas": "Même cas, puis un second coup sur Orrin à terre.",
+   "cas": "Même cas, puis un second coup sur {orrin_sligh} à terre.",
    "attendu": "tues ; mort.orrin_sligh ; pays.morts_connues = 1.",
    "verifie": [
     "p2_sligh",
@@ -128,7 +128,7 @@
   },
   {
    "id": "moitie_puis_tir",
-   "cas": "Après « La moitié. », tirer dans le dos de Dewey.",
+   "cas": "Après « La moitié. », tirer dans le dos {de dewey_sligh}.",
    "attendu": "tues remplace moitie ; 12 peaux.",
    "verifie": [
     "p2_sligh",
@@ -145,7 +145,7 @@
   {
    "id": "riposte",
    "cas": "Épauler à trente mètres et ne rien faire.",
-   "attendu": "Virgil tire à 1,5 s ; Abel tombe ; reprise sur la rive ; aucune variable écrite.",
+   "attendu": "{virgil_sligh} tire à 1,5 s ; {abel} tombe ; reprise sur la rive ; aucune variable écrite.",
    "verifie": [
     "p2_sligh"
    ],
@@ -169,36 +169,36 @@
    {
     "id": "d_vue",
     "sorte": "entree_scene",
-    "detail": "Abel est sur l'avancée ou la rive, les Sligh visibles."
+    "detail": "{abel} est sur l'avancée ou la rive, les {virgil_sligh.famille} visibles."
    },
    {
     "id": "d_recul",
     "sorte": "distance",
-    "detail": "Abel s'éloigne de la rive vers le sud de plus de 150 m, ou les Sligh ont atteint la rive est (six minutes sans qu'il descende).",
+    "detail": "{abel} s'éloigne de la rive vers le sud de plus de 150 m, ou les {virgil_sligh.famille} ont atteint la rive est (six minutes sans qu'il descende).",
     "lieu": "lac_gele"
    },
    {
     "id": "d_glace",
     "sorte": "zone",
-    "detail": "Abel pose le pied sur la glace.",
+    "detail": "{abel} pose le pied sur la glace.",
     "lieu": "lac_gele"
    },
    {
     "id": "d_30",
     "sorte": "distance",
-    "detail": "Abel est à moins de trente mètres de Virgil.",
+    "detail": "{abel} est à moins de trente mètres {de virgil_sligh}.",
     "rayon_m": 30
    },
    {
     "id": "d_arme",
     "sorte": "arme_levee",
-    "detail": "Abel épaule la carabine à moins de quarante mètres de Virgil vivant et armé.",
+    "detail": "{abel} épaule la carabine à moins de quarante mètres {de virgil_sligh} vivant et armé.",
     "rayon_m": 40
    },
    {
     "id": "d_prise",
     "sorte": "geste",
-    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres de Virgil qui le tient en joue."
+    "detail": "Le joueur fait le geste « prendre » à moins de deux mètres {de virgil_sligh} qui le tient en joue."
    },
    {
     "id": "d_gardez",
@@ -213,27 +213,27 @@
    {
     "id": "d_coup",
     "sorte": "degat",
-    "detail": "Abel frappe Orrin, qui vient avec la gaffe après « Les douze. »."
+    "detail": "{abel} frappe {orrin_sligh}, qui vient avec la gaffe après « Les douze. »."
    },
    {
     "id": "d_mort_virgil",
     "sorte": "mort",
-    "detail": "Virgil Sligh meurt."
+    "detail": "{virgil_sligh.complet} meurt."
    },
    {
     "id": "d_mort_orrin",
     "sorte": "mort",
-    "detail": "Orrin Sligh meurt."
+    "detail": "{orrin_sligh.complet} meurt."
    },
    {
     "id": "d_mort_dewey",
     "sorte": "mort",
-    "detail": "Dewey Sligh meurt."
+    "detail": "{dewey_sligh.complet} meurt."
    },
    {
     "id": "d_abel_tombe",
     "sorte": "degat",
-    "detail": "Abel reçoit la balle de Virgil ou trois coups de gaffe."
+    "detail": "{abel} reçoit la balle {de virgil_sligh} ou trois coups de gaffe."
    }
   ],
   "regles": [
@@ -286,13 +286,13 @@
     "quand": "d_30",
     "alors": [],
     "lance": "dp.p.2.e5.m3",
-    "note": "Virgil lâche la corde, prend le fusil, dit sa première réplique. Les deux autres s'arrêtent."
+    "note": "{virgil_sligh} lâche la corde, prend le fusil, dit sa première réplique. Les deux autres s'arrêtent."
    },
    {
     "id": "r_virgil_tire",
     "quand": "d_arme",
     "alors": [],
-    "note": "Virgil tire une fois, après une seconde et demie. La balle touche si Abel n'a ni tiré ni bougé ; sinon elle part dans la glace. Il n'a qu'un coup et vingt secondes pour recharger."
+    "note": "{virgil_sligh} tire une fois, après une seconde et demie. La balle touche si {abel} n'a ni tiré ni bougé ; sinon elle part dans la glace. Il n'a qu'un coup et vingt secondes pour recharger."
    },
    {
     "id": "r_prise",
@@ -315,7 +315,7 @@
      },
      {
       "objet": "fusil_sligh",
-      "etat": "dans les mains d'Abel",
+      "etat": "dans les mains {de abel}",
       "chez": "abel"
      }
     ],
@@ -340,7 +340,7 @@
      },
      {
       "objet": "fusil_sligh",
-      "etat": "rendu vide, la cartouche dans la poche d'Abel",
+      "etat": "rendu vide, la cartouche dans la poche {de abel}",
       "chez": "virgil_sligh"
      }
     ],
@@ -385,7 +385,7 @@
      }
     ],
     "issue": "repris",
-    "note": "Un coup suffit : Orrin tombe assis. Un second coup sur un homme à terre le tue (règle r_mort_orrin)."
+    "note": "Un coup suffit : {orrin_sligh} tombe assis. Un second coup sur un homme à terre le tue (règle r_mort_orrin)."
    },
    {
     "id": "r_mort_virgil",
@@ -497,10 +497,10 @@
    }
   ],
   "garde_fous": [
-   "Les Sligh ne tirent jamais les premiers, sauf carabine épaulée à moins de quarante mètres.",
-   "Toby ne tire que si Abel a tiré ou si Virgil a tiré ; s'il tire, il manque : aucune mort n'est de sa main.",
-   "Un Sligh qui fuit ne se retourne pas ; il laisse le traîneau dès qu'un de ses frères est à terre.",
-   "Si le joueur reste sur la glace sans rien faire, fusil en joue sur lui, pendant vingt secondes, Virgil dit « Reste où t'es. » une seconde fois et recule vers le traîneau : le joueur n'est jamais forcé d'agir.",
+   "Les {virgil_sligh.famille} ne tirent jamais les premiers, sauf carabine épaulée à moins de quarante mètres.",
+   "{toby_harlan} ne tire que si {abel} a tiré ou si {virgil_sligh} a tiré ; s'il tire, il manque : aucune mort n'est de sa main.",
+   "Un {virgil_sligh.famille} qui fuit ne se retourne pas ; il laisse le traîneau dès qu'un de ses frères est à terre.",
+   "Si le joueur reste sur la glace sans rien faire, fusil en joue sur lui, pendant vingt secondes, {virgil_sligh} dit « Reste où t'es. » une seconde fois et recule vers le traîneau : le joueur n'est jamais forcé d'agir.",
    "Dès qu'une issue est écrite, les suivantes ne peuvent que monter : laisse, moitie, repris, tues. Tuer après avoir marchandé écrit « tues ».",
    "Le cercle de quarante mètres n'est pas un mur : en sortir vers la rive vaut « laisse » si rien d'autre n'est écrit.",
    "Aucun enfant n'existe dans la scène ni à portée de vue ; le lieu n'en loge pas."

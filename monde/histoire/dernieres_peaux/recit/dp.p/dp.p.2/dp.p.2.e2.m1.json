@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e2",
  "enfants": [],
  "titre": "L'appât",
- "resume": "Deux chiens morts sans blessure près d'une carcasse saupoudrée. Abel la recouvre.",
+ "resume": "Deux chiens morts sans blessure près d'une carcasse saupoudrée. {abel} la recouvre.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -54,7 +54,7 @@
   {
    "metier": "décors",
    "quoi": "Des corbeaux qui tournent au-dessus du creux et ne se posent jamais.",
-   "fait_quand": "Visibles du troisième piège ; ils s'écartent de trente mètres quand Abel entre dans le creux et reviennent quand il sort.",
+   "fait_quand": "Visibles du troisième piège ; ils s'écartent de trente mètres quand {abel} entre dans le creux et reviennent quand il sort.",
    "production": [
     "fx_corbeaux"
    ]

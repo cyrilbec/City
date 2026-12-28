@@ -64,7 +64,7 @@
   {
    "metier": "conception de jeu",
    "quoi": "La touche qui ne répond pas.",
-   "fait_quand": "Devant Odile, un testeur qui presse « viser » ne voit ni message ni refus : Abel a le chapeau dans les mains."
+   "fait_quand": "Devant {odile_thibodeaux}, un testeur qui presse « viser » ne voit ni message ni refus : {abel} a le chapeau dans les mains."
   }
  ],
  "tests": [
@@ -85,7 +85,7 @@
   {
    "id": "premiere",
    "cas": "Première violence, puis camp suivant.",
-   "attendu": "La lettre de 1908 est proposée.",
+   "attendu": "La lettre de {g:annee-18} est proposée.",
    "verifie": [
     "violence.premiere_faite"
    ]
@@ -132,7 +132,7 @@
    },
    {
     "id": "premiere",
-    "regle": "À la première violence du jeu, violence.premiere_faite devient vrai : le camp suivant propose la lettre de Philomène de 1908.",
+    "regle": "À la première violence du jeu, violence.premiere_faite devient vrai : le camp suivant propose la lettre {de philomene_doucet} de {g:annee-18}.",
     "effets": [
      {
       "ecrit": "violence.premiere_faite",
@@ -150,11 +150,11 @@
    },
    {
     "id": "jamais",
-    "regle": "Devant les siens, devant Cobb avant le vol, devant un enfant : les touches « viser » et « frapper » ne répondent pas, et la scène dit pourquoi ses mains sont prises."
+    "regle": "Devant les siens, devant {earl_cobb.famille} avant le vol, devant un enfant : les touches « viser » et « frapper » ne répondent pas, et la scène dit pourquoi ses mains sont prises."
    },
    {
     "id": "tomber",
-    "regle": "Abel ne meurt pas : touché, il tombe, et le jeu reprend au dernier point ; ce qui s'était passé dans la tentative est défait."
+    "regle": "{abel} ne meurt pas : touché, il tombe, et le jeu reprend au dernier point ; ce qui s'était passé dans la tentative est défait."
    }
   ],
   "etats": [
@@ -168,7 +168,7 @@
    },
    {
     "variable": "violence.premiere_faite",
-    "role": "Écrite ici, lue par le camp (lettre de 1908)."
+    "role": "Écrite ici, lue par le camp (lettre de {g:annee-18})."
    },
    {
     "variable": "pays.morts_connues",
@@ -192,7 +192,7 @@
   },
   "affichage": [
    "Aucune barre de vie, aucune jauge d'honneur, aucun réticule hors de la visée.",
-   "« Pas ce soir. » est dit par Abel, pas écrit."
+   "« Pas ce soir. » est dit par {abel}, pas écrit."
   ],
   "sauvegarde": "Les trois variables, les morts.",
   "limites": [

@@ -88,7 +88,7 @@
    },
    {
     "sorte": "decouverte",
-    "quoi": "Sa première cabane, celle de 1912 : le toit crevé, une planche à peaux à sa taille de main.",
+    "quoi": "Sa première cabane, celle de {g:annee-14} : le toit crevé, une planche à peaux à sa taille de main.",
     "lieu": "z01_cabane_ecrasee",
     "minutes": 5
    },

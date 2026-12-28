@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e5",
  "enfants": [],
  "titre": "« T'étais mort »",
- "resume": "Ce qui se dit sur la glace, manette en main : Toby sur la rive, Virgil à trente pas, puis fusil en main.",
+ "resume": "Ce qui se dit sur la glace, manette en main : {toby_harlan} sur la rive, {virgil_sligh} à trente pas, puis fusil en main.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -38,14 +38,14 @@
  ],
  "si_mort": {
   "toby_harlan": {
-   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+   "sans": "{abel} est seul. Personne ne nomme les {virgil_sligh.famille} ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
   }
  },
  "a_produire": [
   {
    "metier": "voix",
    "quoi": "Quatorze répliques, cinq voix ; celles de la glace enregistrées criées, à distance.",
-   "fait_quand": "Les répliques de Virgil s'entendent à trente mètres sans être comprises à cent ; le juron d'Abel est dit pendant l'effort, pas après.",
+   "fait_quand": "Les répliques {de virgil_sligh} s'entendent à trente mètres sans être comprises à cent ; le juron {de abel} est dit pendant l'effort, pas après.",
    "production": [
     "voix_abel",
     "voix_toby",
@@ -60,19 +60,26 @@
   {
    "metier": "interface",
    "quoi": "Les choix de parole pendant que le joueur marche.",
-   "fait_quand": "Les choix s'affichent sans arrêter le jeu ni ralentir Abel ; ne pas choisir, c'est le geste (avancer, rester).",
+   "fait_quand": "Les choix s'affichent sans arrêter le jeu ni ralentir {abel} ; ne pas choisir, c'est le geste (avancer, rester).",
    "production": [
     "ihm_choix_parole"
    ]
   }
  ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.surnom",
+   "passage": "{abel.surnom}. Je peux l'avoir.",
+   "pourquoi": "Diminutif dit à voix basse, comme un appel : à redire avec le nouveau diminutif."
+  }
+ ],
  "contenu": {
   "filme": false,
-  "langue": "anglais, rendu en français neutre et raide ; les Sligh mangent leurs fins de phrases",
+  "langue": "anglais, rendu en français neutre et raide ; les {virgil_sligh.famille} mangent leurs fins de phrases",
   "qui_sait_quoi": [
-   "Les Sligh croyaient Abel mort et la ligne à personne.",
-   "Toby sait compter les peaux et à qui elles sont.",
-   "Personne ici ne sait d'où viennent les mains d'Abel."
+   "Les {virgil_sligh.famille} croyaient {abel} mort et la ligne à personne.",
+   "{toby_harlan} sait compter les peaux et à qui elles sont.",
+   "Personne ici ne sait d'où viennent les mains {de abel}."
   ],
   "mise_en_place": "Rien n'arrête le joueur : il marche, vise ou s'en va pendant que les autres parlent. Les répliques de la rive se disent à trois pas ; celles de la glace se crient à trente.",
   "debut": [
@@ -82,7 +89,7 @@
    {
     "id": "d_ici",
     "qui": "toby_harlan",
-    "texte": "Je peux avoir Virgil d'ici.",
+    "texte": "Je peux avoir {virgil_sligh} d'ici.",
     "si": {
      "vivant": "toby_harlan"
     },
@@ -108,7 +115,7 @@
    {
     "id": "d_ici_2",
     "qui": "toby_harlan",
-    "texte": "Abe. Je peux l'avoir.",
+    "texte": "{abel.surnom}. Je peux l'avoir.",
     "si": {
      "vivant": "toby_harlan"
     },
@@ -153,7 +160,7 @@
    {
     "id": "virgil",
     "qui": "dewey_sligh",
-    "texte": "Virgil !",
+    "texte": "{virgil_sligh} !",
     "ton": "crié, voix qui casse",
     "vers": [
      "mort"
@@ -197,7 +204,7 @@
     "qui": "virgil_sligh",
     "texte": "Reste où t'es.",
     "ton": "plus fort",
-    "jeu": "Le canon monte à la poitrine d'Abel.",
+    "jeu": "Le canon monte à la poitrine {de abel}.",
     "vers": [
      "juron"
     ]
@@ -236,7 +243,7 @@
    {
     "id": "donne_lui",
     "qui": "orrin_sligh",
-    "texte": "Donne-lui, Virgil.",
+    "texte": "Donne-lui, {virgil_sligh}.",
     "ton": "fatigué",
     "vers": [
      "six"
@@ -276,7 +283,7 @@
      "vivant": "toby_harlan"
     },
     "ton": "bas, il compte ses nœuds",
-    "jeu": "Au traîneau, quand les Sligh sont partis. Il ne regarde pas Abel."
+    "jeu": "Au traîneau, quand les {virgil_sligh.famille} sont partis. Il ne regarde pas {abel}."
    }
   ],
   "apres": "Le silence revient avec la note de la glace. Sur la rive est, la fumée de la cabane."

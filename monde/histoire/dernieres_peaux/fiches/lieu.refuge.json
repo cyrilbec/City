@@ -5,8 +5,8 @@
  "sorte": "lieu",
  "parent": null,
  "enfants": [],
- "titre": "Graystone Refuge",
- "resume": "Le refuge de Kittredge, où Abel s'est relevé. Ce que l'histoire y ajoute, et ses états selon l'avancée.",
+ "titre": "{lieu:refuge}",
+ "resume": "Le refuge {de enoch_kittredge.famille}, où {abel} s'est relevé. Ce que l'histoire y ajoute, et ses états selon l'avancée.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -59,7 +59,7 @@
   {
    "metier": "programmation",
    "quoi": "Le choix de l'état.",
-   "fait_quand": "Les cinq cas (Kittredge mort ; épilogue ; après le col ; liberté ; début) donnent chacun le bon état, de haut en bas.",
+   "fait_quand": "Les cinq cas ({enoch_kittredge.famille} mort ; épilogue ; après le col ; liberté ; début) donnent chacun le bon état, de haut en bas.",
    "production": [
     "code_etats_lieux"
    ]
@@ -72,12 +72,12 @@
  ],
  "contenu": {
   "carte": "refuge",
-  "ce_que_l_histoire_ajoute": "La carte décrit le bâtiment, le gardien et son chien. L'histoire y met un lit où un homme a passé six semaines, une carabine à un clou, une lettre montée avec le ravitaillement, et un appentis que Kittredge veut finir avant la saison des marcheurs.",
+  "ce_que_l_histoire_ajoute": "La carte décrit le bâtiment, le gardien et son chien. L'histoire y met un lit où un homme a passé six semaines, une carabine à un clou, une lettre montée avec le ravitaillement, et un appentis {que enoch_kittredge.famille} veut finir avant la saison des marcheurs.",
   "interieur": "Une pièce de huit mètres sur cinq (carte). Les meubles ci-dessous sont ceux que l'histoire demande ; le reste est libre.",
   "plan": [
    "Porte au sud, près du banc extérieur ; elle ouvre sur le lac, à trois cents mètres au nord-est par le sentier.",
    "Poêle au centre, table et deux bancs devant.",
-   "Lit d'Abel : contre le mur nord, le plus loin de la porte.",
+   "Lit {de abel} : contre le mur nord, le plus loin de la porte.",
    "Clou de la carabine : à droite de la porte, à hauteur d'épaule ; les raquettes sous le banc intérieur.",
    "Appentis à bois contre le pignon ouest ; billot et hache devant.",
    "Barre d'attache des mules : contre le pignon est."
@@ -90,7 +90,7 @@
     "production": "dec_lit_refuge"
    },
    {
-    "quoi": "La carabine d'Abel",
+    "quoi": "La carabine {de abel}",
     "ou": "au clou, à droite de la porte",
     "objet": "carabine",
     "role": "Prise en P2 (préparation P24)."
@@ -98,13 +98,13 @@
    {
     "quoi": "Un traîneau à bras, une sangle d'homme",
     "ou": "dressé contre l'appentis",
-    "role": "Celui dans lequel Kittredge l'a descendu. Personne n'en parle.",
+    "role": "Celui dans lequel {enoch_kittredge.famille} l'a descendu. Personne n'en parle.",
     "production": "acc_traineau_kittredge"
    },
    {
     "quoi": "L'appentis à moitié bardé : des planches neuves d'un côté, la charpente nue de l'autre",
     "ou": "pignon ouest",
-    "role": "Ce que Kittredge veut finir ; avance d'un état à l'autre.",
+    "role": "Ce {que enoch_kittredge.famille} veut finir ; avance d'un état à l'autre.",
     "dimensions": "trois mètres sur deux"
    },
    {
@@ -146,7 +146,7 @@
   "etats": [
    {
     "id": "froid",
-    "quand": "Kittredge est mort",
+    "quand": "{enoch_kittredge.famille} est mort",
     "si": [
      {
       "mort": "enoch_kittredge"
@@ -165,7 +165,7 @@
     "presents": [
      {
       "qui": "major",
-      "fait": "Couché devant la porte. Suit Abel jusqu'au col, puis remonte."
+      "fait": "Couché devant la porte. Suit {abel} jusqu'au col, puis remonte."
      }
     ],
     "actions": [
@@ -188,7 +188,7 @@
     ],
     "decor": [
      "l'appentis fini, bardé de neuf",
-     "le lit d'Abel replié contre le mur",
+     "le lit {de abel} replié contre le mur",
      "le cadre de la fenêtre sans carte postale",
      "des sacs de marcheurs sous le banc"
     ],
@@ -213,11 +213,11 @@
       "quoi": "Une soupe contre des bûches."
      }
     ],
-    "ce_qui_a_change": "La carte postale est partie pour Decima Point."
+    "ce_qui_a_change": "La carte postale est partie pour {lieu:h_pointe_decima}."
    },
    {
     "id": "apres_le_col",
-    "quand": "Abel est descendu et remonte voir la neige",
+    "quand": "{abel} est descendu et remonte voir la neige",
     "si": [
      {
       "vivant": "enoch_kittredge"
@@ -227,7 +227,7 @@
      }
     ],
     "decor": [
-     "le lit d'Abel replié",
+     "le lit {de abel} replié",
      "l'appentis un peu plus avancé",
      "le clou vide"
     ],
@@ -286,7 +286,7 @@
      },
      {
       "qui": "major",
-      "fait": "Suit Abel jusqu'au premier piège et revient."
+      "fait": "Suit {abel} jusqu'au premier piège et revient."
      },
      {
       "qui": "mule_kittredge",
@@ -337,7 +337,7 @@
     ],
     "actions": [
      {
-      "quoi": "Fendre le bois de Kittredge.",
+      "quoi": "Fendre le bois {de enoch_kittredge.famille}.",
       "cout": "sa soupe",
       "noeud": "dp.p.1"
      },
@@ -359,7 +359,7 @@
     "quoi": "Ouvert à toute heure, à toute époque du jeu."
    },
    {
-    "quoi": "Du refuge, passer le col avant le ballot : Abel s'arrête au mur coupe-vent.",
+    "quoi": "Du refuge, passer le col avant le ballot : {abel} s'arrête au mur coupe-vent.",
     "contrainte": "pas_les_mains_vides",
     "si": {
      "pas_fait": "dp.p.4"
@@ -373,7 +373,7 @@
    "dp.z01.crane"
   ],
   "betes": [
-   "Major, le chien de Kittredge (carte : un gardien et son chien).",
+   "{major}, le chien {de enoch_kittredge.famille} (carte : un gardien et son chien).",
    "Les corbeaux du tas de déchets (carte)."
   ]
  }

@@ -8,7 +8,7 @@
   "dp.z01.releve.e2.m1"
  ],
  "titre": "Le cahier",
- "resume": "Dans la station, Finch charge le poêle et ne se retourne pas. Le cahier est ouvert sur la table, rempli jusqu'à hier.",
+ "resume": "Dans la station, {lowell_finch.famille} charge le poêle et ne se retourne pas. Le cahier est ouvert sur la table, rempli jusqu'à hier.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -49,8 +49,8 @@
   },
   "deroule": [
    "Une pièce : un poêle, une table, un lit de camp, un baromètre, le cahier ouvert.",
-   "Finch parle le dos tourné. Le joueur peut regarder le cahier pendant ce temps.",
-   "Finch dit ce qu'il a fait, et demande.",
+   "{lowell_finch.famille} parle le dos tourné. Le joueur peut regarder le cahier pendant ce temps.",
+   "{lowell_finch.famille} dit ce qu'il a fait, et demande.",
    "Le joueur accepte ou refuse."
   ],
   "issues": [
@@ -99,10 +99,10 @@
    },
    {
     "id": "finch_tue",
-    "titre": "Finch est mort",
+    "titre": "{lowell_finch.famille} est mort",
     "comment": "Le frapper ou tirer. Rien n'y invite : il n'a pas d'arme et ne se défend pas.",
     "violente": true,
-    "prix": "La station reste froide. Kittredge la trouve au ravitaillement ; dans les Monts, on se tait quand Abel entre.",
+    "prix": "La station reste froide. {enoch_kittredge.famille} la trouve au ravitaillement ; dans les Monts, on se tait quand {abel} entre.",
     "effets": [
      {
       "tue": "lowell_finch"
@@ -138,7 +138,7 @@
    "distance_m": 4,
    "parcours": "Une pièce de six mètres sur quatre (carte : z01_station_neiges).",
    "poses": [
-    "le poêle au fond à gauche, Finch devant, de dos",
+    "le poêle au fond à gauche, {lowell_finch.famille} devant, de dos",
     "la table sous la fenêtre essuyée ; le cahier ouvert, un crayon, une règle",
     "au mur : un baromètre, un calendrier barré jusqu'à hier, une peau de mouton pendue",
     "près de la porte : une caisse de lard entamée, presque vide"

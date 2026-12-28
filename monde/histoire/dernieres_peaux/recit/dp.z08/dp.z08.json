@@ -37,7 +37,7 @@
    "dp.c2",
    "dp.c3"
   ],
-  "ce_qui_retient": "Les pins entaillés, le camp de Rainey, la sciure de Yellow Row, les bergers basques, Mullet Harbor et sa criée.",
+  "ce_qui_retient": "Les pins entaillés, le camp {de dell_rainey.famille}, la sciure {de lieu:scierie}, les bergers basques, {lieu:port} et sa criée.",
   "activites": []
  }
 }

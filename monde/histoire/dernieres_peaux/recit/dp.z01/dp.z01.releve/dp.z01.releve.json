@@ -10,7 +10,7 @@
   "dp.z01.releve.e3"
  ],
  "titre": "Le relevé",
- "resume": "À la Snow Station, un observateur de vingt-deux ans n'est pas sorti lire ses perches à neige depuis trois semaines et a rempli son cahier quand même. Abel peut aller les lire.",
+ "resume": "À la {lieu:z01_station_neiges}, un observateur de {lowell_finch.age:lettres} ans n'est pas sorti lire ses perches à neige depuis trois semaines et a rempli son cahier quand même. {abel} peut aller les lire.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -77,14 +77,14 @@
  ],
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "a_produire": [
   {
    "metier": "écriture",
    "quoi": "Les trois étapes.",
-   "fait_quand": "Finch ne dit jamais qu'il a honte ni qu'il a eu peur ; Abel ne dit jamais pourquoi il y va."
+   "fait_quand": "{lowell_finch.famille} ne dit jamais qu'il a honte ni qu'il a eu peur ; {abel} ne dit jamais pourquoi il y va."
   },
   {
    "metier": "conception des niveaux",
@@ -118,7 +118,7 @@
   {
    "id": "refuse",
    "cas": "Entrer, écouter, choisir « C'est ton cahier. ».",
-   "attendu": "hm_releve = refuse ; Finch ne rouvre pas.",
+   "attendu": "hm_releve = refuse ; {lowell_finch.famille} ne rouvre pas.",
    "verifie": [
     "hm_releve"
    ],
@@ -127,7 +127,7 @@
   {
    "id": "lu",
    "cas": "Lire les cinq perches, donner la baguette.",
-   "attendu": "hm_releve = lu ; cinq encoches sur la baguette ; Kittredge ne sait rien.",
+   "attendu": "hm_releve = lu ; cinq encoches sur la baguette ; {enoch_kittredge.famille} ne sait rien.",
    "verifie": [
     "hm_releve",
     "sait.enoch_kittredge.releve_invente"
@@ -137,7 +137,7 @@
   {
    "id": "ecrit",
    "cas": "Lire les cinq perches, écrire dans le registre.",
-   "attendu": "hm_releve = ecrit_de_sa_main ; le registre montre deux écritures ; Kittredge le sait.",
+   "attendu": "hm_releve = ecrit_de_sa_main ; le registre montre deux écritures ; {enoch_kittredge.famille} le sait.",
    "verifie": [
     "hm_releve",
     "sait.enoch_kittredge.releve_invente"
@@ -147,11 +147,11 @@
   {
    "id": "quatre_perches",
    "cas": "Revenir à la station avec quatre perches lues.",
-   "attendu": "Finch compte les encoches : « Il en manque une. » Aucune issue n'est écrite."
+   "attendu": "{lowell_finch.famille} compte les encoches : « Il en manque une. » Aucune issue n'est écrite."
   },
   {
    "id": "finch_tue",
-   "cas": "Tuer Finch dans la station.",
+   "cas": "Tuer {lowell_finch.famille} dans la station.",
    "attendu": "mort.lowell_finch ; l'étape 3 ne se joue pas ; hm_releve = refuse ; pays.hautes_montagnes = a_tue.",
    "verifie": [
     "mort.lowell_finch",
@@ -162,7 +162,7 @@
   {
    "id": "accepte",
    "cas": "Choisir « Donne une baguette. », sortir, ne lire aucune perche, camper, revenir le lendemain.",
-   "attendu": "La latte est à sa ceinture ; hm_releve vaut toujours non_fait ; les perches attendent ; Finch est à la fenêtre.",
+   "attendu": "La latte est à sa ceinture ; hm_releve vaut toujours non_fait ; les perches attendent ; {lowell_finch.famille} est à la fenêtre.",
    "issue": "accepte",
    "verifie": [
     "hm_releve"
@@ -192,7 +192,7 @@
    },
    {
     "moyen": "parole",
-    "quoi": "Kittredge, au refuge : le petit de la station n'est pas venu chercher son lard.",
+    "quoi": "{enoch_kittredge.famille}, au refuge : le petit de la station n'est pas venu chercher son lard.",
     "depuis": "le refuge, pendant la liberté du prologue",
     "si": {
      "vivant": "enoch_kittredge"
@@ -201,12 +201,12 @@
    {
     "moyen": "son",
     "quoi": "Le cliquetis de l'anémomètre de la station, porté par le vent d'ouest.",
-    "depuis": "Perched Rock",
+    "depuis": "{lieu:z01_bloc_perche}",
     "portee_m": 500,
     "production": "son_anemometre"
    }
   ],
-  "ce_qui_se_passe": "Trois étapes. Abel lit la neige autour des perches et comprend que personne ne les a lues. Dans la station, Lowell Finch charge son poêle et lui tourne le dos ; son cahier est rempli. Abel refuse, ou fait les cinq perches, une baguette à la main pour y tailler les chiffres ; la dernière est plantée contre sa première cabane. Au retour il donne la baguette, ou écrit lui-même dans le registre.",
+  "ce_qui_se_passe": "Trois étapes. {abel} lit la neige autour des perches et comprend que personne ne les a lues. Dans la station, {lowell_finch.complet} charge son poêle et lui tourne le dos ; son cahier est rempli. {abel} refuse, ou fait les cinq perches, une baguette à la main pour y tailler les chiffres ; la dernière est plantée contre sa première cabane. Au retour il donne la baguette, ou écrit lui-même dans le registre.",
   "issues": [
    {
     "id": "non_fait",
@@ -230,7 +230,7 @@
    {
     "id": "lu",
     "titre": "Il donne la baguette",
-    "comment": "Lire les cinq perches et laisser Finch recopier.",
+    "comment": "Lire les cinq perches et laisser {lowell_finch.famille} recopier.",
     "effets": [
      {
       "ecrit": "hm_releve",
@@ -238,19 +238,19 @@
      }
     ],
     "phrase_abel": "Tes chiffres.",
-    "prix": "Rien ne dit ce que Finch fera des trois semaines d'avant."
+    "prix": "Rien ne dit ce {que lowell_finch.famille} fera des trois semaines d'avant."
    },
    {
     "id": "ecrit_de_sa_main",
     "titre": "Il écrit dans le registre",
-    "comment": "Lire les cinq perches, puis prendre le crayon et écrire les chiffres sous ceux de Finch.",
+    "comment": "Lire les cinq perches, puis prendre le crayon et écrire les chiffres sous ceux {de lowell_finch.famille}.",
     "effets": [
      {
       "ecrit": "hm_releve",
       "valeur": "ecrit_de_sa_main"
      }
     ],
-    "prix": "Quiconque ouvrira le registre verra deux mains. Finch ne fera pas un second hiver ici."
+    "prix": "Quiconque ouvrira le registre verra deux mains. {lowell_finch.famille} ne fera pas un second hiver ici."
    }
   ],
   "variantes": [
@@ -259,15 +259,15 @@
     "si": {
      "fait": "dp.c1.4"
     },
-    "quoi": "Si le joueur remonte après le moulin (1.4), la station est fermée, le cahier parti avec Finch ; la perche du cairn est toujours givrée. La quête ne se joue plus."
+    "quoi": "Si le joueur remonte après le moulin (1.4), la station est fermée, le cahier parti avec {lowell_finch.famille} ; la perche du cairn est toujours givrée. La quête ne se joue plus."
    }
   ],
-  "echec": "Aucun. S'il part au milieu du parcours, la baguette reste à sa ceinture et les perches l'attendent ; s'il passe le col sans revenir, la quête vaut « refuse » si Finch lui avait parlé, « non_fait » sinon.",
+  "echec": "Aucun. S'il part au milieu du parcours, la baguette reste à sa ceinture et les perches l'attendent ; s'il passe le col sans revenir, la quête vaut « refuse » si {lowell_finch.famille} lui avait parlé, « non_fait » sinon.",
   "recompense": "Du thé, bu debout. Rien n'entre au ballot.",
   "ce_que_le_monde_retient": [
    "La variable hm_releve.",
-   "Proposé au lot ch1 (demande ouverte) : selon elle, le meunier de Haze Gristmill a monté ses sacs à temps, ou non.",
-   "Si Abel a écrit de sa main : Kittredge l'apprend quand le registre descend."
+   "Proposé au lot ch1 (demande ouverte) : selon elle, le meunier {de lieu:z04_moulin_brume} a monté ses sacs à temps, ou non.",
+   "Si {abel} a écrit de sa main : {enoch_kittredge.famille} l'apprend quand le registre descend."
   ],
   "a_transmettre": [
    {

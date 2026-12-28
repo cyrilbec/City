@@ -16,7 +16,7 @@
   "dp.c1.9"
  ],
  "titre": "Chapitre 1. Le poste",
- "resume": "Il descend en homme riche et connu jusqu'au comptoir de Stroud, qui lui dit ce que valent les vingt années. Il envoie dix mots et prend le chemin de la côte.",
+ "resume": "Il descend en homme riche et connu jusqu'au comptoir {de hiram_stroud.famille}, qui lui dit ce que valent les {g:absence_ans:lettres} années. Il envoie dix mots et prend le chemin de la côte.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -75,21 +75,21 @@
    },
    {
     "moyen": "son",
-    "quoi": "Le grondement de Bridal Veil Drop, qu'on entend avant de le voir."
+    "quoi": "Le grondement {de lieu:chute_voile}, qu'on entend avant de le voir."
    },
    {
     "moyen": "vue",
-    "quoi": "Depuis Watcher's Ledge, tout le pays d'un regard : le clocher blanc et la roue de Fiddler's Mill, la fumée du sorgho, la cloche de la chapelle."
+    "quoi": "Depuis {lieu:z04_corniche_guetteur}, tout le pays d'un regard : le clocher blanc et la roue {de lieu:b_clairebrume}, la fumée du sorgho, la cloche de la chapelle."
    },
    {
     "moyen": "besoin",
     "quoi": "Le ballot plein donne envie de vendre : c'est le joueur qui cherche le comptoir."
    }
   ],
-  "ordre_de_jeu": "1.2 à 1.5 et 1.9 à l'arrivée, dans n'importe quel ordre ou pas du tout ; 1.6 et 1.7 obligés : on ne passe pas plus bas sans apprendre que la route est coupée, et quiconque le dit nomme Stroud.",
+  "ordre_de_jeu": "1.2 à 1.5 et 1.9 à l'arrivée, dans n'importe quel ordre ou pas du tout ; 1.6 et 1.7 obligés : on ne passe pas plus bas sans apprendre que la route est coupée, et quiconque le dit nomme {hiram_stroud.famille}.",
   "liberte": {
-   "ouvre": "Le verdict de Stroud : les peaux fraîches, elles, se vendent.",
-   "contenu": "Les Monts sont ouverts : piéger le castor à Crow Lake pour refaire le courant, à ses risques (le canoë vert de Tackett, la fumée bleue des Tull).",
+   "ouvre": "Le verdict {de hiram_stroud.famille} : les peaux fraîches, elles, se vendent.",
+   "contenu": "Les Monts sont ouverts : piéger le castor à {lieu:lac_aux_corbeaux} pour refaire le courant, à ses risques (le canoë vert {de lyle_tackett.famille}, la fumée bleue des {hester_tull.famille}).",
    "ferme": "Il prend la toile cirée au comptoir et le chemin de la côte ; rien ne le presse que lui."
   },
   "regime_solitude": "L'homme connu : on le salue par son nom au poste. Premières voix, premier troc, il est encore quelqu'un.",

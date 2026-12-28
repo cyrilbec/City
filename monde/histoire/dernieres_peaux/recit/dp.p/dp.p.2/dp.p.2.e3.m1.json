@@ -33,15 +33,15 @@
  "a_produire": [
   {
    "metier": "décors",
-   "quoi": "Le bivouac de Toby sous la voûte.",
-   "fait_quand": "Abel passe courbé partout sans traverser une branche ; le feu éclaire le dessous des pins dans un rayon de trois mètres.",
+   "quoi": "Le bivouac {de toby_harlan} sous la voûte.",
+   "fait_quand": "{abel} passe courbé partout sans traverser une branche ; le feu éclaire le dessous des pins dans un rayon de trois mètres.",
    "production": [
     "dec_camp_toby"
    ]
   },
   {
    "metier": "animation",
-   "quoi": "Toby qui noue, de dos, mains nues ; Abel qui marche courbé en raquettes.",
+   "quoi": "{toby_harlan} qui noue, de dos, mains nues ; {abel} qui marche courbé en raquettes.",
    "fait_quand": "Le nœud fini est celui de l'accessoire ; la boucle tient vingt secondes sans saut ; quatre passes.",
    "production": [
     "anim_toby_noue",
@@ -51,7 +51,7 @@
   {
    "metier": "mise en scène",
    "quoi": "Le passage du jeu au film à huit pas.",
-   "fait_quand": "L'appareil va de l'épaule d'Abel à la place du plan 1 en moins d'une seconde et demie, sans coupe ni fondu, d'où que le joueur arrive dans le demi-cercle sud."
+   "fait_quand": "L'appareil va de l'épaule {de abel} à la place du plan 1 en moins d'une seconde et demie, sans coupe ni fondu, d'où que le joueur arrive dans le demi-cercle sud."
   }
  ],
  "contenu": {
@@ -91,9 +91,9 @@
    "L'homme, qui parle bas à son nœud : on ne distingue pas les mots."
   ],
   "paroles": [],
-  "sortie": "Abel est à huit pas de Toby : la séquence filmée commence sans coupe, l'appareil passe de son épaule à la place du premier plan.",
+  "sortie": "{abel} est à huit pas {de toby_harlan} : la séquence filmée commence sans coupe, l'appareil passe de son épaule à la place du premier plan.",
   "autres": [
-   "Toby noue. Il se retourne à huit pas, ou plus tôt si le joueur fait craquer une branche, ou à vingt pas si le joueur lève la carabine : dans ce dernier cas il a la sienne à l'épaule au premier plan de la séquence."
+   "{toby_harlan} noue. Il se retourne à huit pas, ou plus tôt si le joueur fait craquer une branche, ou à vingt pas si le joueur lève la carabine : dans ce dernier cas il a la sienne à l'épaule au premier plan de la séquence."
   ],
   "affichage": [
    "Rien."

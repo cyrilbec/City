@@ -6,7 +6,7 @@
  "parent": "dp.z01.releve.e3",
  "enfants": [],
  "titre": "« Ça fait de l'eau, tout ça »",
- "resume": "Abel pose la latte sur la table. Il la laisse, ou il prend le crayon.",
+ "resume": "{abel} pose la latte sur la table. Il la laisse, ou il prend le crayon.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -44,7 +44,7 @@
   },
   {
    "metier": "animation",
-   "quoi": "Abel écrit cinq chiffres au crayon, lentement, en appuyant ; il boit debout.",
+   "quoi": "{abel} écrit cinq chiffres au crayon, lentement, en appuyant ; il boit debout.",
    "fait_quand": "Les chiffres apparaissent sur la page au rythme du crayon ; la main ne traverse pas la table. Quatre passes.",
    "production": [
     "anim_abel_ecrit_crayon"
@@ -53,7 +53,7 @@
   {
    "metier": "accessoires",
    "quoi": "Le cahier à deux écritures.",
-   "fait_quand": "Après le geste, la page montre cinq chiffres gras au crayon sous la ligne d'encre de Finch, dans la même colonne.",
+   "fait_quand": "Après le geste, la page montre cinq chiffres gras au crayon sous la ligne d'encre {de lowell_finch.famille}, dans la même colonne.",
    "production": [
     "acc_cahier_releves"
    ]
@@ -63,8 +63,8 @@
   "filme": false,
   "langue": "anglais, rendu en français neutre et raide",
   "qui_sait_quoi": [
-   "Finch a écrit vingt-six pouces à la perche 5 ; il y en a quarante et un.",
-   "Abel sait ce que quarante et un pouces font au printemps.",
+   "{lowell_finch.famille} a écrit vingt-six pouces à la perche 5 ; il y en a quarante et un.",
+   "{abel} sait ce que quarante et un pouces font au printemps.",
    "Ni l'un ni l'autre ne sait ce qui se passera en bas."
   ],
   "mise_en_place": "Manette en main. La latte est sur la table, à côté du cahier ouvert et du crayon.",
@@ -128,7 +128,7 @@
     "qui": "lowell_finch",
     "texte": "Pas dans la colonne. On verra que c'est une autre main.",
     "ton": "sans bouger",
-    "jeu": "Abel écrit, chiffre après chiffre, en appuyant.",
+    "jeu": "{abel} écrit, chiffre après chiffre, en appuyant.",
     "vers": [
      "a4_oui"
     ]
@@ -150,6 +150,6 @@
     "jeu": "Il le boit debout, près de la porte, et repose la tasse sur la caisse de lard."
    }
   ],
-  "apres": "Il sort. Finch reste devant le cahier, la latte dans une main."
+  "apres": "Il sort. {lowell_finch.famille} reste devant le cahier, la latte dans une main."
  }
 }

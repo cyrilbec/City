@@ -6,7 +6,7 @@
  "parent": null,
  "enfants": [],
  "titre": "Les objets",
- "resume": "Les vingt années étiquetées, les lettres, les télégrammes, les vêtements qu'il quitte et les objets qui changent de mains, avec leur état de départ et leur parcours.",
+ "resume": "Les {g:absence_ans:lettres} années étiquetées, les lettres, les télégrammes, les vêtements qu'il quitte et les objets qui changent de mains, avec leur état de départ et leur parcours.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -29,18 +29,18 @@
   "Q05"
  ],
  "contenu": {
-  "note": "Une année est unique : son parcours suit les séquences où elle peut sortir du ballot. « tient » : se vendrait telle quelle (1921 à 1925). Le texte des lettres n'est fixé que là où la bible le donne ; les autres sont à écrire par le lot « objets ».",
+  "note": "Une année est unique : son parcours suit les séquences où elle peut sortir du ballot. « tient » : se vendrait telle quelle ({g:annee-5} à {g:annee-1}). Le texte des lettres n'est fixé que là où la bible le donne ; les autres sont à écrire par le lot « objets ».",
   "entrees": [
    {
     "id": "peau_1906",
-    "nom": "L'année 1906 : castor, mal écharné",
+    "nom": "L'année {g:annee_montee} : castor, mal écharné",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1906,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee_montee}",
     "peau": "castor, mal écharné",
     "age_odile": 4,
-    "phrase": "Mon premier. Jonas a ri.",
+    "phrase": "Mon premier. {jonas_rudd} a ri.",
     "tient": false,
     "depensable": true,
     "parcours": [
@@ -53,11 +53,11 @@
    },
    {
     "id": "peau_1907",
-    "nom": "L'année 1907 : martre",
+    "nom": "L'année {g:annee-19} : martre",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1907,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-19}",
     "peau": "martre",
     "age_odile": 5,
     "phrase": "J'ai envoyé des lapins, cette année-là. Pour une couverture.",
@@ -73,11 +73,11 @@
    },
    {
     "id": "peau_1908",
-    "nom": "L'année 1908 : loutre",
+    "nom": "L'année {g:annee-18} : loutre",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1908,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-18}",
     "peau": "loutre",
     "age_odile": 6,
     "phrase": "Six ans. Ça va à l'école, à six ans ?",
@@ -93,11 +93,11 @@
    },
    {
     "id": "peau_1909",
-    "nom": "L'année 1909 : martre sombre",
+    "nom": "L'année {g:annee-17} : martre sombre",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1909,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-17}",
     "peau": "martre sombre",
     "age_odile": 7,
     "phrase": "Trois jours à me venir.",
@@ -113,11 +113,11 @@
    },
    {
     "id": "peau_1910",
-    "nom": "L'année 1910 : renard argenté",
+    "nom": "L'année {g:annee-16} : renard argenté",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1910,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-16}",
     "peau": "renard argenté",
     "age_odile": 8,
     "phrase": "Avec ça je redescendais riche. Je l'ai gardé.",
@@ -131,18 +131,18 @@
      },
      {
       "noeud": "dp.c6.5",
-      "etat": "posée à côté d'un argenté numéroté de la ferme Garrow",
+      "etat": "posée à côté d'un argenté numéroté de la ferme {edith_garrow.famille}",
       "chez": "appreteur"
      }
     ]
    },
    {
     "id": "peau_1911",
-    "nom": "L'année 1911 : trois hermines",
+    "nom": "L'année {g:annee-15} : trois hermines",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1911,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-15}",
     "peau": "trois hermines",
     "age_odile": 9,
     "phrase": "Il y en avait six. Les trois autres ont fait un manchon.",
@@ -158,11 +158,11 @@
    },
    {
     "id": "peau_1912",
-    "nom": "L'année 1912 : lynx de la combe",
+    "nom": "L'année {g:annee-14} : lynx de la combe",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1912,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-14}",
     "peau": "lynx de la combe",
     "age_odile": 10,
     "phrase": "Ma première année seul, côté est.",
@@ -178,11 +178,11 @@
    },
    {
     "id": "peau_1913",
-    "nom": "L'année 1913 : loup",
+    "nom": "L'année {g:annee-13} : loup",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1913,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-13}",
     "peau": "loup",
     "age_odile": 11,
     "phrase": "Trois nuits autour de la cabane. Je l'ai eu la quatrième.",
@@ -198,11 +198,11 @@
    },
    {
     "id": "peau_1914",
-    "nom": "L'année 1914 : vison",
+    "nom": "L'année {g:annee-12} : vison",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1914,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-12}",
     "peau": "vison",
     "age_odile": 12,
     "phrase": "Elle a écrit pour une communion. J'ai envoyé cinq dollars.",
@@ -218,14 +218,14 @@
    },
    {
     "id": "peau_1915",
-    "nom": "L'année 1915 : renard croisé",
+    "nom": "L'année {g:annee-11} : renard croisé",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1915,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-11}",
     "peau": "renard croisé",
     "age_odile": 13,
-    "phrase": "Jonas était mort l'année d'avant.",
+    "phrase": "{jonas_rudd} était mort l'année d'avant.",
     "tient": false,
     "depensable": true,
     "parcours": [
@@ -238,11 +238,11 @@
    },
    {
     "id": "peau_1916",
-    "nom": "L'année 1916 : martre",
+    "nom": "L'année {g:annee-10} : martre",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1916,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-10}",
     "peau": "martre",
     "age_odile": 14,
     "phrase": "Rien, cette année. Une martre.",
@@ -258,11 +258,11 @@
    },
    {
     "id": "peau_1917",
-    "nom": "L'année 1917 : castor noir",
+    "nom": "L'année {g:annee-9} : castor noir",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1917,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-9}",
     "peau": "castor noir",
     "age_odile": 15,
     "phrase": "C'est l'année où elle a arrêté d'écrire.",
@@ -278,14 +278,14 @@
    },
    {
     "id": "peau_1918",
-    "nom": "L'année 1918 : lynx",
+    "nom": "L'année {g:annee-8} : lynx",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1918,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-8}",
     "peau": "lynx",
     "age_odile": 16,
-    "phrase": "Elle est entrée chez un fourreur. Philomène l'a dit.",
+    "phrase": "Elle est entrée chez un fourreur. {philomene_doucet} l'a dit.",
     "tient": false,
     "depensable": true,
     "parcours": [
@@ -298,11 +298,11 @@
    },
    {
     "id": "peau_1919",
-    "nom": "L'année 1919 : loutre",
+    "nom": "L'année {g:annee-7} : loutre",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1919,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-7}",
     "peau": "loutre",
     "age_odile": 17,
     "phrase": "Mon frère est mort en bas. Je l'ai su au printemps.",
@@ -318,11 +318,11 @@
    },
    {
     "id": "peau_1920",
-    "nom": "L'année 1920 : renard roux",
+    "nom": "L'année {g:annee-6} : renard roux",
     "sorte": "annee",
     "etat_initial": "cuir brûlé, poil qui casse",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1920,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-6}",
     "peau": "renard roux",
     "age_odile": 18,
     "phrase": "Dix-huit ans. À cet âge, j'avais trois ans de marais.",
@@ -338,11 +338,11 @@
    },
    {
     "id": "peau_1921",
-    "nom": "L'année 1921 : carcajou",
+    "nom": "L'année {g:annee-5} : carcajou",
     "sorte": "annee",
     "etat_initial": "tient",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1921,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-5}",
     "peau": "carcajou",
     "age_odile": 19,
     "phrase": "Il me volait depuis six hivers.",
@@ -368,11 +368,11 @@
    },
    {
     "id": "peau_1922",
-    "nom": "L'année 1922 : martre pâle",
+    "nom": "L'année {g:annee-4} : martre pâle",
     "sorte": "annee",
     "etat_initial": "tient",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1922,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-4}",
     "peau": "martre pâle",
     "age_odile": 20,
     "phrase": "Les prix montaient. J'ai gardé quand même.",
@@ -398,11 +398,11 @@
    },
    {
     "id": "peau_1923",
-    "nom": "L'année 1923 : lynx",
+    "nom": "L'année {g:annee-3} : lynx",
     "sorte": "annee",
     "etat_initial": "tient",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1923,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-3}",
     "peau": "lynx",
     "age_odile": 21,
     "phrase": "Majeure.",
@@ -421,18 +421,18 @@
      },
      {
       "noeud": "dp.c4.6",
-      "etat": "vendue à Kranz ; rendue contre le mackinaw, ou revendue au prix du cinéma",
+      "etat": "vendue à {sidney_kranz.famille} ; rendue contre le mackinaw, ou revendue au prix du cinéma",
       "chez": "sidney_kranz"
      }
     ]
    },
    {
     "id": "peau_1924",
-    "nom": "L'année 1924 : renard roux",
+    "nom": "L'année {g:annee-2} : renard roux",
     "sorte": "annee",
     "etat_initial": "tient",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1924,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-2}",
     "peau": "renard roux",
     "age_odile": 22,
     "phrase": "Le genou a commencé là.",
@@ -458,11 +458,11 @@
    },
    {
     "id": "peau_1925",
-    "nom": "L'année 1925 : une hermine",
+    "nom": "L'année {g:annee-1} : une hermine",
     "sorte": "annee",
     "etat_initial": "tient",
-    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane d'Abel",
-    "annee": 1925,
+    "ou_au_depart": "boîte de fer-blanc sous le lit, cabane {de abel}",
+    "annee": "{g:annee-1}",
     "peau": "une hermine",
     "age_odile": 23,
     "phrase": "Celle-là, non.",
@@ -475,7 +475,7 @@
       "chez": "abel"
      }
     ],
-    "note": "Ne se dépense jamais ; toujours du bon tas ; Cobb la pose sur la boîte aux lettres."
+    "note": "Ne se dépense jamais ; toujours du bon tas ; {earl_cobb.famille} la pose sur la boîte aux lettres."
    },
    {
     "id": "lot_courantes",
@@ -487,35 +487,35 @@
    },
    {
     "id": "etiquettes",
-    "nom": "Les vingt étiquettes de bois",
+    "nom": "Les {g:absence_ans:lettres} étiquettes de bois",
     "sorte": "autre",
     "etat_initial": "une par année, l'année gravée au couteau",
     "ou_au_depart": "attachées aux années",
-    "note": "Restent dans la boîte à tabac quand l'année est dépensée ; Odile les lit en 6.16."
+    "note": "Restent dans la boîte à tabac quand l'année est dépensée ; {odile_thibodeaux} les lit en 6.16."
    },
    {
     "id": "etiquettes_nell",
-    "nom": "Les quatre plaquettes semées par Nell",
+    "nom": "Les quatre plaquettes semées par {nell_cobb}",
     "sorte": "trace",
-    "etat_initial": "jetées par Cobb, ramassées par Nell",
+    "etat_initial": "jetées par {earl_cobb.famille}, ramassées par {nell_cobb}",
     "ou_au_depart": "sur les quatre années volées",
-    "note": "Une au pied du Géant, une sur le comptoir de Redjack (1921), une sur la vanne d'Acequia Plaza, une sur la pierre où la piste quitte la route."
+    "note": "Une au pied du Géant, une sur le comptoir {de lieu:b_pierrerousse.court} ({g:annee-5}), une sur la vanne {de lieu:z06_bourg_adobe}, une sur la pierre où la piste quitte la route."
    },
    {
     "id": "boite_fer_blanc",
     "nom": "La boîte de fer-blanc",
     "sorte": "contenant",
     "etat_initial": "fermée, sous le lit",
-    "ou_au_depart": "cabane d'Abel",
-    "note": "Où les vingt années ont brûlé en vingt ans."
+    "ou_au_depart": "cabane {de abel}",
+    "note": "Où les {g:absence_ans:lettres} années ont brûlé en {g:absence_ans:lettres} ans."
    },
    {
     "id": "boite_tabac",
     "nom": "La boîte à tabac en fer",
     "sorte": "contenant",
     "etat_initial": "contre la poitrine",
-    "ou_au_depart": "sur Abel",
-    "note": "Le paquet de lettres, les étiquettes des années dépensées, le reçu d'Odile, les dollars."
+    "ou_au_depart": "sur {abel}",
+    "note": "Le paquet de lettres, les étiquettes des années dépensées, le reçu {de odile_thibodeaux}, les dollars."
    },
    {
     "id": "paquet_lettres",
@@ -523,21 +523,21 @@
     "sorte": "lettre",
     "etat_initial": "relues, pliées dans leurs plis",
     "ou_au_depart": "boîte à tabac",
-    "note": "Philomène (français, 1906 à janvier 1926) et Odile (anglais d'école, 1912 à 1917). Une par soir de camp."
+    "note": "{philomene_doucet} (français, {g:annee_montee} à janvier {g:annee}) et {odile_thibodeaux} (anglais d'école, {g:annee-14} à {g:annee-9}). Une par soir de camp."
    },
    {
     "id": "lettre_philomene_1926",
-    "nom": "La lettre de Philomène, janvier 1926",
+    "nom": "La lettre {de philomene_doucet}, janvier {g:annee}",
     "sorte": "lettre",
     "etat_initial": "montée au refuge avec le ravitaillement",
-    "ou_au_depart": "chez Kittredge",
+    "ou_au_depart": "chez {enoch_kittredge.famille}",
     "note": "Quatre lignes ; il en fait une invitation.",
-    "texte": "Odile se marie le dernier samedi de l'été, à la cathédrale. J'ai pensé que tu devais le savoir.",
+    "texte": "{odile_thibodeaux} se marie le dernier samedi de l'été, à la cathédrale. J'ai pensé que tu devais le savoir.",
     "auteur_fictif": "philomene_doucet"
    },
    {
     "id": "lettre_philomene_1908",
-    "nom": "La lettre de Philomène, 1908",
+    "nom": "La lettre {de philomene_doucet}, {g:annee-18}",
     "sorte": "lettre",
     "etat_initial": "dans le paquet",
     "ou_au_depart": "boîte à tabac",
@@ -547,17 +547,17 @@
    },
    {
     "id": "lettre_odile_1912",
-    "nom": "La lettre d'Odile, 1912",
+    "nom": "La lettre {de odile_thibodeaux}, {g:annee-14}",
     "sorte": "lettre",
     "etat_initial": "dans le paquet",
     "ou_au_depart": "boîte à tabac",
     "note": "Dix ans ; les ours qui dorment.",
-    "texte": "Cher Monsieur, ma tante dit de vous remercier pour les cinq dollars. J'ai eu des souliers. Mon oncle Ernest dit que les ours dorment tout l'hiver et que vous aussi probablement. Est-ce vrai ? Je sais écrire en attaché. Odile Thibodeaux.",
+    "texte": "Cher Monsieur, ma tante dit de vous remercier pour les cinq dollars. J'ai eu des souliers. Mon oncle {ernest_doucet} dit que les ours dorment tout l'hiver et que vous aussi probablement. Est-ce vrai ? Je sais écrire en attaché. {odile_thibodeaux.complet}.",
     "auteur_fictif": "odile_thibodeaux"
    },
    {
     "id": "lettre_odile_1914",
-    "nom": "La lettre d'Odile, 1914",
+    "nom": "La lettre {de odile_thibodeaux}, {g:annee-12}",
     "sorte": "lettre",
     "etat_initial": "dans le paquet",
     "ou_au_depart": "boîte à tabac",
@@ -566,7 +566,7 @@
    },
    {
     "id": "lettre_odile_1917",
-    "nom": "La lettre d'Odile, 1917",
+    "nom": "La lettre {de odile_thibodeaux}, {g:annee-9}",
     "sorte": "lettre",
     "etat_initial": "dans le paquet",
     "ou_au_depart": "boîte à tabac",
@@ -576,7 +576,7 @@
    },
    {
     "id": "lettre_philomene_1921",
-    "nom": "La lettre de Philomène, 1921",
+    "nom": "La lettre {de philomene_doucet}, {g:annee-5}",
     "sorte": "lettre",
     "etat_initial": "dans le paquet",
     "ou_au_depart": "boîte à tabac",
@@ -602,36 +602,36 @@
    },
    {
     "id": "telegramme_abel",
-    "nom": "Le télégramme d'Abel",
+    "nom": "Le télégramme {de abel}",
     "sorte": "telegramme",
     "etat_initial": "à écrire",
-    "ou_au_depart": "comptoir de Stroud",
+    "ou_au_depart": "comptoir {de hiram_stroud.famille}",
     "note": "Dix mots ; le joueur choisit ce qui reste (1.7)."
    },
    {
     "id": "telegramme_reponse",
-    "nom": "La réponse de Philomène",
+    "nom": "La réponse {de philomene_doucet}",
     "sorte": "telegramme",
     "etat_initial": "pliée, datée du printemps",
-    "ou_au_depart": "derrière le pot à tabac de l'épicerie Thibodeaux",
+    "ou_au_depart": "derrière le pot à tabac de l'épicerie {abel.famille}",
     "note": "Trouvée au bac dans la poche de la chemise (5.10).",
     "texte": "NE VIENS PAS. ELLE NE VEUT NI TOI NI TES PEAUX. (au crayon : « J'ai pas pu. C. »)",
     "auteur_fictif": "philomene_doucet"
    },
    {
     "id": "toile_ciree",
-    "nom": "La toile cirée de Stroud",
+    "nom": "La toile cirée {de hiram_stroud.famille}",
     "sorte": "autre",
     "etat_initial": "neuve",
-    "ou_au_depart": "comptoir de Stroud",
+    "ou_au_depart": "comptoir {de hiram_stroud.famille}",
     "note": "Donnée en 1.8 ; l'emballage du cadeau."
    },
    {
     "id": "manchon_1911",
-    "nom": "Le manchon d'hermine de 1911",
+    "nom": "Le manchon d'hermine de {g:annee-15}",
     "sorte": "vetement",
     "etat_initial": "en souffrance, intact, trop petit",
-    "ou_au_depart": "Old Stage Stand",
+    "ou_au_depart": "{lieu:relais}",
     "note": "Cousu pour une enfant de neuf ans ; rendu en 4.4, essayé en 6.16."
    },
    {
@@ -639,31 +639,31 @@
     "nom": "Le coffre de plumes",
     "sorte": "contenant",
     "etat_initial": "enterré, moisi",
-    "ou_au_depart": "Feather Island, Plume Hunters' Camp",
+    "ou_au_depart": "{lieu:ile_plumes}, {lieu:ile_plumassiers}",
     "note": "« Autre chose de côté, en bas » ; des plumes collées (4.12)."
    },
    {
     "id": "registre_augustin",
-    "nom": "Le registre d'Augustin",
+    "nom": "Le registre {de augustin_fontenot}",
     "sorte": "papier",
-    "etat_initial": "ouvert à septembre 1905",
-    "ou_au_depart": "tour du guet de Feather Island",
+    "etat_initial": "ouvert à septembre {g:annee-21}",
+    "ou_au_depart": "tour du guet {de lieu:ile_plumes}",
     "note": "Il y manque un nom que tous deux connaissent."
    },
    {
     "id": "cahier_credit",
-    "nom": "Le cahier de crédit, page « Abel »",
+    "nom": "Le cahier de crédit, page « {abel} »",
     "sorte": "papier",
     "etat_initial": "non soldée",
-    "ou_au_depart": "épicerie Thibodeaux",
-    "note": "Ce que la famille a avancé à Philomène ; barrée ou non selon ce qu'il restait du courant."
+    "ou_au_depart": "épicerie {abel.famille}",
+    "note": "Ce que la famille a avancé à {philomene_doucet} ; barrée ou non selon ce qu'il restait du courant."
    },
    {
     "id": "cahier_cairn",
     "nom": "Le cahier du cairn",
     "sorte": "papier",
     "etat_initial": "gondolé, dans sa boîte de fer-blanc",
-    "ou_au_depart": "Logbook Cairn",
+    "ou_au_depart": "{lieu:z01_cairn_registre}",
     "note": "« Descendu. » ; dans l'épilogue, dessous : « Pas remonté. Tant mieux. »",
     "texte": "Descendu."
    },
@@ -673,7 +673,7 @@
     "sorte": "papier",
     "etat_initial": "pas encore envoyée",
     "ou_au_depart": "refuge",
-    "note": "Arrive à Decima Point dans l'épilogue, signée d'une patte de chien à l'encre."
+    "note": "Arrive à {lieu:h_pointe_decima} dans l'épilogue, signée d'une patte de chien à l'encre."
    },
    {
     "id": "carabine",
@@ -681,21 +681,21 @@
     "sorte": "arme",
     "etat_initial": "bois sombre, acier blanchi au pontet, une vingtaine de cartouches",
     "ou_au_depart": "au clou, refuge",
-    "note": "Laissée à Clovis en 6.13."
+    "note": "Laissée à {clovis_thibodeaux} en 6.13."
    },
    {
     "id": "couteau",
     "nom": "Le couteau à écorcher",
     "sorte": "outil",
     "etat_initial": "dans son étui graissé",
-    "ou_au_depart": "ceinture d'Abel"
+    "ou_au_depart": "ceinture {de abel}"
    },
    {
     "id": "hachette",
     "nom": "La hachette à long manche",
     "sorte": "outil",
     "etat_initial": "affûtée",
-    "ou_au_depart": "ceinture d'Abel"
+    "ou_au_depart": "ceinture {de abel}"
    },
    {
     "id": "raquettes",
@@ -703,30 +703,30 @@
     "sorte": "outil",
     "etat_initial": "réparées maintes fois",
     "ou_au_depart": "sur le ballot",
-    "note": "Accrochées au mur de Mossback en 3.13."
+    "note": "Accrochées au mur {de lieu:trappeurs.court} en 3.13."
    },
    {
     "id": "casquette_fourrure",
     "nom": "La casquette de rat musqué à rabats",
     "sorte": "vetement",
     "etat_initial": "cousue par lui",
-    "ou_au_depart": "cabane d'Abel",
-    "note": "Accrochée au mur de Mossback en 3.13."
+    "ou_au_depart": "cabane {de abel}",
+    "note": "Accrochée au mur {de lieu:trappeurs.court} en 3.13."
    },
    {
     "id": "mackinaw",
     "nom": "Le mackinaw à carreaux rouges et noirs",
     "sorte": "vetement",
     "etat_initial": "coudes reprisés au fil gris",
-    "ou_au_depart": "sur Abel",
-    "note": "Échangé à Kranz ou roulé sur le ballot (4.6)."
+    "ou_au_depart": "sur {abel}",
+    "note": "Échangé à {sidney_kranz.famille} ou roulé sur le ballot (4.6)."
    },
    {
     "id": "foulard_bleu",
     "nom": "Le foulard de coton bleu",
     "sorte": "vetement",
     "etat_initial": "passé, propre",
-    "ou_au_depart": "sur Abel",
+    "ou_au_depart": "sur {abel}",
     "note": "Le seul vêtement qu'il garde du début à la fin."
    },
    {
@@ -734,7 +734,7 @@
     "nom": "Le feutre gris",
     "sorte": "vetement",
     "etat_initial": "bosselé, brossé",
-    "ou_au_depart": "sur Abel",
+    "ou_au_depart": "sur {abel}",
     "note": "Échangé contre le chapeau de latanier (6.7)."
    },
    {
@@ -742,14 +742,14 @@
     "nom": "Le chapeau de latanier tressé",
     "sorte": "vetement",
     "etat_initial": "neuf",
-    "ou_au_depart": "chez Zénon Dardar"
+    "ou_au_depart": "chez {zenon_dardar.complet}"
    },
    {
     "id": "chemise_azelie",
     "nom": "La chemise de cotonnade bleue",
     "sorte": "vetement",
     "etat_initial": "en paquet",
-    "ou_au_depart": "épicerie Thibodeaux",
+    "ou_au_depart": "épicerie {abel.famille}",
     "note": "Le télégramme est dans la poche."
    },
    {
@@ -765,7 +765,7 @@
     "nom": "Le morceau de miroir",
     "sorte": "outil",
     "etat_initial": "ébréché",
-    "ou_au_depart": "sur Abel",
+    "ou_au_depart": "sur {abel}",
     "note": "La barbe du dimanche."
    },
    {
@@ -773,14 +773,14 @@
     "nom": "La claie de portage",
     "sorte": "outil",
     "etat_initial": "bois et toile, collier de front",
-    "ou_au_depart": "cabane d'Abel",
+    "ou_au_depart": "cabane {de abel}",
     "note": "Le ballot ficelé en croix dessus."
    },
    {
     "id": "ligne_pieges",
-    "nom": "La ligne de pièges d'Abel",
+    "nom": "La ligne de pièges {de abel}",
     "sorte": "outil",
-    "etat_initial": "retendue par Toby, nœud qui n'est pas le sien",
+    "etat_initial": "retendue par {toby_harlan}, nœud qui n'est pas le sien",
     "ou_au_depart": "rive sud du lac gelé",
     "note": "Un piège tous les deux cents pas."
    },
@@ -789,20 +789,20 @@
     "nom": "Les douze peaux prises sur la ligne",
     "sorte": "courante",
     "etat_initial": "fraîches, liées en deux paquets",
-    "ou_au_depart": "traîneau des Sligh",
-    "note": "Prises par Toby sur les pièges d'Abel, volées par les Sligh ; n'entrent jamais au ballot (question Q05)."
+    "ou_au_depart": "traîneau des {virgil_sligh.famille}",
+    "note": "Prises par {toby_harlan} sur les pièges {de abel}, volées par les {virgil_sligh.famille} ; n'entrent jamais au ballot (question Q05)."
    },
    {
     "id": "fusil_sligh",
-    "nom": "Le fusil des Sligh",
+    "nom": "Le fusil des {virgil_sligh.famille}",
     "sorte": "arme",
     "etat_initial": "un seul pour trois, vieux fusil à un coup",
-    "ou_au_depart": "épaule de Virgil Sligh",
-    "note": "Abel l'a dans les mains avant que personne ait compris."
+    "ou_au_depart": "épaule {de virgil_sligh.complet}",
+    "note": "{abel} l'a dans les mains avant que personne ait compris."
    },
    {
     "id": "traineau_sligh",
-    "nom": "Le traîneau des Sligh",
+    "nom": "Le traîneau des {virgil_sligh.famille}",
     "sorte": "outil",
     "etat_initial": "un patin grince",
     "ou_au_depart": "sur la glace"
@@ -813,7 +813,7 @@
     "sorte": "trace",
     "etat_initial": "carcasse saupoudrée, intacte",
     "ou_au_depart": "près de la ligne",
-    "note": "Strychnine : le travail d'un louvetier (Cobb)."
+    "note": "Strychnine : le travail d'un louvetier ({earl_cobb.famille})."
    },
    {
     "id": "chiens_morts",
@@ -824,15 +824,15 @@
    },
    {
     "id": "recu_odile",
-    "nom": "Le reçu d'Odile",
+    "nom": "Le reçu {de odile_thibodeaux}",
     "sorte": "papier",
-    "etat_initial": "au nom de Jonas Rudd",
+    "etat_initial": "au nom {de jonas_rudd.complet}",
     "ou_au_depart": "atelier du fourreur",
     "note": "Rangé dans la boîte à tabac (6.3)."
    },
    {
     "id": "commande",
-    "nom": "La commande : ce qu'Odile a fait des années",
+    "nom": "La commande : ce {que odile_thibodeaux} a fait des années",
     "sorte": "vetement",
     "etat_initial": "à coudre",
     "ou_au_depart": "atelier du fourreur",
@@ -843,14 +843,14 @@
     "nom": "Les six boutons de nacre",
     "sorte": "autre",
     "etat_initial": "à tailler",
-    "ou_au_depart": "Whiteshell Camp"
+    "ou_au_depart": "{lieu:z15_camp_ecaillers}"
    },
    {
     "id": "cahier_releves",
     "nom": "Le cahier des relevés de neige",
     "sorte": "papier",
     "etat_initial": "trois semaines de chiffres inventés",
-    "ou_au_depart": "Snow Station",
+    "ou_au_depart": "{lieu:z01_station_neiges}",
     "note": "Inventé pour la quête d'échantillon « Le relevé »."
    },
    {
@@ -858,7 +858,7 @@
     "nom": "La latte aux encoches",
     "sorte": "outil",
     "etat_initial": "une latte de petit bois, nue",
-    "ou_au_depart": "caisse à petit bois de la Snow Station",
+    "ou_au_depart": "caisse à petit bois de la {lieu:z01_station_neiges}",
     "note": "Inventée pour « Le relevé » : il y taille les chiffres des cinq perches, une encoche longue par dizaine, une courte par unité."
    }
   ]

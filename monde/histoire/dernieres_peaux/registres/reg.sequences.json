@@ -37,7 +37,7 @@
     "lieux": [
      "refuge"
     ],
-    "objectif": "Se lever, fendre le bois de Kittredge",
+    "objectif": "Se lever, fendre le bois {de enoch_kittredge.famille}",
     "obligation": "obligé",
     "personnages": [
      "abel",
@@ -96,7 +96,7 @@
      "pays.hautes_montagnes"
     ],
     "violence_possible": true,
-    "filme": "deux échanges Abel–Toby"
+    "filme": "deux échanges {abel}–{toby_harlan}"
    },
    {
     "id": "dp.p.3",
@@ -235,7 +235,7 @@
     "numero": "1.3",
     "chapitre": "dp.c1",
     "ordre": 3,
-    "titre": "Jonas",
+    "titre": "{jonas_rudd}",
     "lieux": [
      "z04_chapelle_pre"
     ],
@@ -514,7 +514,7 @@
     "lieux": [
      "z02_ferme_renards"
     ],
-    "objectif": "Répondre à Edith Garrow",
+    "objectif": "Répondre à {edith_garrow.complet}",
     "obligation": "à l'arrivée",
     "personnages": [
      "abel",
@@ -776,7 +776,7 @@
     "numero": "3.3",
     "chapitre": "dp.c3",
     "ordre": 3,
-    "titre": "La dette d'Isaiah",
+    "titre": "La dette {de isaiah_moss}",
     "lieux": [
      "z08_camp_resiniers"
     ],
@@ -981,7 +981,7 @@
     "numero": "3.11",
     "chapitre": "dp.c3",
     "ordre": 11,
-    "titre": "Mossback",
+    "titre": "{lieu:trappeurs.court}",
     "lieux": [
      "trappeurs"
     ],
@@ -1007,7 +1007,7 @@
     "numero": "3.12",
     "chapitre": "dp.c3",
     "ordre": 12,
-    "titre": "Le retour de Toby",
+    "titre": "Le retour {de toby_harlan}",
     "lieux": [
      "trappeurs"
     ],
@@ -1030,7 +1030,7 @@
     "ecrit": [
      "c3_dit_qui_a_parle"
     ],
-    "filme": "l'échange Abel–Toby, après"
+    "filme": "l'échange {abel}–{toby_harlan}, après"
    },
    {
     "id": "dp.c3.13",
@@ -1240,7 +1240,7 @@
      "ballot.annees"
     ],
     "violence_possible": true,
-    "filme": "à l'aube, Cobb et lui, si l'on parle"
+    "filme": "à l'aube, {earl_cobb.famille} et lui, si l'on parle"
    },
    {
     "id": "dp.c4.8",
@@ -1753,7 +1753,7 @@
      "maison_doucet",
      "faubourg"
     ],
-    "objectif": "Se présenter à Philomène",
+    "objectif": "Se présenter à {philomene_doucet}",
     "obligation": "obligé",
     "personnages": [
      "abel",
@@ -1929,7 +1929,7 @@
     "ecrit": [
      "camp.siffle"
     ],
-    "filme": "un échange, Celestino et Abel"
+    "filme": "un échange, {celestino_morales} et {abel}"
    },
    {
     "id": "dp.c6.11",

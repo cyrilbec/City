@@ -12,7 +12,7 @@
  "passe_suivante": [
   "Relecture par un autre lot, puis validation de l'auteur.",
   "Régler la chance de prise en jeu.",
-  "Étendre au castor (Crow Lake) et au rat musqué (épilogue)."
+  "Étendre au castor ({lieu:lac_aux_corbeaux}) et au rat musqué (épilogue)."
  ],
  "relu_par": [],
  "auteur": "systemes",
@@ -77,7 +77,7 @@
   {
    "id": "ages",
    "cas": "Regarder une trace du jour, une de quatre jours, une sous la croûte.",
-   "attendu": "Trois mots différents d'Abel."
+   "attendu": "Trois mots différents {de abel}."
   },
   {
    "id": "pas_de_gachis",
@@ -90,7 +90,7 @@
   "regles": [
    {
     "id": "trace_age",
-    "regle": "Une trace a un âge, lu à son bord : il s'effrite (du jour), il est croûté (plus de trois jours), il est sous une croûte (d'avant le dernier redoux). Abel le dit d'un mot quand le joueur la regarde."
+    "regle": "Une trace a un âge, lu à son bord : il s'effrite (du jour), il est croûté (plus de trois jours), il est sous une croûte (d'avant le dernier redoux). {abel} le dit d'un mot quand le joueur la regarde."
    },
    {
     "id": "trace_qui",
@@ -115,7 +115,7 @@
    },
    {
     "id": "lignes_des_autres",
-    "regle": "Relever le piège d'un autre est possible ; c'est ce que font les Sligh. Le monde le sait comme il sait le reste."
+    "regle": "Relever le piège d'un autre est possible ; c'est ce que font les {virgil_sligh.famille}. Le monde le sait comme il sait le reste."
    }
   ],
   "etats": [

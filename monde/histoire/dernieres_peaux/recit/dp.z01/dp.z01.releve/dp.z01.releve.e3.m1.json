@@ -6,7 +6,7 @@
  "parent": "dp.z01.releve.e3",
  "enfants": [],
  "titre": "Quarante et un",
- "resume": "Le joueur lit cinq perches et taille cinq chiffres. La cinquième est chez lui, en 1912.",
+ "resume": "Le joueur lit cinq perches et taille cinq chiffres. La cinquième est chez lui, en {g:annee-14}.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -38,7 +38,7 @@
   {
    "metier": "accessoires",
    "quoi": "La latte, à six états (vide, puis une à cinq rangées) ; la planche à peaux.",
-   "fait_quand": "Les encoches se comptent à l'écran : 2 longues 9 courtes, 3-3, 3-1, 3-8, 4-1. Le creux de la planche est plus long que la main d'Abel de deux phalanges à l'annulaire et au petit doigt.",
+   "fait_quand": "Les encoches se comptent à l'écran : 2 longues 9 courtes, 3-3, 3-1, 3-8, 4-1. Le creux de la planche est plus long que la main {de abel} de deux phalanges à l'annulaire et au petit doigt.",
    "production": [
     "acc_latte_encoches",
     "acc_planche_peaux"

@@ -21,7 +21,7 @@
   "dp.c4.14"
  ],
  "titre": "Chapitre 4. La vieille route",
- "resume": "Il refait à l'envers la route de 1906, derrière un père qui n'a jamais quitté sa fille. Sous l'Arche il reprend ou non ce qu'on lui a pris, puis retrouve à Feather Island l'homme qu'il était.",
+ "resume": "Il refait à l'envers la route de {g:annee_montee}, derrière un père qui n'a jamais quitté sa fille. Sous l'Arche il reprend ou non ce qu'on lui a pris, puis retrouve à {lieu:ile_plumes} l'homme qu'il était.",
  "etat": "fiche courte",
  "passe": 1,
  "passe_suivante": [
@@ -89,7 +89,7 @@
    9
   ],
   "ce_qui_change": "Il croise l'homme qu'il était : celui qui a vendu sa mule, celui qui a laissé un colis, celui qui tuait des oiseaux et pas seulement des oiseaux. Ses trois trésors de réserve (le renard, le manchon, les plumes) sont morts tous les trois.",
-  "etat_du_monde_fin": "La suite de N4 court devant lui ; la prairie est inondée par plaques, la voie ferrée coupée ; la colonie de Feather Island porte la trace de N5.",
+  "etat_du_monde_fin": "La suite de N4 court devant lui ; la prairie est inondée par plaques, la voie ferrée coupée ; la colonie {de lieu:ile_plumes} porte la trace de N5.",
   "ce_qui_attire": [
    {
     "moyen": "relief",
@@ -101,11 +101,11 @@
    },
    {
     "moyen": "vue",
-    "quoi": "Le feu tournant de l'Air Mail Arrow la nuit ; les réflecteurs crevés du décor de cinéma ; l'Arche, qu'on voit de partout ; leur feu dessous, la nuit."
+    "quoi": "Le feu tournant de l'{lieu:z06_fleche_courrier} la nuit ; les réflecteurs crevés du décor de cinéma ; l'Arche, qu'on voit de partout ; leur feu dessous, la nuit."
    },
    {
     "moyen": "trace",
-    "quoi": "Quatre plaquettes de bois posées en vue, une par peau volée : Nell, qui effaçait, s'est mise à marquer."
+    "quoi": "Quatre plaquettes de bois posées en vue, une par peau volée : {nell_cobb}, qui effaçait, s'est mise à marquer."
    },
    {
     "moyen": "vue",

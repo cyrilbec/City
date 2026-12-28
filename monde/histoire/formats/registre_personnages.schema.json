@@ -29,7 +29,8 @@
      },
      "nom": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "description": "nom complet affiché ; s'il y a prénom et famille : « {<id>} {<id>.famille} »"
      },
      "sorte": {
       "enum": [
@@ -81,7 +82,8 @@
       "description": "première séquence où il paraît"
      },
      "age": {
-      "type": "integer"
+      "type": "integer",
+      "description": "âge l'année de l'histoire ; {<id>.age}, {<id>.naissance}"
      },
      "lieu": {
       "$ref": "enveloppe.schema.json#/definitions/lieu"
@@ -132,6 +134,29 @@
       "type": "string",
       "minLength": 1,
       "description": "langue et façon, en une ligne"
+     },
+     "prenom": {
+      "type": "string",
+      "minLength": 1,
+      "description": "seule écriture du prénom ; cité par {<id>}"
+     },
+     "famille": {
+      "type": "string",
+      "minLength": 1,
+      "description": "seule écriture du nom de famille, ou référence à celui d'un parent ; cité par {<id>.famille}"
+     },
+     "court": {
+      "type": "string",
+      "minLength": 1,
+      "description": "forme d'usage si ce n'est pas le prénom ; cité par {<id>}"
+     },
+     "surnoms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "cités par {<id>.surnom}, {<id>.surnom.2}"
      }
     }
    }

@@ -86,6 +86,11 @@
      },
      "fiche": {
       "$ref": "enveloppe.schema.json#/definitions/identifiant"
+     },
+     "court": {
+      "type": "string",
+      "minLength": 1,
+      "description": "forme abrégée en usage dans les textes ; citée par {lieu:<id>.court}"
      }
     }
    }

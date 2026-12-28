@@ -64,6 +64,13 @@
  "sources": [
   "bible, sections 3, 5, 7 et 10"
  ],
+ "tient_au_nom": [
+  {
+   "ref": "abel.famille",
+   "passage": "{abel.famille:maj}'S GROCERY",
+   "pourquoi": "Enseigne en anglais et en capitales : le possessif « 'S » et la graphie tiennent au nom ; c'est là que le joueur lit le nom du héros avant lui."
+  }
+ ],
  "contenu": {
   "numero": "5",
   "zones": [
@@ -72,7 +79,7 @@
    19,
    15
   ],
-  "ce_qui_change": "Il apprend ce que disait la lettre de 1914. Sur la levée, il travaille une nuit sous les ordres d'un homme mauvais qui a raison. Il ne reste que des années.",
+  "ce_qui_change": "Il apprend ce que disait la lettre de {g:annee-12}. Sur la levée, il travaille une nuit sous les ordres d'un homme mauvais qui a raison. Il ne reste que des années.",
   "etat_du_monde_fin": "Selon N6, la brèche a tenu ou les jardins sont sous l'eau ; les siens savent qu'il est descendu.",
   "ce_qui_attire": [
    {
@@ -81,26 +88,26 @@
    },
    {
     "moyen": "vue",
-    "quoi": "La haute cheminée froide de la sucrerie ; puis une enseigne, que le joueur lit avant Abel : THIBODEAUX'S GROCERY."
+    "quoi": "La haute cheminée froide de la sucrerie ; puis une enseigne, que le joueur lit avant {abel} : {abel.famille:maj}'S GROCERY."
    },
    {
     "moyen": "son",
-    "quoi": "Le samedi soir, l'accordéon de Two-Step Crossing porte sur toute la prairie."
+    "quoi": "Le samedi soir, l'accordéon {de lieu:z09_carrefour_bal} porte sur toute la prairie."
    },
    {
     "moyen": "vue",
     "quoi": "De jour, le nuage orange du chêne aux papillons ; vers l'est, à la nuit, une ligne de lanternes sur la levée."
    }
   ],
-  "ordre_de_jeu": "5.1, 5.2, 5.4, 5.5 et 5.6 à l'arrivée, ordre libre ; 5.3 obligé sans en avoir l'air (si le joueur passe au large, Clovis le rattrape en charrette) ; 5.7 à 5.10 obligés.",
+  "ordre_de_jeu": "5.1, 5.2, 5.4, 5.5 et 5.6 à l'arrivée, ordre libre ; 5.3 obligé sans en avoir l'air (si le joueur passe au large, {clovis_thibodeaux} le rattrape en charrette) ; 5.7 à 5.10 obligés.",
   "liberte": {
    "ouvre": "L'épicerie : il est chez lui, on le nourrit, les peaux ne servent à rien ici.",
-   "contenu": "La prairie, entre l'épicerie et les lanternes ; sur les terres basses inondées, une barque trop chargée et une pendule qui sonne (Jody Fitch).",
+   "contenu": "La prairie, entre l'épicerie et les lanternes ; sur les terres basses inondées, une barque trop chargée et une pendule qui sonne ({jody_fitch.complet}).",
    "ferme": "Le joueur marche vers les lanternes."
   },
   "regime_solitude": "L'homme reconnu : son pays, sa langue. Trop de voix, trop de cousins ; il est seul au milieu des siens.",
   "repere_histoire": "« C'est dans trois semaines » ; la réponse, enfin.",
   "etat_crue": "La levée gardée, une brèche colmatée.",
-  "ce_qui_ne_revient_pas": "Roustabout Landing sec ou boueux jusqu'aux fenêtres ; les jardins de Long Lot verts ou noyés."
+  "ce_qui_ne_revient_pas": "{lieu:hameau_levee} sec ou boueux jusqu'aux fenêtres ; les jardins de Long Lot verts ou noyés."
  }
 }

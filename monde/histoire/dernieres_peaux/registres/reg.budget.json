@@ -387,7 +387,7 @@
    "Fil principal : somme des milieux de fourchette des 81 séquences, plus une estimation des liaisons (trajets entre séquences, camps du soir).",
    "Quêtes secondaires : 45, de vingt minutes, deux ou trois par zone ; trois là où le fil passe peu.",
    "Mauvaises rencontres : 50, de huit minutes (section 13 de la bible), dont les six de la section 6 qui se trouvent pendant les libertés.",
-   "Découvertes : les points de niveau « decouverte » de la carte (douze au plus par zone) et cinq trocs de route par zone, trois minutes chacun ; les feux de 1906 en font partie sur la vieille route.",
+   "Découvertes : les points de niveau « decouverte » de la carte (douze au plus par zone) et cinq trocs de route par zone, trois minutes chacun ; les feux de {g:annee_montee} en font partie sur la vieille route.",
    "Activités libres : piégeage, chasse, pêche, camp ; comptées à part, et jamais nécessaires pour atteindre cinquante heures."
   ]
  }

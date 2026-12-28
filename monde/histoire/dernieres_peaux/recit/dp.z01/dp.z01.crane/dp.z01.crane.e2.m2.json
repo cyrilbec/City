@@ -6,7 +6,7 @@
  "parent": "dp.z01.crane.e2",
  "enfants": [],
  "titre": "La longe",
- "resume": "Le joueur détache la mule, ou monte l'échelle. Au refuge, Kittredge a une phrase.",
+ "resume": "Le joueur détache la mule, ou monte l'échelle. Au refuge, {enoch_kittredge.famille} a une phrase.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -40,7 +40,7 @@
  ],
  "si_mort": {
   "enoch_kittredge": {
-   "sans": "Le refuge est froid et personne n'y parle. Ce que Kittredge aurait dit ne se dit pas ; le reste se joue pareil."
+   "sans": "Le refuge est froid et personne n'y parle. Ce {que enoch_kittredge.famille} aurait dit ne se dit pas ; le reste se joue pareil."
   }
  },
  "a_produire": [
@@ -55,7 +55,7 @@
   {
    "metier": "voix",
    "quoi": "Cinq répliques.",
-   "fait_quand": "Kittredge dit les siennes sans regarder Abel.",
+   "fait_quand": "{enoch_kittredge.famille} dit les siennes sans regarder {abel}.",
    "production": [
     "voix_crane",
     "voix_kittredge",
@@ -107,7 +107,7 @@
    },
    {
     "id": "prise",
-    "geste": "dans la station, à deux pas de Crane, faire le geste de prendre",
+    "geste": "dans la station, à deux pas {de silas_crane.famille}, faire le geste de prendre",
     "commande": "prendre",
     "ce_que_fait_abel": "Le même geste que sur la glace. Il jure.",
     "si": {
@@ -134,10 +134,10 @@
   "ce_qu_on_voit": [
    "Sous le plancher : la mule, l'anneau, une échelle, des boîtes de conserve vides rangées par taille.",
    "Dans la station : une paillasse, la manivelle, des échantillons de roche étiquetés à la main, une carte de la concession clouée, couverte de croix.",
-   "Au refuge : la barre d'attache, Kittredge qui sort."
+   "Au refuge : la barre d'attache, {enoch_kittredge.famille} qui sort."
   ],
   "ce_qu_on_entend": [
-   "Au-dessus, les pas de Crane sur le plancher : vingt-cinq secondes immobile, puis huit pas vers le fond.",
+   "Au-dessus, les pas {de silas_crane.famille} sur le plancher : vingt-cinq secondes immobile, puis huit pas vers le fond.",
    "La manivelle. Le câble.",
    "Sa voix, qui parle aux pylônes."
   ],
@@ -169,7 +169,7 @@
     "id": "boite_pas",
     "qui": "enoch_kittredge",
     "texte": "Elle boite pas.",
-    "quand": "Abel arrive au refuge avec la mule, ou après elle ; Crane vivant",
+    "quand": "{abel} arrive au refuge avec la mule, ou après elle ; {silas_crane.famille} vivant",
     "si": {
      "tous": [
       {
@@ -187,7 +187,7 @@
     "id": "rendu",
     "qui": "enoch_kittredge",
     "texte": "Il m'a rendu la mule, alors.",
-    "quand": "Abel revient au refuge ; Crane mort",
+    "quand": "{abel} revient au refuge ; {silas_crane.famille} mort",
     "si": {
      "tous": [
       {
@@ -205,7 +205,7 @@
   "sortie": "La mule est à la barre du refuge, ou partie ; ou le joueur a renoncé.",
   "autres": [
    "Voir le moment m1.",
-   "Kittredge ne remercie pas. Le soir, il y a deux bols sur la table."
+   "{enoch_kittredge.famille} ne remercie pas. Le soir, il y a deux bols sur la table."
   ],
   "affichage": [
    "Rien."

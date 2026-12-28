@@ -48,7 +48,7 @@
  ],
  "si_mort": {
   "toby_harlan": {
-   "sans": "Abel est seul. Personne ne nomme les Sligh ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
+   "sans": "{abel} est seul. Personne ne nomme les {virgil_sligh.famille} ; il lit les trois traces et le patin sans un mot. Sur la glace, personne ne se tient derrière lui."
   }
  },
  "contenu": {
@@ -61,7 +61,7 @@
    "detail": "Le huitième piège, premier après la remise de la glacière : mâchoires fermées à vide, niche défoncée."
   },
   "deroule": [
-   "De Krummholz Den à la halte : quatre pièges, tous retendus du nœud de Toby ; le joueur relève ce qui est pris.",
+   "{De lieu:z01_pins_couches} à la halte : quatre pièges, tous retendus du nœud {de toby_harlan} ; le joueur relève ce qui est pris.",
    "La halte est vide : le quai, la glissière, la remise fermée. De la sciure sur la neige.",
    "Huitième piège : fermé à vide, du poil dans les mâchoires, la niche défoncée à coups de pied. Personne n'a retendu.",
    "Autour : trois traces de bottes qui marchent l'une dans l'autre, et deux rails de traîneau dont l'un mord plus que l'autre.",
@@ -75,7 +75,7 @@
     "si": {
      "mort": "toby_harlan"
     },
-    "quoi": "Abel est seul. Aucune parole de Toby ; il lit les traces et dit seulement « Trois. »",
+    "quoi": "{abel} est seul. Aucune parole {de toby_harlan} ; il lit les traces et dit seulement « Trois. »",
     "noeuds": [
      "dp.p.2.e4.m1"
     ]
@@ -104,13 +104,13 @@
   ],
   "reprise": "Au dernier piège atteint.",
   "niveau": {
-   "depart": "Krummholz Den",
+   "depart": "{lieu:z01_pins_couches}",
    "arrivee": "le dixième piège, sur une avancée de la rive à l'est de la halte, d'où l'on voit tout le lac",
    "distance_m": 1050,
    "parcours": "La rive sud du lac, d'ouest en est : sept cents mètres jusqu'à la halte de la glacière (carte : rail_glaciere), puis trois cent cinquante jusqu'à l'avancée. Le chemin tient la rive, dix à trente mètres au-dessus de la glace.",
    "reperes": [
     "le quai et la remise de la glacière",
-    "la découpe sombre de Lake Ice Cut, au nord-est, sur la glace",
+    "la découpe sombre {de lieu:z01_scie_glace}, au nord-est, sur la glace",
     "au-delà, la rive est et une fumée"
    ],
    "obstacles": [

@@ -42,6 +42,13 @@
   "trajet_pct": 50,
   "trajet": "à pied, dans la pente"
  },
+ "tient_au_nom": [
+  {
+   "ref": "lieu:refuge",
+   "passage": "deux initiales au fer, celles du refuge",
+   "pourquoi": "Les initiales marquées sur le bât sont celles du nom du refuge : à refaire sur l'accessoire si le lieu change de nom."
+  }
+ ],
  "contenu": {
   "objectif_joueur": "(à l'arrivée)",
   "obligation": "libre",

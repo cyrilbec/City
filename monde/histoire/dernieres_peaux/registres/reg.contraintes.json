@@ -35,7 +35,7 @@
     "id": "pas_de_marqueur",
     "titre": "L'appât, pas la flèche",
     "sorte": "interdit",
-    "regle": "Le jeu n'affiche ni marqueur, ni itinéraire, ni boussole de quête. L'objectif est une phrase d'Abel (fiche ihm.phrase).",
+    "regle": "Le jeu n'affiche ni marqueur, ni itinéraire, ni boussole de quête. L'objectif est une phrase {de abel} (fiche ihm.phrase).",
     "portee": {
      "tout": true
     },
@@ -51,7 +51,7 @@
     "portee": {
      "tout": true
     },
-    "dans_la_fiction": "Ce qui arrête se voit : eau, neige, pente, porte fermée ; ou bien c'est Abel qui refuse, d'une phrase.",
+    "dans_la_fiction": "Ce qui arrête se voit : eau, neige, pente, porte fermée ; ou bien c'est {abel} qui refuse, d'une phrase.",
     "levee": "Jamais.",
     "source": "bible, section 11"
    },
@@ -63,7 +63,7 @@
     "portee": {
      "tout": true
     },
-    "dans_la_fiction": "Personne ne dit le mois. La hâte est dans la bouche d'Abel : « la petite se marie ».",
+    "dans_la_fiction": "Personne ne dit le mois. La hâte est dans la bouche {de abel} : « la petite se marie ».",
     "levee": "Jamais.",
     "source": "bible, section 5"
    },
@@ -71,7 +71,7 @@
     "id": "les_siens",
     "titre": "Il ne lève pas la main sur les siens",
     "sorte": "interdit",
-    "regle": "Devant Odile, Philomène et Ernest, le jeu ne propose aucun geste violent : ni viser, ni frapper, ni menacer.",
+    "regle": "Devant {odile_thibodeaux}, {philomene_doucet} et {ernest_doucet}, le jeu ne propose aucun geste violent : ni viser, ni frapper, ni menacer.",
     "portee": {
      "personnages": [
       "odile_thibodeaux",
@@ -79,16 +79,16 @@
       "ernest_doucet"
      ]
     },
-    "dans_la_fiction": "Il pose la carabine avant d'entrer (le palier, Clovis) ; ses mains sont prises (le chapeau, le ballot).",
+    "dans_la_fiction": "Il pose la carabine avant d'entrer (le palier, {clovis_thibodeaux}) ; ses mains sont prises (le chapeau, le ballot).",
     "levee": "Jamais.",
     "source": "bible, sections 2 et 6",
     "controle": "aucun nœud marqué violent ne contient ces personnages ; ils ne sont pas mortels"
    },
    {
     "id": "cobb_avant_le_vol",
-    "titre": "Cobb n'a encore rien fait",
+    "titre": "{earl_cobb.famille} n'a encore rien fait",
     "sorte": "interdit",
-    "regle": "Aucun geste violent face à Earl et Nell Cobb avant le matin du vol.",
+    "regle": "Aucun geste violent face à {earl_cobb} et {nell_cobb.complet} avant le matin du vol.",
     "portee": {
      "noeuds": [
       "dp.c2.1",
@@ -97,8 +97,8 @@
       "dp.c2.8"
      ]
     },
-    "dans_la_fiction": "Sur le quai il offre du café ; à bord Lindqvist met les fusils sous clef dans la cale ; à la pension Abel mange à sa table.",
-    "levee": "Le matin du vol (2.9) ; ensuite Cobb meurt comme les autres.",
+    "dans_la_fiction": "Sur le quai il offre du café ; à bord {anders_lindqvist.famille} met les fusils sous clef dans la cale ; à la pension {abel} mange à sa table.",
+    "levee": "Le matin du vol (2.9) ; ensuite {earl_cobb.famille} meurt comme les autres.",
     "source": "bible, section 6, règle 1"
    },
    {
@@ -157,11 +157,11 @@
     "id": "hermine_1925",
     "titre": "« Celle-là, non. »",
     "sorte": "interdit",
-    "regle": "L'hermine de 1925 ne peut être ni vendue, ni donnée, ni coupée, ni sacrifiée.",
+    "regle": "L'hermine de {g:annee-1} ne peut être ni vendue, ni donnée, ni coupée, ni sacrifiée.",
     "portee": {
      "tout": true
     },
-    "dans_la_fiction": "Abel la reprend des mains de qui la touche : « Celle-là, non. »",
+    "dans_la_fiction": "{abel} la reprend des mains de qui la touche : « Celle-là, non. »",
     "levee": "Jamais.",
     "source": "bible, sections 9 et 11",
     "controle": "aucun chemin du ballot ne la dépense"
@@ -182,14 +182,14 @@
     "id": "pas_sans_elles",
     "titre": "« Pas sans elles. »",
     "sorte": "interdit",
-    "regle": "Tant que les quatre années volées manquent, Abel ne loue pas de pirogue pour passer le bayou vers la ville.",
+    "regle": "Tant que les quatre années volées manquent, {abel} ne loue pas de pirogue pour passer le bayou vers la ville.",
     "portee": {
      "noeuds": [
       "dp.c3",
       "dp.c4"
      ]
     },
-    "dans_la_fiction": "La route du sud est ouverte jusqu'à la Surfmen's Station ; au-delà le bayou en crue ne se passe qu'en pirogue, et il refuse : « Pas sans elles. »",
+    "dans_la_fiction": "La route du sud est ouverte jusqu'à la {lieu:z15_station_sauvetage} ; au-delà le bayou en crue ne se passe qu'en pirogue, et il refuse : « Pas sans elles. »",
     "levee": "L'Arche (4.7), quelle qu'en soit l'issue.",
     "source": "bible, section 7, « Le carrefour »"
    },
@@ -197,7 +197,7 @@
     "id": "pas_les_mains_vides",
     "titre": "« Pas les mains vides. »",
     "sorte": "interdit",
-    "regle": "Dans le prologue, Abel ne passe pas le col ni ne descend sous les érables tant que le ballot n'est pas fait.",
+    "regle": "Dans le prologue, {abel} ne passe pas le col ni ne descend sous les érables tant que le ballot n'est pas fait.",
     "portee": {
      "noeuds": [
       "dp.p",
@@ -224,7 +224,7 @@
     "id": "pas_de_poursuite",
     "titre": "Ni shérif ni prime",
     "sorte": "interdit",
-    "regle": "Personne ne poursuit Abel pour une mort ; aucune jauge d'honneur. Le pays se ferme : on ne vend plus, on ne loge plus, les passeurs tirent leur barque.",
+    "regle": "Personne ne poursuit {abel} pour une mort ; aucune jauge d'honneur. Le pays se ferme : on ne vend plus, on ne loge plus, les passeurs tirent leur barque.",
     "portee": {
      "tout": true
     },
@@ -236,7 +236,7 @@
     "id": "ce_qu_il_ne_fera_pas",
     "titre": "Ce qu'il ne fera pas",
     "sorte": "interdit",
-    "regle": "Aucun choix de dialogue ne fait mendier Abel ni mentir sur une peau. Il ne dit jamais ce qu'il sent.",
+    "regle": "Aucun choix de dialogue ne fait mendier {abel} ni mentir sur une peau. Il ne dit jamais ce qu'il sent.",
     "portee": {
      "tout": true
     },
@@ -248,14 +248,14 @@
     "id": "piste_deux_jours",
     "titre": "La piste ne refroidit pas",
     "sorte": "impose",
-    "regle": "La piste de Cobb garde deux jours d'avance, jamais plus, quoi que fasse le joueur.",
+    "regle": "La piste {de earl_cobb.famille} garde deux jours d'avance, jamais plus, quoi que fasse le joueur.",
     "portee": {
      "noeuds": [
       "dp.c3",
       "dp.c4"
      ]
     },
-    "dans_la_fiction": "Cobb va au pas d'une mule et s'arrête pour voler ; partout on l'a vu « avant-hier ».",
+    "dans_la_fiction": "{earl_cobb.famille} va au pas d'une mule et s'arrête pour voler ; partout on l'a vu « avant-hier ».",
     "levee": "L'Arche (4.7).",
     "source": "bible, sections 5 et 7"
    },
@@ -267,7 +267,7 @@
     "portee": {
      "tout": true
     },
-    "dans_la_fiction": "La nouvelle descend plus vite que lui et arrive toujours chez Philomène avant lui.",
+    "dans_la_fiction": "La nouvelle descend plus vite que lui et arrive toujours chez {philomene_doucet} avant lui.",
     "levee": "Jamais.",
     "source": "bible, section 6",
     "controle": "tout nœud où paraît quelqu'un qui peut être mort porte « si_mort » ou une condition « vivant »"

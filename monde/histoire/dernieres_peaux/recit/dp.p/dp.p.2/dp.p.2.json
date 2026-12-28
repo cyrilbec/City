@@ -13,7 +13,7 @@
   "dp.p.2.e6"
  ],
  "titre": "Les lignes",
- "resume": "Abel relève sa ligne de pièges : un autre l'a retendue, mieux que lui. Au bout, trois hommes sur la glace avec douze peaux qui ne sont pas à eux.",
+ "resume": "{abel} relève sa ligne de pièges : un autre l'a retendue, mieux que lui. Au bout, trois hommes sur la glace avec douze peaux qui ne sont pas à eux.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -76,7 +76,7 @@
  ],
  "a_verifier": [
   "Piège à martre vers 1926 : piège à mâchoires n° 1 dans une niche de branches sous un sapin penché.",
-  "Le juron cadien d'Abel (« Tonnerre m'écrase »).",
+  "Le juron cadien {de abel} (« Tonnerre m'écrase »).",
   "Tracé de la ligne sur la carte : question Q06."
  ],
  "questions": [
@@ -89,11 +89,11 @@
   {
    "metier": "conception de jeu",
    "quoi": "Le rythme de la séquence : deux apprentissages (relever, lire une trace), puis une rencontre, puis un danger.",
-   "fait_quand": "Un joueur qui n'a rien lu relève son premier piège en moins de 90 s et arrive à Krummholz Den sans avoir ouvert de carte."
+   "fait_quand": "Un joueur qui n'a rien lu relève son premier piège en moins de 90 s et arrive à {lieu:z01_pins_couches} sans avoir ouvert de carte."
   },
   {
    "metier": "conception des niveaux",
-   "quoi": "La ligne : quatorze pièges de la porte du refuge à Lake Ice Cut, par Krummholz Den et la rive sud.",
+   "quoi": "La ligne : quatorze pièges de la porte du refuge à {lieu:z01_scie_glace}, par {lieu:z01_pins_couches} et la rive sud.",
    "fait_quand": "De chaque piège, le suivant ou son entaille se voit sans tourner l'appareil de plus d'un quart de tour ; aucun mur invisible sur le parcours.",
    "production": [
     "dec_ligne_pieges"
@@ -144,7 +144,7 @@
   },
   {
    "id": "repris",
-   "cas": "Prendre le fusil, choisir « Les douze. », frapper Orrin une fois.",
+   "cas": "Prendre le fusil, choisir « Les douze. », frapper {orrin_sligh} une fois.",
    "attendu": "p2_sligh = repris, 12 peaux ; personne n'est mort ; violence.premiere_faite et camp.soir_de_violence sont vrais.",
    "verifie": [
     "p2_sligh",
@@ -156,7 +156,7 @@
   },
   {
    "id": "tues_un",
-   "cas": "Tirer sur Virgil depuis la rive.",
+   "cas": "Tirer sur {virgil_sligh} depuis la rive.",
    "attendu": "p2_sligh = tues ; mort.virgil_sligh ; les deux autres fuient en laissant le traîneau ; 12 peaux ; pays.morts_connues = 1.",
    "verifie": [
     "p2_sligh",
@@ -168,7 +168,7 @@
   {
    "id": "tues_trois",
    "cas": "Tuer les trois.",
-   "attendu": "pays.morts_connues = 3 ; pays.hautes_montagnes = a_tue ; l'étape 6 se joue, Toby reste à dix pas.",
+   "attendu": "pays.morts_connues = 3 ; pays.hautes_montagnes = a_tue ; l'étape 6 se joue, {toby_harlan} reste à dix pas.",
    "verifie": [
     "pays.morts_connues",
     "pays.hautes_montagnes"
@@ -177,8 +177,8 @@
   },
   {
    "id": "toby_tue",
-   "cas": "À la fin de l'étape 3, tirer sur Toby.",
-   "attendu": "mort.toby_harlan ; les étapes 4 et 5 se jouent sans lui ; l'étape 6 ne se joue pas ; aucune réplique de Toby n'est dite ensuite.",
+   "cas": "À la fin de l'étape 3, tirer sur {toby_harlan}.",
+   "attendu": "mort.toby_harlan ; les étapes 4 et 5 se jouent sans lui ; l'étape 6 ne se joue pas ; aucune réplique {de toby_harlan} n'est dite ensuite.",
    "verifie": [
     "mort.toby_harlan",
     "fait.dp.p.2.e6"
@@ -187,23 +187,23 @@
   },
   {
    "id": "tomber",
-   "cas": "Lever la carabine à moins de quarante mètres de Virgil et attendre.",
-   "attendu": "Virgil tire ; Abel tombe ; reprise sur la rive, les Sligh de nouveau en marche ; aucune variable écrite."
+   "cas": "Lever la carabine à moins de quarante mètres {de virgil_sligh} et attendre.",
+   "attendu": "{virgil_sligh} tire ; {abel} tombe ; reprise sur la rive, les {virgil_sligh.famille} de nouveau en marche ; aucune variable écrite."
   },
   {
    "id": "s_eloigner",
    "cas": "Au troisième piège, partir vers le col.",
-   "attendu": "Au mur coupe-vent Abel s'arrête : « Pas les mains vides. » La ligne est dans l'état où on l'a laissée."
+   "attendu": "Au mur coupe-vent {abel} s'arrête : « Pas les mains vides. » La ligne est dans l'état où on l'a laissée."
   },
   {
    "id": "ecran_nu",
    "cas": "Jouer toute la séquence en relevant ce que l'écran affiche.",
-   "attendu": "Ni marqueur, ni boussole, ni distance, ni jauge ; seulement la phrase d'Abel quand le joueur la demande, l'invite du premier piège et les choix de parole."
+   "attendu": "Ni marqueur, ni boussole, ni distance, ni jauge ; seulement la phrase {de abel} quand le joueur la demande, l'invite du premier piège et les choix de parole."
   },
   {
    "id": "avec_toby",
-   "cas": "Entrer sous les pins sans arme levée, écouter Toby, choisir le silence.",
-   "attendu": "Toby vivant ; il marche devant jusqu'à la rive ; sait.abel.toby_releve_lignes et sait.abel.sligh_pillent sont vrais.",
+   "cas": "Entrer sous les pins sans arme levée, écouter {toby_harlan}, choisir le silence.",
+   "attendu": "{toby_harlan} vivant ; il marche devant jusqu'à la rive ; sait.abel.toby_releve_lignes et sait.abel.sligh_pillent sont vrais.",
    "issue": "avec_toby",
    "verifie": [
     "mort.toby_harlan",
@@ -214,7 +214,7 @@
   {
    "id": "ligne_relevee",
    "cas": "Jouer les six étapes sans rien forcer, d'une traite.",
-   "attendu": "fait.dp.p.2 ; la séquence dure de trente-cinq à cinquante minutes ; la phrase d'Abel a changé à chaque étape ; P3 se propose à la cabane.",
+   "attendu": "fait.dp.p.2 ; la séquence dure de trente-cinq à cinquante minutes ; la phrase {de abel} a changé à chaque étape ; P3 se propose à la cabane.",
    "issue": "ligne_relevee",
    "verifie": [
     "fait.dp.p.2",
@@ -229,7 +229,7 @@
   "declencheur": {
    "sorte": "fin_de",
    "noeud": "dp.p.1",
-   "detail": "Le bois de Kittredge est fendu. Abel regarde le lac par la porte du refuge ; sa phrase change : « Relever ma ligne. »."
+   "detail": "Le bois {de enoch_kittredge.famille} est fendu. {abel} regarde le lac par la porte du refuge ; sa phrase change : « Relever ma ligne. »."
   },
   "appats": [
    {
@@ -240,7 +240,7 @@
    },
    {
     "moyen": "vue",
-    "quoi": "Un fil de fumée au-dessus des pins couchés de Krummholz Den, où personne ne campe.",
+    "quoi": "Un fil de fumée au-dessus des pins couchés {de lieu:z01_pins_couches}, où personne ne campe.",
     "depuis": "le deuxième piège",
     "portee_m": 400,
     "production": "fx_fumee_bivouac"
@@ -260,21 +260,21 @@
     "production": "fx_fumee_cabane"
    }
   ],
-  "ce_qui_se_passe": "Six étapes le long de la rive sud du lac gelé. Le joueur apprend à lire une piste et à relever un piège sur une ligne qu'un autre a tenue. Il trouve deux chiens morts près d'un appât, puis Toby Harlan, qui lève sa carabine sur lui. Plus loin les pièges sont vidés et laissés ouverts : les frères Sligh sont sur la glace avec douze peaux. Le joueur les laisse partir, marchande la moitié, ou se bat.",
+  "ce_qui_se_passe": "Six étapes le long de la rive sud du lac gelé. Le joueur apprend à lire une piste et à relever un piège sur une ligne qu'un autre a tenue. Il trouve deux chiens morts près d'un appât, puis {toby_harlan.complet}, qui lève sa carabine sur lui. Plus loin les pièges sont vidés et laissés ouverts : les frères {virgil_sligh.famille} sont sur la glace avec douze peaux. Le joueur les laisse partir, marchande la moitié, ou se bat.",
   "issues": [
    {
     "id": "ligne_relevee",
     "titre": "La ligne est relevée",
-    "comment": "Aller au bout de la ligne ; ce qu'il fait des Sligh se décide à l'étape dp.p.2.e5, qui porte les quatre issues et leurs effets.",
+    "comment": "Aller au bout de la ligne ; ce qu'il fait des {virgil_sligh.famille} se décide à l'étape dp.p.2.e5, qui porte les quatre issues et leurs effets.",
     "effets": [],
     "suites": [
      {
       "ou": "dp.p.3",
-      "quoi": "Les peaux reprises sont sur les planches de la cabane, à part, avec le nœud de Toby."
+      "quoi": "Les peaux reprises sont sur les planches de la cabane, à part, avec le nœud {de toby_harlan}."
      },
      {
       "ou": "dp.c1.6",
-      "quoi": "Sur la balance de Pruitt, des paquets liés du même nœud (P27)."
+      "quoi": "Sur la balance {de wesley_pruitt.famille}, des paquets liés du même nœud (P27)."
      }
     ]
    }
@@ -285,32 +285,32 @@
     "si": {
      "mort": "toby_harlan"
     },
-    "quoi": "Si le joueur tue Toby à Krummholz Den, les étapes 4 et 5 se jouent sans lui et l'étape 6 ne se joue pas. La suite en P3 dépend de la question Q02.",
+    "quoi": "Si le joueur tue {toby_harlan} à {lieu:z01_pins_couches}, les étapes 4 et 5 se jouent sans lui et l'étape 6 ne se joue pas. La suite en P3 dépend de la question Q02.",
     "noeuds": [
      "dp.p.2.e4",
      "dp.p.2.e5"
     ]
    }
   ],
-  "echec": "Aucun écran d'échec. Si Abel tombe sur la glace (une balle, un coup), le jeu reprend à la rive, avant qu'il s'avance. S'il quitte la ligne, elle l'attend ; passé le mur coupe-vent, la contrainte « pas_les_mains_vides » le retourne.",
-  "recompense": "Rien qui entre au ballot : les peaux reprises vont au compte que Toby tient pour lui (question Q05). Le joueur sait relever, retendre et lire une trace, et il a vu ce que font ces mains.",
+  "echec": "Aucun écran d'échec. Si {abel} tombe sur la glace (une balle, un coup), le jeu reprend à la rive, avant qu'il s'avance. S'il quitte la ligne, elle l'attend ; passé le mur coupe-vent, la contrainte « pas_les_mains_vides » le retourne.",
+  "recompense": "Rien qui entre au ballot : les peaux reprises vont au compte {que toby_harlan} tient pour lui (question Q05). Le joueur sait relever, retendre et lire une trace, et il a vu ce que font ces mains.",
   "ce_que_le_monde_retient": [
-   "Ce qu'il a fait sur la glace (variable p2_sligh) : Toby le dit à Ruth, Ruth à personne.",
-   "Si un Sligh est mort : la nouvelle descend par les survivants jusqu'à Pruitt (1.6), qui cherche ses fournisseurs.",
-   "Si les Sligh sont repartis avec les peaux : ce sont eux qui piègent la combe si les lignes sont reprises (N1)."
+   "Ce qu'il a fait sur la glace (variable p2_sligh) : {toby_harlan} le dit à {ruth_harlan}, {ruth_harlan} à personne.",
+   "Si un {virgil_sligh.famille} est mort : la nouvelle descend par les survivants jusqu'à {wesley_pruitt.famille} (1.6), qui cherche ses fournisseurs.",
+   "Si les {virgil_sligh.famille} sont repartis avec les peaux : ce sont eux qui piègent la combe si les lignes sont reprises (N1)."
   ],
   "a_transmettre": [
    {
     "a": "dp.p.3",
-    "quoi": "Lire p2_sligh et p2_peaux_reprises : le tas « à Abel » sur les planches compte les peaux reprises en plus de celles que Toby a déjà rentrées. Si Toby est mort : question Q02."
+    "quoi": "Lire p2_sligh et p2_peaux_reprises : le tas « à {abel} » sur les planches compte les peaux reprises en plus de celles {que toby_harlan} a déjà rentrées. Si {toby_harlan} est mort : question Q02."
    },
    {
     "a": "dp.c1.6",
-    "quoi": "Paiement de P27 : les paquets sur la balance de Pruitt portent le nœud de Toby si p2_sligh vaut « laisse » ou « moitie » ; si « tues », Pruitt demande qui descend de là-haut."
+    "quoi": "Paiement de P27 : les paquets sur la balance {de wesley_pruitt.famille} portent le nœud {de toby_harlan} si p2_sligh vaut « laisse » ou « moitie » ; si « tues », {wesley_pruitt.famille} demande qui descend de là-haut."
    },
    {
     "a": "dp.c3.11",
-    "quoi": "Si p2_sligh vaut « tues » et que Toby vit : Toby ne laisse pas Abel seul avec Annie ; Ruth regarde ses mains (elle le fait toujours)."
+    "quoi": "Si p2_sligh vaut « tues » et {que toby_harlan} vit : {toby_harlan} ne laisse pas {abel} seul avec {annie_harlan} ; {ruth_harlan} regarde ses mains (elle le fait toujours)."
    }
   ],
   "sauvegarde": "Reprise au dernier piège relevé. Pendant l'étape 5, un seul point : la rive, avant de s'avancer ; la glace ne s'enregistre pas en cours de route.",

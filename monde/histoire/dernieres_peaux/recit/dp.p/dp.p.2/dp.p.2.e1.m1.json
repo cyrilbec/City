@@ -6,7 +6,7 @@
  "parent": "dp.p.2.e1",
  "enfants": [],
  "titre": "Le nœud",
- "resume": "Le joueur apprend à relever et à retendre un piège. Le nœud qui tient le piège n'est pas celui d'Abel.",
+ "resume": "Le joueur apprend à relever et à retendre un piège. Le nœud qui tient le piège n'est pas celui {de abel}.",
  "etat": "complète",
  "passe": 3,
  "passe_suivante": [
@@ -56,7 +56,7 @@
   {
    "metier": "accessoires",
    "quoi": "Le piège à martre et sa niche ; les deux nœuds.",
-   "fait_quand": "À un mètre, on distingue le nœud de Toby (deux tours, une boucle) de celui d'Abel (un tour, deux demi-clefs) sans que rien ne le souligne.",
+   "fait_quand": "À un mètre, on distingue le nœud {de toby_harlan} (deux tours, une boucle) de celui {de abel} (un tour, deux demi-clefs) sans que rien ne le souligne.",
    "production": [
     "acc_piege_martre",
     "acc_noeud_toby"
@@ -74,8 +74,8 @@
   },
   {
    "metier": "décors",
-   "quoi": "Traces dans la neige : celles d'Abel se creusent et restent ; la vieille piste de Toby est posée.",
-   "fait_quand": "La piste de Toby se suit du premier piège jusqu'à Krummholz Den ; les traces d'Abel faites dans la séquence sont encore là quand il revient.",
+   "quoi": "Traces dans la neige : celles {de abel} se creusent et restent ; la vieille piste {de toby_harlan} est posée.",
+   "fait_quand": "La piste {de toby_harlan} se suit du premier piège jusqu'à {lieu:z01_pins_couches} ; les traces {de abel} faites dans la séquence sont encore là quand il revient.",
    "production": [
     "fx_traces_neige"
    ]
