@@ -1,0 +1,15 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Herbe",
+	"Description": "Herbe, fleurs et feuilles mortes semées autour du promeneur dans la grande carte L_Monde, d'après Data/monde/herbe (tools/herbe_monde.py). Voir docs/OUTILS_MONDE.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "VCHerbe", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	]
+}

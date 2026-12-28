@@ -97,3 +97,25 @@ Ni nouveau maillage, ni téléchargement ; un modèle absent de la table garde s
   et même de près) : `WorldPartitionHLODsBuilder` sur `/Game/Monde/L_Monde`, comme pour la ville (`docs/UNREAL.md`, « HLOD »).
 
 Restent provisoires : voie ferrée, wagons, ponts et quais, véhicules, phare, grues, petits objets. Les maisons d'un faubourg se répètent (trois modèles, une couleur chacun).
+
+## Herbe, fleurs et feuilles mortes (greffon `VCHerbe`, 28/12)
+
+Rien n'est posé dans le niveau : le greffon sème autour de la caméra, par cases de 50 m, jusqu'à 150 m (maillage détaillé jusqu'à 38 m, ombres jusqu'à 18 m). Même place, même herbe.
+- **Réglages** : `monde/commun/herbe.json` (tapis : maillages, densité, taille, plaques, teinte ; liste des tapis de chaque milieu de la carte). Après un changement, ou après un nouvel export du socle :
+  `python tools/herbe_monde.py` (20 s, 720 blocs, 74 Mo dans `Data/monde/herbe`, hors dépôt). Aucun import ni reconstruction.
+- **Pas d'herbe** sur les routes et sentiers, sous l'eau, sous les maisons, sur la roche raide, ni dans les zones faites à part (elles ont la leur).
+- Console : `vc.Herbe 0` l'ôte, `vc.HerbeDensite 0.5` l'éclaircit. Au-delà de 150 m au-dessus du sol, elle n'est pas posée.
+- Compiler : `Build.bat VieuxCarreEditor ... -Module=VCHerbe` ; la première fois, copier `UnrealEditor.modules` d'un autre greffon en changeant le nom.
+  **Piège** : un greffon dont les sources existent sans être compilé empêche tout lancement d'Unreal ; le compiler avant de lancer un calcul en arrière-plan.
+
+## Arbres de fond des monts, neige et ombres du relief (28/12)
+
+- **Arbres de fond** (`mt_loin_*`, 71 000 dans la grande carte) : dessinés pour être vus de loin depuis la carte à part, on passe à côté d'eux dans `L_Monde`. `python tools/monts_monde.py`
+  (quelques secondes) les replante sur le socle, sans ceux des parois, des routes et des maisons (`Data/montagne/inst_monde`, hors dépôt) ; à moins de 250 m, `VCMontagne` montre les arbres détaillés aux mêmes places.
+  Piège : `InstanceMinDrawDistance` n'agit que si une distance de fin est donnée aussi. On traverse ces arbres-là (pas de collision).
+- **Neige et roche** (`M_SocleSol`) : la neige tient sur les replats et dans les couloirs, la roche d'altitude est plus sombre, les parois ont des ressauts de 11 et 34 m dans la normale.
+- **Taches d'ombre anguleuses sur les pentes** : pages d'ombre du soleil calculées avant l'arrivée du terrain détaillé, puis gardées. `VCOmbresMonde` (greffon `VCHerbe`) les refait quand la caméra a bougé de 15 m,
+  puis cinq fois après ; coût non mesurable. `vc.OmbresMonde 0` l'arrête.
+- `tools/socle_vues.py --cvar "r.X 1"` : une espace, pas de signe égal ; avec `=`, le réglage est ignoré sans message.
+
+Mesuré le 28/12 (3440x1440, images/s) : faubourg 66, prairies 64, monts 57, esplanade 61, delta 64, lac 66, neiges 69, plages 58, fleuve 52, abord du bayou 46, cascade 44.

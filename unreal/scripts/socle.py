@@ -220,6 +220,10 @@ def materiaux():
         code += "".join(bruit(n, e) for n, e in (("n200", 210.0), ("n40", 40.0), ("n8", 7.0), ("n2", 1.7), ("n05", 0.45), ("n01", 0.11), ("n003", 0.035)))
         # bords de couches déchiquetés (pas de fondu lisse entre herbe, terre et sable), roche là où la pente est forte
         code += "float t=w[2]*saturate((n2*0.6+n8*0.6+n05*0.4)*2.0)*0.75; w[2]-=t; w[0]+=t;\n"
+        # neige : retenue par les replats et les couloirs, percée de roche ; sans cela elle fait des pâtés et des plaques unies
+        code += "float haut=w[6], couloir; { float2 q0r=q; float2 q=float2(q0r.x*0.8+q0r.y*0.6, pos.z*0.0012); " + BRUIT.replace("(E)", "26.0") + " couloir=n; }\n"
+        code += "float tient=smoothstep(0.32,0.62, haut*1.25-(1-nz)*1.3+0.26*couloir+0.20*n40+0.12*n8-0.30*saturate(n200*1.6));\n"
+        code += "w[6]=haut*tient; w[3]+=haut-w[6];\n"
         code += "float raide=saturate((1-nz-0.22+0.08*n2+0.05*n05)*5.0)*(1-w[6]*0.7)*(1-w[8]);\n"
         code += "for(int i=0;i<9;i++) w[i]*=1-raide; w[3]+=raide;\n"
         code += "float3 r=0; for(int i=0;i<9;i++) r+=w[i]*k[i];\n"
@@ -249,6 +253,8 @@ def materiaux():
         code += "banc*=saturate(0.65+1.1*n8+0.5*n2);\n"
         code += "r*=1+w[3]*(0.34*banc+0.28*coulee+0.24*n8+0.14*n2+0.12*n05);\n"
         code += "r=lerp(r, r*float3(1.10,1.01,0.91), w[3]*saturate(banc*2));\n"
+        code += "r*=1-0.55*w[3]*saturate(haut*3);\n"                                                  # roche d'altitude, sombre entre les névés
+        code += "r-=w[6]*float3(0.20,0.15,0.09)*saturate(0.45+0.6*n40+0.5*n200+0.3*couloir);\n"       # creux bleutés de la neige
         code += "r=lerp(r, r*saturate(teinte*2.2), 0.3*(1-w[6]));\n"
         code += "float v=0.16*n200+0.18*n40+0.14*n8+0.14*n2+0.14*n05+0.16*n01;\n"
         code += "r=lerp(r, r*float3(1.14,1.02,0.80), saturate(n200*1.5)*(1-w[6]-w[8]));\n"
@@ -282,9 +288,16 @@ def materiaux():
             relief += ("{ float c[3]; float2 dec[3]={float2(0,0),float2(%.3f,0),float2(0,%.3f)};\n for(int i=0;i<3;i++){ float2 q=q0+dec[i]; "
                        % (ech / 8, ech / 8)) + BRUIT.replace("(E)", "%.3f" % ech) + " c[i]=n; }\n" + \
                       " pente+=float2(c[1]-c[0],c[2]-c[0])*%.4f; }\n" % (haut / (ech / 8))
+        # parois : ressauts de quelques mètres, que le maillage (2 m, 10 m au loin) ne porte pas
+        relief += "float paroi=saturate((1-nz-0.15)*4);\n"
+        for ech, haut in ((34.0, 5.0), (11.0, 1.6)):
+            relief += ("{ float c[3]; float2 dec[3]={float2(0,0),float2(%.3f,0),float2(0,%.3f)};\n for(int i=0;i<3;i++){ float2 q=q0+dec[i]; "
+                       % (ech / 8, ech / 8)) + BRUIT.replace("(E)", "%.3f" % ech) + " c[i]=n; }\n" + \
+                      " pente+=paroi*float2(c[1]-c[0],c[2]-c[0])*%.4f; }\n" % (haut / (ech / 8))
         relief += "return normalize(float3(-pente.x,-pente.y,1));"
-        nn = noeud(relief, 500, ("pos",))
+        nn = noeud(relief, 500, ("pos", "nz"))
         MEL.connect_material_expressions(wp, "", nn, "pos")
+        MEL.connect_material_expressions(pente_z, "", nn, "nz")
         r = expr(m, unreal.MaterialExpressionConstant, -400, 300, r=0.95)
         sp = expr(m, unreal.MaterialExpressionConstant, -400, 420, r=0.15)     # le sol nu ne brille pas
         MEL.connect_material_property(n, "", unreal.MaterialProperty.MP_BASE_COLOR)

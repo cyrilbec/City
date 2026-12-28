@@ -30,7 +30,14 @@ sources connues, empreintes contrôlées, `assets/CREDITS.md` à jour).
 - Fluidité dans `L_Monde` (3440x1440) : 42 à 71 images/s ; les plus lentes : monts vus de haut (42), cascade et lac (44).
 - Restent, vus dans `L_Monde` : arbres et maisons provisoires à facettes entre les quartiers (lisière du bayou, rive opposée du lac), bord trop net de
   la route du fleuve, paroi derrière la cabane, `SM_fv_sol_loin` inutilisé, deux mannequins gris sur la berge de la ville.
-- **Prairies fleuries (09)** : modélisées (12 passes, `docs/NATURE_UNREAL.md`) ; dans Unreal sur la carte d'essai `/Game/Nature/L_Prairies` (5 passes, 46 à 55 images/s) ; reste la pose dans `L_Monde` (préparée, non faite).
+- **Prairies fleuries (09)** : modélisées (12 passes, `docs/NATURE_UNREAL.md`), vues sur la carte d'essai (5 passes) et **posées dans `L_Monde`** (44 à 51 images/s).
+
+État le 28/12 à 6 h (`docs/OUTILS_MONDE.md`, dernières sections) :
+- **Campagne de `L_Monde`** : plantes, rochers et bâtiments provisoires remplacés par les maillages des quartiers ; herbe, fleurs et feuilles mortes autour du promeneur (greffon `VCHerbe`) ;
+  arbres de fond des monts replantés et détaillés de près ; neige, roche et ombres du relief corrigées ; vues lointaines (2693) refaites. Vu en jeu sur onze vues fixes, 44 à 69 images/s.
+- **À vérifier** : marche, voiture, nuit et pluie dans cette campagne (vues fixes de jour seulement).
+- **À faire** : varier les maisons des faubourgs (mêmes modèles, mêmes couleurs), voie ferrée, ponts, wagons et quais encore provisoires, champs cultivés sans plantes, bord net de la route du fleuve.
+- **Forêt des géants (03)** : `en cours`, un agent, hors d'Unreal (`out/zones/03`).
 
 ## Nuit du 26 au 27/12 (l’utilisateur dort : « enchaîne les travaux toute la nuit »)
 

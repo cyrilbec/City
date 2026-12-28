@@ -1,0 +1,29 @@
+{
+ "_": ["Herbe, fleurs et feuilles mortes semées autour du promeneur dans la grande carte (greffon VCHerbe, données tools/herbe_monde.py).",
+  "tapis : pres et loin = maillages (de près, au-delà de `pres_m`) ; sur = couche du sol (herbe ou litiere) ; densite = pieds par m2 là où la couche vaut 1 ; taches = 0 partout, 1 en plaques.",
+  "matiere : teinte, clair et saturation de M_NatPlante ; sans matiere, celle du maillage. milieux : tapis de chaque milieu de out/carte/monde.json."],
+ "pres_m": 38, "loin_m": 150, "ombre_m": 18,
+ "tapis": {
+  "pre_vert": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_moy_a", "/Game/Nature/Maillages/SM_nat_herbe_moy_b", "/Game/Nature/Maillages/SM_nat_herbe_moy_c"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_moy_a_loin", "/Game/Nature/Maillages/SM_nat_herbe_moy_b_loin", "/Game/Nature/Maillages/SM_nat_herbe_moy_c_loin"],
+   "sur": "herbe", "densite": 2.8, "echelle": [0.55, 1.0], "taches": 0.25, "matiere": {"teinte": [0.72, 1.0, 0.62], "clair": 0.72, "saturation": 1.0}},
+  "ras_vert": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b", "/Game/Nature/Maillages/SM_nat_herbe_moy_c"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b_loin", "/Game/Nature/Maillages/SM_nat_herbe_moy_c_loin"],
+   "sur": "herbe", "densite": 3.0, "echelle": [0.35, 0.65], "taches": 0.15, "matiere": {"teinte": [0.74, 1.0, 0.60], "clair": 0.72, "saturation": 1.0}},
+  "pre_sec": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_moy_a", "/Game/Nature/Maillages/SM_nat_herbe_haute_b"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_moy_a_loin", "/Game/Nature/Maillages/SM_nat_herbe_haute_b_loin"],
+   "sur": "herbe", "densite": 1.8, "echelle": [0.6, 1.0], "taches": 0.4, "matiere": {"teinte": [1.15, 0.95, 0.62], "clair": 0.85, "saturation": 0.85}},
+  "hautes": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_haute_a", "/Game/Nature/Maillages/SM_nat_herbe_haute_b"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_haute_a_loin", "/Game/Nature/Maillages/SM_nat_herbe_haute_b_loin"],
+   "sur": "herbe", "densite": 1.2, "echelle": [0.6, 1.05], "taches": 1.0, "matiere": {"teinte": [0.85, 1.0, 0.66], "clair": 0.75, "saturation": 0.95}},
+  "marguerites": {"pres": ["/Game/Nature/Maillages/SM_nat_marguerite_a"], "loin": ["/Game/Nature/Maillages/SM_nat_marguerite_a_loin"], "sur": "herbe", "densite": 0.35, "echelle": [0.7, 1.1], "taches": 1.0},
+  "lupins": {"pres": ["/Game/Nature/Maillages/SM_nat_lupin_a", "/Game/Nature/Maillages/SM_nat_lupin_c"], "loin": ["/Game/Nature/Maillages/SM_nat_lupin_a_loin", "/Game/Nature/Maillages/SM_nat_lupin_c_loin"], "sur": "herbe", "densite": 0.4, "echelle": [0.8, 1.2], "taches": 1.0},
+  "mortes": {"pres": ["/Game/Montagne/Maillages/SM_mt_feuilles_mortes"], "loin": [], "sur": "litiere", "densite": 0.9, "echelle": [0.8, 1.4], "taches": 0.2},
+  "sous_bois": {"pres": ["/Game/Montagne/Maillages/SM_mt_litiere_fougere"], "loin": [], "sur": "litiere", "densite": 0.20, "echelle": [0.9, 1.7], "taches": 0.8},
+  "clairsemee": {"pres": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b", "/Game/Nature/Maillages/SM_nat_herbe_moy_c"], "loin": ["/Game/Nature/Maillages/SM_nat_herbe_moy_b_loin", "/Game/Nature/Maillages/SM_nat_herbe_moy_c_loin"],
+   "sur": "litiere", "densite": 0.7, "echelle": [0.5, 0.9], "taches": 0.8, "matiere": {"teinte": [0.95, 1.0, 0.62], "clair": 0.75, "saturation": 0.9}}
+ },
+ "milieux": {
+  "campagne": ["pre_vert", "hautes", "marguerites"], "prairies": ["pre_vert", "hautes", "marguerites", "lupins"], "lac": ["pre_vert", "hautes", "lupins", "mortes", "clairsemee"],
+  "bayou": ["pre_vert", "hautes"], "delta": ["pre_vert", "hautes"], "mouille": ["pre_vert", "hautes", "mortes", "clairsemee"], "iles": ["pre_vert", "hautes"],
+  "faubourgs": ["ras_vert", "marguerites"], "industrie": ["ras_vert"], "champs": ["pre_vert", "hautes"], "plage": ["pre_sec"], "sec": ["pre_sec"], "rouges": ["pre_sec"], "gorges": ["pre_sec"],
+  "pins": ["pre_vert", "lupins", "mortes", "sous_bois", "clairsemee"], "monts": ["pre_sec", "mortes", "sous_bois", "clairsemee"], "geants": ["pre_vert", "mortes", "sous_bois", "clairsemee"],
+  "fjords": ["pre_vert", "mortes", "sous_bois"], "alpin": ["ras_vert"], "ville": []
+ }
+}

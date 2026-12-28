@@ -383,12 +383,12 @@ void UVCMontagneSousSysteme::ReglerLot(const FString& Prefixe, const FString& Qu
 // ------------------------------------------------------------------ la forêt, le couvert, les rochers (Data/montagne/inst/<maillage>.bin)
 void UVCMontagneSousSysteme::PoserForet()
 {
-	const FString D = FPaths::ProjectDir() / TEXT("Data/montagne/inst/");
+	const FString D = FPaths::ProjectDir() / TEXT("Data/montagne/inst/"), Dm = FPaths::ProjectDir() / TEXT("Data/montagne/inst_monde/");
 	TArray<FString> Fs;
 	IFileManager::Get().FindFiles(Fs, *(D + TEXT("*.bin")), true, false);
 	Fs.Sort();
-	for (const FString& F : Fs)
-		Etaler([this, Fichier = D + F, Nom = FPaths::GetBaseFilename(F)] { PoserLot(Fichier, Nom); });
+	for (const FString& F : Fs)          // grande carte : les arbres de fond sont replantés sur son relief (tools/monts_monde.py)
+		Etaler([this, Fichier = (Zone.bMonde && FPaths::FileExists(Dm + F) ? Dm : D) + F, Nom = FPaths::GetBaseFilename(F)] { PoserLot(Fichier, Nom); });
 }
 
 void UVCMontagneSousSysteme::PoserLot(const FString& Fichier, const FString& Nom)
@@ -399,7 +399,8 @@ void UVCMontagneSousSysteme::PoserLot(const FString& Fichier, const FString& Nom
 	const int32 N = Octets.Num() / (7 * sizeof(float));
 	TArray<FTransform> T; T.Reserve(N);
 	TArray<float> Teintes; Teintes.Reserve(N);
-	const float Tronc = Commence(Nom, { TEXT("mt_sapin"), TEXT("mt_pin") }) ? 0.28f : Commence(Nom, { TEXT("mt_feuillu") }) ? 0.32f : Commence(Nom, { TEXT("mt_chandelle") }) ? 0.24f : 0.f;
+	const float Tronc = Commence(Nom, { TEXT("mt_sapin"), TEXT("mt_pin") }) ? 0.28f : Commence(Nom, { TEXT("mt_feuillu") }) ? 0.32f : Commence(Nom, { TEXT("mt_chandelle") }) ? 0.24f
+		: Zone.bMonde && Commence(Nom, { TEXT("mt_loin") }) ? 0.3f : 0.f;
 	for (int32 i = 0; i < N; ++i, V += 7)
 	{
 		const FVector P = Ue(V[0], V[1], V[2]);
@@ -409,6 +410,21 @@ void UVCMontagneSousSysteme::PoserLot(const FString& Fichier, const FString& Nom
 	}
 	if (!N) return;
 	constexpr int32 ParLot = 8000;          // grande carte : un lot lourd est posé en plusieurs fois
+	// dans la grande carte on passe à côté des arbres de fond : de près, ce sont les arbres détaillés, aux mêmes places
+	const FString Vrai = !Zone.bMonde ? FString() : Nom == TEXT("mt_loin_nu") ? FString(TEXT("mt_feuillu_nu")) : Nom.StartsWith(TEXT("mt_loin_")) ? TEXT("mt_") + Nom.Mid(8) : FString();
+	if (!Vrai.IsEmpty())
+	{
+		for (int32 i = 0, k = 0; i < N; i += ParLot, ++k)
+		{
+			const int32 Part = FMath::Min(ParLot, N - i);
+			AFaire.Insert(TFunction<void()>([this, Nom, Vrai, Poses = TArray<FTransform>(T.GetData() + i, Part), Teint = TArray<float>(Teintes.GetData() + i, Part)]
+			{
+				if (UInstancedStaticMeshComponent* L = Copies(Nom, Poses, &Teint)) { L->InstanceMinDrawDistance = 24000; L->SetCullDistances(100000000, 100000000); L->MarkRenderStateDirty(); }
+				if (UInstancedStaticMeshComponent* P = Copies(Vrai, Poses, &Teint)) { P->SetCullDistances(25000, 25000); P->SetCollisionEnabled(ECollisionEnabled::NoCollision); }
+			}), Rang + k);
+		}
+		return;
+	}
 	if (!bEtale || N <= ParLot) { Copies(Nom, T, &Teintes); return; }
 	for (int32 i = 0, k = 0; i < N; i += ParLot, ++k)
 	{
