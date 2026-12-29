@@ -111,3 +111,5 @@ Kimodo et IK sur le squelette MetaHuman ; yeux, cheveux et barbe de MetaHuman ; 
 | 29/12 | Crayon à 85 cm (axe de cote faux dans la fiche). | Contrôler les dimensions de `mesures.json`. |
 | 29/12 | Miroir lisse rendu avec une gravure inventée. | Clé `aplati` de la fiche. |
 | 29/12 | Personnage complet jugé **pas bon** par l'utilisateur ; résultats supprimés. | Avant de recommencer, lui demander ce qui n'allait pas et le noter ici ; faire juger tôt une pièce et l'assemblage. |
+| 29/12 | Vues en pied d’Abel en blanc mat, 1024 : 2 min par essai, trois-quarts meilleur que la face, mais visage mou et yeux vides. La tête découpée dans la même vue et générée seule (10 min) est très supérieure. | Générer la tête à part, même à partir d’une vue en pied. |
+| 29/12 | Agrandir les images sources ne sert à rien : TRELLIS ramène toute entrée à 1024 px sur son plus grand côté. | Recadrer sur la partie voulue pour lui donner plus de pixels. |
