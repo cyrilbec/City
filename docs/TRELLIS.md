@@ -80,3 +80,5 @@ Sortie : `model.glb` (texturé), `result.json` (triangles, durée), `status.json
   `blender -b --factory-startup --python-exit-code 1 -P tools/trellis/abel.py -- <passe>` (recalage, coupe, foulard, teinte),
   sorties dans `out/trappeurs/trellis/abel_1536` (`abel.glb`, environ 313 000 triangles, sans squelette).
 - `tools/trellis/gros_plans.py` : rendu doux, pour les modèles gris clair que `vues.py` sature.
+
+Personnage entier élément par élément (entrées, référentiel, file, finition, assemblage) : skill `personnage-par-elements` (`.claude/skills/personnage-par-elements/SKILL.md`).

@@ -6,6 +6,15 @@
 - Agents l'un après l'autre, sauf demande de l'utilisateur. Commit : `git commit -m "..." -- <ses fichiers>`.
 - Ancienne liste (retirée le 25/12/2026 à la demande de l'utilisateur) : `git show 0b1ff39:docs/TODO.md`.
 
+## Abel : personnage par éléments puis MetaHuman (29/12, demandé par l'utilisateur)
+
+Méthode : skill `personnage-par-elements`. Fait : 45 éléments avec et sans texture, assemblage (4 passes), tête calée en MetaHuman
+(`/Game/Abel/MHC_Abel`, 4 passes). À faire :
+- [ ] rig du visage par le service d'Epic (**accord de l'utilisateur à demander**), peau, cheveux et barbe MetaHuman ;
+- [ ] habits liés au corps MetaHuman, essai en mouvement ;
+- [ ] alléger les maillages (assemblage d'environ 700 Mo) ; rides à reporter sur la peau ;
+- [ ] défauts restants : cheveux qui percent le chapeau à l'arrière, coudes du manteau informes, rouge plus vif que la référence.
+
 ## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)
 
 | Lot | État |
