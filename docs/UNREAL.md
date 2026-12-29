@@ -1307,3 +1307,21 @@ Sert à la route du fleuve (`VCFleuve`) et à la montagne (`VCMontagne`). L'éta
 - **Conduite arcade écrite en C++** (`VCVehicule.cpp`), pas ChaosVehicles : les voitures de la ville sont des maillages fixes sans squelette ni roues simulables, et les modèles de `TP_VehicleAdv` sont des voitures modernes. Modèle « bicyclette », frein à main, quatre lancers pour l'assiette, sphères balayées contre le décor, disques contre passants et circulation (jamais traversés).
 - Commandes : Z Q S D ou flèches, Espace (frein à main), H (klaxon), C (regarder derrière), R (remettre sur le parcours) ; manette : gâchettes, stick gauche, RB, Y. Le personnage, caché, suit la voiture.
 - `VCObstacles.cpp` : relève passants et voitures de `VCFoule` ; retire la circulation de la rue du parcours. `VCFoule` voit en retour la voiture (`UVCFouleSousSysteme::SignalerVehicule`) : la circulation s'arrête, les passants n'entrent pas dedans.
+
+## Histoire (greffon `Plugins/VCHistoire`, 29/12/2026) : P1 et P2 en version grise
+
+Le début des « Dernières Peaux », du réveil d'Abel à la fin de P2, sur sa propre carte `/Game/Essais/L_P2` (aux coordonnées de la grande carte ; `L_Monde` n'est pas touché).
+
+**Jouer** : menu principal, « Point de départ » vers la gauche jusqu'à « Histoire », ou `bash tools/histoire_essais/jouer.sh` (`neuve` : depuis le réveil ; `dp.p.2.e5` : départ à une étape).
+**Commandes** : ZQSD marcher, Maj courir, souris regarder ; E prendre, F poser, R regarder (certains gestes se maintiennent) ; clic droit viser, clic gauche tirer en visant, sinon frapper ; C recharger ;
+1-2-3 ou molette et Entrée pour répondre ; T se demander quoi faire. Ne rien répondre est aussi une réponse.
+
+**Refaire** (rien de cela n'est dans git sauf les scripts) :
+- `bash tools/histoire_essais/compiler.sh` : les greffons ; avec un nom de module, celui-là seulement ;
+- `bash tools/histoire_essais/carte.sh` : relief (`tools/p2_relief.py`, lit `out/carte` de la copie principale), maillages, niveau (`unreal/scripts/p2.py`), environ 3 min ; `carte.sh niveau` : 1 min ;
+- `python tools/histoire_export.py` : les données du récit vers `Data/histoire/partie.json`, à refaire après chaque changement de `monde/histoire/`.
+
+**Vérifier** : `tests.sh` (moteur dans un monde factice, 30 s) ; `jouer.sh --muet p2/laisse ...` (le vrai jeu sans image, plusieurs à la fois) ; `jouer.sh --essai tout/laisse` (avec captures).
+Les essais avancent au pas fixe de 1/30 s : ils prouvent les règles et le parcours, pas la fluidité ni le plaisir de jouer.
+
+**Où est quoi** : `VCHMoteur` décide, `VCHPartie` lit, `VCHPilote` joue les scénarios, `VCHJeu` tient le joueur, l'appareil et la lumière, `VCHFigures` montre les acteurs et les objets, `SVCHEcran` écrit à l'écran.

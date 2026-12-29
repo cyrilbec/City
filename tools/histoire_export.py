@@ -389,7 +389,7 @@ class Export:
             "objets": objets, "points": self.points, "contours": self.contours, "pieges": self.pieges,
             "batiments": c["batiments"], "obstacles": c["obstacles"], "chemins": c["chemins"], "bornes": c["bornes"], "traineau": c["traineau"], "acteurs": c["acteurs"], "presents": c["presents"],
             "muets": c["muets"], "morts_hors_script": c["morts_hors_script"], "violence": regles["soir"]["effets"] + regles["premiere"]["effets"],
-            "textes": {t["id"]: t["texte"] for t in k["ihm.phrase"]["textes"] + k["ihm.choix_parole"]["textes"]}, "fin_provisoire": c["fin_provisoire"],
+            "textes": {t["id"]: t["texte"] for t in k["ihm.phrase"]["textes"] + k["ihm.choix_parole"]["textes"]} | {"geste:" + i: t for i, t in c["verbes"].items()}, "fin_provisoire": c["fin_provisoire"],
             "quetes": quetes, "moments": moments}
 
 

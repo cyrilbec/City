@@ -1,4 +1,5 @@
 #include "VCMenuSousSysteme.h"
+#include "VCHJeu.h"
 
 #include "AssetCompilingManager.h"
 #include "Camera/CameraActor.h"
@@ -37,7 +38,7 @@ DEFINE_LOG_CATEGORY_STATIC(LogVCMenu, Log, All);
 
 namespace
 {
-	struct FLieu { const TCHAR* Nom; const TCHAR* Aide; FVector P; float Cap; int32 Carte = 0; };          // 0 la ville, 1 le bayou, 2 le Garden District, 3 la route du fleuve, 4 les monts, 5 la grande carte (coordonnées du monde)
+	struct FLieu { const TCHAR* Nom; const TCHAR* Aide; FVector P; float Cap; int32 Carte = 0; };          // 0 la ville, 1 le bayou, 2 le Garden District, 3 la route du fleuve, 4 les monts, 5 la grande carte (coordonnées du monde), 6 l'histoire
 	// x, y, z en cm et cap : les lieux de perf.py, contrôlés en jeu
 	const FLieu LIEUX[] = {
 		{ TEXT("Place Jackson"), TEXT("Sous les palmiers, face à la cathédrale."), FVector(518, 30000, 190), -90.f },
@@ -73,10 +74,13 @@ namespace
 		{ TEXT("Forêt des géants : le sentier"), TEXT("Des séquoias de quatre-vingts mètres, et un tronc couché que l'on traverse."), FVector(-333117, -799683, 24202), -14.9f, 5 },
 		{ TEXT("Forêt des géants : la clairière des anciens"), TEXT("Un peu de soleil au pied des plus vieux arbres."), FVector(-329003, -797852, 24524), -116.f, 5 },
 		{ TEXT("Terres rouges : la grande arche"), TEXT("Quarante-cinq mètres de grès jetés au-dessus de la piste."), FVector(-572139, -681779, 6260), 121.5f, 5 },
+		// l'histoire (VCHistoire) : sa carte place elle-même le joueur
+		{ TEXT("Histoire : reprendre"), TEXT("Les Dernières Peaux, là où on l'avait laissée. Version grise du début."), FVector::ZeroVector, 0.f, 6 },
+		{ TEXT("Histoire : depuis le réveil"), TEXT("Les Dernières Peaux, du début ; la partie enregistrée sera remplacée. Version grise."), FVector::ZeroVector, 0.f, 6 },
 	};
-	const TCHAR* CARTES[6] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne"), TEXT("/Game/Monde/L_Monde") };
+	const TCHAR* CARTES[7] = { TEXT("/Game/Ville/L_VieuxCarre"), TEXT("/Game/Bayou/L_Bayou"), TEXT("/Game/Garden/L_GardenDistrict"), TEXT("/Game/Fleuve/L_RouteFleuve"), TEXT("/Game/Montagne/L_Montagne"), TEXT("/Game/Monde/L_Monde"), TEXT("/Game/Essais/L_P2") };
 	bool AuBayou(const UWorld* W) { return W && W->GetName().Contains(TEXT("L_Bayou")); }
-	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : W && W->GetName().Contains(TEXT("L_RouteFleuve")) ? 3 : W && W->GetName().Contains(TEXT("L_Montagne")) ? 4 : 0; }
+	int32 CarteDe(const UWorld* W) { return AuBayou(W) ? 1 : W && W->GetName().Contains(TEXT("L_GardenDistrict")) ? 2 : W && W->GetName().Contains(TEXT("L_RouteFleuve")) ? 3 : W && W->GetName().Contains(TEXT("L_Montagne")) ? 4 : UVCHistoireJeu::Active(W) ? 6 : 0; }
 	bool SurLaCarte(const UWorld* W, int32 Carte) { return Carte == 5 ? VCZones::GrandeCarte(W) : Carte == CarteDe(W); }
 	const int32 NLIEUX = UE_ARRAY_COUNT(LIEUX);
 
@@ -511,12 +515,13 @@ void UVCMenuSousSysteme::Partir()
 	}
 	FLieu L = bLibre ? FLieu{ *NomLibre, TEXT(""), PLibre, CapLibre, CarteLibre } : LIEUX[FMath::Clamp(IndexLieu, 0, NLIEUX - 1)];
 	// grande carte : une zone qui y est posée se rejoint sans changer de carte
-	const TCHAR* ZONES[] = { TEXT(""), TEXT("bayou"), TEXT("garden"), TEXT("fleuve"), TEXT("montagne"), TEXT("") };
+	const TCHAR* ZONES[] = { TEXT(""), TEXT("bayou"), TEXT("garden"), TEXT("fleuve"), TEXT("montagne"), TEXT(""), TEXT("") };
 	if (FVCZone Z; L.Carte > 0 && VCZones::GrandeCarte(C->GetWorld()) && VCZones::Lire(ZONES[L.Carte], Z))
 	{
 		L.P = Z.Monde(L.P); L.Cap = Z.Lacet(L.Cap); L.Carte = 0;
 	}
-	if (!SurLaCarte(C->GetWorld(), L.Carte))
+	const bool bHistoire = L.Carte == 6 && !bLibre;
+	if (!SurLaCarte(C->GetWorld(), L.Carte) || (bHistoire && !bAutreCarteOuverte))
 	{
 		// l'autre carte : le voile reste pendant l'ouverture, SurCarte reprend le trajet
 		FVCProgression::Trajet(FString::Printf(TEXT("En route : %s"), L.Nom), 25.f);
@@ -526,7 +531,21 @@ void UVCMenuSousSysteme::Partir()
 		bAutreCarte = true;
 		Etat = EEtat::Ouverture;
 		Depuis = FPlatformTime::Seconds();
-		UGameplayStatics::OpenLevel(C->GetWorld(), CARTES[L.Carte]);
+		UGameplayStatics::OpenLevel(C->GetWorld(), CARTES[L.Carte], true, bHistoire && IndexLieu == NLIEUX - 1 ? TEXT("histoire=neuve") : TEXT(""));
+		bAutreCarteOuverte = bHistoire;
+		return;
+	}
+	bAutreCarteOuverte = false;
+	if (bHistoire)                    // l'histoire a déjà mis Abel à sa place : seulement attendre que tout soit prêt
+	{
+		MontrerVoile();
+		Menu->SetVisibility(EVisibility::Collapsed);
+		PC->SetViewTarget(C);
+		Montrer(C, true);
+		if (Vue.IsValid()) { Vue->Destroy(); }
+		Noir = 0.f;
+		Etat = EEtat::Trajet;
+		Depuis = PretDepuis = SaccadeA = FPlatformTime::Seconds();
 		return;
 	}
 	const bool bLoin = FVector::Dist2D(L.P, PC->PlayerCameraManager ? PC->PlayerCameraManager->GetCameraLocation() : C->GetActorLocation()) > 5000.f;
@@ -553,6 +572,7 @@ bool UVCMenuSousSysteme::Tick(float Dt)
 	{
 		return true;
 	}
+	UVCHistoireJeu::Retenue() = CarteDe(W) == 6 && Etat != EEtat::Jeu;          // rien ne se passe derrière le voile ni pendant la pause
 	const double T = FPlatformTime::Seconds();
 	if (Relacher > 0.0 && T > Relacher)
 	{

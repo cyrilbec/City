@@ -87,7 +87,7 @@ private:
 	bool bQuitter = false;
 	bool bReglagesOuverts = false;
 	float Noir = 0.f;
-	bool bAutreCarte = false;          // entre la ville et le bayou
+	bool bAutreCarte = false, bAutreCarteOuverte = false;          // entre la ville et le bayou
 	float Opacite = 0.f;
 	double Depuis = 0.0;
 	double PretDepuis = 0.0;

@@ -10,6 +10,20 @@ Fichiers de P2 : `recit/dp.p/dp.p.2*/` (26 nœuds), `fiches/` (`perso.abel`, `pe
 `perso.dewey_sligh`, `lieu.refuge`, `lieu.lac_gele`, `lieu.z01_pins_couches`, `lieu.rail_glaciere`, `lieu.z01_scie_glace`, `lieu.cabane_abel`,
 `objet.*`, `sys.mains`, `sys.piste_pieges`, `sys.sauvegarde`, `ihm.choix_parole`, `ihm.phrase`, `son.p`, `da.p`).
 
+## Ce qui a été construit autrement (29/12/2026, version grise)
+
+Ces choix [T] remplacent ceux des sections suivantes ; le mode d'emploi est dans `docs/UNREAL.md`, « Histoire ».
+- **Données** : un seul fichier, `Data/histoire/partie.json`, écrit par `tools/histoire_export.py` (ignoré par git). Ce que le récit ne dit pas
+  (couleurs grises, points, gestes, invites) est dans `data/histoire/construction.json`.
+- **Moteur** : `FVCHMoteur` (C++ pur) ne voit le monde que par `IVCHMonde`. Deux mondes : le factice des tests, et `UVCHistoireJeu` dans Unreal. Le même pilote
+  (`FVCHPilote`) joue les mêmes scénarios dans les deux, écrits par `tools/histoire_essais/scenarios.py`.
+- **Déplacement des acteurs** : cinématique, calculé dans le cœur, posé au sol par un rayon. Pas de maillage de navigation.
+- **Sauvegarde** : JSON, `Saved/Histoire/partie.json`, écrite au début de chaque étape. Tomber recharge la dernière.
+- **Relief** : `tools/p2_relief.py` part des blocs de la grande carte et y taille une banquette. Altitudes retenues (m) : cour 893,5 ; pièges 1 à 10 :
+  866, 849, 860, 856,2, 848, 870, 861, 855, 849, 847 ; creux 856 ; halte 861 ; avancée 847 ; glace 840. Le contour du récit et le lac de la grande carte ne
+  coïncident pas : c'est à reprendre avec le relief de `L_Monde` (lot F10).
+- **P1** a son lot (L5a) dans la même carte.
+
 ## 0. Ce que le code offre aujourd'hui (vérifié à la lecture)
 
 - `unreal/VieuxCarre` n'a **pas de dossier `Source`** : tout le C++ est dans `Plugins/`. Un greffon neuf oblige à compiler la cible

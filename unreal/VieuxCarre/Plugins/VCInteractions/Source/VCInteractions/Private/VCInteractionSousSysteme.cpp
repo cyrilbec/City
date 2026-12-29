@@ -314,7 +314,7 @@ void UVCInteractionSousSysteme::ChargerPoints()
 {
 	if (bPtsLus) return;
 	bPtsLus = true;
-	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict")) || GetWorld()->GetMapName().Contains(TEXT("L_RouteFleuve"))) return;          // les points du fichier sont ceux de la ville
+	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict")) || GetWorld()->GetMapName().Contains(TEXT("L_RouteFleuve")) || GetWorld()->GetMapName().Contains(TEXT("L_P2"))) return;          // les points du fichier sont ceux de la ville
 	const FString F = FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("interactions.json"));
 	FString Texte;
 	if (!FFileHelper::LoadFileToString(Texte, *F))
@@ -1300,7 +1300,7 @@ void UVCInteractionSousSysteme::ChargerPortes()
 {
 	if (bPortesLues) return;
 	bPortesLues = true;
-	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict")) || GetWorld()->GetMapName().Contains(TEXT("L_RouteFleuve"))) return;
+	if (GetWorld()->GetMapName().Contains(TEXT("L_Bayou")) || GetWorld()->GetMapName().Contains(TEXT("L_GardenDistrict")) || GetWorld()->GetMapName().Contains(TEXT("L_RouteFleuve")) || GetWorld()->GetMapName().Contains(TEXT("L_P2"))) return;
 	const FString F = FPaths::Combine(FPaths::ProjectDir(), TEXT("Data"), TEXT("portes.json"));
 	FString Texte;
 	if (!FFileHelper::LoadFileToString(Texte, *F))

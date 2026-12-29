@@ -353,4 +353,5 @@ def main():
     print("maillages refaits : %d sur %d blocs demandés (%.0f s)" % (refaits, len(ids), time.time() - t0))
 
 
-main()
+if __name__ == "__main__":
+    main()

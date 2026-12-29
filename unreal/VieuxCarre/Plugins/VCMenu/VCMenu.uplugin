@@ -14,6 +14,7 @@
 	],
 	"Plugins": [
 		{ "Name": "VCDialogue", "Enabled": true },
+		{ "Name": "VCHistoire", "Enabled": true },
 		{ "Name": "VCReglages", "Enabled": true },
 		{ "Name": "VCMeteo", "Enabled": true }
 	]
