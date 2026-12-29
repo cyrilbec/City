@@ -8,12 +8,9 @@
 
 ## Abel : personnage par éléments puis MetaHuman (29/12, demandé par l'utilisateur)
 
-Méthode : skill `personnage-par-elements`. Fait : 45 éléments avec et sans texture, assemblage (4 passes), tête calée en MetaHuman
-(`/Game/Abel/MHC_Abel`, 4 passes). À faire :
-- [ ] rig du visage par le service d'Epic (**accord de l'utilisateur à demander**), peau, cheveux et barbe MetaHuman ;
-- [ ] habits liés au corps MetaHuman, essai en mouvement ;
-- [ ] alléger les maillages (assemblage d'environ 700 Mo) ; rides à reporter sur la peau ;
-- [ ] défauts restants : cheveux qui percent le chapeau à l'arrière, coudes du manteau informes, rouge plus vif que la référence.
+Méthode : skill `personnage-par-elements`. Essai complet fait le 29/12 (45 éléments, assemblage, calage MetaHuman), **jugé pas bon par
+l'utilisateur** : résultats supprimés à sa demande (éléments, assemblage, essais TRELLIS, `/Game/Abel`). Restent les sources
+(`E:\Cities\personnages\Abel\sources`), le code et le skill. Ne pas relancer sans demande ; savoir d'abord ce qui n'allait pas.
 
 ## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)
 

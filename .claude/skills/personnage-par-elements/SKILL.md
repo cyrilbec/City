@@ -110,3 +110,4 @@ Kimodo et IK sur le squelette MetaHuman ; yeux, cheveux et barbe de MetaHuman ; 
 | 29/12 | Silhouettes ambiguës : bottes à l'envers, pipe et foulard d'un quart de tour, claie retournée. | Regarder chaque planche ; `lacet_deg` ou `orientation_deg` dans la fiche. |
 | 29/12 | Crayon à 85 cm (axe de cote faux dans la fiche). | Contrôler les dimensions de `mesures.json`. |
 | 29/12 | Miroir lisse rendu avec une gravure inventée. | Clé `aplati` de la fiche. |
+| 29/12 | Personnage complet jugé **pas bon** par l'utilisateur ; résultats supprimés. | Avant de recommencer, lui demander ce qui n'allait pas et le noter ici ; faire juger tôt une pièce et l'assemblage. |
