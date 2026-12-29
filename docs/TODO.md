@@ -19,6 +19,11 @@ Données dans `monde/histoire/` (voir son `LISEZMOI.md`), contrôle `python tool
 | P2 « Les lignes », spécification, lots et plan de test : `docs/histoire/dernieres_peaux/P2_IMPLEMENTATION.md` | fait (document ; rien construit) |
 | P2 version grise : L0 vérifications, L1 export, L2 interpréteur, L3 carte `/Game/Essais/L_P2`, L4 joueur et acteurs, L5 étapes 1 à 4, L6 interface et séquences, L7 confrontation, L8 sauvegarde et départ, L9 parcours automatique | à faire |
 | P2 éléments finis, après accord sur la version grise : F1 personnages, F2 accessoires, F3 décors, F4 et F5 animations, F6 sons, F7 effets, F8 voix, F9 interface, F10 intégration dans `L_Monde` | à faire |
+## Abel : personnage par éléments puis MetaHuman (29/12, demandé par l'utilisateur)
+
+Méthode : skill `personnage-par-elements`. Essai complet fait le 29/12 (45 éléments, assemblage, calage MetaHuman), **jugé pas bon par
+l'utilisateur** : résultats supprimés à sa demande (éléments, assemblage, essais TRELLIS, `/Game/Abel`). Restent les sources
+(`E:\Cities\personnages\Abel\sources`), le code et le skill. Ne pas relancer sans demande ; savoir d'abord ce qui n'allait pas.
 
 ## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)
 

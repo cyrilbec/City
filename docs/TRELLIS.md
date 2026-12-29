@@ -71,3 +71,14 @@ Sortie : `model.glb` (texturé), `result.json` (triangles, durée), `status.json
   `E:\TRELLIS-Studio\finir.py` refait seulement les dernières étapes (téléchargements manquants et vérification).
 - Après un redémarrage en cours d'installation, `dinov3.zip` avait la bonne taille mais était en partie vide (empreinte fausse) :
   le fichier abîmé est gardé sous `.downloads\dinov3.zip.abime` (environ 1 Gio, supprimable avec l'accord de l'utilisateur).
+
+## 1536 et personnage entier (essayé le 29/12)
+
+- 1536 fonctionne sans rien installer, textures en 2048 (il n'y a pas de 2048 en géométrie). Corps : 6 min, résolution tenue.
+  Tête en buste : 18 min, ramenée d'elle-même à 1280 (limite de jetons).
+- Personnage entier : vêtements et bottes bons, **visage inutilisable** (pas d'yeux). Générer la tête à part et la monter :
+  `blender -b --factory-startup --python-exit-code 1 -P tools/trellis/abel.py -- <passe>` (recalage, coupe, foulard, teinte),
+  sorties dans `out/trappeurs/trellis/abel_1536` (`abel.glb`, environ 313 000 triangles, sans squelette).
+- `tools/trellis/gros_plans.py` : rendu doux, pour les modèles gris clair que `vues.py` sature.
+
+Personnage entier élément par élément (entrées, référentiel, file, finition, assemblage) : skill `personnage-par-elements` (`.claude/skills/personnage-par-elements/SKILL.md`).
