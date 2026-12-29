@@ -14,7 +14,9 @@
   "place_toby": [-1298, 3826],
   "seuil_chien": [-938.8, 3624.4],
   "hache_pose": [-945.4, 3624.6],
-  "cabane": [240, 4000]
+  "cabane": [240, 4000],
+  "toby_e4": [-682, 3692],
+  "toby_e5": [-334, 3754]
  },
  "batiments": [{"id": "refuge", "rect": [-944.4, 3617.1, -935.6, 3622.9], "chaine": [[-937.8, 3621.3], [-937.8, 3624.0], [-945.4, 3624.0]], "note": "dedans, seuil, coin nord-ouest"}],
  "obstacles": [{"id": "decoupe", "point": "blocs", "rayon_reglage": "rayon_decoupe_m"}],
@@ -311,8 +313,8 @@
    "reprise": {"xy": [-1228, 3783], "cap": 135, "posture": "debout", "moment": "dp.p.1.e1.m2", "etats": {"enoch_kittredge": "appentis_fin", "major": "sous_table"}}
   },
   "dp.p.2.e3": {"heure": 12.0, "vent": 0.1, "reprise": {"point": "lisiere", "cap": 135, "posture": "debout"}},
-  "dp.p.2.e4": {"heure": 13.5, "vent": 0.6, "reprise": {"xy": [-690, 3690], "cap": 0, "posture": "debout"}},
-  "dp.p.2.e5": {"heure": 14.0, "vent": 0.8, "reprise": {"point": "reprise", "cap": 15, "posture": "debout"}},
+  "dp.p.2.e4": {"heure": 13.5, "vent": 0.6, "reprise": {"xy": [-690, 3690], "cap": 0, "posture": "debout", "places": {"toby_harlan": "toby_e4"}}},
+  "dp.p.2.e5": {"heure": 14.0, "vent": 0.8, "reprise": {"point": "reprise", "cap": 15, "posture": "debout", "places": {"toby_harlan": "toby_e5"}}},
   "dp.p.2.e6": {"heure": 15.5, "vent": 0.8, "reprise": {"xy": [-120, 3816], "cap": 0, "posture": "debout", "places": {"toby_harlan": "traineau"}}}
  },
  "muets": ["fuit", "assis", "parti", "a_terre"],
