@@ -2409,6 +2409,10 @@
            "choix": "c_non"
           },
           {
+           "sorte": "choix",
+           "choix": "c_non_2"
+          },
+          {
            "sorte": "tous",
            "de": [
             {

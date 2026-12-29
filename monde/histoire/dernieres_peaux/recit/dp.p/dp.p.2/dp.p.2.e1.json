@@ -197,7 +197,8 @@
       {
        "sorte": "geste",
        "qui": "abel",
-       "geste": "retendre"
+       "geste": "retendre",
+       "fois": 2
       },
       {
        "sorte": "regard",
@@ -206,7 +207,7 @@
       }
      ]
     },
-    "fait": "Troisième piège fait ou fumée vue : l'étape 2 est ouverte."
+    "fait": "Deux pièges retendus (le premier et le troisième) ou fumée vue : l'étape 2 est ouverte."
    }
   ]
  }

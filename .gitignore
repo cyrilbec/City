@@ -47,3 +47,5 @@ __pycache__/
 # copies pour le jeu des fiches de monde/, refaites par « python tools/secteurs.py publier »
 /unreal/VieuxCarre/Data/secteurs/
 /unreal/VieuxCarre/Data/catalogue.json
+# histoire jouable, refaite par « python tools/histoire_export.py »
+/unreal/VieuxCarre/Data/histoire/

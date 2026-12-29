@@ -1,0 +1,19 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "VC Histoire",
+	"Description": "Moteur de l'histoire « Les Dernières Peaux » : lit Data/histoire (tools/histoire_export.py), quêtes, automates, dialogues, séquences, sauvegarde. Inactif hors d'une partie. Voir docs/histoire/dernieres_peaux/P2_IMPLEMENTATION.md.",
+	"Category": "VieuxCarre",
+	"CreatedBy": "CityGame",
+	"EnabledByDefault": true,
+	"CanContainContent": false,
+	"Installed": false,
+	"Modules": [
+		{ "Name": "VCHistoire", "Type": "Runtime", "LoadingPhase": "Default", "PlatformAllowList": [ "Win64" ] }
+	],
+	"Plugins": [
+		{ "Name": "VCMonde", "Enabled": true },
+		{ "Name": "VCReglages", "Enabled": true }
+	]
+}

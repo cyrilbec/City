@@ -1,0 +1,321 @@
+{
+ "note": "Données TECHNIQUES de construction, pas du récit : ce que monde/histoire laisse en prose, traduit pour le moteur (docs/histoire/dernieres_peaux/P2_IMPLEMENTATION.md, 2.4 et 2.6). Rien ici n'ajoute un fait à l'histoire. Points : ceux de « niveau.points », plus « points » ci-dessous (mètres de la carte). Lu par tools/histoire_export.py.",
+ "quetes": ["dp.p.1", "dp.p.2"],
+ "heros": "abel",
+ "points": {
+  "raquettes_banc": [-937.6, 3618.3],
+  "poele_debout": [-938.9, 3621.0],
+  "piste_1": [-1027, 3671],
+  "bottes": [-1280, 3761],
+  "claie_toby": [-1295.6, 3824.6],
+  "traces_8": [-534, 3702],
+  "lisiere": [-1284, 3810],
+  "sortie_pins": [-1290, 3822],
+  "place_toby": [-1298, 3826],
+  "seuil_chien": [-938.8, 3624.4],
+  "hache_pose": [-945.4, 3624.6],
+  "cabane": [240, 4000]
+ },
+ "batiments": [{"id": "refuge", "rect": [-944.4, 3617.1, -935.6, 3622.9], "chaine": [[-937.8, 3621.3], [-937.8, 3624.0], [-945.4, 3624.0]], "note": "dedans, seuil, coin nord-ouest"}],
+ "obstacles": [{"id": "decoupe", "point": "blocs", "rayon_reglage": "rayon_decoupe_m"}],
+ "chemins": {
+  "ligne": [
+   [-937.8, 3624.0],
+   [-952, 3632],
+   [-1035, 3675],
+   [-1131, 3730],
+   [-1200, 3770],
+   [-1226, 3785],
+   [-1284, 3810],
+   [-1298, 3824],
+   [-1284, 3812],
+   [-1240, 3800],
+   [-1128, 3795],
+   [-1045, 3735],
+   [-962, 3672],
+   [-870, 3672],
+   [-768, 3676],
+   [-690, 3690],
+   [-600, 3700],
+   [-540, 3700],
+   [-435, 3722],
+   [-330, 3760]
+  ],
+  "toby": [
+   [-1298, 3824],
+   [-1284, 3812],
+   [-1240, 3800],
+   [-1128, 3795],
+   [-1045, 3735],
+   [-962, 3672],
+   [-870, 3672],
+   [-768, 3676],
+   [-690, 3690],
+   [-600, 3700],
+   [-540, 3700],
+   [-435, 3722],
+   [-330, 3760]
+  ]
+ },
+ "postures_pas": {"dp.p.1.e1.leve": "debout"},
+ "regard_portee_m": 400,
+ "bornes": {
+  "rect": [-1345, 3603, 495, 4147],
+  "parole": "mains_vides",
+  "cour": {"zone": "cour", "quete": "dp.p.1", "reglage": "arret_hors_cour_m"},
+  "sorties": [{"quete": "dp.p.1", "batiment": "refuge", "drapeau": "habille"}, {"quete": "dp.p.2", "batiment": "refuge", "objets": ["carabine", "raquettes"]}]
+ },
+ "objets_depart": {
+  "carabine": {"chez": "refuge", "point": "clou"},
+  "raquettes": {"chez": "refuge", "point": "raquettes_banc"},
+  "fusil_sligh": {"chez": "virgil_sligh"},
+  "lettre_philomene_1926": {"chez": "refuge", "point": "table"},
+  "boite_tabac": {"chez": "refuge", "point": "habits"}
+ },
+ "traineau": {"depart": "traineau_depart", "vers": "blocs", "meneur": "virgil_sligh", "marche_s": 6, "halte_s": 16},
+ "signaux": {
+  "etapes": {"dp.p.2.e5": {"sorte": "distance", "qui": "abel", "op": "<", "m": 250, "cible": "virgil_sligh"}},
+  "gestes": {
+   "souffler": {"sorte": "drapeau", "drapeau": "essouffle"},
+   "souffler_montee": {"sorte": "distance", "qui": "abel", "op": "<", "m": 10, "point": "bosse"},
+   "prise": {"sorte": "un", "de": [{"sorte": "etat", "qui": "virgil_sligh", "etat": "en_joue"}, {"sorte": "etat", "qui": "virgil_sligh", "etat": "riposte"}]},
+   "rendre": {"sorte": "tous", "de": [{"sorte": "chez", "objet": "fusil_sligh", "chez": "abel"}, {"sorte": "etat", "qui": "virgil_sligh", "etat": "cede"}]},
+   "jeter": {"sorte": "chez", "objet": "fusil_sligh", "chez": "abel"},
+   "recouvrir": {"sorte": "geste", "qui": "abel", "geste": "lire_creux", "fois": 1},
+   "chausser": {"sorte": "chez", "objet": "raquettes", "chez": "refuge"},
+   "prendre_carabine": {"sorte": "chez", "objet": "carabine", "chez": "refuge"},
+   "remettre_raquettes": {"sorte": "chez", "objet": "raquettes", "chez": ""},
+   "oter_raquettes": {"sorte": "tous", "de": [{"sorte": "zone", "qui": "abel", "zone": "lac"}, {"sorte": "chez", "objet": "raquettes", "chez": "abel"}]},
+   "ramasser": {"sorte": "tous", "de": [{"sorte": "partis"}, {"sorte": "issue", "issues": ["moitie", "repris", "tues"]}]},
+   "regarder_claie": {"sorte": "distance", "qui": "abel", "op": "<", "m": 12, "point": "place_toby"}
+  },
+  "choix": {
+   "c_descendre": {"sorte": "zone", "qui": "abel", "zone": "lac"},
+   "c_descendre_2": {"sorte": "zone", "qui": "abel", "zone": "lac"},
+   "c_descendre_3": {"sorte": "zone", "qui": "abel", "zone": "lac"},
+   "c_baisse_geste": {"sorte": "arme_levee", "qui": "abel", "cible": "toby_harlan", "m": 40, "inverse": true},
+   "c_avance": {"sorte": "rapproche", "qui": "abel", "cible": "virgil_sligh", "m": 1},
+   "c_gardez_rive": {"sorte": "issue", "issues": ["laisse"]}
+  },
+  "repliques": {
+   "d_ici": {"sorte": "un", "de": [{"sorte": "etat", "qui": "toby_harlan", "etat": "rive"}, {"sorte": "etat", "qui": "toby_harlan", "etat": "epaule"}]},
+   "d_ici_2": {"sorte": "un", "de": [{"sorte": "etat", "qui": "toby_harlan", "etat": "rive"}, {"sorte": "etat", "qui": "toby_harlan", "etat": "epaule"}]}
+  },
+  "offres": {"mort": {"sorte": "etat", "qui": "virgil_sligh", "etat": "en_joue"}, "juron": {"sorte": "etat", "qui": "virgil_sligh", "etat": "desarme"}},
+  "regles": {
+   "r_parle": {
+    "sorte": "un",
+    "de": [
+     {"sorte": "etat", "qui": "virgil_sligh", "etat": "tire"},
+     {"sorte": "etat", "qui": "virgil_sligh", "etat": "guette"},
+     {"sorte": "etat", "qui": "virgil_sligh", "etat": "couvert"}
+    ]
+   },
+   "r_emporte": {"sorte": "chez", "objet": "fusil_sligh", "chez": "abel"}
+  },
+  "paroles": {
+   "pas_mon_noeud": {"sorte": "un", "de": [{"sorte": "geste", "qui": "abel", "geste": "regarder_noeud", "fois": 1}, {"sorte": "geste", "qui": "abel", "geste": "relever", "fois": 1}]},
+   "compte_une": {"sorte": "geste", "qui": "abel", "geste": "relever", "fois": 1},
+   "compte_deux": {"sorte": "geste", "qui": "abel", "geste": "relever", "fois": 2},
+   "trace_croute": {"sorte": "geste", "qui": "abel", "geste": "lire_piste", "fois": 1},
+   "trace_vieille": {"sorte": "geste", "qui": "abel", "geste": "lire_bottes", "fois": 1}
+  },
+  "delais": {"mort": {"delai_s": 20, "defaut": "reste"}}
+ },
+ "sans_mise_en_place": ["approcher", "avancer", "frapper", "tirer"],
+ "gestes": {
+  "compter": {"duree_s": 4},
+  "s_asseoir": {"duree_s": 2, "posture": "assis"},
+  "se_lever": {"duree_s": 1.5},
+  "s_habiller": {"point": "habits", "duree_s": 8},
+  "voir_fenetre": {"point": "fenetre", "duree_s": 3},
+  "voir_carabine": {"point": "clou", "duree_s": 2, "quete": "dp.p.1"},
+  "toucher_chien": {"acteur": "major", "duree_s": 3, "quete": "dp.p.1"},
+  "poser_rondin": {"point": "rondins", "duree_s": 2},
+  "fendre": {"point": "billot", "duree_s": 1.2},
+  "voir_traineau": {"point": "traineau_bras", "duree_s": 2.5},
+  "souffler": {"auto": true, "duree_s": 6},
+  "ecouter_eau": {"point": "torrent", "duree_s": 3},
+  "prendre_brassee": {"point": "billot", "duree_s": 2},
+  "poser_brassee": {"point": "caisse_bois", "duree_s": 2},
+  "s_attabler": {"point": "banc_table", "duree_s": 1, "posture": "assis", "place": "banc_table"},
+  "manger": {"point": "banc_table", "duree_s": 2},
+  "lire_lettre": {"point": "banc_table", "duree_s": 0},
+  "ranger_lettre": {"point": "banc_table", "duree_s": 2},
+  "quitter_table": {"auto": true, "en_marchant": true, "duree_s": 1.5, "posture": "debout"},
+  "prendre_carabine": {"point": "clou", "duree_s": 2.5},
+  "chausser": {"point": "raquettes_banc", "duree_s": 3, "effets": [{"objet": "raquettes", "etat": "aux pieds", "chez": "abel"}]},
+  "relever": {"piege": ["pris"], "devient": "releve", "duree_s": 3, "posture": "accroupi"},
+  "retendre": {"piege": ["releve", "claque"], "devient": "tendu", "duree_s": 2, "posture": "accroupi"},
+  "lire_piste": {"point": "piste_1", "duree_s": 2, "posture": "accroupi"},
+  "regarder_noeud": {"piege": ["pris", "tendu", "releve", "claque"], "duree_s": 2, "posture": "accroupi"},
+  "souffler_montee": {"auto": true, "duree_s": 0, "fois_max": 1, "sans_course_s": "duree_sans_courir_montee_s"},
+  "lire_creux": {"point": "creux", "duree_s": 3},
+  "lire_bottes": {"point": "bottes", "duree_s": 2, "posture": "accroupi"},
+  "recouvrir": {"point": "creux", "duree_s": 3, "fois_max": 1},
+  "regarder_claie": {"point": "claie_toby", "duree_s": 2},
+  "lire_piege_vide": {"piege": ["vide_ferme"], "duree_s": 2, "posture": "accroupi"},
+  "lire_traces": {"point": "traces_8", "duree_s": 2, "posture": "accroupi"},
+  "retendre_quand_meme": {"piege": ["vide_ferme"], "devient": "tendu", "duree_s": 2, "posture": "accroupi"},
+  "ecouter": {"duree_s": 2, "immobile": true},
+  "oter_raquettes": {"auto": true, "duree_s": 1.5, "effets": [{"objet": "raquettes", "etat": "plantées au bord de la glace", "chez": null}]},
+  "prise": {"acteur": "virgil_sligh", "duree_s": 0.5, "sans_invite": true},
+  "rendre": {"acteur": "virgil_sligh", "duree_s": 1.5},
+  "jeter": {"duree_s": 1, "effets": [{"objet": "fusil_sligh", "etat": "jeté sur la glace, culasse ouverte", "chez": null}]},
+  "remettre_raquettes": {"objet": "raquettes", "duree_s": 2, "effets": [{"objet": "raquettes", "etat": "aux pieds", "chez": "abel"}]},
+  "ramasser": {"point": "traineau", "duree_s": 2, "fois_max": 1}
+ },
+ "gestes_par_moment": {"dp.p.2.e1.m1": {"souffler": "souffler_montee"}},
+ "acteurs": {
+  "enoch_kittredge": {"corps": "homme", "taille": 1.0, "couleur": [0.33, 0.27, 0.2], "xy": "place_hache", "regarde": "billot", "frappable": true},
+  "major": {"corps": "chien", "xy": "chien_poele"},
+  "toby_harlan": {
+   "corps": "homme",
+   "taille": 0.97,
+   "couleur": [0.42, 0.44, 0.3],
+   "xy": "place_toby",
+   "cap": 90,
+   "posture": "genou",
+   "arme": "carabine_toby",
+   "etape": "dp.p.2.e1",
+   "frappable": true
+  },
+  "virgil_sligh": {"corps": "homme", "taille": 1.05, "couleur": [0.12, 0.12, 0.16], "arme": "fusil_sligh", "frappable": true},
+  "orrin_sligh": {"corps": "homme", "taille": 1.0, "couleur": [0.34, 0.2, 0.1], "frappable": true},
+  "dewey_sligh": {"corps": "homme", "taille": 0.9, "couleur": [0.3, 0.32, 0.36], "tuque": true, "frappable": true}
+ },
+ "agit": {
+  "dp.p.2.e4.m2": {
+   "toby_harlan": {
+    "devant": {"sorte": "mene", "chemin": "toby", "cible": "abel", "distance_m": 8, "vitesse_m_s": 2.0},
+    "attend": {"sorte": "reste", "regarde": "abel"},
+    "rejoint": {"sorte": "suit", "cible": "abel", "distance_m": 9, "vitesse_m_s": 2.0},
+    "derriere": {"sorte": "suit", "cible": "abel", "distance_m": 10, "vitesse_m_s": 2.0},
+    "vise": {"sorte": "reste", "regarde": "abel", "posture": "mains"},
+    "a_terre": {"sorte": "reste", "posture": "a_terre"}
+   }
+  },
+  "dp.p.2.e5.m2": {
+   "virgil_sligh": {
+    "tire": {"sorte": "attelage", "place": [2.2, 0.6]},
+    "guette": {"sorte": "reste", "regarde": "abel"},
+    "en_joue": {"sorte": "reste", "regarde": "abel", "posture": "joue"},
+    "riposte": {"sorte": "riposte", "regarde": "abel", "posture": "joue", "arme": "fusil_sligh"},
+    "desarme": {"sorte": "reste", "regarde": "abel", "posture": "mains"},
+    "cede": {"sorte": "reste", "regarde": "abel"},
+    "regarde": {"sorte": "reste", "regarde": "orrin_sligh"},
+    "fuit": {"sorte": "va", "point": "blocs", "vitesse_m_s": 2.6},
+    "couvert": {"sorte": "abri", "distance_m": 1.4, "vitesse_m_s": 2.0, "regarde": "abel", "posture": "joue"},
+    "assis": {"sorte": "reste", "posture": "a_terre"},
+    "repart": {"sorte": "repart", "place": [2.2, 0.6], "point": "blocs", "vitesse_m_s": 2.0},
+    "parti": {"sorte": "disparait"}
+   },
+   "orrin_sligh": {
+    "tire": {"sorte": "attelage", "place": [2.2, -0.6]},
+    "attend": {"sorte": "reste", "regarde": "abel"},
+    "gaffe": {"sorte": "gaffe", "vitesse_m_s": 3.2, "portee_m": 3, "regarde": "abel"},
+    "assis": {"sorte": "reste", "posture": "a_terre"},
+    "fuit": {"sorte": "va", "point": "blocs", "vitesse_m_s": 2.5},
+    "abri": {"sorte": "abri", "distance_m": 1.2, "vitesse_m_s": 2.0, "regarde": "abel", "posture": "accroupi"},
+    "mains_levees": {"sorte": "reste", "regarde": "abel", "posture": "mains"},
+    "repart": {"sorte": "repart", "place": [2.2, -0.6], "point": "blocs", "vitesse_m_s": 1.9},
+    "parti": {"sorte": "disparait"}
+   },
+   "dewey_sligh": {
+    "pousse": {"sorte": "attelage", "place": [-1.7, 0]},
+    "crie": {"sorte": "abri", "distance_m": 1.8, "vitesse_m_s": 2.0, "regarde": "abel"},
+    "derriere": {"sorte": "abri", "distance_m": 1.8, "vitesse_m_s": 2.0, "regarde": "abel"},
+    "fuit": {"sorte": "va", "point": "blocs", "vitesse_m_s": 2.8},
+    "mains_levees": {"sorte": "reste", "regarde": "abel", "posture": "mains"},
+    "assis": {"sorte": "reste", "posture": "a_terre"},
+    "repart": {"sorte": "repart", "place": [-1.7, 0], "point": "blocs", "vitesse_m_s": 1.8},
+    "parti": {"sorte": "disparait"}
+   },
+   "toby_harlan": {
+    "rive": {"sorte": "va", "point": "avancee", "decal": [-1.6, 1.4], "vitesse_m_s": 2.0, "regarde": "virgil_sligh", "posture": "genou"},
+    "epaule": {"sorte": "reste", "regarde": "virgil_sligh", "posture": "joue_genou"},
+    "suit": {"sorte": "suit", "cible": "abel", "distance_m": 8, "vitesse_m_s": 1.4},
+    "baisse": {"sorte": "reste", "regarde": "traineau"},
+    "tire_manque": {"sorte": "tire_haut", "regarde": "virgil_sligh", "posture": "joue_genou"},
+    "fige": {"sorte": "reste", "regarde": "abel"},
+    "ramasse": {"sorte": "va", "point": "traineau", "decal": [-1.2, 0.3], "vitesse_m_s": 1.4, "regarde": "traineau"},
+    "vise": {"sorte": "reste", "regarde": "abel", "posture": "mains"},
+    "a_terre": {"sorte": "reste", "posture": "a_terre"}
+   }
+  }
+ },
+ "lances": {"dp.p.1.e1": [], "dp.p.2.e4": ["dp.p.2.e4.m2"], "dp.p.2.e5": ["dp.p.2.e5.m1", "dp.p.2.e5.m2"]},
+ "lances_pas": {"dp.p.2.e3.marche": "dp.p.2.e4.m2"},
+ "presents": {"dp.p.2.e5": {"apres": ["dp.p.2.e3", "mort:toby_harlan"], "acteurs": ["virgil_sligh", "orrin_sligh", "dewey_sligh"]}},
+ "fins": {"dp.p.2.e2": "recouvrir", "dp.p.2.e3": "marche", "dp.p.2.e4": "vue", "dp.p.2.e5": "sortie"},
+ "effets_fin": {"dp.p.2.e6": [{"objet": "raquettes", "etat": "rapportées par Toby", "chez": "abel", "si": {"vivant": "toby_harlan"}}]},
+ "issue_defaut": {"dp.p.2.e5": "laisse"},
+ "sequences": {
+  "dp.p.1.e3.m2": {"caps": [{"qui": "abel", "cap": 90}, {"qui": "enoch_kittredge", "cap": 200}]},
+  "dp.p.2.e3.m3": {"caps": [{"qui": "toby_harlan", "plans": [1, 2], "cap": 90}, {"qui": "toby_harlan", "plans": [3, 4, 5, 6, 7, 8], "cap": 270}, {"qui": "abel", "cap": 90}]},
+  "dp.p.2.e6.m2": {
+   "origine": "traineau",
+   "caps": [{"qui": "toby_harlan", "cap": 0}, {"qui": "abel", "plans": [1, 2, 3, 4, 5, 6, 7], "cap": 180}, {"qui": "abel", "plans": [8], "cap": 0}],
+   "delais": {"4": 6}
+  }
+ },
+ "etapes": {
+  "dp.p.1.e1": {"heure": 7.2, "vent": 0.2, "reprise": {"point": "lit", "cap": 90, "posture": "couche"}},
+  "dp.p.1.e2": {
+   "heure": 7.6,
+   "vent": 0.2,
+   "reprise": {
+    "point": "hache_pose",
+    "cap": 200,
+    "posture": "debout",
+    "drapeaux": ["compte", "assis_lit", "debout", "habille", "sorti"],
+    "dites": ["tu_tiens_debout"],
+    "moment": "dp.p.1.e1.m2",
+    "etats": {"enoch_kittredge": "appentis", "major": "suit"}
+   }
+  },
+  "dp.p.1.e3": {
+   "heure": 9.0,
+   "vent": 0.2,
+   "reprise": {
+    "point": "porte",
+    "cap": 200,
+    "posture": "debout",
+    "drapeaux": ["compte", "assis_lit", "debout", "habille", "sorti", "essouffle", "bois_fendu", "a_rentrer"],
+    "gestes": {"poser_rondin": 6, "fendre": 6, "souffler": 1, "prendre_brassee": 2, "poser_brassee": 2},
+    "moment": "dp.p.1.e1.m2",
+    "etats": {"enoch_kittredge": "rentre", "major": "regarde_bois"}
+   }
+  },
+  "dp.p.1.e4": {
+   "heure": 9.25,
+   "vent": 0.2,
+   "reprise": {
+    "point": "banc_table",
+    "cap": 90,
+    "posture": "assis",
+    "drapeaux": ["compte", "assis_lit", "debout", "habille", "sorti", "essouffle", "bois_fendu", "a_rentrer"],
+    "gestes": {"poser_rondin": 6, "fendre": 6, "souffler": 1, "prendre_brassee": 2, "poser_brassee": 2, "s_attabler": 1},
+    "moment": "dp.p.1.e1.m2",
+    "etats": {"enoch_kittredge": "debout_poele", "major": "sous_table"}
+   }
+  },
+  "dp.p.2.e1": {
+   "heure": 9.5,
+   "vent": 0.2,
+   "reprise": {"point": "poele_debout", "cap": 60, "posture": "debout", "moment": "dp.p.1.e1.m2", "etats": {"enoch_kittredge": "appentis_fin", "major": "sous_table"}}
+  },
+  "dp.p.2.e2": {
+   "heure": 11.0,
+   "vent": 0.2,
+   "reprise": {"xy": [-1228, 3783], "cap": 135, "posture": "debout", "moment": "dp.p.1.e1.m2", "etats": {"enoch_kittredge": "appentis_fin", "major": "sous_table"}}
+  },
+  "dp.p.2.e3": {"heure": 12.0, "vent": 0.1, "reprise": {"point": "lisiere", "cap": 135, "posture": "debout"}},
+  "dp.p.2.e4": {"heure": 13.5, "vent": 0.6, "reprise": {"xy": [-690, 3690], "cap": 0, "posture": "debout"}},
+  "dp.p.2.e5": {"heure": 14.0, "vent": 0.8, "reprise": {"point": "reprise", "cap": 15, "posture": "debout"}},
+  "dp.p.2.e6": {"heure": 15.5, "vent": 0.8, "reprise": {"xy": [-120, 3816], "cap": 0, "posture": "debout", "places": {"toby_harlan": "traineau"}}}
+ },
+ "muets": ["fuit", "assis", "parti", "a_terre"],
+ "fin_provisoire": "Fin de la version d'essai (P1 et P2). La suite n'est pas construite.",
+ "morts_hors_script": {"enoch_kittredge": [{"ajoute": "pays.morts_connues", "de": 1}, {"ecrit": "pays.hautes_montagnes", "valeur": "a_tue"}]}
+}

@@ -48,7 +48,8 @@
   "son_glace_chante",
   "son_torrent_neige",
   "son_souffle_abel",
-  "ihm_invite_geste"
+  "ihm_invite_geste",
+  "anim_abel_assis_table"
  ],
  "a_produire": [
   {
@@ -222,6 +223,27 @@
     ],
     "entree": {
      "action": "poser",
+     "mode": "appui",
+     "portee_m": 1.8
+    }
+   },
+   {
+    "id": "s_attabler",
+    "geste": "s'asseoir au banc de la table",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il enjambe le banc, une main sur la table, et s'assoit dos à la pièce.",
+    "signal": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "poser_brassee",
+     "fois": 2
+    },
+    "fois_max": 1,
+    "anim": [
+     "anim_abel_assis_table"
+    ],
+    "entree": {
+     "action": "prendre",
      "mode": "appui",
      "portee_m": 1.8
     }
