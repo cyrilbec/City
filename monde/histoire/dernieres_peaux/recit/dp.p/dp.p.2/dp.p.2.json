@@ -122,7 +122,7 @@
  "tests": [
   {
    "id": "depart_p2",
-   "cas": "Lancer P2 sur la sauvegarde « fin de P1 » provisoire (sys.sauvegarde, règle depart_p2).",
+   "cas": "Lancer P2 directement sur la sauvegarde « fin de P1 » (sys.sauvegarde, règle depart_p2).",
    "attendu": "{abel} est dans le refuge ; sa phrase est « Relever ma ligne. » ; la carabine au clou, les raquettes sous le banc ; variables par défaut.",
    "etat_de_depart": [
     {

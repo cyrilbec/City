@@ -1,0 +1,340 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e2.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.1.e2",
+ "enfants": [],
+ "titre": "Le billot",
+ "resume": "Le joueur apprend le geste tenu puis relâché en fendant du bois. {abel} sifflote un air qu'il ne finit pas.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P3",
+  "P16"
+ ],
+ "paie": [],
+ "production": [
+  "anim_abel_pose_rondin",
+  "anim_abel_fend_bois",
+  "anim_abel_degage_hache",
+  "anim_abel_souffle_court",
+  "anim_abel_touche_sangle",
+  "anim_abel_ecoute",
+  "anim_abel_porte_brassee",
+  "acc_billot_hache",
+  "acc_rondins",
+  "acc_traineau_kittredge",
+  "mus_air_siffle",
+  "son_hache_bois",
+  "son_marteau",
+  "son_glace_chante",
+  "son_torrent_neige",
+  "son_souffle_abel",
+  "ihm_invite_geste"
+ ],
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Poser, lever, fendre, dégager ; porter une brassée.",
+   "fait_quand": "Les deux mains restent sur le manche ; le fer touche le bois à l'image du son ; la main droite glisse vers la gauche en descendant ; la brassée ne traverse ni les bras ni la porte. Quatre passes, garde-fous passés.",
+   "production": [
+    "anim_abel_pose_rondin",
+    "anim_abel_fend_bois",
+    "anim_abel_degage_hache",
+    "anim_abel_porte_brassee",
+    "anim_abel_touche_sangle"
+   ]
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Billot, hache, six rondins et leurs moitiés.",
+   "fait_quand": "Chaque rondin s'ouvre en deux moitiés qui restent au sol jusqu'à ce qu'on les ramasse.",
+   "production": [
+    "acc_billot_hache",
+    "acc_rondins"
+   ]
+  },
+  {
+   "metier": "musique",
+   "quoi": "L'air sifflé, coupé par la hache.",
+   "fait_quand": "Les quatre premières notes s'entendent entières avant le premier coup ; l'air ne va jamais jusqu'à sa dernière note.",
+   "production": [
+    "mus_air_siffle"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "La hache, le marteau, l'eau sous la neige.",
+   "fait_quand": "Immobile au creux, on entend l'eau à cinq mètres et pas à quinze ; la glace chante une fois pendant le souffle.",
+   "production": [
+    "son_hache_bois",
+    "son_marteau",
+    "son_torrent_neige",
+    "son_glace_chante"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Neuf lignes.",
+   "fait_quand": "Le compte est dit pour lui ; « Sept. » est dit pour être entendu.",
+   "production": [
+    "voix_abel",
+    "voix_kittredge"
+   ]
+  }
+ ],
+ "questions": [
+  "Q39"
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "vers sept heures et demie, puis huit heures",
+  "meteo": "ciel dégagé, vent faible de l'ouest, moins quinze",
+  "lumiere": "soleil bas, ombres longues et bleues ; la neige éblouit vers le lac ; les éclats de bois sont la seule chose claire et chaude",
+  "camera": "derrière l'épaule droite ; au billot elle s'écarte d'un pas sur le côté pour qu'on voie le fer, le bois et ses mains",
+  "gestes": [
+   {
+    "id": "poser_rondin",
+    "geste": "prendre un rondin et le poser sur le billot",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Il le prend à deux mains, le pose debout, le tourne d'un quart pour chercher la fente.",
+    "fois_max": 6,
+    "anim": [
+     "anim_abel_pose_rondin"
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 2.5
+    }
+   },
+   {
+    "id": "fendre",
+    "geste": "lever la hache et la laisser tomber",
+    "commande": "frapper, maintenu, puis relâcher quand la hache est en haut",
+    "ce_que_fait_abel": "Il lève sans forcer, laisse le fer descendre par son poids. Le bois s'ouvre d'un coup. S'il part trop tôt, la lame se coince ; il la dégage du talon.",
+    "apprend_au_joueur": "Tenir, attendre, relâcher au bon moment : le même geste servira à retendre un piège.",
+    "apres": "poser_rondin",
+    "anim": [
+     "anim_abel_fend_bois",
+     "anim_abel_degage_hache"
+    ],
+    "entree": {
+     "action": "frapper",
+     "mode": "maintien_relache",
+     "portee_m": 2
+    }
+   },
+   {
+    "id": "souffler",
+    "geste": "rien : ses mains s'arrêtent",
+    "commande": "marcher",
+    "ce_que_fait_abel": "La hache posée, une main sur la cuisse, il regarde le lac. Le joueur ne peut pas fendre pendant six secondes ; il peut regarder et écouter.",
+    "apprend_au_joueur": "Le souffle lui manque, puis revient.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "essouffle"
+    },
+    "fois_max": 1,
+    "anim": [
+     "anim_abel_souffle_court"
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
+   },
+   {
+    "id": "voir_traineau",
+    "geste": "regarder le traîneau dressé contre l'appentis",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il prend la sangle, la mesure contre sa propre épaule : elle est réglée pour un homme plus petit que lui. Il la laisse retomber.",
+    "apprend_au_joueur": "Regarder de près peut ouvrir une parole plus tard.",
+    "anim": [
+     "anim_abel_touche_sangle"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.8
+    }
+   },
+   {
+    "id": "ecouter_eau",
+    "geste": "s'arrêter au-dessus du creux",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il gratte la neige du pied, penche la tête.",
+    "anim": [
+     "anim_abel_ecoute"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.8
+    }
+   },
+   {
+    "id": "prendre_brassee",
+    "geste": "ramasser une brassée de bûches",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Accroupi, il cale les bûches sur l'avant-bras gauche, trois, puis trois.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "a_rentrer"
+    },
+    "fois_max": 2,
+    "anim": [
+     "anim_abel_porte_brassee"
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 2
+    }
+   },
+   {
+    "id": "poser_brassee",
+    "geste": "la poser dans la caisse à bois",
+    "commande": "poser",
+    "ce_que_fait_abel": "Il les couche une à une dans la caisse, l'écorce dessous.",
+    "apprend_au_joueur": "Poser.",
+    "apres": "prendre_brassee",
+    "anim": [
+     "anim_abel_porte_brassee"
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "appui",
+     "portee_m": 1.8
+    }
+   }
+  ],
+  "ce_qu_on_voit": [
+   "Le tas : six rondins de sapin, droits, sans nœud ; quelqu'un les a choisis.",
+   "L'appentis : des planches neuves d'un côté, la charpente nue de l'autre.",
+   "Un traîneau à bras dressé contre le mur, une sangle d'homme.",
+   "Le lac en contrebas, blanc, une bande bleue au milieu. Au bord de la cour, un creux dans la neige qui n'y était pas la veille."
+  ],
+  "ce_qu_on_entend": [
+   "Le fer dans le bois ; le marteau, à dix pas, en réponse.",
+   "L'air : une valse, sifflée, coupée par la hache.",
+   "La glace du lac : une note longue, qui file.",
+   "De l'eau, sous la neige, tout près."
+  ],
+  "paroles": [
+   {
+    "id": "une",
+    "qui": "abel",
+    "texte": "Une.",
+    "quand": "premier rondin fendu",
+    "ton": "à voix basse, il compte",
+    "une_fois": true,
+    "jeu": "La hache encore dans les mains."
+   },
+   {
+    "id": "deux",
+    "qui": "abel",
+    "texte": "Deux.",
+    "quand": "deuxième rondin fendu",
+    "ton": "à voix basse, il compte",
+    "une_fois": true,
+    "jeu": "Il se met à siffler juste après, sans le savoir."
+   },
+   {
+    "id": "trois",
+    "qui": "abel",
+    "texte": "Trois.",
+    "quand": "troisième rondin fendu",
+    "ton": "à voix basse, il compte",
+    "une_fois": true,
+    "jeu": "Entre deux notes."
+   },
+   {
+    "id": "quatre",
+    "qui": "abel",
+    "texte": "Quatre.",
+    "quand": "quatrième rondin fendu",
+    "ton": "dans un souffle",
+    "une_fois": true,
+    "jeu": "Le mot sort à moitié ; il pose la hache."
+   },
+   {
+    "id": "ca_coule",
+    "qui": "enoch_kittredge",
+    "texte": "Ça coule, là-dessous. C'est tôt.",
+    "quand": "{abel} s'est arrêté pour souffler",
+    "ton": "un constat",
+    "une_fois": true,
+    "jeu": "Il regarde la neige à ses pieds, pas {abel}."
+   },
+   {
+    "id": "six_au_lieu_de_cinq",
+    "qui": "abel",
+    "texte": "Six.",
+    "quand": "cinquième rondin fendu ; {enoch_kittredge.famille} le regarde",
+    "ton": "à voix basse, il compte",
+    "une_fois": true,
+    "jeu": "Il a sauté un nombre et ne le sait pas."
+   },
+   {
+    "id": "sept",
+    "qui": "abel",
+    "texte": "Sept.",
+    "quand": "sixième rondin fendu",
+    "ton": "plus fort, il a fini",
+    "une_fois": true,
+    "jeu": "Il plante la hache dans le billot, content."
+   },
+   {
+    "id": "sent_la_soupe",
+    "qui": "abel",
+    "texte": "Ça sent la soupe.",
+    "quand": "il passe la porte avec une brassée",
+    "ton": "bas",
+    "une_fois": true,
+    "jeu": "Il le dit au chien."
+   },
+   {
+    "id": "pas_sans_raquettes",
+    "qui": "abel",
+    "texte": "Pas sans raquettes.",
+    "quand": "il sort de la cour tassée, si ce n'est pas déjà dit",
+    "ton": "plat",
+    "une_fois": true,
+    "jeu": "De la neige à mi-cuisse, il se retourne vers le refuge."
+   }
+  ],
+  "sortie": "Deux brassées dans la caisse à bois.",
+  "apprentissage": [
+   "Tenir puis relâcher au bon moment.",
+   "Porter et poser.",
+   "Regarder un objet peut servir plus tard."
+  ],
+  "autres": [
+   "{enoch_kittredge.famille} cloue des planches à l'appentis (moment dp.p.1.e1.m2).",
+   "{major} est assis au soleil et tourne la tête quand on siffle."
+  ],
+  "affichage": [
+   "L'invite de « frapper » devant le premier rondin, puis celle de « poser » devant la caisse, une fois.",
+   "Aucun compte à l'écran : le tas diminue, et {abel} compte faux."
+  ]
+ }
+}

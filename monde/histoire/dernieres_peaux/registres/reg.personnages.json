@@ -175,7 +175,8 @@
      "dp.z01.crane"
     ],
     "prenom": "Enoch",
-    "famille": "Kittredge"
+    "famille": "Kittredge",
+    "fiche": "perso.enoch_kittredge"
    },
    {
     "id": "major",

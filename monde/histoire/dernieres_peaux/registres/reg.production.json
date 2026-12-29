@@ -62,7 +62,8 @@
     "metier": "accessoires",
     "pour": [
      "dp.p.2.e1.m1",
-     "objet.carabine"
+     "objet.carabine",
+     "dp.p.1.e1.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -223,7 +224,9 @@
     "quoi": "Traîneau à bras et sangle d'homme",
     "metier": "accessoires",
     "pour": [
-     "lieu.refuge"
+     "lieu.refuge",
+     "dp.p.1.e2",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -412,7 +415,8 @@
     "metier": "animation",
     "pour": [
      "dp.p.2.e4.m1",
-     "dp.z01.crane.e1.m1"
+     "dp.z01.crane.e1.m1",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -783,7 +787,8 @@
     "metier": "animation",
     "pour": [
      "dp.p.2.e1.m1",
-     "perso.abel"
+     "perso.abel",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1619,7 +1624,8 @@
     "quoi": "Lit de camp défait, couvertures, cuvette ; état replié",
     "metier": "décors",
     "pour": [
-     "lieu.refuge"
+     "lieu.refuge",
+     "dp.p.1.e1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1724,7 +1730,9 @@
      "dp.p.2.e3.m2",
      "dp.p.2.e5.m3",
      "dp.z01.releve.e2.m1",
-     "ihm.choix_parole"
+     "ihm.choix_parole",
+     "dp.p.1.e2.m2",
+     "dp.p.1.e3.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1738,7 +1746,9 @@
     "metier": "interface",
     "pour": [
      "dp.p.2.e1.m1",
-     "ihm.phrase"
+     "ihm.phrase",
+     "dp.p.1.e1.m1",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1769,7 +1779,9 @@
      "dp.p.2.e3.m3",
      "dp.p.2.e6.m2",
      "perso.abel",
-     "objet.carabine"
+     "objet.carabine",
+     "dp.p.1",
+     "dp.p.1.e3.m2"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1877,7 +1889,9 @@
     "metier": "musique",
     "pour": [
      "dp.p.2.e6.m2",
-     "son.p"
+     "son.p",
+     "dp.p.1.e2",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1922,7 +1936,9 @@
      "dp.p.2.e1.m1",
      "dp.p.2.e5.m4",
      "son.p",
-     "lieu.lac_gele"
+     "lieu.lac_gele",
+     "dp.p.1.e1.m1",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -1983,7 +1999,8 @@
     "metier": "tenues",
     "pour": [
      "dp.p.2",
-     "perso.abel"
+     "perso.abel",
+     "dp.p.1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2050,7 +2067,12 @@
      "dp.z01.releve.e3.m2",
      "ihm.phrase",
      "perso.abel",
-     "dp.p.2"
+     "dp.p.2",
+     "dp.p.1.e1.m1",
+     "dp.p.1.e2.m1",
+     "dp.p.1.e2.m2",
+     "dp.p.1.e3.m1",
+     "dp.p.1.e4.m2"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2090,11 +2112,18 @@
     "metier": "voix",
     "pour": [
      "dp.z01.crane.e2.m2",
-     "dp.z01.releve.e1.m1"
+     "dp.z01.releve.e1.m1",
+     "dp.p.1.e1.m1",
+     "dp.p.1.e2.m1",
+     "dp.p.1.e2.m2",
+     "dp.p.1.e3.m1",
+     "dp.p.1.e4.m2",
+     "perso.enoch_kittredge"
     ],
     "etat": "à faire",
     "iterations": 0,
-    "fait_quand": "Conforme à la fiche du personnage ou au registre."
+    "fait_quand": "Conforme à la fiche du personnage ou au registre.",
+    "note": "Prises en WAV 48 kHz mono, sans effet, deux prises par réplique. Lignes de P1 : paroles de dp.p.1.e1.m1 et e2.m1, dialogues e2.m2, e3.m1, e4.m2. Consigne : fiche perso.enoch_kittredge."
    },
    {
     "id": "voix_sligh",
@@ -2438,7 +2467,9 @@
     "quoi": "Refuge de pierres grises : 8 x 5 m, toit de tôle arrimé par des câbles, porte au sud, appentis à bois à l'ouest, banc, poêle, clou de la carabine, banc intérieur",
     "metier": "décors",
     "pour": [
-     "lieu.refuge"
+     "lieu.refuge",
+     "dp.p.1",
+     "dp.p.1.e1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2622,7 +2653,8 @@
     "metier": "son",
     "pour": [
      "lieu.lac_gele",
-     "son.p"
+     "son.p",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2637,7 +2669,8 @@
     "pour": [
      "dp.p.2.e1.m1",
      "dp.p.2.e3.m3",
-     "son.p"
+     "son.p",
+     "dp.p.1.e2.m1"
     ],
     "etat": "à faire",
     "iterations": 0,
@@ -2762,6 +2795,873 @@
      "depart": "debout ou à genoux",
      "fin": "debout, claie au dos"
     }
+   },
+   {
+    "id": "anim_abel_compte_doigts",
+    "sorte": "animation",
+    "quoi": "{abel} couché lève une main et touche chaque doigt du pouce ; version droite, version gauche",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "couché",
+     "fin": "couché"
+    }
+   },
+   {
+    "id": "anim_abel_s_assoit_lit",
+    "sorte": "animation",
+    "quoi": "{abel} s'assoit au bord du lit",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "couché",
+     "fin": "assis"
+    }
+   },
+   {
+    "id": "anim_abel_se_leve_lit",
+    "sorte": "animation",
+    "quoi": "{abel} se lève du lit ; version où il retombe, version où il tient",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "debout ou assis"
+    }
+   },
+   {
+    "id": "anim_abel_s_habille",
+    "sorte": "animation",
+    "quoi": "{abel} s'habille debout, une main au montant",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 8.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_abel_marche_convalescent",
+    "sorte": "animation",
+    "quoi": "{abel} marche affaibli, d'une prise à l'autre",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 1.2,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_abel_regarde_fenetre",
+    "sorte": "animation",
+    "quoi": "{abel} essuie la vitre du poing et regarde",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_abel_touche_carabine",
+    "sorte": "animation",
+    "quoi": "{abel} pose deux doigts sur la crosse au clou",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 2.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "carabine"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_touche_chien",
+    "sorte": "animation",
+    "quoi": "{abel} se baisse et tend le dos de la main au chien",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": false,
+     "acteurs": 2,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_abel_pose_rondin",
+    "sorte": "animation",
+    "quoi": "{abel} pose un rondin debout sur le billot",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 2.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "rondin"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_fend_bois",
+    "sorte": "animation",
+    "quoi": "{abel} lève la hache (maintenu) puis la laisse descendre",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "hache",
+      "rondin"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_degage_hache",
+    "sorte": "animation",
+    "quoi": "{abel} dégage la lame coincée",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "hache",
+      "rondin"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_touche_sangle",
+    "sorte": "animation",
+    "quoi": "{abel} mesure la sangle du traîneau contre son épaule",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.5,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "traîneau à bras"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_porte_brassee",
+    "sorte": "animation",
+    "quoi": "{abel} ramasse, porte et couche une brassée de bûches",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "bûches"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_assis_table",
+    "sorte": "animation",
+    "quoi": "{abel} assis à table, immobile",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e3.m2",
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "assis"
+    }
+   },
+   {
+    "id": "anim_abel_mange",
+    "sorte": "animation",
+    "quoi": "{abel} mange trois cuillerées, passe la croûte sous la table",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "assis",
+     "accessoires": [
+      "bol",
+      "cuillère"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_lit_lettre",
+    "sorte": "animation",
+    "quoi": "{abel} ouvre, déplie et lit, le pouce sous la ligne ; tenue en boucle",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "assis",
+     "accessoires": [
+      "lettre"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_range_lettre",
+    "sorte": "animation",
+    "quoi": "{abel} plie la lettre et la met dans la boîte à tabac",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "assis",
+     "accessoires": [
+      "lettre",
+      "boîte à tabac"
+     ]
+    }
+   },
+   {
+    "id": "anim_abel_se_leve_banc",
+    "sorte": "animation",
+    "quoi": "{abel} se lève du banc, une main sur la table",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 2.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_kittredge_fend",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} fend du bois",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 5.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "hache"
+     ]
+    }
+   },
+   {
+    "id": "anim_kittredge_plante_hache",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} plante la hache dans le billot et regarde venir",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "hache"
+     ]
+    }
+   },
+   {
+    "id": "anim_kittredge_marche",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} marche, les pieds écartés",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 1.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_kittredge_cloue",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} cloue une planche, trois coups",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "marteau"
+     ]
+    }
+   },
+   {
+    "id": "anim_kittredge_marteau_leve",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} s'arrête, le marteau en l'air",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 3.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "marteau"
+     ]
+    }
+   },
+   {
+    "id": "anim_kittredge_ecoute",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} écoute la neige à ses pieds, tête penchée",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "marteau"
+     ]
+    }
+   },
+   {
+    "id": "anim_kittredge_attend",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} debout, regarde ce qu'il a dans les mains",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_kittredge_sert",
+    "sorte": "animation",
+    "quoi": "{enoch_kittredge.famille} remplit un bol, le pose, redresse la lettre",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2",
+     "dp.p.1.e3.m2",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 6.0,
+     "boucle": false,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout",
+     "accessoires": [
+      "bol",
+      "lettre"
+     ]
+    }
+   },
+   {
+    "id": "anim_major_couche",
+    "sorte": "animation",
+    "quoi": "{major} couché, une oreille levée",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "couché",
+     "fin": "couché"
+    }
+   },
+   {
+    "id": "anim_major_marche",
+    "sorte": "animation",
+    "quoi": "{major} au pas",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 1.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "debout",
+     "fin": "debout"
+    }
+   },
+   {
+    "id": "anim_major_assis",
+    "sorte": "animation",
+    "quoi": "{major} assis, tourne la tête",
+    "metier": "animation",
+    "pour": [
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Garde-fous passés (tools/controle_animations.py), jugée en mouvement sous deux angles, quatre passes.",
+    "note": "Squelette commun des personnages (le chien : squelette de monde/catalogue/animal). À animer pour P1.",
+    "anim": {
+     "duree_s": 4.0,
+     "boucle": true,
+     "acteurs": 1,
+     "depart": "assis",
+     "fin": "assis"
+    }
+   },
+   {
+    "id": "mod_kittredge",
+    "sorte": "modele",
+    "quoi": "{enoch_kittredge.complet} : trapu, moustache grise (fiche perso.enoch_kittredge)",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.1",
+     "dp.p.1.e1.m2",
+     "dp.p.1.e3.m2",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Même base et même budget que mod_abel."
+   },
+   {
+    "id": "ten_kittredge",
+    "sorte": "tenue",
+    "quoi": "Tenue de travail {de enoch_kittredge.famille}",
+    "metier": "tenues",
+    "pour": [
+     "dp.p.1",
+     "perso.enoch_kittredge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Compris dans le budget du personnage."
+   },
+   {
+    "id": "mod_major",
+    "sorte": "modele",
+    "quoi": "{major} : chien de montagne gris et fauve, poil épais, une oreille cassée",
+    "metier": "personnages",
+    "pour": [
+     "dp.p.1",
+     "dp.p.1.e1.m2"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Partir d'un chien du catalogue s'il existe ; budget (provisoire) : 15 000 triangles."
+   },
+   {
+    "id": "acc_billot_hache",
+    "sorte": "accessoire",
+    "quoi": "Billot de sapin et hache de refuge",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Budget (provisoire) : 3 000 triangles."
+   },
+   {
+    "id": "acc_rondins",
+    "sorte": "accessoire",
+    "quoi": "Six rondins et leurs moitiés",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Budget (provisoire) : 400 triangles l'un."
+   },
+   {
+    "id": "acc_bol_soupe",
+    "sorte": "accessoire",
+    "quoi": "Bol de terre, cuillère de bois, croûte de lard, vapeur",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.1.e3",
+     "dp.p.1.e3.m2",
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi)."
+   },
+   {
+    "id": "acc_boite_tabac",
+    "sorte": "accessoire",
+    "quoi": "Boîte à tabac en fer, pleine de lettres",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.1.e1.m1",
+     "dp.p.1.e4.m1",
+     "objet.boite_tabac"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi)."
+   },
+   {
+    "id": "acc_lettre_philomene",
+    "sorte": "accessoire",
+    "quoi": "Lettre {de philomene_doucet} et son enveloppe",
+    "metier": "accessoires",
+    "pour": [
+     "dp.p.1.e3",
+     "dp.p.1.e3.m2",
+     "dp.p.1.e4",
+     "dp.p.1.e4.m1",
+     "objet.lettre_philomene_1926"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Écriture : une seule main pour toutes ses lettres."
+   },
+   {
+    "id": "dec_cour_refuge",
+    "sorte": "decor",
+    "quoi": "Cour de neige tassée, appentis à moitié bardé, tas de rondins, creux d'où l'eau s'entend",
+    "metier": "décors",
+    "pour": [
+     "dp.p.1",
+     "dp.p.1.e1",
+     "dp.p.1.e2",
+     "lieu.refuge"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Quatre passes, images gardées (face, profil, trois-quarts, gros plan ; dans Unreal aussi).",
+    "note": "Budget (provisoire) : 8 000 triangles."
+   },
+   {
+    "id": "son_hache_bois",
+    "sorte": "son",
+    "quoi": "Hache dans le bois : fendu, coincé, planté ; de près et à travers le mur",
+    "metier": "son",
+    "pour": [
+     "dp.p.1",
+     "dp.p.1.e1",
+     "dp.p.1.e1.m1",
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "S'entend à sa portée et indique sa direction.",
+    "note": "WAV 48 kHz mono ; synthèse (tools/synthese_sons.py) ou enregistrement propre ; aucun téléchargement sans accord. Portée 300 m ; quatre variantes de chaque."
+   },
+   {
+    "id": "son_marteau",
+    "sorte": "son",
+    "quoi": "Marteau sur un clou, trois coups",
+    "metier": "son",
+    "pour": [
+     "dp.p.1.e1.m2",
+     "dp.p.1.e2",
+     "dp.p.1.e2.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "S'entend à sa portée et indique sa direction.",
+    "note": "WAV 48 kHz mono ; synthèse (tools/synthese_sons.py) ou enregistrement propre ; aucun téléchargement sans accord. Portée 200 m."
+   },
+   {
+    "id": "son_poele",
+    "sorte": "son",
+    "quoi": "Poêle à bois : ronflement, craquements, porte de fonte",
+    "metier": "son",
+    "pour": [
+     "dp.p.1.e1.m1",
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "S'entend à sa portée et indique sa direction.",
+    "note": "WAV 48 kHz mono ; synthèse (tools/synthese_sons.py) ou enregistrement propre ; aucun téléchargement sans accord. Portée 10 m ; boucle."
+   },
+   {
+    "id": "son_pas_plancher",
+    "sorte": "son",
+    "quoi": "Bottes et ongles de chien sur un plancher",
+    "metier": "son",
+    "pour": [
+     "dp.p.1.e1.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "S'entend à sa portée et indique sa direction.",
+    "note": "WAV 48 kHz mono ; synthèse (tools/synthese_sons.py) ou enregistrement propre ; aucun téléchargement sans accord. Portée 15 m."
+   },
+   {
+    "id": "son_papier",
+    "sorte": "son",
+    "quoi": "Papier déplié, plié ; couvercle de fer",
+    "metier": "son",
+    "pour": [
+     "dp.p.1.e4.m1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Le couvercle qui ferme s'entend seul.",
+    "note": "WAV 48 kHz mono ; synthèse (tools/synthese_sons.py) ou enregistrement propre ; aucun téléchargement sans accord. Portée 3 m."
+   },
+   {
+    "id": "ihm_lettre",
+    "sorte": "interface",
+    "quoi": "Feuille manuscrite lisible en main",
+    "metier": "interface",
+    "pour": [
+     "dp.p.1",
+     "dp.p.1.e4",
+     "dp.p.1.e4.m1",
+     "ihm.lettre"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Le texte est celui du registre, lisible à un mètre d'un écran.",
+    "note": "Fiche ihm.lettre."
+   },
+   {
+    "id": "code_depart_p1",
+    "sorte": "code",
+    "quoi": "Partie neuve au début de P1 : homme couché, vitesses du convalescent, passage à P2 sans chargement",
+    "metier": "programmation",
+    "pour": [
+     "dp.p.1"
+    ],
+    "etat": "à faire",
+    "iterations": 0,
+    "fait_quand": "Les cas « debout » et « fin_p1 » de dp.p.1 passent.",
+    "note": "Règles depart_p1 et depart_p2 de sys.sauvegarde."
    }
   ]
  }

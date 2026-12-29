@@ -447,6 +447,14 @@
      },
      "si": {
       "$ref": "enveloppe.schema.json#/definitions/condition"
+     },
+     "joue": {
+      "$ref": "enveloppe.schema.json#/definitions/prod",
+      "description": "son ou air qui commence, et reprend où il s'était arrêté"
+     },
+     "tait": {
+      "$ref": "enveloppe.schema.json#/definitions/prod",
+      "description": "son ou air qui s'arrête"
      }
     }
    },

@@ -106,6 +106,21 @@ Toute distance est horizontale (x, y de la carte). Un acteur mort, absent ou ret
 | `fin_de` | `noeud` | niveau verrouillé | nœud marqué fait ; `dp.p.1` n'a pas de fichier : la sauvegarde de départ le marque fait |
 | `un`, `tous` | `de` | selon les fils | ou, et |
 
+**Ajouts de P1** (29/12), valables pour toute l'histoire :
+
+| Champ | Où | Sémantique |
+|---|---|---|
+| `fois` | signal `geste` | niveau verrouillé : le geste a été réussi au moins ce nombre de fois dans la quête (sans `fois` : événement) |
+| `debut_de_partie` | déclencheur d'étape | partie neuve |
+| `fois_max`, `apres` | geste | ne se propose plus après n réussites ; ne se propose que si le geste `apres` a été réussi une fois de plus que lui, et réciproquement l'autre attend |
+| `montre` | geste | affiche le `texte` de l'objet tant que la touche est tenue (`ihm.lettre`) |
+| `joue`, `tait` | `pas` | commence ou reprend un son là où il s'était arrêté ; l'arrête |
+| `agit` | état d'automate | `reste`, `va` (`point`, `vitesse_m_s`), `suit` (`cible`, `distance_m`) ; `regarde` ; `ouvre` (porte) |
+| `pas` `fin` | étape | l'étape finit quand son pas `fin` est fait |
+| `drapeau`, `replique`, `etat` en P1 | | valables jusqu'à la fin de la quête |
+
+Actions et modes neufs : `frapper` en `maintien_relache`, `marcher` en `maintien`, `poser_*` en `appui`.
+
 Les champs `sorte` des `declencheurs` de `e5.m1` (`entree_scene`, `distance`, `degat`...) sont des libellés : **seul `signal` est évalué**.
 
 ### 2.4 Points que les données ne structurent pas (à coder ainsi [T], sans rien ajouter au récit)
@@ -353,8 +368,7 @@ Risques : animations (49 clips à 4 passes, pour plusieurs corps : le poste le p
 voix françaises synthétiques de qualité incertaine ; tests automatiques sensibles au temps réel ; durées d'animation manquantes dans le registre
 (`anim_abel_raquettes`, `anim_abel_course_raquettes`).
 
-Petits écarts de données, à corriger par le lot auteur : `lieu.refuge` met la porte au sud (ouvrant vers le lac au nord-est par le sentier) et
-`sys.sauvegarde.depart_p2` dit « porte ouverte au nord-est » ; `dp.p.1` cité sans fichier ; cinq besoins du registre visant P2 ne sont cités par aucun
+Écart corrigé le 29/12 : la porte du refuge est dans le mur nord, ouverte sur le lac (Q42) ; `dp.p.1` est écrite. Reste à corriger : cinq besoins du registre visant P2 ne sont cités par aucun
 fichier (`anim_abel_enfonce_neige`, `anim_abel_tombe`, `anim_toby_charge_claie`, `fx_coup_feu`, `fx_neige_rasante`) : ils sont pourtant placés en F4, F5, F7.
 
 Questions d'auteur (`reg.questions`), **non tranchées** ; on construit avec leur choix provisoire, le code doit pouvoir en changer par les données :

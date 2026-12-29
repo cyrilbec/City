@@ -1,0 +1,137 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e3",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.1",
+ "enfants": [
+  "dp.p.1.e3.m1",
+  "dp.p.1.e3.m2"
+ ],
+ "titre": "La soupe",
+ "resume": "{abel} s'attable. {enoch_kittredge.famille} pose un bol, puis une lettre.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_bol_soupe",
+  "acc_lettre_philomene"
+ ],
+ "marques": [
+  "filme"
+ ],
+ "duree": {
+  "min": 2,
+  "max": 4
+ },
+ "contenu": {
+  "objectif_joueur": "Manger.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.p.1.e2",
+   "detail": "Le bois est rentré ; {enoch_kittredge.famille} tient le bol."
+  },
+  "deroule": [
+   "{abel} s'assoit à la table, dos à la pièce, face à la fenêtre. {major} se couche dessous.",
+   "Séquence filmée (m2) sur le dialogue m1 : le bol, la lettre à côté, deux répliques et un choix.",
+   "Le joueur reprend la main assis, le bol fumant et la lettre devant lui."
+  ],
+  "issues": [],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "besoin",
+    "quoi": "Le bol qui fume, un banc tiré.",
+    "depuis": "la caisse à bois"
+   }
+  ],
+  "reprise": "Sur le seuil, le bois rentré, la soupe sur la table.",
+  "niveau": {
+   "depart": "la caisse à bois",
+   "arrivee": "le banc sud de la table",
+   "distance_m": 4,
+   "parcours": "Trois pas dans la pièce.",
+   "reperes": [
+    "le bol qui fume",
+    "la fenêtre derrière la table"
+   ],
+   "poses": [
+    "la table, un banc de chaque côté ; une cuillère de bois, un quignon"
+   ],
+   "points": [
+    {
+     "id": "table",
+     "quoi": "la table",
+     "xy": [
+      -941.6,
+      3621.0
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "banc_table",
+     "quoi": "la place {de abel}, dos à la pièce",
+     "xy": [
+      -941.8,
+      3620.4
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "dessous_table",
+     "quoi": "{major} sous la table",
+     "xy": [
+      -941.4,
+      3620.9
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    }
+   ]
+  },
+  "pas": [
+   {
+    "id": "attable",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "s_attabler",
+     "fois": 1
+    },
+    "fait": "Assis ; la séquence commence.",
+    "lance": "dp.p.1.e3.m2"
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.1.e3.m2"
+    },
+    "fait": "La main revient, assis, la lettre à côté du bol."
+   }
+  ]
+ }
+}

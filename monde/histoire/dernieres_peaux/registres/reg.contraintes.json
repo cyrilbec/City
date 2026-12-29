@@ -271,6 +271,20 @@
     "levee": "Jamais.",
     "source": "bible, section 6",
     "controle": "tout nœud où paraît quelqu'un qui peut être mort porte « si_mort » ou une condition « vivant »"
+   },
+   {
+    "id": "convalescent",
+    "titre": "Il tient à peine debout",
+    "sorte": "interdit",
+    "regle": "Pendant P1, « viser » ne répond pas et « frapper » ne répond que devant un rondin posé ; la carabine reste au clou ; il ne court pas.",
+    "portee": {
+     "noeuds": [
+      "dp.p.1"
+     ]
+    },
+    "dans_la_fiction": "Il touche la crosse et la laisse ; la hache sert au bois. Hors de la cour, la neige l'arrête : « Pas sans raquettes. »",
+    "levee": "Le début de P2, quand il décroche la carabine.",
+    "source": "question Q04 ; bible, section 6"
    }
   ]
  }

@@ -533,7 +533,21 @@
     "ou_au_depart": "chez {enoch_kittredge.famille}",
     "note": "Quatre lignes ; il en fait une invitation.",
     "texte": "{odile_thibodeaux} se marie le dernier samedi de l'été, à la cathédrale. J'ai pensé que tu devais le savoir.",
-    "auteur_fictif": "philomene_doucet"
+    "auteur_fictif": "philomene_doucet",
+    "fiche": "objet.lettre_philomene_1926",
+    "production": "acc_lettre_philomene",
+    "parcours": [
+     {
+      "noeud": "dp.p.1.e3",
+      "etat": "posée contre le bol",
+      "chez": "refuge"
+     },
+     {
+      "noeud": "dp.p.1.e4",
+      "etat": "dans la boîte à tabac",
+      "chez": "abel"
+     }
+    ]
    },
    {
     "id": "lettre_philomene_1908",
@@ -908,6 +922,23 @@
     "etat_initial": "rouge franc",
     "ou_au_depart": "tête {de dewey_sligh}",
     "fiche": "objet.tuque_rouge"
+   },
+   {
+    "id": "boite_tabac",
+    "nom": "La boîte à tabac",
+    "sorte": "contenant",
+    "etat_initial": "sur le tabouret, au pied du lit",
+    "ou_au_depart": "refuge",
+    "parcours": [
+     {
+      "noeud": "dp.p.1.e1",
+      "etat": "contre la poitrine",
+      "chez": "abel"
+     }
+    ],
+    "fiche": "objet.boite_tabac",
+    "production": "acc_boite_tabac",
+    "note": "Les lettres y sont ; elle ne le quitte plus."
    }
   ]
  }

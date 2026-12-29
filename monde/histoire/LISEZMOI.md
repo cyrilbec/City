@@ -7,7 +7,7 @@ registres des personnages et des lieux, et la bible peut porter un nom périmé.
 Un trou ou une contradiction se note au registre des questions ; personne ne tranche à la place de l'auteur.
 
 **État au 28/12/2026 : socle et échantillon.** Registres remplis au niveau de la fiche courte ; une séquence du fil
-(P2), une quête secondaire, une mauvaise rencontre et dix fiches sont écrites au niveau « complète ». Le reste est à produire.
+(P1 et P2), une quête secondaire, une mauvaise rencontre et dix fiches sont écrites au niveau « complète ». Le reste est à produire.
 
 ## Où va chaque chose
 
@@ -214,6 +214,7 @@ Les schémas sont dans `formats/` ; le contrôle vérifie leur forme, pas leur s
 | `entree` | geste d'un moment `jeu` | `action` et `mode` (`appui`, `maintien`, `maintien_relache`, `continu`), `portee_m` ; les touches et la manette sont dans `sys.mains`, `reglages.commandes` ; les armes dans `reglages.armes` |
 | `appareil`, `repere`, `marques` | séquence filmée | par plan : `pos`, `vise` (x, y, z en mètres dans `repere`), `focale_mm`, `mouvement`, `pos_fin` / `vise_fin` ; `marques` : où se tient chacun |
 | `delai_s`, `defaut` | réplique | priorité : une réplique à `signal` l'attend ; un choix fait l'emporte ; sans choix après `delai_s`, `defaut`, sinon `vers` ; sinon le geste décide |
+| `fois`, `fois_max`, `apres`, `montre`, `joue`, `tait`, `agit` | signal, gestes, `pas`, états d'automate | ajoutés pour P1 ; sémantique dans `docs/histoire/dernieres_peaux/P2_IMPLEMENTATION.md`, 2.3 |
 
 **Une seule source par effet.** Dans un moment `script`, ce qu'une issue écrit est dans l'étape (`issues[].effets`),
 appliqué une fois à la sortie pour la plus haute issue atteinte (`reglages.ordre_issues`) ; une règle n'écrit que ce qui

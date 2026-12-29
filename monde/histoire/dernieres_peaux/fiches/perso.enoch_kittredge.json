@@ -1,0 +1,304 @@
+{
+ "format": 1,
+ "id": "perso.enoch_kittredge",
+ "niveau": "fiche",
+ "sorte": "personnage",
+ "parent": null,
+ "enfants": [],
+ "titre": "{enoch_kittredge.complet}",
+ "resume": "Gardien {de lieu:refuge}, ancien muletier. Il a descendu {abel} en traîneau, n'en parle pas, et parle par constats.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "personnages",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "enoch_kittredge",
+  "abel",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_kittredge",
+  "ten_kittredge",
+  "voix_kittredge"
+ ],
+ "sources": [
+  "bible, sections 5, 6 (Kittredge) et 7 (P1, P5)"
+ ],
+ "questions": [
+  "Q04"
+ ],
+ "a_produire": [
+  {
+   "metier": "personnages",
+   "quoi": "Corps, visage, mains.",
+   "fait_quand": "À côté {de abel} : plus petit, plus large, plus jeune ; quatre passes.",
+   "production": [
+    "mod_kittredge"
+   ]
+  },
+  {
+   "metier": "tenues",
+   "quoi": "La tenue de travail.",
+   "fait_quand": "Se lit à trente mètres comme un homme qui travaille ; aucune couleur vive ; quatre passes.",
+   "production": [
+    "ten_kittredge"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "La voix {de enoch_kittredge.famille}.",
+   "fait_quand": "Les six exemples sont dits sans un sourire et sans une menace.",
+   "production": [
+    "voix_kittredge"
+   ]
+  }
+ ],
+ "a_verifier": [
+  "Muletiers et refuges ravitaillés à dos de mule dans ces montagnes vers 1926."
+ ],
+ "contenu": {
+  "identite": {
+   "nom": "{enoch_kittredge.complet}",
+   "age": "{enoch_kittredge.age}",
+   "communaute": "montagnard anglophone des Hautes montagnes",
+   "langue": "anglais",
+   "metier": "gardien de refuge ; avant, muletier",
+   "famille": "Aucune dont il parle. Son chien, {major}."
+  },
+  "role": "Le dernier homme du monde {de abel}, et la première voix du jeu. Il a tout fait pour le vieux et ne laisse personne le dire.",
+  "apparence": {
+   "corps": "Trapu, court de jambes, des avant-bras de muletier ; il se tient les pieds écartés, comme sur une pente.",
+   "visage": "Rond, rouge, mal rasé ; une moustache grise qui cache la bouche ; des yeux qui restent sur le travail en cours.",
+   "marques": [
+    "une épaule plus basse que l'autre, celle de la sangle",
+    "le bout des doigts noirci par les clous"
+   ],
+   "de_loin": "Une silhouette courte qui fend ou qui cloue, et un chien à dix pas."
+  },
+  "tenues": [
+   {
+    "quand": "toute l'année, au refuge",
+    "pieces": [
+     "chemise de grosse toile brune, manches roulées même par grand froid",
+     "gilet de cuir de muletier, clous dans la poche",
+     "pantalon de toile, bretelles larges",
+     "bottes ferrées",
+     "bonnet de laine brune"
+    ],
+    "ce_que_cela_dit": "Il travaille dehors et rentre dix minutes. Aucune couleur vive (da.p).",
+    "production": "ten_kittredge"
+   }
+  ],
+  "voix": {
+   "timbre": "moyen, sec, un peu rauque",
+   "debit": "court ; il laisse un temps avant de répondre, jamais après",
+   "langue": "anglais, rendu en français neutre et raide",
+   "facon": "Il constate. Quand il demande, c'est un constat avec un point d'interrogation. Il finit par une chose à faire.",
+   "exemples": [
+    "Tu tiens debout. Bon. Fends-moi ça.",
+    "Je regardais.",
+    "Ta soupe refroidit.",
+    "Mange. Elle refroidira pas, elle.",
+    "Va voir.",
+    "Elle boite pas."
+   ],
+   "ne_dit_jamais": [
+    "qu'il a trouvé {abel}, ni où",
+    "qu'il est content",
+    "que quelqu'un d'autre tient la ligne"
+   ],
+   "distribution": "Un homme de cinquante ans qui parle surtout à un chien. Jamais bourru pour faire rire : il est simplement occupé."
+  },
+  "demarche_gestes": [
+   "Compte du bout du pied.",
+   "Répond en regardant ce qu'il a dans les mains.",
+   "S'arrête de travailler quand on touche au traîneau, trois secondes, puis reprend plus fort.",
+   "Laisse la porte ouverte derrière lui quand il veut qu'on sorte."
+  ],
+  "veut": "Finir l'appentis avant la saison des marcheurs, et qu'on lui fiche la paix.",
+  "limites": [
+   "Il ne raconte pas la nuit du traîneau.",
+   "Il ne ment pas : il se tait.",
+   "Il n'aide pas quelqu'un qui peut faire."
+  ],
+  "sait": [
+   {
+    "quoi": "abel_debout",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "toby_releve_lignes",
+    "depuis": "toujours",
+    "note": "Il ne le dit à aucun des deux : « Va voir. »"
+   },
+   {
+    "quoi": "mains_d_en_bas",
+    "depuis": "dp.z01.crane.e2"
+   },
+   {
+    "quoi": "releve_invente",
+    "depuis": "dp.z01.releve.e3"
+   },
+   {
+    "quoi": "mule_chez_crane",
+    "depuis": "toujours"
+   },
+   {
+    "quoi": "ou_va_abel",
+    "depuis": "dp.p.5",
+    "note": "En P1 il apprend seulement qu'on le demande « en bas »."
+   }
+  ],
+  "sait_faire": [
+   "mener des mules",
+   "descendre un homme en traîneau, seul, de nuit",
+   "charpenter",
+   "une seule soupe"
+  ],
+  "ne_sait_pas": [
+   "lire le français",
+   "prendre un merci"
+  ],
+  "porte": [
+   "un marteau, des clous dans la poche du gilet",
+   "un torchon sur l'épaule quand il est dedans"
+  ],
+  "combat": "Il ne se bat pas. Menacé, il pose ce qu'il tient et attend qu'on ait fini.",
+  "ou": [
+   {
+    "quand": "P1, matin",
+    "lieu": "refuge",
+    "fait": "Fend, cloue, sert la soupe (moment dp.p.1.e1.m2).",
+    "heures": "7 h à 9 h 30"
+   },
+   {
+    "quand": "de P2 à la fin du prologue",
+    "lieu": "refuge",
+    "fait": "Travaille à l'appentis.",
+    "si": {
+     "vivant": "enoch_kittredge"
+    },
+    "heures": "7 h à 17 h"
+   },
+   {
+    "quand": "P5",
+    "lieu": "refuge",
+    "fait": "Au col, regarde le ballot s'éloigner et rentre le chien.",
+    "si": {
+     "vivant": "enoch_kittredge"
+    }
+   },
+   {
+    "quand": "ensuite",
+    "lieu": "refuge",
+    "fait": "Garde le refuge ; envoie une carte postale dans l'épilogue.",
+    "si": {
+     "vivant": "enoch_kittredge"
+    }
+   }
+  ],
+  "interactions": [
+   {
+    "stade": "P1 (dp.p.1)",
+    "de": "dp.p.1",
+    "a": "dp.p.1",
+    "parler": {
+     "possible": true,
+     "suite": "Trois échanges : le compte, la lettre, « Va voir. »"
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "Six bûches contre une soupe : la seule monnaie qu'il accepte."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "Fendre et rentrer le bois : c'est la séquence."
+    },
+    "menacer": {
+     "possible": false,
+     "suite": "La carabine est au clou ; la touche ne répond pas (contrainte « convalescent »)."
+    },
+    "frapper": {
+     "possible": false,
+     "suite": "La touche ne répond que devant un rondin."
+    },
+    "tuer": {
+     "possible": false,
+     "suite": "Pas avant P2 (question Q04)."
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Le jeu ne le propose pas."
+    }
+   },
+   {
+    "stade": "de P2 à P5",
+    "de": "dp.p.2",
+    "a": "dp.p.5",
+    "si": {
+     "vivant": "enoch_kittredge"
+    },
+    "parler": {
+     "possible": true,
+     "suite": "Il lève la tête et la rebaisse ; pendant la liberté, sa phrase sur le petit de la station ; au col, il demande où va {abel}."
+    },
+    "troquer": {
+     "possible": true,
+     "suite": "Une soupe contre des bûches."
+    },
+    "aider": {
+     "possible": true,
+     "suite": "Ramener la mule (dp.z01.crane)."
+    },
+    "menacer": {
+     "possible": true,
+     "suite": "Il pose ce qu'il tient et attend."
+    },
+    "frapper": {
+     "possible": true,
+     "suite": "Il tombe, se relève, retourne à son travail. Marque la soirée."
+    },
+    "tuer": {
+     "possible": true,
+     "suite": "Définitif : le refuge devient « froid » (lieu.refuge).",
+     "effets": [
+      {
+       "tue": "enoch_kittredge"
+      }
+     ]
+    },
+    "voler": {
+     "possible": false,
+     "suite": "Le jeu ne le propose pas."
+    }
+   }
+  ],
+  "arc": "Aucun. Il ne change pas, et c'est à cela qu'on mesure que {abel} change.",
+  "derniere_apparition": "Au col (P5), il regarde le ballot s'éloigner et rentre le chien. Épilogue : une carte postale du lac gelé, signée d'une patte de chien à l'encre.",
+  "si_tue": {
+   "quoi": "Le refuge reste froid ; le chien suit {abel} jusqu'au col puis remonte ; pas de carte postale dans l'épilogue.",
+   "nouvelle": "Le ravitaillement trouve la porte ouverte ; la nouvelle descend par la vallée."
+  },
+  "consignes_modele": [
+   "Une demi-tête de moins {que abel}, plus large.",
+   "Les mains toujours occupées ; prévoir marteau, hache, louche."
+  ],
+  "animations": [
+   "anim_kittredge_fend",
+   "anim_kittredge_cloue",
+   "anim_kittredge_marteau_leve",
+   "anim_kittredge_sert"
+  ]
+ }
+}

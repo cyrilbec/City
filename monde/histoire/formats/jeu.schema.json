@@ -122,6 +122,19 @@
      },
      "signal": {
       "$ref": "enveloppe.schema.json#/definitions/signal"
+     },
+     "fois_max": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "le geste ne se propose plus après ce nombre de réussites"
+     },
+     "apres": {
+      "$ref": "enveloppe.schema.json#/definitions/cle",
+      "description": "geste à réussir avant chaque réussite de celui-ci (poser après avoir pris) ; tant que l'un attend l'autre, le premier ne se propose plus"
+     },
+     "montre": {
+      "$ref": "enveloppe.schema.json#/definitions/objet",
+      "description": "objet du registre dont le « texte » se lit tant que la touche est tenue"
      }
     }
    }

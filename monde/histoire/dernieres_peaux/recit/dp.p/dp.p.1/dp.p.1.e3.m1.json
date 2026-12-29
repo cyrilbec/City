@@ -1,0 +1,129 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e3.m1",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.1.e3",
+ "enfants": [],
+ "titre": "« Tu dormais »",
+ "resume": "{enoch_kittredge.famille} donne la lettre comme il donnerait le sel. {abel} demande ce qu'il doit, ou parle du traîneau, ou se tait.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Quatre répliques et deux choix dits.",
+   "fait_quand": "« Combien je te dois ? » est la phrase la plus vive {de abel} dans P1.",
+   "production": [
+    "voix_abel",
+    "voix_kittredge"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le texte.",
+   "fait_quand": "Personne ne dit merci ; personne ne dit ce qui s'est passé pendant les six semaines."
+  },
+  {
+   "metier": "interface",
+   "quoi": "Deux choix, trois si le traîneau a été regardé.",
+   "fait_quand": "La troisième ligne n'apparaît que dans ce cas, et rien ne la distingue.",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": true,
+  "langue": "anglais, rendu en français neutre et raide",
+  "qui_sait_quoi": [
+   "{enoch_kittredge.famille} sait que la lettre est montée pendant que {abel} délirait ; il ne l'a pas ouverte.",
+   "{enoch_kittredge.famille} a descendu {abel} dans le traîneau ; {abel} l'a compris s'il a regardé la sangle.",
+   "{enoch_kittredge.famille} sait que {toby_harlan} tient la ligne ; il ne le dit pas."
+  ],
+  "mise_en_place": "{abel} assis, dos à la pièce. {enoch_kittredge.famille} debout à sa droite, le bol dans une main.",
+  "debut": [
+   "k_lard"
+  ],
+  "repliques": [
+   {
+    "id": "k_lard",
+    "qui": "enoch_kittredge",
+    "texte": "C'est monté avec le lard. Tu dormais.",
+    "ton": "un constat",
+    "jeu": "Il a posé le bol, puis la lettre à côté, bien droite.",
+    "duree_s": 3,
+    "choix": [
+     {
+      "id": "c_dois",
+      "texte": "Combien je te dois ?",
+      "vers": "k_dois"
+     },
+     {
+      "id": "c_descendu",
+      "texte": "C'est toi qui m'as descendu.",
+      "vers": "k_descendu",
+      "signal": {
+       "sorte": "geste",
+       "qui": "abel",
+       "geste": "voir_traineau",
+       "fois": 1
+      }
+     },
+     {
+      "id": "c_rien",
+      "texte": "",
+      "geste": "Il ne dit rien. Il essuie ses doigts sur sa cuisse avant de toucher l'enveloppe.",
+      "vers": "k_rien"
+     }
+    ],
+    "delai_s": 6,
+    "defaut": "c_rien"
+   },
+   {
+    "id": "k_dois",
+    "qui": "enoch_kittredge",
+    "texte": "Six bûches. C'est fait.",
+    "ton": "un constat",
+    "jeu": "Il montre la caisse du menton.",
+    "duree_s": 2
+   },
+   {
+    "id": "k_descendu",
+    "qui": "enoch_kittredge",
+    "texte": "Ta soupe refroidit.",
+    "ton": "un constat, plus sec",
+    "jeu": "Il a déjà tourné le dos.",
+    "duree_s": 2
+   },
+   {
+    "id": "k_rien",
+    "qui": "enoch_kittredge",
+    "texte": "Mange. Elle refroidira pas, elle.",
+    "ton": "un constat",
+    "jeu": "Il montre la lettre du menton et s'essuie les mains au torchon.",
+    "duree_s": 3
+   }
+  ],
+  "apres": "{enoch_kittredge.famille} retourne au poêle et y reste, de dos."
+ }
+}

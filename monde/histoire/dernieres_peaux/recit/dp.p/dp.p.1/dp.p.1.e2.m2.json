@@ -1,0 +1,175 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e2.m2",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.1.e2",
+ "enfants": [],
+ "titre": "« Je regardais »",
+ "resume": "{enoch_kittredge.famille} corrige le compte et demande ce qu'est cet air.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P3"
+ ],
+ "paie": [],
+ "production": [],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Neuf répliques et deux choix dits.",
+   "fait_quand": "« Je regardais. » est dit sans moquerie ; « Ça se danse. » est dit plus vite que le reste.",
+   "production": [
+    "voix_abel",
+    "voix_kittredge"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le texte.",
+   "fait_quand": "Aucune réplique ne dit d'où vient l'air ni qui le dansait."
+  },
+  {
+   "metier": "interface",
+   "quoi": "Trois choix, dont le silence, sans arrêter le jeu.",
+   "fait_quand": "Sans choix au bout de six secondes, le silence est pris.",
+   "production": [
+    "ihm_choix_parole"
+   ]
+  }
+ ],
+ "contenu": {
+  "filme": false,
+  "langue": "anglais, rendu en français neutre et raide",
+  "qui_sait_quoi": [
+   "{abel} croit avoir fendu sept bûches ; il y en a six.",
+   "{enoch_kittredge.famille} ne connaît pas l'air ; {abel} ne dit pas d'où il vient.",
+   "Le joueur entend l'air pour la première fois."
+  ],
+  "mise_en_place": "Au billot, manette en main. {enoch_kittredge.famille} est venu de l'appentis, le marteau à la main ; les bûches fendues sont entre eux.",
+  "debut": [
+   "k_six"
+  ],
+  "repliques": [
+   {
+    "id": "k_six",
+    "qui": "enoch_kittredge",
+    "texte": "Six.",
+    "ton": "un constat",
+    "jeu": "Il a compté les moitiés du bout du pied.",
+    "duree_s": 1,
+    "vers": [
+     "a_sept"
+    ]
+   },
+   {
+    "id": "a_sept",
+    "qui": "abel",
+    "texte": "J'ai dit sept.",
+    "ton": "plat",
+    "jeu": "Il regarde le tas.",
+    "duree_s": 1.5,
+    "vers": [
+     "k_regardais"
+    ]
+   },
+   {
+    "id": "k_regardais",
+    "qui": "enoch_kittredge",
+    "texte": "Je regardais.",
+    "ton": "un constat",
+    "jeu": "Il ne sourit pas.",
+    "duree_s": 1.5,
+    "vers": [
+     "k_air"
+    ]
+   },
+   {
+    "id": "k_air",
+    "qui": "enoch_kittredge",
+    "texte": "C'est quoi, cet air ?",
+    "ton": "il regarde le marteau, pas {abel}",
+    "jeu": "C'est la seule question qu'il pose pour rien.",
+    "duree_s": 2,
+    "choix": [
+     {
+      "id": "c_un_air",
+      "texte": "Un air.",
+      "vers": "k_bon"
+     },
+     {
+      "id": "c_danse",
+      "texte": "Ça se danse.",
+      "vers": "k_pas_ici"
+     },
+     {
+      "id": "c_tait",
+      "texte": "",
+      "geste": "Il arrache la hache du billot et essuie le fer.",
+      "vers": "k_fin"
+     }
+    ],
+    "delai_s": 6,
+    "defaut": "k_fin"
+   },
+   {
+    "id": "k_bon",
+    "qui": "enoch_kittredge",
+    "texte": "Bon.",
+    "ton": "un constat",
+    "jeu": "Il hoche la tête, une fois.",
+    "duree_s": 1,
+    "vers": [
+     "k_rentre"
+    ]
+   },
+   {
+    "id": "k_pas_ici",
+    "qui": "enoch_kittredge",
+    "texte": "Pas ici.",
+    "ton": "un constat",
+    "jeu": "Il regarde la cour, la neige, le chien.",
+    "duree_s": 1.5,
+    "vers": [
+     "k_rentre"
+    ]
+   },
+   {
+    "id": "k_fin",
+    "qui": "enoch_kittredge",
+    "texte": "Il y manque la fin.",
+    "ton": "un constat",
+    "jeu": "Il retourne une bûche du pied.",
+    "duree_s": 2,
+    "vers": [
+     "k_rentre"
+    ]
+   },
+   {
+    "id": "k_rentre",
+    "qui": "enoch_kittredge",
+    "texte": "Rentre-moi ça. La soupe est chaude.",
+    "ton": "un ordre qui n'en est pas un",
+    "jeu": "Il part vers la porte sans attendre.",
+    "duree_s": 3
+   }
+  ],
+  "apres": "{enoch_kittredge.famille} rentre. Les bûches restent au sol, à ramasser."
+ }
+}

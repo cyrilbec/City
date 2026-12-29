@@ -8,10 +8,10 @@
  "titre": "{lieu:refuge}",
  "resume": "Le refuge {de enoch_kittredge.famille}, où {abel} s'est relevé. Ce que l'histoire y ajoute, et ses états selon l'avancée.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
   "Relecture par un autre lot, puis validation de l'auteur.",
-  "Le lot prologue ajoute ce que P1 et P5 demandent au décor."
+  "Le lot prologue ajoute ce que P5 demande au décor."
  ],
  "relu_par": [],
  "auteur": "lieux",
@@ -32,8 +32,10 @@
  "prepare": [],
  "paie": [],
  "production": [
+  "acc_traineau_kittredge",
+  "dec_cour_refuge",
   "dec_lit_refuge",
-  "acc_traineau_kittredge"
+  "dec_refuge_batiment"
  ],
  "sources": [
   "monde/zones/01_hautes_montagnes/lieux.json (refuge) ; bible, sections 6 (Kittredge) et 7 (P1, P5)"
@@ -54,7 +56,7 @@
   {
    "metier": "conception des niveaux",
    "quoi": "Le plan intérieur.",
-   "fait_quand": "De la porte, on voit le clou et le lit sans tourner l'appareil."
+   "fait_quand": "Du lit, on voit la porte, la fenêtre et le clou sans tourner l'appareil de plus d'un quart de tour ; de la porte ouverte, on voit le lac."
   },
   {
    "metier": "programmation",
@@ -75,19 +77,29 @@
   "ce_que_l_histoire_ajoute": "La carte décrit le bâtiment, le gardien et son chien. L'histoire y met un lit où un homme a passé six semaines, une carabine à un clou, une lettre montée avec le ravitaillement, et un appentis {que enoch_kittredge.famille} veut finir avant la saison des marcheurs.",
   "interieur": "Une pièce de huit mètres sur cinq (carte). Les meubles ci-dessous sont ceux que l'histoire demande ; le reste est libre.",
   "plan": [
-   "Porte au sud, près du banc extérieur ; elle ouvre sur le lac, à trois cents mètres au nord-est par le sentier.",
-   "Poêle au centre, table et deux bancs devant.",
-   "Lit {de abel} : contre le mur nord, le plus loin de la porte.",
-   "Clou de la carabine : à droite de la porte, à hauteur d'épaule ; les raquettes sous le banc intérieur.",
-   "Appentis à bois contre le pignon ouest ; billot et hache devant.",
+   "Bâtiment de huit mètres (est-ouest) sur cinq ; murs de quarante centimètres. Les points chiffrés sont dans dp.p.1.e1, e2 et e3.",
+   "Porte dans le mur nord, à deux mètres du pignon est ; elle ouvre vers l'intérieur et donne sur le lac, à trois cents mètres au nord-est par le sentier. Le banc extérieur est de l'autre côté, contre le mur sud, au soleil (carte).",
+   "Une seule fenêtre, dans le mur nord, à l'ouest de la porte : le lac par devant, le billot en biais. La lampe se voit du lac.",
+   "Poêle au centre, la caisse à bois contre lui ; table et deux bancs entre le poêle et la fenêtre.",
+   "Lit {de abel} : angle sud-ouest, contre le mur sud, le plus loin de la porte.",
+   "Clou de la carabine : à droite de la porte quand on sort, à hauteur d'épaule ; les raquettes sous le banc intérieur, contre le mur sud, à l'est.",
+   "Couchette {de enoch_kittredge.famille} : angle nord-ouest, derrière une couverture tendue ; on n'y entre pas.",
+   "Appentis à bois contre le pignon ouest ; billot, hache et rondins devant, à l'angle nord-ouest.",
+   "Cour de neige tassée au nord et à l'ouest, dix-sept mètres sur douze ; au-delà on enfonce.",
    "Barre d'attache des mules : contre le pignon est."
   ],
   "decor_ajoute": [
    {
     "quoi": "Un lit de camp défait, deux couvertures, une cuvette, un flacon de teinture d'iode",
-    "ou": "contre le mur nord",
+    "ou": "contre le mur sud, angle ouest",
     "role": "Six semaines de lit, sans qu'on le dise.",
     "production": "dec_lit_refuge"
+   },
+   {
+    "quoi": "Une chaise près du lit, un tabouret au pied avec ses vêtements pliés et la boîte à tabac",
+    "ou": "au pied du lit",
+    "objet": "boite_tabac",
+    "role": "Quelqu'un a veillé là. Personne ne le dit."
    },
    {
     "quoi": "La carabine {de abel}",
@@ -98,18 +110,18 @@
    {
     "quoi": "Un traîneau à bras, une sangle d'homme",
     "ou": "dressé contre l'appentis",
-    "role": "Celui dans lequel {enoch_kittredge.famille} l'a descendu. Personne n'en parle.",
+    "role": "Celui dans lequel {enoch_kittredge.famille} l'a descendu. {enoch_kittredge.famille} n'en parle pas ; la sangle est réglée à sa taille.",
     "production": "acc_traineau_kittredge"
    },
    {
-    "quoi": "L'appentis à moitié bardé : des planches neuves d'un côté, la charpente nue de l'autre",
+    "quoi": "L'appentis à moitié bardé : des planches neuves côté nord, la charpente nue côté sud",
     "ou": "pignon ouest",
     "role": "Ce {que enoch_kittredge.famille} veut finir ; avance d'un état à l'autre.",
     "dimensions": "trois mètres sur deux"
    },
    {
     "quoi": "Une carte postale du lac gelé, vierge, dans le cadre de la fenêtre",
-    "ou": "fenêtre sud",
+    "ou": "fenêtre nord",
     "objet": "carte_postale_kittredge",
     "role": "Préparation P26 : elle part dans l'épilogue."
    }
@@ -327,12 +339,12 @@
     "presents": [
      {
       "qui": "enoch_kittredge",
-      "fait": "Fend du bois ; tend la lettre (P1).",
-      "heures": "7 h"
+      "fait": "En P1 : fend, cloue, sert la soupe, donne la lettre (dp.p.1.e1.m2). Ensuite : à l'appentis.",
+      "heures": "7 h à 17 h"
      },
      {
       "qui": "major",
-      "fait": "Dort contre le poêle."
+      "fait": "Dort contre le poêle, puis suit {abel} dans la cour."
      }
     ],
     "actions": [

@@ -1,0 +1,238 @@
+{
+ "format": 1,
+ "id": "dp.p.1",
+ "niveau": "quete",
+ "sorte": "quete_principale",
+ "parent": "dp.p",
+ "enfants": [
+  "dp.p.1.e1",
+  "dp.p.1.e2",
+  "dp.p.1.e3",
+  "dp.p.1.e4"
+ ],
+ "titre": "Debout",
+ "resume": "Après six semaines de lit, {abel} se lève, paie sa soupe en bûches et lit une lettre montée avec le ravitaillement. Il y voit une invitation.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur",
+  "pas_de_mur_invisible",
+  "filme_a_deux",
+  "convalescent"
+ ],
+ "prepare": [
+  "P3",
+  "P16"
+ ],
+ "paie": [],
+ "production": [
+  "mod_abel",
+  "ten_abel_depart",
+  "mod_kittredge",
+  "ten_kittredge",
+  "mod_major",
+  "dec_refuge_batiment"
+ ],
+ "marques": [
+  "filme"
+ ],
+ "duree": {
+  "min": 15,
+  "max": 25
+ },
+ "sources": [
+  "bible, sections 2, 3, 4, 6 (Kittredge) et 7 (P1)"
+ ],
+ "questions": [
+  "Q04",
+  "Q39",
+  "Q41",
+  "Q42"
+ ],
+ "a_verifier": [
+  "Ravitaillement d'un refuge de montagne en plein hiver, à traîneau, vers 1926.",
+  "Teinture d'iode et lit de camp : usage courant dans un refuge de ces années."
+ ],
+ "a_produire": [
+  {
+   "metier": "conception de jeu",
+   "quoi": "Le rythme : un corps faible, puis un travail, puis une lettre.",
+   "fait_quand": "Un joueur qui n'a rien lu est debout en moins de deux minutes, fend sa première bûche sans explication écrite, et finit P1 entre douze et vingt minutes."
+  },
+  {
+   "metier": "conception des niveaux",
+   "quoi": "La pièce et la cour, d'après le plan de lieu.refuge.",
+   "fait_quand": "Du lit on voit la porte, la fenêtre et le clou sans tourner l'appareil de plus d'un quart de tour ; de la porte on voit le billot.",
+   "production": [
+    "dec_refuge_batiment",
+    "dec_cour_refuge"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Tous les textes des quatre étapes.",
+   "fait_quand": "Aucune réplique n'explique la lettre, ni ne dit ce que quelqu'un sent ; le contrôle passe."
+  },
+  {
+   "metier": "programmation",
+   "quoi": "Le départ de partie, la vitesse du convalescent, la lettre tenue en main.",
+   "fait_quand": "Les cas de test passent ; l'état de fin est celui de la règle depart_p2.",
+   "production": [
+    "code_depart_p1",
+    "ihm_lettre"
+   ]
+  },
+  {
+   "metier": "tests",
+   "quoi": "Les cas de ce fichier.",
+   "fait_quand": "Un compte rendu par cas, avec les variables et les objets relevés."
+  }
+ ],
+ "tests": [
+  {
+   "id": "debout",
+   "cas": "Jouer les quatre étapes d'une traite depuis une partie neuve.",
+   "attendu": "fait.dp.p.1 ; P2 commence sans coupure ni chargement ; la phrase {de abel} a changé à chaque étape.",
+   "issue": "debout",
+   "verifie": [
+    "fait.dp.p.1",
+    "p2_sligh",
+    "violence.premiere_faite"
+   ]
+  },
+  {
+   "id": "fin_p1",
+   "cas": "Relever l'état à la fin de l'étape 4.",
+   "attendu": "Celui de depart_p2 : {abel} debout dans la pièce, porte ouverte sur le lac, vers 9 h 30 ; lettre dans la boîte à tabac ; carabine au clou, raquettes sous le banc ; variables par défaut ; aucun savoir appris, aucun mort.",
+   "verifie": [
+    "p2_sligh",
+    "p2_peaux_reprises",
+    "pays.morts_connues"
+   ]
+  },
+  {
+   "id": "hache_ratee",
+   "cas": "Relâcher trop tôt trois fois de suite.",
+   "attendu": "La lame reste dans le bois, {abel} la dégage et recommence ; rien n'est bloqué, le compte des rondins ne bouge pas."
+  },
+  {
+   "id": "hors_de_la_cour",
+   "cas": "Sortir et marcher droit vers le lac sans raquettes.",
+   "attendu": "Il enfonce, avance au tiers de son pas, puis s'arrête et se retourne : « Pas sans raquettes. » Le joueur garde la main."
+  },
+  {
+   "id": "mains_prises",
+   "cas": "Presser « viser » et « frapper » devant {enoch_kittredge.famille} et devant {major}, la hache en main ou non ; essayer de prendre la carabine.",
+   "attendu": "Aucune réponse, aucun message ; {abel} touche la crosse et la laisse au clou."
+  },
+  {
+   "id": "silences",
+   "cas": "Se taire à chaque choix.",
+   "attendu": "Les deux dialogues vont à leur terme et l'étape suivante s'ouvre."
+  },
+  {
+   "id": "lettre_relue",
+   "cas": "Lire la lettre, la reposer, la relire, puis la ranger.",
+   "attendu": "Le texte est celui du registre des objets, mot pour mot ; aucune ligne à l'écran ne le commente."
+  },
+  {
+   "id": "reprise",
+   "cas": "Quitter après l'étape 2, relancer.",
+   "attendu": "On reprend sur le seuil, le bois rentré, la soupe sur la table."
+  },
+  {
+   "id": "ecran_nu",
+   "cas": "Relever ce que l'écran affiche.",
+   "attendu": "L'invite d'un geste la première fois, les choix de parole, la phrase demandée. Rien d'autre."
+  }
+ ],
+ "contenu": {
+  "numero": "P1",
+  "obligation": "obligé",
+  "objectif_joueur": "Me lever.",
+  "declencheur": {
+   "sorte": "debut_de_partie",
+   "detail": "Une partie neuve. Noir ; une hache fend du bois dehors, à intervalles réguliers. L'image vient sur le plafond du refuge."
+  },
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "La hache {de enoch_kittredge.famille}, dehors, régulière.",
+    "depuis": "le lit",
+    "portee_m": 300,
+    "production": "son_hache_bois"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "La lumière blanche de la fenêtre et le jour sous la porte.",
+    "depuis": "le lit"
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "L'odeur de la soupe, qui se gagne.",
+    "depuis": "le seuil"
+   }
+  ],
+  "ce_qui_se_passe": "Quatre étapes dans un seul lieu. Le joueur compte ses doigts, se lève, s'habille et sort vers le bruit de la hache. {enoch_kittredge.famille} la lui donne : six rondins, qu'il fend en sifflotant, puis rentre. Contre la soupe, un bol et une lettre. Le joueur lit ce que {philomene_doucet} a écrit ; {abel}, lui, dit qu'on le demande en bas. La porte reste ouverte sur le lac.",
+  "issues": [
+   {
+    "id": "debout",
+    "titre": "Il tient debout",
+    "comment": "Fendre le bois, lire la lettre, la ranger.",
+    "effets": [],
+    "suites": [
+     {
+      "ou": "dp.p.2",
+      "quoi": "La porte est ouverte, la carabine au clou, les raquettes sous le banc."
+     },
+     {
+      "ou": "dp.p.5",
+      "quoi": "{enoch_kittredge.famille} sait qu'on le demande en bas, pas où ni pourquoi : il le demandera au col."
+     }
+    ]
+   }
+  ],
+  "variantes": [],
+  "echec": "Aucun. Rien ici ne peut faire tomber {abel} ; un coup de hache raté laisse la lame dans le bois et il recommence.",
+  "recompense": "Une soupe, une lettre. Le joueur sait regarder, marcher, prendre, poser, et relâcher au bon moment.",
+  "ce_que_le_monde_retient": [
+   "Rien n'est écrit dans les variables : tout reste à sa valeur par défaut.",
+   "La lettre est dans la boîte à tabac."
+  ],
+  "a_transmettre": [
+   {
+    "a": "dp.p.2",
+    "quoi": "L'état de la règle depart_p2 (sys.sauvegarde), exactement."
+   },
+   {
+    "a": "dp.p.5",
+    "quoi": "{abel} a dit « On me demande en bas. » et rien d'autre. Le mot « marie » n'a pas été prononcé."
+   },
+   {
+    "a": "dp.c6.3",
+    "quoi": "L'air sifflé en fendant (P3) s'arrête toujours avant sa fin."
+   }
+  ],
+  "sauvegarde": "À la fin de chaque étape ; à la fin de l'étape 4, c'est la sauvegarde « fin de P1 ».",
+  "systemes": [
+   "sys.mains",
+   "sys.sauvegarde"
+  ]
+ }
+}

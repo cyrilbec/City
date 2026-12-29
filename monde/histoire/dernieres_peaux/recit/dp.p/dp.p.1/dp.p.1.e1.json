@@ -1,0 +1,360 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e1",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.1",
+ "enfants": [
+  "dp.p.1.e1.m1",
+  "dp.p.1.e1.m2"
+ ],
+ "titre": "Neuf doigts",
+ "resume": "{abel} ouvre les yeux, compte ses doigts, se lève en deux fois, s'habille et sort vers le bruit de la hache.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "dec_refuge_batiment",
+  "dec_lit_refuge",
+  "dec_cour_refuge"
+ ],
+ "duree": {
+  "min": 3,
+  "max": 5
+ },
+ "contenu": {
+  "objectif_joueur": "Me lever.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "debut_de_partie",
+   "detail": "Partie neuve. La hache, puis le plafond."
+  },
+  "deroule": [
+   "Noir. Une hache dehors : un coup, un silence, un coup. Puis le plafond de planches et la lueur du poêle.",
+   "{abel} est couché. Le joueur ne peut que regarder : la pièce, la fenêtre blanche, le chien contre le poêle.",
+   "Il lève ses mains devant lui et compte. À gauche, deux doigts s'arrêtent avant la fin.",
+   "Il s'assoit au bord du lit. Il se lève ; les jambes cèdent, il retombe assis. Il recommence et il tient.",
+   "Au pied du lit : ses vêtements, sa ceinture, la boîte à tabac. Il s'habille et met la boîte contre sa poitrine.",
+   "Il marche jusqu'à la porte d'une prise à l'autre : le montant du lit, le poêle, la table. {major} se lève et le suit.",
+   "Dehors, la lumière. Près de l'appentis, {enoch_kittredge.famille} plante la hache dans le billot : « Tu tiens debout. Bon. Fends-moi ça. »"
+  ],
+  "issues": [],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "son",
+    "quoi": "La hache, qui s'arrête quand la porte s'ouvre.",
+    "depuis": "le lit",
+    "portee_m": 300,
+    "production": "son_hache_bois"
+   }
+  ],
+  "reprise": "Au lit, assis, si l'on quitte avant la fin : l'étape est courte.",
+  "niveau": {
+   "depart": "le lit, angle sud-ouest de la pièce",
+   "arrivee": "le billot, devant le refuge, côté ouest",
+   "distance_m": 22,
+   "parcours": "En diagonale dans la pièce, du lit à la porte (six mètres), puis dix mètres vers l'ouest le long de la façade nord, dans une cour de neige tassée.",
+   "reperes": [
+    "le poêle qui rougeoie au milieu",
+    "la fenêtre blanche",
+    "le jour sous la porte",
+    "dehors : le lac, en bas, au nord-est"
+   ],
+   "obstacles": [
+    "ses jambes : 0,8 m/s, pas de course",
+    "hors de la cour tassée, la neige à mi-cuisse"
+   ],
+   "poses": [
+    "au pied du lit : mackinaw, pantalon, bottes, foulard, moufles, feutre, ceinture avec couteau et hachette ; la boîte à tabac sur le tabouret",
+    "la carabine au clou, les raquettes sous le banc intérieur : elles n'en bougent pas",
+    "billot, hache, six rondins debout contre le mur ; le traîneau à bras dressé contre l'appentis"
+   ],
+   "points": [
+    {
+     "id": "lit",
+     "quoi": "le lit de camp",
+     "xy": [
+      -942.6,
+      3618.4
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "habits",
+     "quoi": "le tabouret et les vêtements",
+     "xy": [
+      -941.5,
+      3618.5
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "poele",
+     "quoi": "le poêle",
+     "xy": [
+      -939.7,
+      3619.8
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "fenetre",
+     "quoi": "la fenêtre, côté lac",
+     "xy": [
+      -941.6,
+      3622.2
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "porte",
+     "quoi": "la porte, dans le mur nord",
+     "xy": [
+      -937.8,
+      3622.3
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "seuil",
+     "quoi": "le seuil, dehors",
+     "xy": [
+      -937.8,
+      3623.6
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "clou",
+     "quoi": "la carabine au clou",
+     "xy": [
+      -936.8,
+      3622.0
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "billot",
+     "quoi": "le billot",
+     "xy": [
+      -946.0,
+      3624.0
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "place_hache",
+     "quoi": "{enoch_kittredge.famille} au billot",
+     "xy": [
+      -946.8,
+      3624.6
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "chien_poele",
+     "quoi": "{major} contre le poêle",
+     "xy": [
+      -939.0,
+      3620.5
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    }
+   ],
+   "contours": [
+    {
+     "id": "cour",
+     "quoi": "le refuge et sa cour de neige tassée ; au-delà on enfonce",
+     "lieu": "refuge",
+     "source": "proposé",
+     "xy": [
+      [
+       -951,
+       3616
+      ],
+      [
+       -951,
+       3628.5
+      ],
+      [
+       -934,
+       3628.5
+      ],
+      [
+       -934,
+       3616
+      ]
+     ],
+     "note": "La pose du niveau aplanit cette cour à l'altitude du seuil."
+    }
+   ]
+  },
+  "pas": [
+   {
+    "id": "reveil",
+    "quand": {
+     "sorte": "attente",
+     "s": 6
+    },
+    "fait": "L'image vient ; le joueur peut regarder.",
+    "lance": "dp.p.1.e1.m2"
+   },
+   {
+    "id": "cinq",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "compter",
+     "fois": 1
+    },
+    "fait": "La main droite, entière.",
+    "paroles": [
+     "cinq"
+    ]
+   },
+   {
+    "id": "neuf",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "compter",
+     "fois": 2
+    },
+    "fait": "La main gauche.",
+    "paroles": [
+     "trois_et_deux"
+    ],
+    "pose": "compte"
+   },
+   {
+    "id": "assis",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "s_asseoir",
+     "fois": 1
+    },
+    "fait": "Assis au bord du lit, les pieds au plancher.",
+    "pose": "assis_lit"
+   },
+   {
+    "id": "retombe",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "se_lever",
+     "fois": 1
+    },
+    "fait": "Les jambes cèdent : il retombe assis."
+   },
+   {
+    "id": "leve",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "se_lever",
+     "fois": 2
+    },
+    "fait": "Debout. Le joueur marche.",
+    "pose": "debout"
+   },
+   {
+    "id": "habille",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "s_habiller",
+     "fois": 1
+    },
+    "fait": "Habillé, la boîte à tabac contre la poitrine.",
+    "pose": "habille"
+   },
+   {
+    "id": "sorti",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "habille"
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 1.5,
+       "point": "seuil"
+      }
+     ]
+    },
+    "fait": "Dehors ; la hache se tait.",
+    "pose": "sorti"
+   },
+   {
+    "id": "hors_cour",
+    "quand": {
+     "sorte": "zone",
+     "qui": "abel",
+     "zone": "cour",
+     "inverse": true
+    },
+    "fait": "Il enfonce ; au bout de quelques pas il s'arrête et se retourne.",
+    "paroles": [
+     "pas_sans_raquettes"
+    ]
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "sorti"
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 4,
+       "point": "billot"
+      }
+     ]
+    },
+    "fait": "{enoch_kittredge.famille} lui laisse la hache.",
+    "paroles": [
+     "tu_tiens_debout"
+    ]
+   }
+  ]
+ }
+}

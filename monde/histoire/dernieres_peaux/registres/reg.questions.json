@@ -548,6 +548,39 @@
      "La mettre sous la source et sculpter une échancrure dans le relief.",
      "La mettre sous la source et ne pas montrer sa fumée."
     ]
+   },
+   {
+    "id": "Q41",
+    "sujet": "Ce {que abel} dit de la lettre",
+    "constat": "La bible dit qu'il en fait une invitation, sans dire comment cela se voit. Aucune réplique ne doit expliquer la lettre, et « La petite se marie » est réservé au col (P5).",
+    "ou": [
+     "dp.p.1.e4",
+     "dp.p.5"
+    ],
+    "etat": "ouverte",
+    "origine": "mise en données",
+    "en_attendant": "Il répond « Non. On me demande en bas. » à {enoch_kittredge.famille} ; il ne dit ni où ni pourquoi.",
+    "options": [
+     "Garder.",
+     "Il ne dit rien ; son erreur ne se voit qu'au col."
+    ]
+   },
+   {
+    "id": "Q42",
+    "sujet": "La porte du refuge",
+    "constat": "La fiche du lieu la mettait au sud, la sauvegarde de P2 au nord-est, et P2 dit qu'elle ouvre sur le lac. La carte ne place au sud que le banc.",
+    "ou": [
+     "lieu.refuge",
+     "sys.sauvegarde",
+     "dp.p.1.e1"
+    ],
+    "etat": "ouverte",
+    "origine": "mise en données",
+    "en_attendant": "Porte dans le mur nord, près du pignon est, ouverte sur le lac au nord-est ; le banc de la carte reste au sud.",
+    "options": [
+     "Garder.",
+     "Porte au sud : le lac ne se voit plus du seuil."
+    ]
    }
   ]
  }

@@ -87,6 +87,43 @@
         "arme": {
          "type": "string",
          "minLength": 1
+        },
+        "agit": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "sorte"
+         ],
+         "description": "ce que le programme fait faire au corps ; « fait » le dit aux gens",
+         "properties": {
+          "sorte": {
+           "enum": [
+            "reste",
+            "va",
+            "suit"
+           ]
+          },
+          "point": {
+           "$ref": "enveloppe.schema.json#/definitions/cle"
+          },
+          "cible": {
+           "$ref": "enveloppe.schema.json#/definitions/perso"
+          },
+          "regarde": {
+           "$ref": "enveloppe.schema.json#/definitions/cle",
+           "description": "point ou personnage vers qui il se tourne"
+          },
+          "distance_m": {
+           "type": "number"
+          },
+          "vitesse_m_s": {
+           "type": "number"
+          },
+          "ouvre": {
+           "$ref": "enveloppe.schema.json#/definitions/cle",
+           "description": "porte ouverte au passage"
+          }
+         }
         }
        }
       },
@@ -209,6 +246,43 @@
         "arme": {
          "type": "string",
          "minLength": 1
+        },
+        "agit": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "sorte"
+         ],
+         "description": "ce que le programme fait faire au corps ; « fait » le dit aux gens",
+         "properties": {
+          "sorte": {
+           "enum": [
+            "reste",
+            "va",
+            "suit"
+           ]
+          },
+          "point": {
+           "$ref": "enveloppe.schema.json#/definitions/cle"
+          },
+          "cible": {
+           "$ref": "enveloppe.schema.json#/definitions/perso"
+          },
+          "regarde": {
+           "$ref": "enveloppe.schema.json#/definitions/cle",
+           "description": "point ou personnage vers qui il se tourne"
+          },
+          "distance_m": {
+           "type": "number"
+          },
+          "vitesse_m_s": {
+           "type": "number"
+          },
+          "ouvre": {
+           "$ref": "enveloppe.schema.json#/definitions/cle",
+           "description": "porte ouverte au passage"
+          }
+         }
         }
        }
       },

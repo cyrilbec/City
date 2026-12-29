@@ -1,0 +1,118 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e4.m2",
+ "niveau": "moment",
+ "sorte": "dialogue",
+ "parent": "dp.p.1.e4",
+ "enfants": [],
+ "titre": "« Va voir »",
+ "resume": "{enoch_kittredge.famille} demande si quelqu'un est mort. {abel} répond qu'on le demande en bas.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [],
+ "a_produire": [
+  {
+   "metier": "voix",
+   "quoi": "Cinq répliques.",
+   "fait_quand": "« On me demande en bas. » est dit comme un fait. « Va voir. » vient une seconde trop tard, et rien d'autre ne le souligne.",
+   "production": [
+    "voix_abel",
+    "voix_kittredge"
+   ]
+  },
+  {
+   "metier": "écriture",
+   "quoi": "Le texte.",
+   "fait_quand": "Personne ne reprend les mots de la lettre ; personne ne dit que la ligne est tenue."
+  }
+ ],
+ "questions": [
+  "Q41"
+ ],
+ "contenu": {
+  "filme": false,
+  "langue": "anglais, rendu en français neutre et raide",
+  "qui_sait_quoi": [
+   "Le joueur a lu la lettre ; {enoch_kittredge.famille} non.",
+   "{abel} a lu une invitation.",
+   "{enoch_kittredge.famille} sait que la ligne a été tenue tout l'hiver ; il ne le dit pas."
+  ],
+  "mise_en_place": "{enoch_kittredge.famille} au poêle, de dos. {abel} à table, ou debout si le joueur s'est levé.",
+  "debut": [
+   "k_mort"
+  ],
+  "repliques": [
+   {
+    "id": "k_mort",
+    "qui": "enoch_kittredge",
+    "texte": "Quelqu'un est mort ?",
+    "ton": "comme il demanderait le temps",
+    "jeu": "Il ne se retourne pas. Une lettre qui monte jusqu'ici, c'est souvent cela.",
+    "duree_s": 2,
+    "vers": [
+     "a_non"
+    ]
+   },
+   {
+    "id": "a_non",
+    "qui": "abel",
+    "texte": "Non. On me demande en bas.",
+    "ton": "plat, un peu plus haut que d'habitude",
+    "jeu": "La main sur la chemise, à l'endroit de la boîte.",
+    "duree_s": 3,
+    "vers": [
+     "k_bon"
+    ]
+   },
+   {
+    "id": "k_bon",
+    "qui": "enoch_kittredge",
+    "texte": "Bon.",
+    "ton": "un constat",
+    "jeu": "Il ferme la porte du poêle.",
+    "duree_s": 1,
+    "vers": [
+     "a_ligne"
+    ]
+   },
+   {
+    "id": "a_ligne",
+    "qui": "abel",
+    "texte": "Ma ligne dort depuis six semaines.",
+    "ton": "plat",
+    "jeu": "Il regarde ses raquettes, sous le banc.",
+    "duree_s": 3,
+    "vers": [
+     "k_va"
+    ]
+   },
+   {
+    "id": "k_va",
+    "qui": "enoch_kittredge",
+    "texte": "Va voir.",
+    "ton": "un constat, après une seconde de trop",
+    "jeu": "Il prend son marteau sur l'étagère et regarde le manche.",
+    "duree_s": 1.5
+   }
+  ],
+  "apres": "{enoch_kittredge.famille} ouvre la porte en grand et sort. Il ne la referme pas."
+ }
+}

@@ -107,6 +107,26 @@
     "texte": "Descendre."
    },
    {
+    "id": "p1",
+    "texte": "Me lever.",
+    "noeud": "dp.p.1.e1"
+   },
+   {
+    "id": "p1_bois",
+    "texte": "Payer ma soupe.",
+    "noeud": "dp.p.1.e2"
+   },
+   {
+    "id": "p1_soupe",
+    "texte": "Manger.",
+    "noeud": "dp.p.1.e3"
+   },
+   {
+    "id": "p1_lettre",
+    "texte": "Lire.",
+    "noeud": "dp.p.1.e4"
+   },
+   {
     "id": "p2",
     "texte": "Relever ma ligne.",
     "noeud": "dp.p.2"

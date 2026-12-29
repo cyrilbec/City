@@ -1,0 +1,346 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e1.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.1.e1",
+ "enfants": [],
+ "titre": "Le lit",
+ "resume": "Le joueur apprend à regarder, puis à tenir une touche, puis à marcher, dans le corps d'un homme qui a passé six semaines couché.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_abel_compte_doigts",
+  "anim_abel_s_assoit_lit",
+  "anim_abel_se_leve_lit",
+  "anim_abel_s_habille",
+  "anim_abel_marche_convalescent",
+  "anim_abel_regarde_fenetre",
+  "anim_abel_touche_carabine",
+  "anim_abel_touche_chien",
+  "acc_boite_tabac",
+  "acc_carabine",
+  "son_hache_bois",
+  "son_poele",
+  "son_pas_plancher",
+  "son_glace_chante",
+  "ihm_invite_geste"
+ ],
+ "a_produire": [
+  {
+   "metier": "animation",
+   "quoi": "Compter ses doigts couché ; se lever en deux fois ; marcher affaibli ; s'habiller.",
+   "fait_quand": "Le pouce touche chaque doigt, et le vide au bout des deux courts ; les mains portent sur les genoux ; les pieds ne glissent pas à 0,8 m/s ; l'habillage tient en huit secondes sans couper l'image. Quatre passes, garde-fous passés.",
+   "production": [
+    "anim_abel_compte_doigts",
+    "anim_abel_s_assoit_lit",
+    "anim_abel_se_leve_lit",
+    "anim_abel_s_habille",
+    "anim_abel_marche_convalescent"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Les trois regards facultatifs.",
+   "fait_quand": "Les doigts touchent la crosse, la vitre et le chien sans les traverser ; quatre passes.",
+   "production": [
+    "anim_abel_regarde_fenetre",
+    "anim_abel_touche_carabine",
+    "anim_abel_touche_chien"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "La hache entendue de l'intérieur ; le poêle ; le plancher.",
+   "fait_quand": "Les yeux fermés, on montre du doigt où est le billot.",
+   "production": [
+    "son_hache_bois",
+    "son_poele",
+    "son_pas_plancher",
+    "son_glace_chante"
+   ]
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La boîte à tabac.",
+   "fait_quand": "Elle entre dans la chemise sans la traverser ; le couvercle est usé aux coins.",
+   "production": [
+    "acc_boite_tabac"
+   ]
+  },
+  {
+   "metier": "voix",
+   "quoi": "Les quatre lignes.",
+   "fait_quand": "« Cinq. » sort mal ; « Neuf. » sort bien.",
+   "production": [
+    "voix_abel",
+    "voix_kittredge"
+   ]
+  },
+  {
+   "metier": "interface",
+   "quoi": "Les trois premières invites du jeu.",
+   "fait_quand": "Chacune disparaît dès le geste commencé et ne revient pas.",
+   "production": [
+    "ihm_invite_geste"
+   ]
+  }
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "un peu après sept heures",
+  "meteo": "ciel dégagé, vent faible de l'ouest, moins quinze dehors",
+  "lumiere": "pièce sombre ; le poêle rougeoie, une fenêtre blanche, un trait de jour sous la porte. Dehors, l'éblouissement dure deux secondes",
+  "camera": "d'abord la vue de l'homme couché, à hauteur de l'oreiller ; quand il se lève elle passe derrière son épaule droite, sans coupe, et y reste",
+  "gestes": [
+   {
+    "id": "compter",
+    "geste": "regarder ses mains, l'une puis l'autre",
+    "commande": "regarder, maintenu",
+    "ce_que_fait_abel": "Il lève la main droite dans la lumière de la fenêtre et touche chaque doigt du pouce. Puis la gauche : l'annulaire et le petit doigt s'arrêtent avant l'ongle.",
+    "apprend_au_joueur": "Regarder : tenir la touche.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "compte",
+     "inverse": true
+    },
+    "anim": [
+     "anim_abel_compte_doigts"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "maintien"
+    }
+   },
+   {
+    "id": "s_asseoir",
+    "geste": "s'asseoir au bord du lit",
+    "commande": "marcher, maintenu vers l'avant",
+    "ce_que_fait_abel": "Il se tourne sur le côté, passe les jambes, pose les pieds sur le plancher et attend que la pièce s'arrête.",
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "compte"
+      },
+      {
+       "sorte": "drapeau",
+       "drapeau": "assis_lit",
+       "inverse": true
+      }
+     ]
+    },
+    "anim": [
+     "anim_abel_s_assoit_lit"
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "maintien"
+    }
+   },
+   {
+    "id": "se_lever",
+    "geste": "se lever",
+    "commande": "marcher, maintenu vers l'avant",
+    "ce_que_fait_abel": "Les deux mains sur les genoux. La première fois, il retombe assis. La seconde, il tient, une main au montant.",
+    "apprend_au_joueur": "Un geste qui rate se refait ; personne ne le compte.",
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "assis_lit"
+      },
+      {
+       "sorte": "drapeau",
+       "drapeau": "debout",
+       "inverse": true
+      }
+     ]
+    },
+    "anim": [
+     "anim_abel_se_leve_lit"
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "maintien"
+    }
+   },
+   {
+    "id": "s_habiller",
+    "geste": "prendre ses vêtements au pied du lit",
+    "commande": "prendre",
+    "ce_que_fait_abel": "Pantalon, bottes, foulard, mackinaw, ceinture, moufles au cordon, feutre. Il glisse la boîte à tabac dans la chemise, contre la poitrine, et boutonne par-dessus.",
+    "apprend_au_joueur": "Prendre.",
+    "signal": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "debout"
+      },
+      {
+       "sorte": "drapeau",
+       "drapeau": "habille",
+       "inverse": true
+      }
+     ]
+    },
+    "effets": [
+     {
+      "objet": "boite_tabac",
+      "etat": "contre la poitrine",
+      "chez": "abel"
+     }
+    ],
+    "anim": [
+     "anim_abel_s_habille"
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "voir_fenetre",
+    "geste": "regarder par la fenêtre",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il essuie la buée du poing. Le lac, blanc ; le billot, un dos, une hache qui monte.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "debout"
+    },
+    "anim": [
+     "anim_abel_regarde_fenetre"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "voir_carabine",
+    "geste": "regarder la carabine au clou",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il pose deux doigts sur la crosse et les retire.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "debout"
+    },
+    "anim": [
+     "anim_abel_touche_carabine"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "toucher_chien",
+    "geste": "se baisser vers le chien",
+    "commande": "regarder",
+    "ce_que_fait_abel": "Il tend la main, dos en avant. {major} la sent longtemps, puis se recouche.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "debout"
+    },
+    "anim": [
+     "anim_abel_touche_chien"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "appui",
+     "portee_m": 1.5
+    }
+   }
+  ],
+  "ce_qu_on_voit": [
+   "Un lit de camp, une cuvette, un flacon brun, une chaise tirée près du lit et qui n'y sert plus.",
+   "Sa carabine au clou, graissée par quelqu'un.",
+   "Sur le rebord de la fenêtre, une carte postale du lac gelé, vierge.",
+   "Ses mains : à gauche, deux doigts courts, la peau neuve et rose au bout."
+  ],
+  "ce_qu_on_entend": [
+   "La hache, dehors : un coup, un silence, un coup.",
+   "Le poêle.",
+   "Les ongles du chien sur le plancher.",
+   "Loin, une note longue et basse : la glace du lac."
+  ],
+  "paroles": [
+   {
+    "id": "cinq",
+    "qui": "abel",
+    "texte": "Cinq.",
+    "quand": "il a compté la main droite",
+    "ton": "à voix basse, enrouée",
+    "une_fois": true,
+    "jeu": "Premier mot du jeu : une voix qui n'a pas servi depuis longtemps."
+   },
+   {
+    "id": "trois_et_deux",
+    "qui": "abel",
+    "texte": "Trois, et deux moitiés. Neuf.",
+    "quand": "il a compté la main gauche",
+    "ton": "à voix basse, il compte",
+    "une_fois": true,
+    "jeu": "Il fait la somme comme pour des peaux. Il est satisfait du total."
+   },
+   {
+    "id": "tu_tiens_debout",
+    "qui": "enoch_kittredge",
+    "texte": "Tu tiens debout. Bon. Fends-moi ça.",
+    "quand": "{abel} arrive au billot",
+    "ton": "un constat",
+    "une_fois": true,
+    "jeu": "Il plante la hache dans le billot en le disant, le regarde des bottes au col, et s'en va vers l'appentis."
+   },
+   {
+    "id": "pas_sans_raquettes",
+    "qui": "abel",
+    "texte": "Pas sans raquettes.",
+    "quand": "il sort de la cour tassée",
+    "ton": "plat",
+    "une_fois": true,
+    "jeu": "De la neige à mi-cuisse, il regarde devant lui, puis se retourne vers le refuge."
+   }
+  ],
+  "sortie": "{abel} est au billot ; {enoch_kittredge.famille} lui a laissé la hache.",
+  "apprentissage": [
+   "Regarder en tenant la touche.",
+   "Marcher.",
+   "Prendre.",
+   "Un bruit mène à quelqu'un."
+  ],
+  "autres": [
+   "{enoch_kittredge.famille} fend du bois au billot jusqu'à ce que la porte s'ouvre (moment m2).",
+   "{major} dort contre le poêle, puis suit {abel} dehors."
+  ],
+  "affichage": [
+   "Le pictogramme de « regarder », puis de « marcher », puis de « prendre », une fois chacun, sans mot.",
+   "Rien pour les trois gestes facultatifs (la fenêtre, la carabine, le chien), sinon la touche à la première approche."
+  ]
+ }
+}

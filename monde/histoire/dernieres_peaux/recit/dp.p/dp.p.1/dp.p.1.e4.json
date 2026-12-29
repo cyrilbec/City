@@ -1,0 +1,150 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e4",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.1",
+ "enfants": [
+  "dp.p.1.e4.m1",
+  "dp.p.1.e4.m2"
+ ],
+ "titre": "Quatre lignes",
+ "resume": "Le joueur lit la lettre. {abel} la range et dit qu'on le demande en bas.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_lettre_philomene",
+  "ihm_lettre"
+ ],
+ "duree": {
+  "min": 3,
+  "max": 6
+ },
+ "questions": [
+  "Q41"
+ ],
+ "contenu": {
+  "objectif_joueur": "Lire.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.p.1.e3",
+   "detail": "Assis, la lettre à côté du bol."
+  },
+  "deroule": [
+   "Le joueur mange, ou lit d'abord, ou regarde le lac. {enoch_kittredge.famille} est de dos, au poêle.",
+   "Il lit : quatre lignes d'une écriture droite, en français. Tant que la touche est tenue, la feuille reste devant lui.",
+   "Il la plie et la met dans la boîte à tabac.",
+   "Sans se retourner, {enoch_kittredge.famille} demande si quelqu'un est mort (dialogue m2).",
+   "{enoch_kittredge.famille} ouvre la porte en grand, sort et ne la referme pas. Le lac.",
+   "{abel} est debout. Sa phrase change : c'est P2."
+  ],
+  "issues": [],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "La lettre, blanche, au bord de la table.",
+    "depuis": "le banc"
+   },
+   {
+    "moyen": "vue",
+    "quoi": "La porte ouverte sur le lac.",
+    "depuis": "la table"
+   }
+  ],
+  "reprise": "À table, la lettre pas encore lue.",
+  "niveau": {
+   "depart": "la table",
+   "arrivee": "debout, entre la table et le poêle, la porte ouverte devant lui",
+   "distance_m": 2,
+   "parcours": "Sur place.",
+   "reperes": [
+    "la porte ouverte",
+    "la carabine au clou, dans la lumière",
+    "le banc et les raquettes dessous"
+   ],
+   "poses": [
+    "la lettre pliée en quatre, dans une enveloppe ouverte au couteau par le joueur",
+    "la porte s'ouvre vers l'intérieur et reste ouverte jusqu'au départ {de abel}"
+   ]
+  },
+  "pas": [
+   {
+    "id": "lu",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "lire_lettre",
+     "fois": 1
+    },
+    "fait": "La lettre a été lue ; elle peut être relue.",
+    "pose": "lu"
+   },
+   {
+    "id": "rangee",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "ranger_lettre",
+     "fois": 1
+    },
+    "fait": "La lettre est dans la boîte.",
+    "pose": "rangee",
+    "lance": "dp.p.1.e4.m2"
+   },
+   {
+    "id": "leve_table",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "quitter_table",
+     "fois": 1
+    },
+    "fait": "Debout.",
+    "pose": "debout_table"
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "fin_de",
+       "noeud": "dp.p.1.e4.m2"
+      },
+      {
+       "sorte": "drapeau",
+       "drapeau": "debout_table"
+      },
+      {
+       "sorte": "etat",
+       "qui": "enoch_kittredge",
+       "etat": "appentis_fin"
+      }
+     ]
+    },
+    "fait": "La porte est ouverte, {abel} est debout : fin de P1, P2 commence sans coupure."
+   }
+  ]
+ }
+}

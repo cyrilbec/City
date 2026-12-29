@@ -16,7 +16,8 @@ Données dans `monde/histoire/` (voir son `LISEZMOI.md`), contrôle `python tool
 | 51 quêtes secondaires en fiches courtes, dont onze refaites le 28/12 (la sœur de Jonas Rudd, les dix faibles) | à vérifier (relecture de l'auteur) |
 | Budget : soixante heures visées, cinquante au moins ; rencontres et découvertes réduites | fait ; la section 13 de la bible garde les anciens nombres |
 | Démo du début (P1 puis P2) en version grise, **avant** de détailler les autres séquences : consigne dans `docs/histoire/dernieres_peaux/PROMPT_P1_P2.md` | en cours (lancée le 29/12) |
-| P1 « Debout » : écriture au niveau de P2, puis construction (lot L5a) | en cours |
+| P1 « Debout » : écriture (`docs/histoire/dernieres_peaux/P1_LECTURE.md`) | fait le 29/12, à relire par l'auteur (Q41, Q42) |
+| P1 : construction (lot L5a) | à faire |
 | P2 « Les lignes », spécification, lots et plan de test : `docs/histoire/dernieres_peaux/P2_IMPLEMENTATION.md` | fait (document ; rien construit) |
 | P2 version grise : L0 vérifications, L1 export, L2 interpréteur, L3 carte `/Game/Essais/L_P2`, L4 joueur et acteurs, L5 étapes 1 à 4, L6 interface et séquences, L7 confrontation, L8 sauvegarde et départ, L9 parcours automatique | à faire |
 | P2 éléments finis, après accord sur la version grise : F1 personnages, F2 accessoires, F3 décors, F4 et F5 animations, F6 sons, F7 effets, F8 voix, F9 interface, F10 intégration dans `L_Monde` | à faire |

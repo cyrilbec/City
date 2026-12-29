@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "id": "objet.lettre_philomene_1926",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La lettre {de philomene_doucet}, janvier {g:annee}",
+ "resume": "Quatre lignes montées avec le ravitaillement. Le joueur les lit ; {abel} y lit autre chose.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "philomene_doucet"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_lettre_philomene"
+ ],
+ "sources": [
+  "bible, sections 2, 3 et 7 (P1)"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La lettre et son enveloppe.",
+   "fait_quand": "Lisible en main ; les plis correspondent à l'enveloppe ; quatre passes.",
+   "production": [
+    "acc_lettre_philomene"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "lettre",
+  "description": "Une feuille pliée en quatre, papier réglé, plume et encre noire ; écriture droite, serrée, sans rature ; quatre lignes et beaucoup de blanc. Enveloppe timbrée, un coin passé à l'eau.",
+  "etat_initial": "montée au refuge avec le ravitaillement",
+  "etats_possibles": [
+   "fermée, sur l'étagère du poêle",
+   "posée contre le bol",
+   "ouverte",
+   "dans la boîte à tabac"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.1.e3",
+    "etat": "posée contre le bol",
+    "chez": "refuge",
+    "quoi": "{enoch_kittredge.famille} la donne."
+   },
+   {
+    "noeud": "dp.p.1.e4",
+    "etat": "dans la boîte à tabac",
+    "chez": "abel",
+    "quoi": "Lue, pliée, rangée."
+   }
+  ],
+  "texte": "{odile_thibodeaux} se marie le dernier samedi de l'été, à la cathédrale. J'ai pensé que tu devais le savoir.",
+  "consignes_modele": [
+   "Le texte tient en quatre lignes sur la feuille.",
+   "L'écriture de la même main que les autres lettres d'elle : une seule police manuscrite pour toutes."
+  ]
+ }
+}

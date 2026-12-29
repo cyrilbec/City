@@ -901,6 +901,11 @@
     },
     "inverse": {
      "type": "boolean"
+    },
+    "fois": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "avec « geste » : vrai, et le reste, dès que le geste a été réussi ce nombre de fois dans la quête"
     }
    }
   }

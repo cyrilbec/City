@@ -8,10 +8,10 @@
  "titre": "Direction artistique du prologue",
  "resume": "Ce que l'image du prologue doit faire sentir, et les consignes par métier. Les matières, la saison et les bêtes du lieu sont dans monde/.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
   "Relecture par un autre lot, puis validation de l'auteur.",
-  "Compléter quand P1, P3, P4 et P5 seront détaillés."
+  "Compléter quand P3, P4 et P5 seront détaillés."
  ],
  "relu_par": [],
  "auteur": "prologue",
@@ -24,7 +24,8 @@
  "personnages": [
   "abel",
   "toby_harlan",
-  "dewey_sligh"
+  "dewey_sligh",
+  "enoch_kittredge"
  ],
  "conditions": [],
  "effets": [],
@@ -101,6 +102,13 @@
   ],
   "lumiere": [
    {
+    "moment": "le réveil",
+    "description": "Presque noir. Trois sources seulement : le poêle, la fenêtre, le trait sous la porte. Dehors, deux secondes de blanc.",
+    "sequences": [
+     "dp.p.1"
+    ]
+   },
+   {
     "moment": "matin",
     "description": "Soleil bas, ombres longues et bleues, neige éblouissante vers le lac.",
     "sequences": [
@@ -144,7 +152,8 @@
    "L'appareil à son épaule, à hauteur d'homme ; il ne s'élève jamais au-dessus des arbres.",
    "Les mains sont souvent le sujet : pièges, nœuds, peaux.",
    "Le visage {de abel} de face est rare, et jamais pendant qu'il parle de sa fille.",
-   "Les autres sont vus de loin avant d'être vus de près."
+   "Les autres sont vus de loin avant d'être vus de près.",
+   "P1 commence à hauteur d'oreiller : l'appareil ne passe derrière l'épaule que lorsqu'il tient debout."
   ],
   "references_epoque": [
    {
@@ -176,7 +185,8 @@
    ],
    "tenues": [
     "Voir perso.abel et perso.toby_harlan.",
-    "Les {dewey_sligh.famille} : dépareillés, trop minces pour la saison ; une seule tache de couleur, la tuque."
+    "Les {dewey_sligh.famille} : dépareillés, trop minces pour la saison ; une seule tache de couleur, la tuque.",
+    "Voir perso.enoch_kittredge : bruns et gris, rien de vif."
    ],
    "animations": [
     "{abel} est économe : aucun geste d'appoint, aucun balancement d'attente.",

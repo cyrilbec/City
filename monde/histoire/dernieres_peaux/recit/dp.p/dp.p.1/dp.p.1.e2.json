@@ -1,0 +1,373 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e2",
+ "niveau": "etape",
+ "sorte": "etape",
+ "parent": "dp.p.1",
+ "enfants": [
+  "dp.p.1.e2.m1",
+  "dp.p.1.e2.m2"
+ ],
+ "titre": "Six bûches",
+ "resume": "{abel} fend six rondins en sifflotant, compte mal, et rentre le bois. La montagne commence à couler sous la neige.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [
+  "P3",
+  "P16"
+ ],
+ "paie": [],
+ "production": [
+  "dec_cour_refuge",
+  "acc_traineau_kittredge"
+ ],
+ "duree": {
+  "min": 6,
+  "max": 9
+ },
+ "questions": [
+  "Q39"
+ ],
+ "contenu": {
+  "objectif_joueur": "Payer ma soupe.",
+  "obligation": "obligé",
+  "declencheur": {
+   "sorte": "fin_de",
+   "noeud": "dp.p.1.e1",
+   "detail": "{enoch_kittredge.famille} a laissé la hache dans le billot."
+  },
+  "deroule": [
+   "Six rondins debout contre le mur. Le joueur en pose un sur le billot, lève la hache, la relâche.",
+   "{abel} compte à voix basse. Au deuxième, il se met à siffler : quatre notes, un coup, quatre notes.",
+   "Au quatrième, le souffle lui manque. Il s'arrête, face au lac ; la glace chante, et l'on entend couler sous la neige. {enoch_kittredge.famille} l'a entendu aussi.",
+   "{enoch_kittredge.famille} le regarde fendre les deux derniers. {abel} se trompe dans son compte.",
+   "Court échange au billot. Puis deux brassées à porter dans la caisse, près du poêle."
+  ],
+  "issues": [],
+  "variantes": [],
+  "appats": [
+   {
+    "moyen": "vue",
+    "quoi": "La hache dans le billot, les six rondins au soleil.",
+    "depuis": "le seuil"
+   },
+   {
+    "moyen": "son",
+    "quoi": "Le marteau {de enoch_kittredge.famille} : il est là, à dix pas, et ne regarde pas.",
+    "depuis": "le billot",
+    "production": "son_marteau"
+   },
+   {
+    "moyen": "besoin",
+    "quoi": "L'odeur de la soupe quand on ouvre la porte.",
+    "depuis": "le seuil"
+   }
+  ],
+  "reprise": "Au billot, la hache plantée dedans, aucun rondin fendu.",
+  "niveau": {
+   "depart": "le billot",
+   "arrivee": "la caisse à bois, près du poêle",
+   "distance_m": 55,
+   "parcours": "Sur place autour du billot, puis deux allers entre le billot et la caisse à bois, par la porte.",
+   "reperes": [
+    "l'appentis à moitié bardé, bois clair d'un côté",
+    "le traîneau à bras dressé contre lui",
+    "le lac, en contrebas au nord-est"
+   ],
+   "obstacles": [
+    "le souffle court : six secondes sans pouvoir fendre, une fois"
+   ],
+   "poses": [
+    "six rondins debout contre le mur, à deux pas du billot",
+    "l'appentis de trois mètres sur deux, planches neuves au nord, charpente nue au sud",
+    "le traîneau à bras, dressé, une sangle d'homme pendue au montant",
+    "une caisse à bois vide contre le poêle, une marmite dessus",
+    "au nord de la cour, un creux dans la neige d'où monte un bruit d'eau"
+   ],
+   "points": [
+    {
+     "id": "rondins",
+     "quoi": "les six rondins",
+     "xy": [
+      -944.6,
+      3623.2
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "appentis",
+     "quoi": "{enoch_kittredge.famille} à son appentis",
+     "xy": [
+      -947.2,
+      3620.6
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "mur_appentis",
+     "quoi": "les planches neuves",
+     "xy": [
+      -945.9,
+      3620.4
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "traineau_bras",
+     "quoi": "le traîneau à bras",
+     "xy": [
+      -945.6,
+      3621.8
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "place_compte",
+     "quoi": "{enoch_kittredge.famille} devant les bûches fendues",
+     "xy": [
+      -947.6,
+      3624.4
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "torrent",
+     "quoi": "l'eau sous la neige",
+     "xy": [
+      -944.0,
+      3627.6
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "soleil",
+     "quoi": "la place {de major}, au soleil",
+     "xy": [
+      -942.8,
+      3625.6
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "caisse_bois",
+     "quoi": "la caisse à bois",
+     "xy": [
+      -938.8,
+      3619.2
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    },
+    {
+     "id": "marmite",
+     "quoi": "la marmite, côté est du poêle",
+     "xy": [
+      -938.6,
+      3620.0
+     ],
+     "source": "proposé",
+     "lieu": "refuge"
+    }
+   ]
+  },
+  "pas": [
+   {
+    "id": "une",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 1
+    },
+    "fait": "Premier rondin fendu.",
+    "paroles": [
+     "une"
+    ]
+   },
+   {
+    "id": "deux",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 2
+    },
+    "fait": "Deuxième. Il se met à siffler ; la hache coupe l'air, il le reprend où il l'a laissé.",
+    "paroles": [
+     "deux"
+    ],
+    "joue": "mus_air_siffle"
+   },
+   {
+    "id": "trois",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 3
+    },
+    "fait": "Troisième.",
+    "paroles": [
+     "trois"
+    ]
+   },
+   {
+    "id": "quatre",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 4
+    },
+    "fait": "Quatrième. Le souffle court ; il ne siffle plus.",
+    "paroles": [
+     "quatre"
+    ],
+    "pose": "essouffle",
+    "tait": "mus_air_siffle"
+   },
+   {
+    "id": "eau",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "souffler",
+     "fois": 1
+    },
+    "fait": "La glace chante, l'eau coule sous la neige ; {enoch_kittredge.famille} s'arrête de clouer.",
+    "paroles": [
+     "ca_coule"
+    ]
+   },
+   {
+    "id": "six_faux",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 5
+    },
+    "fait": "Cinquième. {enoch_kittredge.famille} le regarde ; il se trompe. L'air reprend.",
+    "paroles": [
+     "six_au_lieu_de_cinq"
+    ],
+    "joue": "mus_air_siffle"
+   },
+   {
+    "id": "sept_faux",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "fendre",
+     "fois": 6
+    },
+    "fait": "Sixième et dernier. L'air s'arrête avant sa fin.",
+    "paroles": [
+     "sept"
+    ],
+    "pose": "bois_fendu",
+    "tait": "mus_air_siffle"
+   },
+   {
+    "id": "compte",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "bois_fendu"
+      },
+      {
+       "sorte": "distance",
+       "qui": "enoch_kittredge",
+       "op": "<",
+       "m": 3.5,
+       "cible": "abel"
+      }
+     ]
+    },
+    "fait": "{enoch_kittredge.famille} est venu voir.",
+    "lance": "dp.p.1.e2.m2"
+   },
+   {
+    "id": "a_rentrer",
+    "quand": {
+     "sorte": "fin_de",
+     "noeud": "dp.p.1.e2.m2"
+    },
+    "fait": "Le bois est à rentrer.",
+    "pose": "a_rentrer"
+   },
+   {
+    "id": "odeur",
+    "quand": {
+     "sorte": "tous",
+     "de": [
+      {
+       "sorte": "drapeau",
+       "drapeau": "a_rentrer"
+      },
+      {
+       "sorte": "distance",
+       "qui": "abel",
+       "op": "<",
+       "m": 1.5,
+       "point": "porte"
+      }
+     ]
+    },
+    "fait": "Il passe la porte, une brassée dans les bras.",
+    "paroles": [
+     "sent_la_soupe"
+    ]
+   },
+   {
+    "id": "hors_cour_e2",
+    "quand": {
+     "sorte": "zone",
+     "qui": "abel",
+     "zone": "cour",
+     "inverse": true
+    },
+    "fait": "Comme à l'étape 1, s'il ne l'a pas encore dit.",
+    "paroles": [
+     "pas_sans_raquettes"
+    ]
+   },
+   {
+    "id": "fin",
+    "quand": {
+     "sorte": "geste",
+     "qui": "abel",
+     "geste": "poser_brassee",
+     "fois": 2
+    },
+    "fait": "La caisse est pleine."
+   }
+  ]
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e4.m1",
+ "niveau": "moment",
+ "sorte": "jeu",
+ "parent": "dp.p.1.e4",
+ "enfants": [],
+ "titre": "La lettre {de philomene_doucet}",
+ "resume": "Le joueur lit lui-même, aussi longtemps qu'il veut.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_abel_mange",
+  "anim_abel_lit_lettre",
+  "anim_abel_range_lettre",
+  "anim_abel_se_leve_banc",
+  "anim_abel_assis_table",
+  "acc_lettre_philomene",
+  "acc_bol_soupe",
+  "acc_boite_tabac",
+  "ihm_lettre",
+  "son_papier",
+  "son_poele"
+ ],
+ "a_produire": [
+  {
+   "metier": "interface",
+   "quoi": "La lettre tenue en main.",
+   "fait_quand": "Le texte se lit à un mètre d'un écran de bureau ; il tient tant que la touche est tenue ; il est mot pour mot celui du registre.",
+   "production": [
+    "ihm_lettre"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "Manger, lire, plier, ranger, se lever.",
+   "fait_quand": "Le pouce est sous la ligne ; la feuille ne traverse pas les doigts ; la boîte entre dans la chemise. Quatre passes, garde-fous passés.",
+   "production": [
+    "anim_abel_mange",
+    "anim_abel_lit_lettre",
+    "anim_abel_range_lettre",
+    "anim_abel_se_leve_banc"
+   ]
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "La lettre dépliée.",
+   "fait_quand": "Écriture à la plume, régulière, sans rature ; quatre lignes.",
+   "production": [
+    "acc_lettre_philomene"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Le papier, la boîte.",
+   "fait_quand": "On entend le couvercle se fermer.",
+   "production": [
+    "son_papier"
+   ]
+  }
+ ],
+ "questions": [
+  "Q41"
+ ],
+ "contenu": {
+  "mode": "manette en main",
+  "heure": "vers neuf heures et quart",
+  "meteo": "ciel dégagé, vent faible de l'ouest, moins douze",
+  "lumiere": "la fenêtre éclaire la feuille ; quand la porte s'ouvre, un rectangle blanc avance sur le plancher jusqu'à ses bottes",
+  "camera": "derrière l'épaule, basse ; quand il lit, elle s'approche jusqu'à ce que la feuille tienne le bas de l'image, son pouce sous la ligne",
+  "gestes": [
+   {
+    "id": "manger",
+    "geste": "manger la soupe",
+    "commande": "prendre, maintenu",
+    "ce_que_fait_abel": "Trois cuillerées par appui ; il saute la croûte de lard et la passe sous la table.",
+    "fois_max": 4,
+    "anim": [
+     "anim_abel_mange"
+    ],
+    "entree": {
+     "action": "prendre",
+     "mode": "maintien",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "lire_lettre",
+    "geste": "ouvrir la lettre et la lire",
+    "commande": "regarder, maintenu",
+    "ce_que_fait_abel": "Il fend l'enveloppe au couteau, déplie, tient la feuille à bout de bras. Le pouce descend sous les lignes, puis remonte à la première.",
+    "montre": "lettre_philomene_1926",
+    "anim": [
+     "anim_abel_lit_lettre"
+    ],
+    "entree": {
+     "action": "regarder",
+     "mode": "maintien",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "ranger_lettre",
+    "geste": "la ranger",
+    "commande": "poser, maintenu",
+    "ce_que_fait_abel": "Il la plie dans ses plis, ouvre la boîte à tabac, la met par-dessus les autres et non dessous. La boîte retourne contre sa poitrine.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "lu"
+    },
+    "fois_max": 1,
+    "effets": [
+     {
+      "objet": "lettre_philomene_1926",
+      "etat": "dans la boîte à tabac",
+      "chez": "abel"
+     }
+    ],
+    "anim": [
+     "anim_abel_range_lettre"
+    ],
+    "entree": {
+     "action": "poser",
+     "mode": "maintien",
+     "portee_m": 1.5
+    }
+   },
+   {
+    "id": "quitter_table",
+    "geste": "se lever du banc",
+    "commande": "marcher",
+    "ce_que_fait_abel": "Une main à plat sur la table. Cette fois, du premier coup.",
+    "signal": {
+     "sorte": "drapeau",
+     "drapeau": "rangee"
+    },
+    "fois_max": 1,
+    "anim": [
+     "anim_abel_se_leve_banc"
+    ],
+    "entree": {
+     "action": "marcher",
+     "mode": "continu"
+    }
+   }
+  ],
+  "ce_qu_on_voit": [
+   "La feuille : une écriture droite et serrée, quatre lignes, une initiale. Beaucoup de blanc dessous.",
+   "Dans la boîte : d'autres lettres, le bord bruni.",
+   "Quand la porte s'ouvre : le lac, tout entier, et le jour qui prend la carabine au clou."
+  ],
+  "ce_qu_on_entend": [
+   "Le papier.",
+   "Le poêle, la louche.",
+   "{major} qui mange la croûte.",
+   "Puis, porte ouverte : le vent, la glace, et le marteau qui reprend."
+  ],
+  "paroles": [],
+  "sortie": "La lettre est rangée, {enoch_kittredge.famille} est sorti, {abel} est debout.",
+  "apprentissage": [
+   "Un papier se lit en tenant la touche, et se relit."
+  ],
+  "autres": [
+   "{enoch_kittredge.famille} charge le poêle et ne se retourne pas pendant la lecture.",
+   "{major} est sous la table."
+  ],
+  "affichage": [
+   "Le texte de la lettre est écrit sur la feuille même (fiche ihm.lettre).",
+   "Aucun commentaire, aucune ligne surlignée."
+  ]
+ }
+}

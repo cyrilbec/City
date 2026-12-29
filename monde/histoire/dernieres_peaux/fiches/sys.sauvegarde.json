@@ -8,7 +8,7 @@
  "titre": "La sauvegarde et l'état du monde",
  "resume": "Ce que le jeu enregistre, quand, et comment un lieu ou un personnage retrouve son état.",
  "etat": "détaillée",
- "passe": 2,
+ "passe": 3,
  "passe_suivante": [
   "Décision de l'auteur sur la règle « une seule ligne ».",
   "Lister les variables par ordre de lecture pour la programmation."
@@ -79,8 +79,16 @@
     "regle": "Une seule ligne de sauvegarde par partie : on ne recharge pas un nœud pour voir l'autre issue. Recommencer un chapitre se fait depuis le menu, en le disant."
    },
    {
+    "id": "depart_p1",
+    "regle": "Une partie neuve commence au début de P1 : un peu après sept heures, ciel dégagé, vent faible d'ouest, -15 °C ; {abel} couché dans son lit au refuge, en sous-vêtements de laine ; ses vêtements, sa ceinture et la boîte à tabac au pied du lit ; carabine au clou, raquettes sous le banc ; la lettre {de philomene_doucet} de {g:annee} sur l'étagère du poêle ; toutes les variables à leur valeur par défaut."
+   },
+   {
     "id": "depart_p2",
-    "regle": "P2 commence sur la sauvegarde « fin de P1 ». P1 n'étant pas écrite, voici l'état provisoire, à respecter par P1 : matin vers 9 h 30, ciel dégagé, vent faible d'ouest, -12 °C ; {abel} dans le refuge (-940, 3620, altitude 893,5), debout près du poêle, porte ouverte au nord-est ; il porte sa tenue de départ (ten_abel_depart), le couteau et la hachette à la ceinture, la boîte à tabac contre la poitrine (avec la lettre de {philomene_doucet} de {g:annee}) ; la carabine est au clou (six cartouches chargées, quatorze en poche), les raquettes sous le banc intérieur ; {enoch_kittredge} est vivant ; {toby_harlan} est sous les pins, les trois frères ne sont pas encore sur la glace ; toutes les variables du registre ont leur valeur par défaut, p2_sligh = laisse, p2_peaux_reprises = 0, aucun mort, aucune violence ; aucun savoir de P2 appris."
+    "regle": "P2 commence sur la sauvegarde « fin de P1 ». P1 (dp.p.1) mène exactement à cet état, qui sert aussi au départ direct en P2 pour les essais : matin vers 9 h 30, ciel dégagé, vent faible d'ouest, -12 °C ; {abel} dans le refuge (-940, 3620, altitude 893,5), debout près du poêle, porte ouverte sur le lac, au nord-est ; il porte sa tenue de départ (ten_abel_depart), le couteau et la hachette à la ceinture, la boîte à tabac contre la poitrine (avec la lettre de {philomene_doucet} de {g:annee}) ; la carabine est au clou (six cartouches chargées, quatorze en poche), les raquettes sous le banc intérieur ; {enoch_kittredge} est vivant ; {toby_harlan} est sous les pins, les trois frères ne sont pas encore sur la glace ; toutes les variables du registre ont leur valeur par défaut, p2_sligh = laisse, p2_peaux_reprises = 0, aucun mort, aucune violence ; aucun savoir de P2 appris."
+   },
+   {
+    "id": "heures_p1",
+    "regle": "P1 : e1 un peu après 7 h ; e2 vers 7 h 30, puis 8 h ; e3 vers 9 h ; e4 vers 9 h 15 ; fin vers 9 h 30."
    },
    {
     "id": "heures_p2",
@@ -114,6 +122,7 @@
    "Pas de retour à un nœud tranché."
   ],
   "utilise_par": [
+   "dp.p.1",
    "dp.p.2",
    "dp.z01.releve",
    "dp.z01.crane"

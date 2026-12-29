@@ -1,0 +1,71 @@
+{
+ "format": 1,
+ "id": "objet.boite_tabac",
+ "niveau": "fiche",
+ "sorte": "objet",
+ "parent": null,
+ "enfants": [],
+ "titre": "La boîte à tabac",
+ "resume": "Boîte de fer plate où il garde ses lettres, contre la poitrine.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "objets",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "acc_boite_tabac"
+ ],
+ "sources": [
+  "bible, sections 2, 3 et 7 (P1)"
+ ],
+ "a_produire": [
+  {
+   "metier": "accessoires",
+   "quoi": "La boîte, fermée et ouverte.",
+   "fait_quand": "Le couvercle ferme sur les lettres ; quatre passes.",
+   "production": [
+    "acc_boite_tabac"
+   ]
+  }
+ ],
+ "contenu": {
+  "sorte": "contenant",
+  "description": "Boîte de fer-blanc plate, 13 x 9 x 3 cm, peinture verte partie aux coins, une charnière refaite au fil de laiton.",
+  "etat_initial": "sur le tabouret, au pied du lit",
+  "etats_possibles": [
+   "sur le tabouret",
+   "contre la poitrine",
+   "ouverte sur la table"
+  ],
+  "parcours": [
+   {
+    "noeud": "dp.p.1.e1",
+    "etat": "contre la poitrine",
+    "chez": "abel",
+    "quoi": "Il s'habille."
+   },
+   {
+    "noeud": "dp.p.1.e4",
+    "etat": "contre la poitrine",
+    "chez": "abel",
+    "quoi": "La lettre {de g:annee} y entre, par-dessus les autres."
+   }
+  ],
+  "consignes_modele": [
+   "Dix-huit lettres y tiennent à peine : le couvercle force."
+  ]
+ }
+}

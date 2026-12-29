@@ -1,0 +1,475 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e1.m2",
+ "niveau": "moment",
+ "sorte": "comportement",
+ "parent": "dp.p.1.e1",
+ "enfants": [],
+ "titre": "{enoch_kittredge.famille} et {major}",
+ "resume": "Le gardien travaille d'un bout à l'autre de la séquence ; il ne s'arrête que pour constater. Le chien suit la chaleur, puis {abel}.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge",
+  "major"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "mod_kittredge",
+  "mod_major",
+  "anim_kittredge_fend",
+  "anim_kittredge_plante_hache",
+  "anim_kittredge_marche",
+  "anim_kittredge_cloue",
+  "anim_kittredge_marteau_leve",
+  "anim_kittredge_ecoute",
+  "anim_kittredge_attend",
+  "anim_kittredge_sert",
+  "anim_major_couche",
+  "anim_major_marche",
+  "anim_major_assis",
+  "son_marteau"
+ ],
+ "a_produire": [
+  {
+   "metier": "programmation",
+   "quoi": "Les deux automates, tels qu'écrits.",
+   "fait_quand": "Le joueur peut attendre dix minutes à n'importe quel point : personne ne se bloque ni ne se répète en paroles."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Fendre, planter la hache, clouer, lever le marteau sans frapper, servir.",
+   "fait_quand": "Le fer entre dans le bois au son ; le clou est sous le marteau ; le silence du marteau devant le traîneau se remarque sans qu'on le montre. Quatre passes, garde-fous passés.",
+   "production": [
+    "anim_kittredge_fend",
+    "anim_kittredge_plante_hache",
+    "anim_kittredge_marche",
+    "anim_kittredge_cloue",
+    "anim_kittredge_marteau_leve",
+    "anim_kittredge_ecoute",
+    "anim_kittredge_attend",
+    "anim_kittredge_sert"
+   ]
+  },
+  {
+   "metier": "animation",
+   "quoi": "{major} : couché, au pas, assis.",
+   "fait_quand": "Les pattes ne glissent pas au pas ; quatre passes.",
+   "production": [
+    "anim_major_couche",
+    "anim_major_marche",
+    "anim_major_assis"
+   ]
+  }
+ ],
+ "contenu": {
+  "acteurs": [
+   {
+    "qui": "enoch_kittredge",
+    "but": "Finir l'appentis. Que le vieux paie sa soupe, puisqu'il y tient.",
+    "percoit": "Il entend la porte. Il voit {abel} dans toute la cour et n'en montre rien.",
+    "etats": [
+     {
+      "id": "fend",
+      "fait": "Fend du bois au billot, dos au refuge, un coup toutes les cinq secondes.",
+      "agit": {
+       "sorte": "reste",
+       "point": "place_hache",
+       "regarde": "billot"
+      },
+      "anim": [
+       "anim_kittredge_fend"
+      ],
+      "passe_a": [
+       {
+        "etat": "attend",
+        "quand": "la porte s'ouvre et {abel} paraît",
+        "signal": {
+         "sorte": "drapeau",
+         "drapeau": "sorti"
+        }
+       }
+      ]
+     },
+     {
+      "id": "attend",
+      "fait": "Un pied sur le billot, la hache pendante, il regarde {abel} venir.",
+      "agit": {
+       "sorte": "reste",
+       "point": "place_hache",
+       "regarde": "abel"
+      },
+      "anim": [
+       "anim_kittredge_plante_hache"
+      ],
+      "passe_a": [
+       {
+        "etat": "appentis",
+        "quand": "il a dit sa phrase",
+        "signal": {
+         "sorte": "replique",
+         "replique": "tu_tiens_debout"
+        }
+       }
+      ],
+      "parole": "tu_tiens_debout"
+     },
+     {
+      "id": "appentis",
+      "fait": "Cloue des planches neuves à l'appentis. Trois coups, une planche, trois coups.",
+      "agit": {
+       "sorte": "va",
+       "point": "appentis",
+       "regarde": "mur_appentis",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_kittredge_marche",
+       "anim_kittredge_cloue"
+      ],
+      "passe_a": [
+       {
+        "etat": "se_tait",
+        "quand": "{abel} regarde le traîneau",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "voir_traineau"
+        }
+       },
+       {
+        "etat": "compte",
+        "quand": "le dernier rondin est fendu",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "fendre",
+         "fois": 6
+        }
+       },
+       {
+        "etat": "ecoute",
+        "quand": "{abel} s'est mis à siffler et souffle",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "souffler",
+         "fois": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "se_tait",
+      "fait": "Le marteau reste en l'air. Il ne se retourne pas. Puis il reprend, un peu plus fort.",
+      "agit": {
+       "sorte": "reste",
+       "point": "appentis",
+       "regarde": "mur_appentis"
+      },
+      "anim": [
+       "anim_kittredge_marteau_leve"
+      ],
+      "passe_a": [
+       {
+        "etat": "compte",
+        "quand": "le dernier rondin est fendu",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "fendre",
+         "fois": 6
+        }
+       },
+       {
+        "etat": "appentis",
+        "quand": "trois secondes ont passé",
+        "signal": {
+         "sorte": "attente",
+         "s": 3
+        }
+       }
+      ]
+     },
+     {
+      "id": "ecoute",
+      "fait": "S'est arrêté de clouer. Il regarde la neige à ses pieds, tête penchée, et dit sa phrase.",
+      "agit": {
+       "sorte": "reste",
+       "point": "appentis",
+       "regarde": "torrent"
+      },
+      "anim": [
+       "anim_kittredge_ecoute"
+      ],
+      "passe_a": [
+       {
+        "etat": "compte",
+        "quand": "le dernier rondin est fendu",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "fendre",
+         "fois": 6
+        }
+       },
+       {
+        "etat": "appentis",
+        "quand": "six secondes ont passé",
+        "signal": {
+         "sorte": "attente",
+         "s": 6
+        }
+       }
+      ],
+      "parole": "ca_coule"
+     },
+     {
+      "id": "compte",
+      "fait": "Vient au billot, regarde les bûches au sol, parle (dialogue dp.p.1.e2.m2).",
+      "agit": {
+       "sorte": "va",
+       "point": "place_compte",
+       "regarde": "abel",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_kittredge_marche",
+       "anim_kittredge_attend"
+      ],
+      "passe_a": [
+       {
+        "etat": "rentre",
+        "quand": "le dialogue est fini",
+        "signal": {
+         "sorte": "fin_de",
+         "noeud": "dp.p.1.e2.m2"
+        }
+       }
+      ]
+     },
+     {
+      "id": "rentre",
+      "fait": "Rentre, remplit un bol à la marmite, le garde en main.",
+      "agit": {
+       "sorte": "va",
+       "point": "marmite",
+       "regarde": "poele",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_kittredge_marche",
+       "anim_kittredge_sert"
+      ],
+      "passe_a": [
+       {
+        "etat": "debout_poele",
+        "quand": "la séquence filmée est finie",
+        "signal": {
+         "sorte": "fin_de",
+         "noeud": "dp.p.1.e3.m2"
+        }
+       }
+      ]
+     },
+     {
+      "id": "debout_poele",
+      "fait": "Charge le poêle, essuie la louche, tourne le dos à la lettre. Il attend sans en avoir l'air.",
+      "agit": {
+       "sorte": "reste",
+       "point": "marmite",
+       "regarde": "poele"
+      },
+      "anim": [
+       "anim_kittredge_attend"
+      ],
+      "passe_a": [
+       {
+        "etat": "ouvre",
+        "quand": "il a dit « Va voir. »",
+        "signal": {
+         "sorte": "replique",
+         "replique": "k_va"
+        }
+       }
+      ]
+     },
+     {
+      "id": "ouvre",
+      "fait": "Prend son marteau, ouvre la porte en grand et sort. Il ne la referme pas.",
+      "agit": {
+       "sorte": "va",
+       "point": "porte",
+       "regarde": "porte",
+       "vitesse_m_s": 1.2,
+       "ouvre": "porte"
+      },
+      "anim": [
+       "anim_kittredge_marche"
+      ],
+      "passe_a": [
+       {
+        "etat": "appentis_fin",
+        "quand": "il a passé la porte",
+        "signal": {
+         "sorte": "distance",
+         "qui": "enoch_kittredge",
+         "op": "<",
+         "m": 1.0,
+         "point": "porte"
+        }
+       }
+      ]
+     },
+     {
+      "id": "appentis_fin",
+      "fait": "Cloue. On l'entend de la pièce, et encore du premier piège.",
+      "agit": {
+       "sorte": "va",
+       "point": "appentis",
+       "regarde": "mur_appentis",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_kittredge_marche",
+       "anim_kittredge_cloue"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "aider {abel} à se lever ou à porter",
+     "parler du traîneau, ni de la nuit où il l'a trouvé",
+     "lire une lettre par-dessus une épaule",
+     "dire que quelqu'un a tenu la ligne"
+    ],
+    "si_abel_arme": "Impossible ici : la carabine reste au clou et les touches de violence ne répondent pas (contrainte « convalescent »)."
+   },
+   {
+    "qui": "major",
+    "but": "La chaleur, puis la compagnie, puis la croûte de lard.",
+    "percoit": "La main qui se tend, la porte, le bol.",
+    "etats": [
+     {
+      "id": "dort",
+      "fait": "Couché contre le poêle, une oreille levée.",
+      "agit": {
+       "sorte": "reste",
+       "point": "chien_poele"
+      },
+      "anim": [
+       "anim_major_couche"
+      ],
+      "passe_a": [
+       {
+        "etat": "suit",
+        "quand": "{abel} est habillé",
+        "signal": {
+         "sorte": "drapeau",
+         "drapeau": "habille"
+        }
+       }
+      ]
+     },
+     {
+      "id": "suit",
+      "fait": "Marche deux pas derrière {abel}, sans le gêner ; s'assoit quand il s'arrête.",
+      "agit": {
+       "sorte": "suit",
+       "cible": "abel",
+       "distance_m": 2.0,
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_major_marche"
+      ],
+      "passe_a": [
+       {
+        "etat": "regarde_bois",
+        "quand": "{abel} fend sa première bûche",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "fendre",
+         "fois": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "regarde_bois",
+      "fait": "Assis à l'écart, au soleil. Tourne la tête à chaque coup et quand on siffle.",
+      "agit": {
+       "sorte": "va",
+       "point": "soleil",
+       "regarde": "abel",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_major_marche",
+       "anim_major_assis"
+      ],
+      "passe_a": [
+       {
+        "etat": "sous_table",
+        "quand": "{abel} se met à table",
+        "signal": {
+         "sorte": "geste",
+         "qui": "abel",
+         "geste": "s_attabler",
+         "fois": 1
+        }
+       }
+      ]
+     },
+     {
+      "id": "sous_table",
+      "fait": "Couché sous la table, le menton sur la botte {de abel}.",
+      "agit": {
+       "sorte": "va",
+       "point": "dessous_table",
+       "vitesse_m_s": 1.2
+      },
+      "anim": [
+       "anim_major_marche",
+       "anim_major_couche"
+      ],
+      "passe_a": []
+     }
+    ],
+    "ne_fait_jamais": [
+     "aboyer",
+     "passer entre les jambes {de abel}"
+    ]
+   }
+  ],
+  "regles_communes": [
+   "Personne ne court ; personne ne barre une porte plus d'une seconde : si {abel} vient, l'autre s'écarte d'un pas.",
+   "Tant {que abel} n'avance pas dans l'histoire, chacun continue son travail aussi longtemps qu'il faut.",
+   "En P2 {enoch_kittredge.famille} reste à l'appentis (état « appentis_fin ») et {major} sur le seuil."
+  ],
+  "sortie": "La fin de l'étape 4 ; les deux restent au refuge pendant P2.",
+  "reglages": {
+   "vitesse_abel_interieur_m_s": 0.8,
+   "vitesse_abel_cour_m_s": 1.0,
+   "vitesse_abel_hors_cour_m_s": 0.35,
+   "course": false,
+   "arret_hors_cour_m": 8,
+   "coup_de_hache_s": 5
+  }
+ }
+}

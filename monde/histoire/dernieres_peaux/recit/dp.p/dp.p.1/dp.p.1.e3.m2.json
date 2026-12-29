@@ -1,0 +1,289 @@
+{
+ "format": 1,
+ "id": "dp.p.1.e3.m2",
+ "niveau": "moment",
+ "sorte": "sequence_filmee",
+ "parent": "dp.p.1.e3",
+ "enfants": [],
+ "titre": "Le bol, la lettre",
+ "resume": "Cinq plans, vingt-huit secondes : un bol, une lettre posée droite, deux hommes qui ne se regardent pas.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par le lot ch1, puis validation de l'auteur.",
+  "Corriger après l'essai de la version grise."
+ ],
+ "relu_par": [],
+ "auteur": "prologue",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel",
+  "enoch_kittredge"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "filme_a_deux"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "anim_abel_assis_table",
+  "anim_kittredge_sert",
+  "acc_bol_soupe",
+  "acc_lettre_philomene",
+  "mod_abel",
+  "mod_kittredge"
+ ],
+ "marques": [
+  "filme"
+ ],
+ "a_produire": [
+  {
+   "metier": "mise en scène",
+   "quoi": "Les cinq plans, montés.",
+   "fait_quand": "28 s à une seconde près quelle que soit la réponse ; vue sans le son, la séquence dit qu'une lettre compte plus que le bol."
+  },
+  {
+   "metier": "animation",
+   "quoi": "Assis à table ; poser le bol et redresser la lettre.",
+   "fait_quand": "Le bol et la lettre touchent la table sans la traverser ; quatre passes.",
+   "production": [
+    "anim_abel_assis_table",
+    "anim_kittredge_sert"
+   ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Le montage son.",
+   "fait_quand": "Aucune musique ; la glace ne s'entend qu'au plan 5."
+  },
+  {
+   "metier": "accessoires",
+   "quoi": "Le bol, la lettre.",
+   "fait_quand": "L'écriture se devine sur l'enveloppe à 65 mm ; un timbre, un pli qui a pris l'eau.",
+   "production": [
+    "acc_bol_soupe",
+    "acc_lettre_philomene"
+   ]
+  }
+ ],
+ "contenu": {
+  "dialogue": "dp.p.1.e3.m1",
+  "duree_s": 28,
+  "heure": "vers neuf heures",
+  "meteo": "dedans ; soleil sur la vitre",
+  "lumiere": "La fenêtre, blanche, devant {abel} ; le poêle, orange, derrière {enoch_kittredge.famille}. Entre les deux, la table.",
+  "musique": "Aucune.",
+  "entree": "Sans coupe : l'appareil quitte l'épaule {de abel} quand il s'assoit et recule jusqu'au poêle (plan 1).",
+  "plans": [
+   {
+    "n": 1,
+    "duree_s": 6,
+    "cadre": "Plan large depuis le poêle : {abel} de dos, assis, la fenêtre devant lui ; {enoch_kittredge.famille} entre par la droite avec le bol.",
+    "mouvement": "léger recul",
+    "a_l_image": [
+     "abel",
+     "enoch_kittredge"
+    ],
+    "lumiere": "Deux silhouettes contre la fenêtre.",
+    "son": "Le poêle. Une cuillère dans une marmite.",
+    "gestes": "Il s'assoit. L'autre s'approche.",
+    "focale": "28 mm",
+    "raccord": "Même côté que l'épaule du jeu.",
+    "appareil": {
+     "pos": [
+      2.2,
+      -2.2,
+      1.5
+     ],
+     "vise": [
+      0,
+      0,
+      1.0
+     ],
+     "focale_mm": 28,
+     "mouvement": "recul",
+     "pos_fin": [
+      2.5,
+      -2.5,
+      1.5
+     ]
+    }
+   },
+   {
+    "n": 2,
+    "duree_s": 6,
+    "cadre": "Gros plan de la table : le bol se pose, puis la lettre, qu'un doigt met droite contre le bord.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "abel",
+     "enoch_kittredge"
+    ],
+    "lumiere": "La lumière de la fenêtre sur le papier.",
+    "son": "Le bois du bol. Le papier.",
+    "gestes": "Une main large et propre ; à côté, une main cuite où deux doigts sont courts.",
+    "focale": "65 mm",
+    "repliques": [
+     "k_lard"
+    ],
+    "appareil": {
+     "pos": [
+      0.9,
+      -1.0,
+      1.6
+     ],
+     "vise": [
+      -0.05,
+      -0.15,
+      0.78
+     ],
+     "focale_mm": 65,
+     "mouvement": "fixe"
+    }
+   },
+   {
+    "n": 3,
+    "duree_s": 6,
+    "cadre": "{abel} de trois quarts dos, à la taille ; on voit la joue, la barbe, pas les yeux.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "abel"
+    ],
+    "lumiere": "Le bord blanc de la fenêtre sur la barbe.",
+    "son": "Le chien soupire sous la table. Le temps du choix.",
+    "gestes": "Il regarde l'enveloppe. Il ne la touche pas.",
+    "focale": "50 mm",
+    "raccord": "Le plan dure jusqu'au choix du joueur, six secondes au plus.",
+    "appareil": {
+     "pos": [
+      1.1,
+      -1.7,
+      1.25
+     ],
+     "vise": [
+      -0.2,
+      -0.5,
+      1.05
+     ],
+     "focale_mm": 50,
+     "mouvement": "fixe"
+    }
+   },
+   {
+    "n": 4,
+    "duree_s": 5,
+    "cadre": "{enoch_kittredge.famille}, debout, à la poitrine, le torchon sur l'épaule.",
+    "mouvement": "fixe",
+    "a_l_image": [
+     "enoch_kittredge"
+    ],
+    "lumiere": "Le poêle sur sa joue droite.",
+    "son": "Sa voix seule.",
+    "gestes": "Il répond et regarde ailleurs.",
+    "focale": "50 mm",
+    "repliques": [
+     "k_dois",
+     "k_descendu",
+     "k_rien"
+    ],
+    "appareil": {
+     "pos": [
+      0.1,
+      -1.9,
+      1.35
+     ],
+     "vise": [
+      1.15,
+      0.0,
+      1.45
+     ],
+     "focale_mm": 50,
+     "mouvement": "fixe"
+    }
+   },
+   {
+    "n": 5,
+    "duree_s": 5,
+    "cadre": "Par-dessus l'épaule {de abel} : le bol qui fume, la lettre, la fenêtre et le lac derrière.",
+    "mouvement": "avance et se pose derrière l'épaule",
+    "a_l_image": [
+     "abel"
+    ],
+    "lumiere": "Tout le blanc est dans la fenêtre.",
+    "son": "La glace, loin.",
+    "gestes": "Sa main gauche se pose à côté de la lettre.",
+    "focale": "35 mm",
+    "appareil": {
+     "pos": [
+      0.6,
+      -1.8,
+      1.5
+     ],
+     "vise": [
+      -0.1,
+      0.2,
+      0.9
+     ],
+     "focale_mm": 35,
+     "mouvement": "tourne",
+     "pos_fin": [
+      0.25,
+      -1.5,
+      1.45
+     ],
+     "vise_fin": [
+      -0.15,
+      0.3,
+      0.9
+     ]
+    }
+   }
+  ],
+  "reprise_main": {
+   "ou": "Assis au banc, face à la fenêtre.",
+   "comment": "L'appareil finit derrière son épaule : c'est la vue du jeu.",
+   "etat_joueur": "Assis ; il peut manger, lire, ou se lever."
+  },
+  "regles_de_cadre": [
+   "On ne voit pas les yeux {de abel}.",
+   "L'appareil reste au sud de la ligne qui joint les deux hommes.",
+   "{major} s'entend, il ne se montre pas."
+  ],
+  "places": [
+   "{abel} : assis sur le banc sud, face au nord.",
+   "{enoch_kittredge.famille} : debout au bout est de la table.",
+   "Appareil : au sud-est, côté poêle."
+  ],
+  "repere": {
+   "origine": "le centre de la table, au plancher",
+   "xy": [
+    -941.6,
+    3621.0
+   ],
+   "axes": "x vers l'est, y vers le nord, z vers le haut, en mètres depuis le plancher"
+  },
+  "marques": [
+   {
+    "qui": "abel",
+    "pos": [
+     -0.2,
+     -0.6,
+     0
+    ],
+    "posture": "assis"
+   },
+   {
+    "qui": "enoch_kittredge",
+    "pos": [
+     1.15,
+     0.0,
+     0
+    ],
+    "posture": "debout"
+   }
+  ]
+ }
+}

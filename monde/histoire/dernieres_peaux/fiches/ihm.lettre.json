@@ -1,0 +1,70 @@
+{
+ "format": 1,
+ "id": "ihm.lettre",
+ "niveau": "fiche",
+ "sorte": "interface",
+ "parent": null,
+ "enfants": [],
+ "titre": "Lire une lettre",
+ "resume": "Un papier se lit sur le papier : la feuille est dans ses mains, l'écriture est le texte.",
+ "etat": "complète",
+ "passe": 2,
+ "passe_suivante": [
+  "Relecture par un autre lot, puis validation de l'auteur."
+ ],
+ "relu_par": [],
+ "auteur": "systemes",
+ "lieux": [
+  "refuge"
+ ],
+ "personnages": [
+  "abel"
+ ],
+ "conditions": [],
+ "effets": [],
+ "contraintes": [
+  "pas_de_marqueur"
+ ],
+ "prepare": [],
+ "paie": [],
+ "production": [
+  "ihm_lettre"
+ ],
+ "sources": [
+  "bible, section 3 (les lettres)"
+ ],
+ "a_produire": [
+  {
+   "metier": "interface",
+   "quoi": "La feuille lisible.",
+   "fait_quand": "Quatre lignes lisibles à un mètre d'un écran de bureau, sans agrandir ; le texte est celui du registre.",
+   "production": [
+    "ihm_lettre"
+   ]
+  }
+ ],
+ "contenu": {
+  "but": "Que le joueur lise lui-même, à son rythme, sans que le jeu lui dise ce qu'il faut comprendre.",
+  "elements": [
+   {
+    "id": "feuille",
+    "quoi": "La feuille tenue à bout de bras, écrite à la main ; le pouce {de abel} suit les lignes.",
+    "quand_visible": "Tant que la touche « regarder » est tenue, après 1,2 s. Relâcher la baisse.",
+    "contenu": "Le champ « texte » de l'objet au registre, mot pour mot.",
+    "place": "bas de l'image, au centre, dans le monde",
+    "production": "ihm_lettre"
+   }
+  ],
+  "jamais": [
+   "un résumé",
+   "un mot souligné",
+   "une musique",
+   "un message « lettre ajoutée »"
+  ],
+  "textes": [],
+  "accessibilite": [
+   "Une option affiche le même texte en caractères d'imprimerie à côté de la feuille.",
+   "Aucune durée : la feuille reste tant qu'on la tient."
+  ]
+ }
+}

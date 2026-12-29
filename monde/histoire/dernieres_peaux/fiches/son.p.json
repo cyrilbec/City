@@ -8,7 +8,7 @@
  "titre": "Son et musique du prologue",
  "resume": "Ce qu'on entend là-haut, les signaux qui mènent le joueur, et la musique : presque aucune.",
  "etat": "complète",
- "passe": 3,
+ "passe": 4,
  "passe_suivante": [
   "Relecture par un autre lot, puis validation de l'auteur.",
   "Faire valider la mélodie (question Q39) avec le lot ch6."
@@ -49,7 +49,12 @@
   "son_arme_manip",
   "son_prise_fusil",
   "son_coup_crosse",
-  "son_chute_corps"
+  "son_chute_corps",
+  "son_hache_bois",
+  "son_marteau",
+  "son_poele",
+  "son_pas_plancher",
+  "son_papier"
  ],
  "sources": [
   "bible, sections 7 et 8 (P3)"
@@ -94,6 +99,18 @@
     "son_coup_crosse",
     "son_chute_corps"
    ]
+  },
+  {
+   "metier": "son",
+   "quoi": "Les sons de P1.",
+   "fait_quand": "Chaque son suit la recette du registre ; du lit, la hache indique où est le billot.",
+   "production": [
+    "son_hache_bois",
+    "son_marteau",
+    "son_poele",
+    "son_pas_plancher",
+    "son_papier"
+   ]
   }
  ],
  "contenu": {
@@ -111,9 +128,10 @@
     "lieu": "refuge",
     "couches": [
      "poêle",
-     "hache dehors",
+     "la hache dehors, puis le marteau",
      "câbles du toit dans le vent",
-     "la glace du lac, loin"
+     "la glace du lac, loin",
+     "dans la cour : l'eau sous la neige, à cinq mètres"
     ]
    },
    {
@@ -155,6 +173,12 @@
    }
   ],
   "signaux": [
+   {
+    "quoi": "La hache {de enoch_kittredge.famille}",
+    "portee_m": 300,
+    "role": "Mène du lit au billot ; se tait quand la porte s'ouvre.",
+    "production": "son_hache_bois"
+   },
    {
     "quoi": "La glace qui chante",
     "portee_m": 2000,
@@ -198,7 +222,7 @@
     {
      "id": "air_siffle",
      "instrument": "sifflé par {abel}, sans accompagnement : valse de seize mesures en ré majeur, 112 à la noire (notes dans mus_air_siffle)",
-     "quand": "En fendant le bois (P1), en retendant un piège s'il n'y a eu aucune violence ; jamais au camp le soir d'une violence. C'est l'air de la préparation P3.",
+     "quand": "En fendant le bois (P1), en retendant un piège s'il n'y a eu aucune violence ; jamais au camp le soir d'une violence. C'est l'air de la préparation P3. En P1 la hache le coupe, il le reprend où il l'a laissé et n'arrive jamais à la fin.",
      "production": "mus_air_siffle"
     }
    ],
