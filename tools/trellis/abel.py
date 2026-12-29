@@ -21,6 +21,7 @@ SORTIE = Path(__file__).resolve().parents[2] / "out" / "trappeurs" / "trellis" /
 AVANT, ARRIERE = (-0.10, 0.114), (0.12, 0.182)
 GAIN_TETE = 1.30         # réglé à l'œil : la médiane des textures surestimait l'écart d'un facteur 2,4
 RECOUVRE = 0.045        # le cou du buste descend un peu sous la coupe du corps
+ECHELLE0 = 0.785         # échelle de départ du recalage
 
 
 def importe(nom):
@@ -93,7 +94,7 @@ def recale(buste, corps):
     cible = sommets(corps)
     bvh = BVHTree.FromObject(corps, bpy.context.evaluated_depsgraph_get())
     haut = cible[cible[:, 2] > cible[:, 2].max() - 0.22]
-    s, R = 0.785, np.eye(3)
+    s, R = ECHELLE0, np.eye(3)
     p = src * s
     t = np.array((np.median(haut[:, 0]) - np.median(p[:, 0]), haut[:, 1].min() - p[:, 1].min(),
                   cible[:, 2].max() - p[:, 2].max()))
@@ -184,4 +185,5 @@ def monte(passe):
     rend(SORTIE / f"passe{passe}_pied.png", 0.93, 2.0, (0, 45, 90, 180))
 
 
-monte(sys.argv[sys.argv.index("--") + 1])
+if __name__ == "__main__":
+    monte(sys.argv[sys.argv.index("--") + 1])
