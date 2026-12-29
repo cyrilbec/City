@@ -112,7 +112,7 @@ def classe_corps(c):
         lab[(y > -0.035) & (((x - sx) / 0.05) ** 2 + ((z - 1.175) / 0.06) ** 2 < 1)] = ID["piece_coude"]
     lab[(z < 0.708) & (ax < 0.3)] = ID["pantalon"]
     lab[(z < 0.30) & (ax < 0.3)] = ID["botte"]
-    lab[(z < 0.27) & (z > 0.085) & (np.abs(ax - 0.118) < 0.024) & (y < -0.055)] = ID["lacet"]
+    lab[(z < 0.27) & (z > 0.128) & (np.abs(ax - 0.118) < 0.024) & (y < -0.055)] = ID["lacet"]
     lab[(z < 0.033) & (ax < 0.3)] = ID["semelle"]
     lab[(ax > 0.31) & (z < 0.952 + 0.41 * (ax - 0.36))] = ID["peau"]
     # col ouvert : cou et chemise entre les revers
