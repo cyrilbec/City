@@ -173,19 +173,46 @@ def brins(nom, G, N, par, rayon0, rayon1, epais, coul, rng, mat, frise=.0006):
     return o
 
 
+CHAPEAU_Y, CHAPEAU_H, CHAPEAU_PENTE = .010, .008, math.radians(15)      # assise du chapeau : relevé devant, plus bas sur la nuque (planche 07)
+
+
+def bord(T, y):
+    """Hauteur du bord du chapeau à la profondeur y."""
+    return T.s * Vz.YEUX_Z + T.dz + SEMELLE + CHAPEAU_H - math.tan(CHAPEAU_PENTE) * (np.asarray(y) - CHAPEAU_Y)
+
+
 def sous_chapeau(T, G):
-    """Mèches qui restent visibles sous le chapeau : entièrement sous le bord."""
-    z = T.s * (Vz.YEUX_Z + .052) + T.dz + SEMELLE
-    return (G[..., 2] + .12 * G[..., 1]).max(1) < z
+    """Mèches plantées sous le bord : les seules visibles avec le chapeau."""
+    return G[:, 0, 2] < bord(T, G[:, 0, 1]) - .002 + .030 * doux((G[:, 0, 1] - .02) / .06, 0, 1)
 
 
 def rabat(T, G):
     """Tasse les mèches sous le bord du chapeau : aucune ne le traverse."""
-    lim = T.s * (Vz.YEUX_Z + .026) + T.dz + SEMELLE
     G = G.copy()
-    z = G[..., 2]
-    G[..., 2] = np.where(z > lim - .02, lim - .02 * np.exp(-np.clip(z - lim + .02, 0, 1) / .02), z)
+    z, lim = G[..., 2], bord(T, G[..., 1]) - .009
+    G[..., 2] = np.where(z > lim - .012, lim - .012 * np.exp(-np.clip(z - lim + .012, 0, 1) / .012), z)
     return G
+
+
+def meches(G, N, rng, n, serre, boucle, tours, pointe=1.0):
+    """Regroupe les guides en mèches qui ondulent ensemble et finissent en boucle. boucle : rayon par guide (m)."""
+    m, k, _ = G.shape
+    c = repartit(G[:, 0], n, rng)
+    d = np.linalg.norm(G[:, None, 0] - G[None, c, 0], axis=2)
+    a = d.argmin(1)
+    t = np.linspace(0, 1, k)[None, :, None]
+    C_ = G[c][a]
+    e = G - C_
+    G = C_ + e * (1 - serre * t ** 1.2)                                     # les guides convergent vers celui de tête
+    tan = unit(np.gradient(C_, axis=1))
+    A = unit(np.cross(tan, N[c][a]))
+    B = np.cross(A, tan)
+    ph, sens, tr = rng.uniform(0, 6.3, n)[a], rng.choice((-1., 1.), n)[a], (tours * rng.uniform(.75, 1.3, n))[a]
+    f = np.clip((t[..., 0] - .25) / .75, 0, 1)
+    r = boucle[:, None] * f ** 1.1 * pointe
+    th = ph[:, None] + sens[:, None] * tr[:, None] * 2 * math.pi * f ** 1.2
+    dec = A * (np.cos(th) - np.cos(ph)[:, None])[..., None] + B * (np.sin(th) - np.sin(ph)[:, None])[..., None]
+    return G + dec * r[..., None], a
 
 
 def repartit(P, n, rng):
@@ -244,7 +271,7 @@ def calotte(nom, P, T, cuir):
 
 def cartes(nom, G, N, large, coul, rng, mat, pas, v0=0.0):
     ct = t_poils.Cartes(rng)
-    G = lisse(G) if G.shape[1] > 8 else G
+    G = lisse(G, 2) if G.shape[1] > 8 else G
     clair = coul.mean(1)
     rang = np.argsort(np.argsort(clair)) / max(1, len(clair) - 1)
     for i in range(len(G)):
@@ -253,6 +280,35 @@ def cartes(nom, G, N, large, coul, rng, mat, pas, v0=0.0):
             idx.append(G.shape[1] - 1)
         ct.ajoute([V(G[i, j]) for j in idx], [V(N[i, j]) for j in idx], large * rng.uniform(.8, 1.2), col=int(min(3, rang[i] * 4)), v0=v0)
     return ct.objet(nom, mat)
+
+
+def atlas_meches(nom="Meches", brins_=100, gros=1.0):
+    """Quatre mèches (sombre à blanc) de cheveux fins : racines et pointes échelonnées, sans bord franc."""
+    dst = C.SORTIE / "textures" / f"T_Abel_{nom}.png"
+    if dst.exists():
+        return dst
+    H, L = 1024, 256
+    rng = np.random.default_rng(3)
+    img = np.zeros((H, L * 4, 4), np.float32)
+    v = np.linspace(0, 1, H)
+    j = np.arange(H)
+    for k, clarte in enumerate((.58, .74, .88, 1.0)):
+        a, c = np.zeros((H, L), np.float32), np.full((H, L), clarte * .72, np.float32)
+        for _ in range(brins_):
+            x0 = np.clip(rng.normal(.5, .21) if gros == 1 else rng.uniform(.06, .94), .05, .95) * L
+            deb, fin = rng.uniform(0, .10) + .10 * abs(x0 / L - .5), rng.uniform(.60, 1.0) - .25 * abs(x0 / L - .5) - (0 if gros == 1 else rng.uniform(0, .3))
+            x = x0 + rng.uniform(2, 9) * np.sin(v * rng.uniform(3, 8) + rng.uniform(0, 6.3)) + (L / 2 - x0) * rng.uniform(.1, .5) * v ** 2
+            val = np.clip(clarte * rng.uniform(.62, 1.15), 0, 1) * (.80 + .20 * doux(v, 0, .35))
+            larg = gros * rng.uniform(1.0, 1.9) * (1 - .5 * v ** 3)
+            for dx in range(-5, 6):
+                i = np.clip(np.round(x).astype(int) + dx, 0, L - 1)
+                cov = np.clip(larg - abs(np.round(x) + dx - x), 0, 1) * np.clip((fin - v) / .16, 0, 1) * np.clip((v - deb) / .07, 0, 1)
+                plus = cov > a[j, i]
+                a[j[plus], i[plus]] = cov[plus]
+                c[j[plus], i[plus]] = val[plus]
+        img[:, k * L:(k + 1) * L] = np.dstack([c, c * .975, c * .94, a])
+    C.ecrit_png(dst, img)
+    return dst
 
 
 def lineaire(c):
@@ -305,7 +361,7 @@ def construit(P):
         r = np.where(w > .55, devant, (cote & nuque).astype(float))
         return r * (np.where(w > .55, 1, 1) > 0)
 
-    p, n = T.tire(3300, cuir, rng)
+    p, n = T.tire(3600, cuir, rng)
     u, v, pu, pv, w = infos(p, n)
     q = T.avant(p)
     X, Y, Z = q[:, 0], q[:, 1] - T.oy, q[:, 2] - Vz.YEUX_Z
@@ -317,27 +373,32 @@ def construit(P):
     prior = np.stack([sx * (.75 * haut * avant + .15), .95 - .35 * haut * avant - .60 * arr, .10 * haut * avant - .30 * (1 - haut) - .60 * arr], 1)
     prior += rng.normal(0, .10, prior.shape)
     bas = doux(-Z, .02, .06)
-    long = (.082 * haut + .066 * (1 - haut) + .010 * arr - .024 * bas) * rng.uniform(.75, 1.18, len(p))
-    vol = .003 + .011 * haut + .008 * avant * haut * doux(np.abs(X - raie), .0, .03) + .012 * (1 - haut) * (1 - arr) + .006 * arr
-    G, N = pousse(T, p, n, prior, long, 12, np.full(len(p), .0015), vol, .06 + .20 * (1 - haut), .95, np.full(len(p), .0034) * (1 + 1.1 * (1 - haut)), .046, rng)
+    long = (.104 * haut + .080 * (1 - haut) + .014 * arr - .022 * bas) * rng.uniform(.80, 1.15, len(p))
+    vol = .004 + .011 * haut + .010 * avant * haut * doux(np.abs(X - raie), .0, .03) + .022 * (1 - haut) * (1 - arr) + .012 * arr
+    G, N = pousse(T, p, n, prior, long, 16, np.full(len(p), .0015), vol, .04 + .11 * (1 - haut), .80, np.full(len(p), .0036), .068, rng)
+    nuque = (1 - haut) * doux(Y, .035, .085)
+    cote = (1 - haut) * (1 - nuque)
+    G, qui = meches(G, N, rng, 430, .46, .0028 * haut + .0052 * cote + .0095 * nuque, 1.15)
     _, c = gris(p, n)
     g = c.mean(1, keepdims=True)
     c = np.clip(g + (c - g) * .7, 0, 1)
-    ombre = rng.uniform(.45, 1.15, (len(c), 1)) ** 1.1
-    c = lineaire(np.clip(c * .72 + np.array((.74, .70, .64)) * .28, 0, 1)) * .50 * ombre
-    mb = matiere_brins("M_Abel_Brins", .32)
-    P["brins"] = [brins("abel_brins_cheveux", G, N, 24, .0050, .0010, .000042, c, rng, mb, .0011)]
+    ombre = rng.uniform(.55, 1.12, 430)[qui][:, None] * rng.uniform(.8, 1.15, (len(c), 1))
+    c = lineaire(np.clip(c * .52 + np.array((.76, .70, .62)) * .48, 0, 1)) * .66 * ombre
+    mb = matiere_brins("M_Abel_Brins", .27)
+    P["brins"] = [brins("abel_brins_cheveux", G, N, 26, .0044, .0016, .000064, c, rng, mb, .0008)]
     sc = sous_chapeau(T, G)
-    b2 = brins("abel_brins_cheveux_chapeau", rabat(T, G[sc]), N[sc], 24, .0050, .0010, .000042, c[sc], rng, mb, .0011)
+    b2 = brins("abel_brins_cheveux_chapeau", rabat(T, G[sc]), N[sc], 26, .0044, .0016, .000064, c[sc], rng, mb, .0008)
     P["brins"].append(b2)
-    sel = repartit(G[:, 0], 760, rng)
-    tex = t_poils.texture_meches()
+    sel = repartit(G[:, 0], 640, rng)
+    tex = atlas_meches()
     m = tetes_mh.matiere("M_Abel_Cartes", tex, alpha=True, teinte=(.60, .57, .52), rug=.5)
-    ms = tetes_mh.matiere("M_Abel_Cartes_Sourcils", tex, alpha=True, teinte=(.46, .40, .34), rug=.6)
-    cart = [cartes("abel_cartes_cheveux", G[sel], N[sel], .021, c[sel], rng, m, 3), calotte("abel_calotte", P, T, cuir)]
+    ras = atlas_meches("Poils", 20, 2.6)                          # barbe et sourcils : poils séparés, la peau se devine
+    mp = tetes_mh.matiere("M_Abel_Cartes_Barbe", ras, alpha=True, teinte=(.74, .70, .64), rug=.5)
+    ms = tetes_mh.matiere("M_Abel_Cartes_Sourcils", ras, alpha=True, teinte=(.50, .43, .36), rug=.6)
+    cart = [cartes("abel_cartes_cheveux", G[sel], N[sel], .023, c[sel], rng, m, 2), calotte("abel_calotte", P, T, cuir)]
     sel = np.flatnonzero(sc)
-    sel = sel[repartit(G[sel, 0], int(760 * sc.mean()) + 60, rng)]
-    cart.append(cartes("abel_cartes_cheveux_chapeau", rabat(T, G[sel]), N[sel], .021, c[sel], rng, m, 3))
+    sel = sel[repartit(G[sel, 0], int(640 * sc.mean()) + 60, rng)]
+    cart.append(cartes("abel_cartes_cheveux_chapeau", rabat(T, G[sel]), N[sel], .023, c[sel], rng, m, 2))
 
     # ---------------------------------------------------------------- barbe et moustache
     def zone(p, n):
@@ -357,18 +418,18 @@ def construit(P):
     u, v, pu, pv, w = infos(p, n)
     mou = (w > .4) & (v < 572) & (np.abs(u - 518) < 118)
     s = np.sign(u - 518)
-    prior = np.stack([s * (.10 + .55 * mou), -.12 * np.ones(len(p)) - .25 * mou, -np.ones(len(p))], 1) + rng.normal(0, .16, (len(p), 3))
+    prior = np.stack([s * (.10 + .55 * mou), -.12 * np.ones(len(p)) - .25 * mou, -np.ones(len(p))], 1) + rng.normal(0, .30, (len(p), 3))
     menton = doux(v, 600, 690) * (1 - doux(np.abs(u - 518), 70, 170)) * w
-    long = np.where(mou, .0125, .0085 + .0065 * menton) * rng.uniform(.75, 1.2, len(p))
+    long = np.where(mou, .0155, .0120 + .0090 * menton) * rng.uniform(.75, 1.2, len(p))
     long *= np.where((w < .45) & (pv < 560), .75, 1)
-    G, N = pousse(T, p, n, prior, long, 5, np.full(len(p), .0004), .0016 + .0040 * menton + .0016 * mou, np.full(len(p), .12), .55, np.full(len(p), .00045), .012, rng)
+    G, N = pousse(T, p, n, prior, long, 5, np.full(len(p), .0004), .0022 + .0040 * menton + .0026 * mou, np.full(len(p), .12), .50, np.full(len(p), .0009), .013, rng)
     _, c = gris(p, n)
     g = c.mean(1, keepdims=True)
-    c = lineaire(np.clip((g + (c - g) * .45) * .62 + np.array((.84, .80, .74)) * .38, 0, 1)) * .62 * rng.uniform(.6, 1.15, (len(p), 1))
-    P["brins"].append(brins("abel_brins_barbe", G, N, 6, .0016, .0009, .000046, c, rng, mb, .0007))
-    sel = np.flatnonzero(v < 712)
-    sel = sel[repartit(G[sel, 0], 1150, rng)]
-    cart.append(cartes("abel_cartes_barbe", G[sel], N[sel], .0085, c[sel], rng, m, 3, .05))
+    c = lineaire(np.clip((g + (c - g) * .45) * .62 + np.array((.84, .80, .74)) * .38, 0, 1)) * .66 * rng.uniform(.40, 1.45, (len(p), 1))
+    P["brins"].append(brins("abel_brins_barbe", G, N, 4, .0017, .0015, .000088, c, rng, mb, .0009))
+    sel = np.flatnonzero((v < 712) & ((w > .45) | (pv < 690)))
+    sel = sel[repartit(G[sel, 0], 1500, rng)]
+    cart.append(cartes("abel_cartes_barbe", G[sel], N[sel], .0098, c[sel], rng, mp, 3))
 
     # ---------------------------------------------------------------- sourcils
     arcs = [np.array(a, float) for a in (((487, 336), (455, 322), (415, 316), (375, 322), (338, 344)), ((547, 333), (580, 318), (622, 312), (662, 320), (694, 344)))]
@@ -392,8 +453,8 @@ def construit(P):
     G, N = pousse(T, p, n, prior, rng.uniform(.007, .013, len(p)), 4, np.full(len(p), .0003), np.full(len(p), .0022), np.full(len(p), .05), .35, np.full(len(p), .0002), .01, rng)
     c = lineaire(np.clip(T.couleur(p, n) * .75 + np.array((.50, .46, .41)) * .25, 0, 1))
     P["brins"].append(brins("abel_brins_sourcils", G, N, 2, .0005, .0004, .000045, c, rng, mb, .0004))
-    sel = rng.permutation(len(G))[:170]
-    cart.append(cartes("abel_cartes_sourcils", G[sel], N[sel], .0042, c[sel], rng, ms, 2, .05))
+    sel = rng.permutation(len(G))[:260]
+    cart.append(cartes("abel_cartes_sourcils", G[sel], N[sel], .0050, c[sel], rng, ms, 2))
     for o in cart:
         C.rigide(o, "head", rig)
         o.hide_render = True                                   # gros plans en brins ; les cartes sortent dans le GLB et le FBX

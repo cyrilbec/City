@@ -121,7 +121,7 @@ def matiere_peau(nom, base, normale, rug, force=.8):
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = rug
-    b.inputs["Subsurface Weight"].default_value = .12
+    b.inputs["Subsurface Weight"].default_value = .07
     b.inputs["Subsurface Radius"].default_value = (1.0, .4, .22)
     b.inputs["Subsurface Scale"].default_value = .0035
     t, n, nm = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeNormalMap")
@@ -172,7 +172,7 @@ def tete(P, refait=True):
             k = 1 - visage_doux(np.hypot((u - eu) / 40, (v - 364) / 13), .75, 1.05)
             k = (k * (w > .2))[:, None]
             col = col * (1 - k) + np.array((.60, .40, .34)) * k
-        col = np.clip(col * np.clip(g, .80, 1.18)[:, None], 0, 1)
+        col = np.clip(col * np.array((.98, .955, .925)) * np.clip(g, .80, 1.18)[:, None], 0, 1)
         px = C.lit_image(src / "T_Face_Basecolor.png")[..., :3]
         if px.shape[0] != t:
             px = np.repeat(np.repeat(px, t // px.shape[0], 0), t // px.shape[0], 1)
@@ -190,7 +190,7 @@ def tete(P, refait=True):
     dep = h * oe
     ar = np.array([e.vertices[:] for e in me.edges])
     nb = np.bincount(ar.ravel(), minlength=len(q))
-    for _ in range(2):                                         # sans pincement entre rangées de points
+    for _ in range(1):                                         # sans pincement entre rangées de points
         som = np.bincount(ar[:, 0], dep[ar[:, 1]], len(q)) + np.bincount(ar[:, 1], dep[ar[:, 0]], len(q))
         dep = (dep + som / np.maximum(nb, 1)) / 2
     q = q + N * (dep * 1.7)[:, None]
@@ -198,7 +198,7 @@ def tete(P, refait=True):
     M = Matrix.Translation((0, 0, dz)) @ Matrix.Diagonal((s, s, s, 1))
     me.transform(M)
     me.update()
-    me.materials[0] = matiere_peau("M_Abel_Peau_Tete", base, norm, .52)
+    me.materials[0] = matiere_peau("M_Abel_Peau_Tete", base, norm, .60)
     A = np.array(M)
     for k in list(T):
         T[k] = (np.array(T[k][0]) @ A[:3, :3].T + A[:3, 3], *T[k][1:]) if T[k] and len(T[k][0]) else T[k]
@@ -237,10 +237,10 @@ def texture_oeil(dst, n=1024):
     j = np.clip(((y / R * .5 + .5) * m).astype(int), 0, m - 1)
     iris = ir[j, i] ** 1.0
     g = iris.mean(-1, keepdims=True)
-    iris = (g + (iris - g) * .13) * np.array((.98, 1.0, .99)) * (.46 + .34 * visage_doux(-y / R, -.6, .9))[..., None]
+    iris = (g + (iris - g) * .13) * np.array((.98, 1.0, .99)) * (.50 + .32 * visage_doux(-y / R, -.6, .9))[..., None]
     iris *= (1 - .55 * visage_doux(r / R, .80, 1.0))[..., None]
     k = sc.shape[0]
-    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.80, .74, .70))
+    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.82, .765, .725))
     bord = visage_doux(r, .20, .42)[..., None]
     blanc = blanc * (1 - bord * np.array((.22, .42, .44)))
     veine = np.clip(np.sin(a * 9 + 5 * np.sin(r * 23) + 3 * np.sin(a * 4 + r * 31)) - .97, 0, 1) * 33 * visage_doux(r, .22, .36)

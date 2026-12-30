@@ -122,3 +122,5 @@ Kimodo et IK sur le squelette MetaHuman ; yeux, cheveux et barbe de MetaHuman ; 
 | 30/12 | Cartes de poils en mosaïque dans Unreal. | Normales copiées de la peau à l'export, et `TwoSidedSign` dans la matière. |
 | 30/12 | Animation écrasée dans Unreal : os remis en cm sans rafraîchir la pose. | `update_tag()` avant l'export ; relire le FBX. |
 | 30/12 | LODSync : tête comme pilote = LOD4 à 2,5 m ; et hors écran la vue n'est pas dessinée, le LOD reste à 0. | Piloter par la tenue ; photographier à chaque distance pour mesurer. |
+| 30/12 | Profil faux alors que la face était bonne ; rides presque absentes. | Mesurer le contour du profil contre la planche, en millimètres ; lire les rides sur la tête nue blanche, sans barbe. |
+| 30/12 | Matière jamais enregistrée dans Unreal : invisible dans l'éditeur, visible en lançant la carte avec `-game`. | Toujours finir par un lancement `-game` et chercher `LoadErrors` dans le journal. |

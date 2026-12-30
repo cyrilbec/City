@@ -14,7 +14,8 @@ l'utilisateur** : résultats supprimés à sa demande (éléments, assemblage, e
 
 **Repris le 30/12 dans Blender, sans TRELLIS** (demande de l'utilisateur, puis cahier MetaHuman) : `blender/abel/`, `unreal/scripts/abel_import.py`.
 Modèle texturé, 15 pièces à 8 LOD, FBX, GLB, import dans un projet d'essai séparé et calage MetaHuman local : faits. Détail et tests :
-`E:\Cities\personnages\Abel\modele\COMPTE_RENDU.md`. **Reste** : ressemblance à juger par l'utilisateur ; rig facial (service en ligne d'Epic, accord
+`E:\Cities\personnages\Abel\modele\COMPTE_RENDU.md`. Visage, cheveux et chapeau corrigés sur les planches (5 passes), carte de démo `L_Abel_Demo`.
+**Reste** : dans Unreal, cheveux trop blancs, liseré sombre à la racine et rides trop marquées ; ressemblance à juger par l'utilisateur ; rig facial (service en ligne d'Epic, accord
 à demander) puis A02 à A04 ; locomotion, prises, migration, performances ; ballot réduit et casquette ; projet cible `RacingGame` introuvable.
 
 ## Relief, train de montagne et grande arche (28/12, demandés par l'utilisateur)

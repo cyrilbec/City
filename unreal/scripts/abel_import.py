@@ -17,6 +17,7 @@ D = Path(os.environ.get("VC_ABEL") or "E:/Cities/personnages/Abel/modele")
 ETAPES = (os.environ.get("VC_ABEL_ETAPES") or "import,carte,vues,simule").split(",")
 R = "/Game/Characters/Abel"
 CARTE = R + "/Maps/L_Abel_Validation"
+DEMO = R + "/Maps/L_Abel_Demo"
 M = json.loads((D / "Abel_manifeste.json").read_text(encoding="utf8"))
 EAL, MEL = unreal.EditorAssetLibrary, unreal.MaterialEditingLibrary
 AT = unreal.AssetToolsHelpers.get_asset_tools()
@@ -74,6 +75,7 @@ def maitre(nom, genre):
             c.set_editor_property("r", v)
             MEL.connect_material_property(c, "", prop)
         MEL.recompile_material(m)
+        EAL.save_loaded_asset(m)
         return m
     blanc = unreal.load_asset("/Engine/EngineResources/WhiteSquareTexture")
     tc = N(unreal.MaterialExpressionTextureSampleParameter2D, -900, 0)
@@ -262,7 +264,7 @@ def animation():
 def nettoie():
     """Du plus dépendant au moins dépendant : un Blueprint encore posé dans la carte refuse d'être supprimé."""
     unreal.AssetRegistryHelpers.get_asset_registry().search_all_assets(True)
-    for a in (CARTE, R + "/Sequences/LS_Abel_Amplitude", R + "/BP_Abel", R + "/BP_Abel_Equipe"):
+    for a in (CARTE, DEMO, R + "/Sequences/LS_Abel_Amplitude", R + "/BP_Abel", R + "/BP_Abel_Equipe"):
         if EAL.does_asset_exist(a) and not EAL.delete_asset(a):
             ecart("suppression refusée", a)
     unreal.SystemLibrary.collect_garbage()
@@ -345,13 +347,13 @@ def pose_abel(x, equipe, lod=0, yaw=0.0):
         c.set_editor_property("forced_lod_model", lod + 1)
 
 
-def carte():
-    if EAL.does_asset_exist(CARTE):
-        EAL.delete_asset(CARTE)
-    LES.new_level(CARTE)
+def decor(carte_, sol_m=60):
+    if EAL.does_asset_exist(carte_):
+        EAL.delete_asset(carte_)
+    LES.new_level(carte_)
     sol = EAS.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, 0))
     sol.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
-    sol.set_actor_scale3d(unreal.Vector(60, 60, 1))
+    sol.set_actor_scale3d(unreal.Vector(sol_m, sol_m, 1))
     sol.static_mesh_component.set_material(0, unreal.load_asset("/Engine/BasicShapes/BasicShapeMaterial"))
     s = EAS.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 500), unreal.Rotator(0, -38, -125))
     s.light_component.set_editor_property("intensity", 5.5)
@@ -374,6 +376,21 @@ def carte():
         q.set_editor_property("override_" + k, True)
         q.set_editor_property(k, x)
     v.set_editor_property("settings", q)
+
+
+def demo():
+    """L_Abel_Demo : tête nue, équipé, et équipé animé ; à ouvrir avec -game, départ à hauteur d'homme devant eux."""
+    decor(DEMO, 2000)
+    pose_abel(-170, False)
+    pose_abel(0, True)
+    a = EAS.spawn_actor_from_object(unreal.load_asset(f"{R}/BP_Abel_Equipe"), unreal.Vector(230, 0, 0))
+    a.set_actor_label("Abel_anime")
+    EAS.spawn_actor_from_class(unreal.PlayerStart, unreal.Vector(30, 250, 160), unreal.Rotator(0, 0, -90))
+    LES.save_current_level()
+
+
+def carte():
+    decor(CARTE)
     pose_abel(0, False)
     pose_abel(260, True)
     for k in range(8):
@@ -502,10 +519,18 @@ try:
         animation()
         blueprint(False)
         blueprint(True)
+    if "cornee" in ETAPES:                                                       # répare la seule matière de la cornée
+        n = R + "/Materials/M_Abel_Maitre_cornee"
+        i = unreal.load_asset(R + "/Materials/MI_Abel_Cornee")
+        MEL.set_material_instance_parent(i, unreal.load_asset(n) if EAL.does_asset_exist(n) else maitre("M_Abel_Maitre_cornee", "cornee"))
+        MEL.update_material_instance(i)
+        EAL.save_loaded_asset(i, False)
     if "bp" in ETAPES:
         nettoie()
         blueprint(False)
         blueprint(True)
+    if "carte" in ETAPES or "demo" in ETAPES:
+        demo()
     if "carte" in ETAPES:
         carte()
     else:

@@ -108,7 +108,8 @@ def sculpte(T):
     for cle in ("eyelashes", "denture", "bord"):
         if T.get(cle) and len(T[cle][0]):
             T[cle] = (f(np.array(T[cle][0], float)), *T[cle][1:])
-    q = plisse(nez(q), yeux)
+    oy = float(np.mean([(c + d)[1] for _, c, d in yeux.values()]))
+    q = plisse(profil(nez(q), oy), yeux)
     T["head"] = (q, *T["head"][1:])
     T["eyelashes"] = (plisse(np.array(T["eyelashes"][0], float), yeux), *T["eyelashes"][1:])
     return T
@@ -118,9 +119,24 @@ def plisse(q, yeux):
     """Regard un peu plissé : paupière haute abaissée, basse remontée, en glissant sur le globe."""
     for e, c0, d in yeux.values():
         c = c0 + d
-        for dz, amp, ray in ((.0062, -.0021, .0165), (-.0060, .0011, .0140)):
+        for dz, amp, ray in ((.0062, -.0011, .0165), (-.0060, .0006, .0140)):
             k = cloche(np.hypot((q[:, 0] - c[0]) * .85, q[:, 2] - c[2] - dz), ray) * (q[:, 1] < c[1] + .004)
             q[:, 2] += amp * k
+    return q
+
+
+# écart mesuré avec le contour du profil 07 (v de la face, m ; positif = notre surface avançait trop), et demi-largeur touchée
+PROFIL = np.array([(296, 0, .040), (332, -.0027, .040), (344, -.0030, .034), (356, -.0006, .020), (368, .0012, .013), (380, .0028, .012), (392, .0039, .012), (404, .0043, .012),
+                   (416, .0037, .013), (428, .0028, .014), (440, .0009, .015), (452, -.0010, .016), (464, -.0024, .017), (476, -.0018, .018), (488, -.0007, .018), (500, 0, .018)])
+
+
+def profil(q, oy):
+    """Arête presque droite, bout plein et rond, arcade plus avancée : contour du profil suivi au millimètre."""
+    v = (YEUX_Z - q[:, 2]) / PXF + VF
+    d, l = np.interp(v, PROFIL[:, 0], PROFIL[:, 1], 0, 0), np.interp(v, PROFIL[:, 0], PROFIL[:, 2])
+    x0 = planche_vers_m(520, 400)[0]
+    k = np.exp(-((q[:, 0] - x0) / l) ** 2 * 1.1) * (q[:, 1] < oy + .012)
+    q[:, 1] += d * k
     return q
 
 
@@ -143,7 +159,7 @@ def nez(q):
     y = q[(abs(q[:, 0] - x) < .004) & (abs(q[:, 2] - z) < .004), 1].min()
     k = cloche(np.linalg.norm(q - (x, y + .006, z), axis=1), .018)
     q[:, 2] -= .0022 * k
-    q[:, 0] += (q[:, 0] - x) * .10 * k
+    q[:, 0] += (q[:, 0] - x) * .17 * k
     return q
 
 
@@ -223,35 +239,55 @@ def poids_vues(N, P, oeil_y):
 
 def relief(q, N, oeil_y, z_dec=0.0):
     """Hauteur des rides en mètres (négatif = sillon) lue sur les planches blanches 08, par sommet."""
-    px = lit("08_BLANC_VISAGE_YEUX.png")
-    F, G = tuile(px, 2, 2).mean(2), tuile(px, 514, 2).mean(2)
+    F, G = lit("09_TETE_NUE_HD.png").mean(2), tuile(lit("08_BLANC_VISAGE_YEUX.png"), 514, 2).mean(2)
 
     def hauteur(t):
         return np.clip(flou(t, 1) - flou(t, 7), -.14, .10)
     z = q[:, 2] - z_dec
     u, v = q[:, 0] / PXF + UF, (YEUX_Z - z) / PXF + VF
-    hf = echantillonne(hauteur(F), u, v)[:, 0]
+    # tête nue 09, calée sur la face 07 par les yeux, le nez et la bouche ; plis fins et bourrelets
+    H = 1.6 * np.clip(flou(F, 1) - flou(F, 9), -.20, .10) + 1.0 * np.clip(flou(F, 4) - flou(F, 24), -.16, .12)
+    hf = echantillonne(H, (521.5 + (u - 514) / .83) * 1000 / 1024, (370 + (v - 364) / .83) * 1000 / 1024)[:, 0]
     pu, pv = cale_profil(np.column_stack([q[:, 0], q[:, 1], z]), oeil_y)(q[:, 1], z)
     hp = echantillonne(hauteur(G), pu, pv)[:, 0]
     w = poids_vues(N, q, oeil_y)
     cote = np.clip((np.abs(N[:, 0]) - .35) / .3, 0, 1)
-    h = hf * w + hp * (1 - w) * cote
+    bas = np.clip((500 - v) / 25, 0, 1)
+    menton = np.clip((735 - v) / 40, 0, 1) * np.clip((np.hypot((u - 521) / 100, (v - 578) / 30) - .9) / .4, 0, 1)      # la tête nue 09 n'a pas de barbe : plis des joues gardés
+    h = hf * w * np.maximum(bas, menton) + hp * (1 - w) * cote * bas
     # peau seulement : ni cheveux, ni barbe, ni sourcils, ni bord des yeux, ni oreilles
-    peau = np.clip((v - 175) / 30, 0, 1) * np.clip((500 - v) / 25, 0, 1)
+    peau = np.clip((v - 165) / 30, 0, 1) * np.clip((735 - v) / 25, 0, 1)
     cou = np.clip((v - 760) / 20, 0, 1) * np.clip((960 - v) / 40, 0, 1) * (N[:, 1] < -.2)
     peau = np.maximum(peau, cou * .8)
     peau *= 1 - np.clip((np.abs(q[:, 0]) - .060) / .008, 0, 1)
     for eu in (415, 613):
-        peau *= np.clip((np.hypot((u - eu) / 62, (v - 366) / 24) - .85) / .35, 0, 1)
+        peau *= np.clip((np.hypot((u - eu) / 62, (v - 366) / 21) - .85) / .35, 0, 1)
         peau *= np.clip((np.hypot((u - eu) / 90, (v - 326) / 24) - .8) / .4, 0, 1)
     peau *= np.clip((np.hypot((u - 521) / 75, (v - 500) / 22) - .85) / .3, 0, 1)
-    return h * peau * .0105
+    peau *= 1 - .60 * np.clip(1.6 - np.hypot((u - 521) / 62, (v - 440) / 70), 0, 1)          # nez : pores et taches, pas des bosses
+    peau *= 1 - .40 * np.clip((v - 440) / 40, 0, 1)
+    return .0021 * np.tanh(h * peau * .0135 / .0021)                                       # pas de crevasse aux ailes du nez
+
+
+def eclaire(t, yeux, r):
+    """Retire l'ombre de la photo : forte dans les orbites, légère ailleurs (le volume refait la sienne)."""
+    h, l = t.shape[:2]
+    y, x = np.mgrid[0:h, 0:l]
+    x, y = (x + .5) * 1000 / l, (y + .5) * 1000 / h
+    L = flou(t.mean(2), 14)
+    joue = np.median(t.mean(2)[int(.43 * h):int(.47 * h), int((yeux[0][0] - 25) * l / 1000):int((yeux[0][0] + 45) * l / 1000)])
+    m = np.zeros((h, l))
+    for a, b in yeux:
+        m = np.maximum(m, np.clip(1.5 - np.hypot((x - a) / r[0], (y - b) / r[1]), 0, 1))
+    peau = np.clip((y - 200) / 40, 0, 1) * np.clip((500 - y) / 40, 0, 1)
+    g = np.clip(joue / np.maximum(L, .05), .85, 1.9) ** ((.80 * m + .30 * (1 - m)) * peau)
+    return np.clip(t * g[..., None], 0, 1).astype(np.float32)
 
 
 def couleur(P, N, oeil_y, z_dec=0.0):
     """Couleur sRGB projetée par point (P dans le repère du corps), et masque poil (0 peau, 1 poil)."""
     px = lit("07_COULEUR_VISAGE.png")
-    F, G = tuile(px, 2, 2), tuile(px, 1026, 2)
+    F, G = eclaire(tuile(px, 2, 2), ((415, 358), (613, 358)), (105, 58)), eclaire(tuile(px, 1026, 2), ((285, 362),), (85, 60))
     z = P[:, 2] - z_dec
     u, v = P[:, 0] / PXF + UF, (YEUX_Z - z) / PXF + VF
     q = np.column_stack([P[:, 0], P[:, 1], z])
