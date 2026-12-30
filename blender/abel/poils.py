@@ -249,16 +249,23 @@ def calotte(nom, P, T, cuir):
         mord = np.zeros(len(p), bool)
         mord[ar[~k].ravel()] = True
         ok &= ~mord
+    prof = np.zeros(len(p))                                      # 0 au bord : la lisière plonge dans la peau, sans marche ni liseré
+    dedans = ok.copy()
+    for _ in range(4):
+        prof += dedans
+        mord = np.zeros(len(p), bool)
+        mord[ar[~dedans[ar].all(1)].ravel()] = True
+        dedans &= ~mord
     bm = bmesh.new()
     bm.from_mesh(me)
     bm.verts.ensure_lookup_table()
     for v in bm.verts:
-        v.co += v.normal * .0016
+        v.co += v.normal * (-.0014 + .0030 * float(np.clip((prof[v.index] - 1) / 3, 0, 1)))
     bmesh.ops.delete(bm, geom=[bm.verts[i] for i in np.flatnonzero(~ok)], context="VERTS")
     bm.to_mesh(me)
     bm.free()
     me.materials.clear()
-    me.materials.append(C.matiere_simple("M_Abel_Calotte", (.17, .16, .145), .85))
+    me.materials.append(C.matiere_simple("M_Abel_Calotte", (.30, .275, .245), .9))
     for q in me.polygons:
         q.material_index = 0
     o.vertex_groups.clear()
@@ -427,32 +434,35 @@ def construit(P):
     g = c.mean(1, keepdims=True)
     c = lineaire(np.clip((g + (c - g) * .45) * .62 + np.array((.84, .80, .74)) * .38, 0, 1)) * .66 * rng.uniform(.40, 1.45, (len(p), 1))
     P["brins"].append(brins("abel_brins_barbe", G, N, 4, .0017, .0015, .000088, c, rng, mb, .0009))
-    sel = np.flatnonzero((v < 712) & ((w > .45) | (pv < 690)))
+    seul = np.array([np.partition(np.linalg.norm(G[:, 0] - g, axis=1), 12)[12] for g in G[:, 0]])       # touffes isolées en haut des joues : des pastilles en jeu
+    sel = np.flatnonzero((v < 712) & ((w > .45) | (pv < 690)) & (seul < np.quantile(seul, .86)))
     sel = sel[repartit(G[sel, 0], 1500, rng)]
     cart.append(cartes("abel_cartes_barbe", G[sel], N[sel], .0098, c[sel], rng, mp, 3))
 
     # ---------------------------------------------------------------- sourcils
-    arcs = [np.array(a, float) for a in (((487, 336), (455, 322), (415, 316), (375, 322), (338, 344)), ((547, 333), (580, 318), (622, 312), (662, 320), (694, 344)))]
+    arcs = [np.array(a, float) for a in (((487, 336), (455, 322), (415, 316), (375, 320), (342, 335)), ((547, 333), (580, 318), (622, 312), (662, 318), (690, 335)))]
 
     def sour(p, n):
         u, v, _, _, w = infos(p, n)
         r = np.zeros(len(p))
         for a in arcs:
             o = np.argsort(a[:, 0])
-            va = np.interp(u, a[o, 0], a[o, 1])
+            va = np.interp(u, a[o, 0], a[o, 1]) + 3
             t = np.abs(u - a[0, 0]) / abs(a[-1, 0] - a[0, 0])
-            ep = 13 - 6 * t
+            ep = 12.5 - 6 * t
             r = np.maximum(r, (u > a[:, 0].min()) * (u < a[:, 0].max()) * (1 - doux(np.abs(v - va), ep * .7, ep)))
         return r * (w > .2)
 
-    p, n = T.tire(1500, sour, rng)
+    p, n = T.tire(1250, sour, rng)
     u, v, *_ = infos(p, n)
     s = np.sign(u - 518)
     t = np.clip((np.abs(u - 518) - 30) / 150, 0, 1)
     prior = np.stack([s * (.35 + .8 * t), -.25 * np.ones(len(p)), .75 - 1.15 * t], 1) + rng.normal(0, .15, (len(p), 3))
     G, N = pousse(T, p, n, prior, rng.uniform(.007, .013, len(p)), 4, np.full(len(p), .0003), np.full(len(p), .0022), np.full(len(p), .05), .35, np.full(len(p), .0002), .01, rng)
-    c = lineaire(np.clip(T.couleur(p, n) * .72 + np.array((.56, .51, .45)) * .28, 0, 1)) * rng.choice((.38, .65, 1.0, 2.1), (len(p), 1), p=(.3, .3, .2, .2))
-    P["brins"].append(brins("abel_brins_sourcils", G, N, 2, .0010, .0013, .000065, c, rng, mb, .0008))
+    c = T.couleur(p, n)
+    c = c.mean(1, keepdims=True) + (c - c.mean(1, keepdims=True)) * .45
+    c = lineaire(np.clip(c * .60 + np.array((.66, .58, .49)) * .40, 0, 1)) * rng.choice((.36, .68, 1.35, 3.2), (len(p), 1), p=(.28, .30, .22, .20))
+    P["brins"].append(brins("abel_brins_sourcils", G, N, 2, .0009, .0011, .000075, c, rng, mb, .0008))
     sel = rng.permutation(len(G))[:260]
     cart.append(cartes("abel_cartes_sourcils", G[sel], N[sel], .0050, c[sel], rng, ms, 2))
     for o in cart:
