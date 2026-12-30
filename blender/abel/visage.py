@@ -142,6 +142,9 @@ def profil(q, oy):
     x0 = planche_vers_m(520, 400)[0]
     k = np.exp(-((q[:, 0] - x0) / l) ** 2 * 1.1) * (q[:, 1] < oy + .012)
     q[:, 1] += d * k
+    # creux sous l'arcade un peu rempli : ombre douce comme sur la face 07
+    a = np.abs(q[:, 0] - x0) / PXF
+    q[:, 1] -= .0008 * np.exp(-((v - 340) / 9) ** 2) * np.clip((a - 32) / 25, 0, 1) * np.clip((170 - a) / 40, 0, 1) * (q[:, 1] < oy + .02)
     return q
 
 
@@ -174,9 +177,12 @@ def affine_nez(q):
     f = np.interp(v, (395, 430, 455, 495, 512, 530), (0, .10, .13, .12, .07, 0))
     k = 1 - np.clip((np.abs(u) - 62) / 45, 0, 1)
     q[:, 0] -= (q[:, 0] - x0) * f * k * k * (3 - 2 * k) * (q[:, 1] < .02)
-    for s in (-1, 1):                                                       # ailes un peu plus basses, narines ouvertes
-        k = np.exp(-((u - s * 46) / 17) ** 2 - ((v - 482) / 17) ** 2) * (q[:, 1] < .02)
-        q[:, 2] -= .0004 * k
+    for s in (-1, 1):                                                       # bord des narines relevé : elles s'ouvrent de face
+        k = np.exp(-((u - s * 31) / 13) ** 2 - ((v - 489) / 9) ** 2) * (q[:, 1] < .02)
+        q[:, 2] += .0024 * k
+        k = np.exp(-((u - s * 54) / 13) ** 2 - ((v - 491) / 11) ** 2) * (q[:, 1] < .02)            # aile ronde, un peu plus basse
+        q[:, 2] -= .0019 * k
+        q[:, 0] += s * .0012 * k
     return q
 
 
@@ -264,7 +270,10 @@ def relief(q, N, oeil_y, z_dec=0.0):
     u, v = q[:, 0] / PXF + UF, (YEUX_Z - z) / PXF + VF
     # tête nue 09, calée sur la face 07 par les yeux, le nez et la bouche ; plis fins et bourrelets
     H = 1.6 * np.clip(flou(F, 1) - flou(F, 9), -.20, .10) + 1.0 * np.clip(flou(F, 4) - flou(F, 24), -.16, .12)
-    hf = echantillonne(H, (521.5 + (u - 514) / .83) * 1000 / 1024, (370 + (v - 364) / .83) * 1000 / 1024)[:, 0]
+    H7 = lit("07_COULEUR_VISAGE.png")
+    H7 = tuile(H7, 2, 2).mean(2)
+    H7 = 1.5 * np.clip(flou(H7, 1) - flou(H7, 5), -.12, .08)             # rides de la photo elle-même : pile sous la couleur, jamais en double
+    hf = .80 * echantillonne(H7, u, v)[:, 0] + .35 * echantillonne(H, (521.5 + (u - 514) / .83) * 1000 / 1024, (370 + (v - 364) / .83) * 1000 / 1024)[:, 0]
     pu, pv = cale_profil(np.column_stack([q[:, 0], q[:, 1], z]), oeil_y)(q[:, 1], z)
     hp = echantillonne(hauteur(G), pu, pv)[:, 0]
     w = poids_vues(N, q, oeil_y)
@@ -282,6 +291,7 @@ def relief(q, N, oeil_y, z_dec=0.0):
         peau *= np.clip((np.hypot((u - eu) / 90, (v - 326) / 24) - .8) / .4, 0, 1)
     peau *= np.clip((np.hypot((u - 521) / 75, (v - 500) / 22) - .85) / .3, 0, 1)
     peau *= 1 - .60 * np.clip(1.6 - np.hypot((u - 521) / 62, (v - 440) / 70), 0, 1)          # nez : pores et taches, pas des bosses
+    peau *= 1 - .40 * np.clip((np.abs(u - 520) - 125) / 25, 0, 1) * (v < 480)                          # patte d'oie plus douce
     peau *= 1 - .75 * np.clip(1.7 - np.hypot((np.abs(u - 520) - 78) / 34, (v - 478) / 48), 0, 1)        # sillon à l'aile du nez : déjà dans la photo
     peau *= 1 - .85 * np.clip(1.6 - np.hypot((u - 519) / 38, (v - 340) / 24), 0, 1)                     # racine du nez : pas de marche
     peau *= 1 - .40 * np.clip((v - 440) / 40, 0, 1)
@@ -299,8 +309,18 @@ def eclaire(t, yeux, r):
     for a, b in yeux:
         m = np.maximum(m, np.clip(1.5 - np.hypot((x - a) / r[0], (y - b) / r[1]), 0, 1))
     peau = np.clip((y - 200) / 40, 0, 1) * np.clip((500 - y) / 40, 0, 1)
-    g = np.clip(joue / np.maximum(L, .05), .85, 1.9) ** ((.80 * m + .30 * (1 - m)) * peau)
-    return np.clip(t * g[..., None], 0, 1).astype(np.float32)
+    m = m * (1 - .55 * np.clip((356 - y) / 14, 0, 1))                          # au-dessus de la paupière, l'ombre de la planche reste
+    if len(yeux) == 2:                                                      # ailes du nez : leur ombre est aussi dans la photo
+        for a in (462, 577):
+            m = np.maximum(m, .9 * np.clip(1.5 - np.hypot((x - a) / 26, (y - 472) / 34), 0, 1))
+    g = np.clip(joue / np.maximum(L, .05), .85, 2.4) ** ((1.0 * m + .45 * (1 - m)) * peau)
+    r_ = t * g[..., None]
+    pj = t[int(.42 * h):int(.46 * h), int((yeux[0][0] - 25) * l / 1000):int((yeux[0][0] + 45) * l / 1000)].reshape(-1, 3)
+    teint = np.median(pj, 0) / np.median(pj, 0).mean()                       # une ombre éclaircie garde un rouge trop fort : retour au teint de la joue
+    teint = 1 + (teint - 1) * (1 - .12 * m[..., None])
+    k = np.clip((g - 1.03) / .4, 0, .95)[..., None]
+    r_ = r_ * (1 - k) + r_.mean(2, keepdims=True) * teint * k
+    return np.clip(r_, 0, 1).astype(np.float32)
 
 
 def couleur(P, N, oeil_y, z_dec=0.0):

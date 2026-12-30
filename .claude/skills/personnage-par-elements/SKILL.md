@@ -123,4 +123,6 @@ Kimodo et IK sur le squelette MetaHuman ; yeux, cheveux et barbe de MetaHuman ; 
 | 30/12 | Animation écrasée dans Unreal : os remis en cm sans rafraîchir la pose. | `update_tag()` avant l'export ; relire le FBX. |
 | 30/12 | LODSync : tête comme pilote = LOD4 à 2,5 m ; et hors écran la vue n'est pas dessinée, le LOD reste à 0. | Piloter par la tenue ; photographier à chaque distance pour mesurer. |
 | 30/12 | Profil faux alors que la face était bonne ; rides presque absentes. | Mesurer le contour du profil contre la planche, en millimètres ; lire les rides sur la tête nue blanche, sans barbe. |
+| 30/12 | Animation réimportée par-dessus l'ancienne : elle perd son squelette, le personnage reste figé sans aucune erreur. | Supprimer le fichier de l'animation avant l'import, contrôler son squelette, regarder une pose animée après chaque import. |
+| 30/12 | Rougeurs et ombres trop fortes : les ombres de la photo étaient restées dans la couleur de la peau. | Comparer couleur et clarté zone par zone avec la planche, avant de toucher à la forme. |
 | 30/12 | Matière jamais enregistrée dans Unreal : invisible dans l'éditeur, visible en lançant la carte avec `-game`. | Toujours finir par un lancement `-game` et chercher `LoadErrors` dans le journal. |

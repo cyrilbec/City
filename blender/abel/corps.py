@@ -171,7 +171,7 @@ def tete(P, refait=True):
         for eu in (415, 613):
             k = 1 - visage_doux(np.hypot((u - eu) / 40, (v - 364) / 13), .75, 1.05)
             k = (k * (w > .2))[:, None]
-            col = col * (1 - k) + np.array((.60, .40, .34)) * k
+            col = col * (1 - k) + np.array((.62, .45, .39)) * k
         col = np.clip(col * np.array((.98, .955, .925)) * np.clip(g, .80, 1.18)[:, None], 0, 1)
         px = C.lit_image(src / "T_Face_Basecolor.png")[..., :3]
         if px.shape[0] != t:
@@ -237,10 +237,10 @@ def texture_oeil(dst, n=1024):
     j = np.clip(((y / R * .5 + .5) * m).astype(int), 0, m - 1)
     iris = ir[j, i] ** 1.0
     g = iris.mean(-1, keepdims=True)
-    iris = (g + (iris - g) * .09) * np.array((1.02, 1.03, .99)) * (.44 + .28 * visage_doux(-y / R, -.6, .9))[..., None]
+    iris = (g + (iris - g) * .09) * np.array((1.03, 1.02, .98)) * (.53 + .32 * visage_doux(-y / R, -.6, .9))[..., None]
     iris *= (1 - .12 * visage_doux(r / R, .78, 1.0))[..., None]
     k = sc.shape[0]
-    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.73, .675, .64))
+    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.91, .855, .82))
     bord = visage_doux(r, .20, .42)[..., None]
     blanc = blanc * (1 - bord * np.array((.22, .42, .44)))
     veine = np.clip(np.sin(a * 9 + 5 * np.sin(r * 23) + 3 * np.sin(a * 4 + r * 31)) - .97, 0, 1) * 33 * visage_doux(r, .22, .36)

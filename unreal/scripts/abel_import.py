@@ -105,7 +105,15 @@ def maitre(nom, genre):
         tn.set_editor_property("parameter_name", "Normale")
         tn.set_editor_property("texture", unreal.load_asset("/Engine/EngineMaterials/DefaultNormal"))
         tn.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
-        MEL.connect_material_property(tn, "RGB", P.MP_NORMAL)
+        if genre == "peau":                                                      # rides adoucies : la lumière d'Unreal les creuse plus que Blender
+            c3 = N(unreal.MaterialExpressionConstant3Vector, -900, 1300)
+            c3.set_editor_property("constant", unreal.LinearColor(.72, .72, 1, 1))
+            mn = N(unreal.MaterialExpressionMultiply, -600, 950)
+            MEL.connect_material_expressions(tn, "RGB", mn, "A")
+            MEL.connect_material_expressions(c3, "", mn, "B")
+            MEL.connect_material_property(mn, "", P.MP_NORMAL)
+        else:
+            MEL.connect_material_property(tn, "RGB", P.MP_NORMAL)
     if genre in ("tissu", "tex"):
         tr = N(unreal.MaterialExpressionTextureSampleParameter2D, -900, 1150)
         tr.set_editor_property("parameter_name", "RugositeCarte")
@@ -260,11 +268,15 @@ def animation():
     if not a:
         ecart("animation non importée")
         return
+    if not a.get_editor_property("skeleton"):
+        ecart("animation sans squelette : Abel resterait figé")
     res["animation_s"] = round(a.get_play_length(), 2)
 
 
 def nettoie():
     """Du plus dépendant au moins dépendant : un Blueprint encore posé dans la carte refuse d'être supprimé."""
+    # l'animation s'efface sur le disque, avant tout chargement : réimportée par-dessus, elle perdait son squelette (Abel figé, et suppression de la carte refusée)
+    (Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())) / "Characters/Abel/Animations/A_Abel_Amplitude.uasset").unlink(missing_ok=True)
     unreal.AssetRegistryHelpers.get_asset_registry().search_all_assets(True)
     for a in (CARTE, DEMO, R + "/Sequences/LS_Abel_Amplitude", R + "/BP_Abel", R + "/BP_Abel_Equipe"):
         if EAL.does_asset_exist(a) and not EAL.delete_asset(a):
@@ -349,7 +361,7 @@ def pose_abel(x, equipe, lod=0, yaw=0.0):
         c.set_editor_property("forced_lod_model", lod + 1)
 
 
-def decor(carte_, sol_m=60):
+def decor(carte_, sol_m=20000):
     if EAL.does_asset_exist(carte_):
         EAL.delete_asset(carte_)
     LES.new_level(carte_)
@@ -358,7 +370,8 @@ def decor(carte_, sol_m=60):
     sol.set_actor_scale3d(unreal.Vector(sol_m, sol_m, 1))
     sol.static_mesh_component.set_material(0, unreal.load_asset("/Engine/BasicShapes/BasicShapeMaterial"))
     s = EAS.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 500), unreal.Rotator(0, -38, -125))
-    s.light_component.set_editor_property("intensity", 5.5)
+    s.light_component.set_editor_property("intensity", 4.4)
+    s.light_component.set_editor_property("light_source_angle", 4.0)                # bord des ombres adouci, comme sous un voile de nuages
     s.light_component.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
     for yaw, i in ((70, 1.6), (200, .9)):                                           # appoints sans ombre : déboucher le dos et le côté sombre
         s = EAS.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 500), unreal.Rotator(0, -25, yaw))
@@ -370,7 +383,7 @@ def decor(carte_, sol_m=60):
     c = EAS.spawn_actor_from_class(unreal.SkyLight, unreal.Vector(0, 0, 300))
     c.light_component.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
     c.light_component.set_editor_property("real_time_capture", True)
-    c.light_component.set_editor_property("intensity", 1.6)
+    c.light_component.set_editor_property("intensity", 2.5)
     v = EAS.spawn_actor_from_class(unreal.PostProcessVolume, unreal.Vector(0, 0, 0))
     v.set_editor_property("unbound", True)
     q = v.get_editor_property("settings")
@@ -382,7 +395,7 @@ def decor(carte_, sol_m=60):
 
 def demo():
     """L_Abel_Demo : tête nue, équipé, et équipé animé ; à ouvrir avec -game, départ à hauteur d'homme devant eux."""
-    decor(DEMO, 2000)
+    decor(DEMO)
     pose_abel(-170, False)
     pose_abel(0, True)
     a = EAS.spawn_actor_from_object(unreal.load_asset(f"{R}/BP_Abel_Equipe"), unreal.Vector(230, 0, 0))
@@ -529,6 +542,7 @@ try:
         EAL.save_loaded_asset(i, False)
     if "bp" in ETAPES:
         nettoie()
+        animation()
         blueprint(False)
         blueprint(True)
     if "carte" in ETAPES or "demo" in ETAPES:
