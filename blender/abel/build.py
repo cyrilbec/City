@@ -72,7 +72,15 @@ def main():
         m.use_nodes = True
         m.node_tree.nodes["Principled BSDF"].inputs[0].default_value = (.55, .55, .55, 1)
         m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .8
-        bpy.context.view_layer.material_override = m
+        for x in bpy.data.materials:                             # tout blanc, en gardant le relief fin des cartes de normales et les iris
+            p = x.node_tree.nodes.get("Principled BSDF") if x.use_nodes else None
+            if p and x.name not in ("M_Abel_Oeil", "blanc", "sol_studio"):
+                for l in list(p.inputs["Base Color"].links) + list(p.inputs["Roughness"].links):
+                    x.node_tree.links.remove(l)
+                p.inputs["Base Color"].default_value = (.55, .55, .55, 1)
+                p.inputs["Roughness"].default_value = .8
+                p.inputs["Subsurface Weight"].default_value = 0
+                p.inputs["Sheen Weight"].default_value = 0
         for o in bpy.data.objects:                             # cils : lames sans transparence en blanc ; lumière plus rasante
             if o.name in ("abel_cils", "abel_cornee_G", "abel_cornee_D"):
                 o.hide_render = True

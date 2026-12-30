@@ -86,55 +86,79 @@ def mat_fourrure():
 
 # ------------------------------------------------------------------ chapeau
 def chapeau(P):
-    y0, z0 = .010, P["yeux"].z + .037
-    n = 56
+    """Feutre brun fatigué (planche 07) : bord large et ourlé, calotte pincée devant, lanière de cuir ; porté relevé, le regard dégagé."""
+    import poils
+    o = np.array((0, poils.CHAPEAU_Y, P["yeux"].z + poils.CHAPEAU_H))
+    a = -poils.CHAPEAU_PENTE
+    R_ = np.array(((1, 0, 0), (0, math.cos(a), -math.sin(a)), (0, math.sin(a), math.cos(a))))
+    n = 64
     th = 2 * math.pi * np.arange(n) / n                              # 0 = devant
     s, c = np.sin(th), np.cos(th)
-    tete = C.Surface(P["tete"])                                      # tour de tête mesuré sur le crâne, plus l'épaisseur des cheveux
-    T_ = np.array([max((tete.rayon((0, y0, z0 + h_), (math.sin(a), -math.cos(a), 0), .3)[0] - V((0, y0, z0 + h_))).length for h_ in (0, .02, .04)) for a in th]) + .0065
-    for _ in range(3):
-        T_ = np.maximum(T_, (np.roll(T_, 1) + T_ + np.roll(T_, -1)) / 3)
-    ax, ay = T_, T_
-    # profil : (facteur du tour, hauteur, avancée du bord)
+    tete = C.Surface(P["tete"])                                      # tour de tête mesuré dans le plan du chapeau, plus les cheveux
+
+    def rayon(t, h_):
+        d, q = R_ @ np.array((math.sin(t), -math.cos(t), 0)), o + R_ @ np.array((0, 0, h_))
+        k = tete.rayon(tuple(q), tuple(d), .3)
+        return float(np.linalg.norm(np.array(k[0]) - q)) if k and k[0] is not None else .08
+    T_ = np.array([max(rayon(t, h_) for h_ in (.004, .02, .04)) for t in th]) + .0075
+    for _ in range(4):
+        T_ = np.maximum(T_ * .9995, (np.roll(T_, 1) + T_ + np.roll(T_, -1)) / 3)
     G = []
-    for t in np.linspace(0, 1, 9):                                   # bord, de l'extérieur vers la calotte
-        e = .078 * (1 - t)
-        z = -.004 - .020 * (1 - t) ** 1.5 * (np.abs(c) ** 1.5) + .016 * (1 - t) ** 1.6 * np.abs(s) ** 2 + .0045 * (1 - t) * np.sin(3 * th + 1) + .003 * (1 - t) * np.sin(5 * th)
-        G.append(np.stack([s * (ax + e), y0 - c * (ay + e * 1.02), z0 + z], 1))
-    for t in np.linspace(.06, 1, 13):                                # calotte
-        k = 1 - .10 * t - .06 * t ** 3
-        if t > .86:
-            k = k * (1 - .28 * ((t - .86) / .14) ** 1.5)
-        x, y = s * ax * k, -c * ay * k
-        pince = np.exp(-((c - .72) / .33) ** 2) * np.clip(np.abs(s) / .5, 0, 1)
-        x = x * (1 - .30 * pince * doux(t, .35, .95))
-        z = .112 * t ** .92
-        G.append(np.stack([x + .0035 * t * np.sin(2 * th + 2), y0 + y, z0 + z + .006 * t * np.sin(th * 2 + .7)], 1))
+    for t in np.linspace(0, 1, 10):                                  # bord, de l'extérieur vers la calotte
+        k = 1 - t
+        e = (.081 + .006 * np.abs(s) - .017 * np.clip(-c, 0, 1) ** 2) * k + .0016 * k * np.sin(3 * th + .6)
+        z = np.where(c > 0, -.013, .012) * k ** 1.4 * np.abs(c) - .004 * k ** 1.5 * s ** 2 + .0022 * k * np.sin(3 * th + 1) + .0009 * k * np.sin(5 * th + 2) - .003 * t
+        G.append(np.stack([s * (T_ + e), -c * (T_ + e), z], 1))
+    for t in np.linspace(.06, 1, 15):                                # calotte
+        k = 1 - .09 * t - .035 * t ** 3
+        if t > .84:
+            k = k * (1 - .24 * ((t - .84) / .16) ** 1.8)
+        x, y = s * T_ * k, -c * T_ * k
+        pince = np.exp(-((np.abs(th - np.where(th > math.pi, 2 * math.pi, 0)) - .62) / .36) ** 2)       # deux creux de part et d'autre du devant
+        m = 1 - .20 * pince * doux(t, .30, .92)
+        z = (.100 + .022 * np.clip(-c, 0, 1) ** 1.2) * t ** .92 + .010 * t ** 3 * np.exp(-(th - np.where(th > math.pi, 2 * math.pi, 0)) ** 2 / .12)
+        G.append(np.stack([x * m + .0030 * t * np.sin(2 * th + 2), y * (1 - .10 * pince * doux(t, .3, .9)), z + .005 * t * np.sin(th * 2 + .7)], 1))
     haut = G[-1]
-    for t in (.78, .55, .32, .12):                                   # fente du dessus, cabossée
+    for t in (.80, .58, .36, .14):                                   # creux du dessus, en goutte
         q = haut * 1.0
-        cen = np.array((.002, y0 - .004, 0))
-        q[:, :2] = cen[:2] + (haut[:, :2] - cen[:2]) * t
-        creux = .026 * (1 - t ** 2) * (.75 + .35 * c * t)
-        q[:, 2] = haut[:, 2] * t + (z0 + .112) * (1 - t) - creux
+        cen = np.array((.002, .006))
+        q[:, :2] = cen + (haut[:, :2] - cen) * t
+        q[:, 2] = haut[:, 2] * t + .102 * (1 - t) - .030 * (1 - t ** 2) * (.80 + .30 * c * t)
         G.append(q)
     G = np.stack(G)
-    G += .0011 * np.sin(G[..., [1, 2, 0]] * 95)                       # feutre fatigué
+    for _ in range(5):                                               # arête du dessus arrondie
+        G[21:-1] = (G[20:-2] + 2 * G[21:-1] + G[22:]) / 4
+        G[20:] = (np.roll(G[20:], 1, 1) + 4 * G[20:] + np.roll(G[20:], -1, 1)) / 6
+    G[10:] += .0013 * np.sin(G[10:][..., [1, 2, 0]] * 95) + .0007 * np.sin(G[10:][..., [2, 0, 1]] * 210 + 1)   # feutre fatigué
+    G = o + G @ R_.T
     nap = H.Nappe(G)
-    ep = .0026
-    dessous = G[:9] - nap.N[:9] * np.sign((nap.N[4] * (0, 0, 1)).sum()) * ep
-    R = np.concatenate([dessous[::-1], G[:1] + (G[:1] - G[1:2]) * .15, G], 0)
+    ep = .0032
+    haut_ = np.sign((nap.N[5] * R_[:, 2]).sum())
+    dessous = G[:10] - nap.N[:10] * haut_ * ep
+    R = np.concatenate([dessous[::-1], G[:1] + (G[:1] - G[1:2]) * .12 - nap.N[:1] * haut_ * ep / 2, G], 0)
     F, U = H.grille(R)
     m = len(R)
     F.append(tuple((m - 1) * n + i for i in range(n)))
     U.append([(R[-1, i, 0], R[-1, i, 1]) for i in range(n)])
-    us = H.usure_bruit(R.reshape(-1, 3), .16, 11)
-    ob = H.oriente(M.objet("feutre", R.reshape(-1, 3), F, U, "feutre", us))
-    uu = np.arange(0, n, 1)
-    b = nap.at(uu, np.full(n, 10.3), .0008)
-    ruban = teinte(sangle("ruban", b, unit((b - (0, y0, 0)) * (1, 1, 0)), .026, .0014, "sangle", True), .55)
-    noeud = teinte(boite("noeud", (.008, .030, .020), (float(b[14, 0]) + .001, float(b[14, 1]), float(b[14, 2])), "sangle", None, .002), .5)
-    return M.fusion("abel_chapeau", [ob, ruban, noeud])
+    # usure : plaques fauves, poussière claire sur les arêtes, dessous du bord plus sombre
+    q = R.reshape(-1, 3)
+    u1, u2 = H.usure_bruit(q, .34, 11), H.usure_bruit(q * 2.3, .30, 23)
+    rang = np.repeat(np.arange(m), n)
+    fauve = np.clip((u2 - u2.mean()) / (u2.std() + 1e-6) - .5, 0, 1.6)[:, None]
+    arete = np.where((rang >= 9) & (rang <= 12), .55, 0) + np.where((rang > m - 7) & (rang < m - 3), .28, 0)
+    col = u1[:, None] * np.array((1.0, .93, .87)) * (1 + fauve * np.array((.42, .20, .02))) * (1 + arete[:, None] * np.array((1.0, .80, .58)))
+    col *= np.where(rang < 9, .72, 1.0)[:, None]
+    ob = H.oriente(M.objet("feutre", q, F, U, "feutre", col))
+    centre = lambda b: unit((b - o) - ((b - o) @ R_[:, 2])[..., None] * R_[:, 2])
+    b = nap.at(np.arange(0, n), np.full(n, 11.0), .0010)
+    ruban = teinte(sangle("ruban", b, centre(b), .0118, .0018, "cuir", True), (1.35, 1.12, .92))
+    passant = teinte(sangle("passant", b[13:16], centre(b[13:16]), .0165, .0038, "cuir"), (1.15, .92, .72))
+    for x in (ruban, passant):
+        x.data.shade_smooth()
+        x.data.set_sharp_from_angle(angle=.9)
+    b2 = nap.at(np.arange(0, n), np.full(n, 0.0), 0.0) + (nap.at(np.arange(0, n), np.full(n, 0.0), 0.0) - nap.at(np.arange(0, n), np.full(n, 1.0), 0.0)) * .10
+    ourlet = teinte(M.tube("ourlet", [V(x) for x in b2 - R_[:, 2] * ep / 2], .0030, "feutre", n=5, ferme=True), (2.3, 1.75, 1.3))
+    return M.fusion("abel_chapeau", [ob, ruban, passant, ourlet])
 
 
 # ------------------------------------------------------------------ foulard

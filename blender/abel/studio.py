@@ -20,6 +20,8 @@ VUES = {
     "buste": (20, (0, -.05, 1.45), .75, (1000, 1000)), "buste_dos": (160, (0, 0, 1.45), .75, (1000, 1000)), "poches": (15, (0, 0, .95), .75, (1000, 1000)),
     "bottes": (35, (0, -.05, .17), .50, (1100, 900)), "bottes_dos": (150, (0, 0, .17), .50, (1100, 900)), "jambes": (0, (0, 0, .5), .95, (900, 1200)),
     "equipe": (35, (0, .1, 1.05), 2.45, (1000, 1400)), "equipe_dos": (150, (0, .1, 1.05), 2.45, (1000, 1400)), "equipe_face": (0, (0, .1, 1.05), 2.45, (1000, 1400)),
+    "chapeau_face": (0, (0, -.01, 1.79), .44, (1000, 1000)), "chapeau_tq": (38, (0, -.01, 1.79), .44, (1000, 1000)), "chapeau_profil": (90, (0, .0, 1.79), .44, (1000, 1000)),
+    "yeux_face": (0, (0, -.08, 1.757), .15, (1000, 900)),
     "equipe_profil": (90, (0, .1, 1.05), 2.45, (1000, 1400)),
 }
 
@@ -72,6 +74,15 @@ def installe(ech=64):
 
 
 def rend(cam, vue, fichier):
+    # gros plans du visage : lumière douce de face, comme sur les planches 07 et 08
+    doux = vue.startswith(("visage", "chapeau", "yeux", "oeil"))
+    blanc = fichier.stem.endswith("_blanc")
+    for n, (e, pos) in {"cle": ((40, (-1.7, -2.4, 2.8)) if doux else (75, (-1.7, -2.6, 2.9))), "remplit": ((44, (2.1, -1.9, 2.2)) if doux else (26, (2.4, -1.6, 1.5))),
+                        "contre": ((14 if doux else 34), (1.2, 2.4, 2.6)), "contre2": ((9 if doux else 20), (-1.6, 2.2, 1.6))}.items():
+        if doux or not blanc:
+            bpy.data.lights[n].energy = e * (1.25 if blanc else 1)
+            bpy.data.objects[n].location = pos
+            bpy.data.objects[n].rotation_euler = (V((0, 0, 1.7 if doux else 1.1)) - V(pos)).to_track_quat("-Z", "Y").to_euler()
     az, c, h, (lx, ly) = VUES[vue]
     a, c = math.radians(az), V(c)
     dist = max(1.1, h * 3.6)

@@ -11,7 +11,7 @@ LISTE = {   # dossier fourni, côté de la tuile en mètres, teinte, velours
     "mackinaw": ("01_Laine_Mackinaw", .088, (.49, .47, .48), .08), "drap": ("03_Drap_Gris", .12, (.84, .78, .71), .2), "flanelle": ("03_Drap_Gris", .07, (.86, .90, .96), .2),
     "laine": ("03_Drap_Gris", .06, (2.1, 1.95, 1.7), .2), "cuir": ("05_Cuir_Graisse", .12, (.95, .92, .90), 0), "semelle": ("05_Cuir_Graisse", .20, (.42, .43, .45), 0),
     "sangle": ("19_Toile_Laniere", .10, (.80, .78, .74), .1), "lacet": ("19_Toile_Laniere", .05, (.55, .45, .36), 0), "fil": ("15_Cheveux_Blancs", .03, (.50, .50, .50), 0),
-    "feutre": ("03_Drap_Gris", .10, (.80, .72, .62), .12), "foulard": ("03_Drap_Gris", .05, (.95, 1.34, 1.75), .1), "orignal": ("12_Peau_Grain", .09, (.31, .33, .26), .12),
+    "feutre": ("03_Drap_Gris", .22, (1.30, 1.17, 1.10), .10), "foulard": ("03_Drap_Gris", .05, (.95, 1.34, 1.75), .1), "orignal": ("12_Peau_Grain", .09, (.31, .33, .26), .12),
     "corne": ("05_Cuir_Graisse", .05, (.60, .50, .42), 0), "reprise": ("03_Drap_Gris", .05, (.62, .58, .53), .2),
 }
 
@@ -25,6 +25,17 @@ def teinte_image(src, teinte, dst):
     if dst.exists() and cle.exists() and cle.read_text() == str(teinte):
         return
     a = C.lit_image(src)[..., :3]
+    if "Feutre" in dst.name:                                    # feutre usé : la trame du drap disparaît sous les taches et le poil ras
+        rng = np.random.default_rng(5)
+        n = a.shape[0]
+        f = np.hypot(*np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n))
+
+        def tache(pente, coupe):                                # bruit raccordable, moyenne 0, écart 1
+            s = np.fft.ifft2(np.fft.fft2(rng.normal(size=(n, n))) * (f > coupe) / np.maximum(f, 1) ** pente).real
+            return ((s - s.mean()) / s.std())[..., None]
+        gros, moyen, fin = tache(1.7, 1), tache(1.2, 6), tache(.35, 60)
+        a = np.median(a.reshape(-1, 3)[::97], axis=0) * (1 + .09 * gros + .08 * moyen + .17 * fin)
+        a = np.clip(a * (1 + np.clip(moyen + .7 * gros - 1.2, 0, 1.2) * np.array((.20, .10, .03))), .02, 1)
     lin = np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4) * np.array(teinte)
     a = np.where(lin <= .0031308, lin * 12.92, 1.055 * np.maximum(lin, 1e-9) ** (1 / 2.4) - .055)
     C.ecrit_png(dst, np.clip(a, 0, 1).astype(np.float32))
