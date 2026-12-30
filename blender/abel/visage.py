@@ -119,9 +119,14 @@ def plisse(q, yeux):
     """Regard un peu plissé : paupière haute abaissée, basse remontée, en glissant sur le globe."""
     for e, c0, d in yeux.values():
         c = c0 + d
-        for dz, amp, ray in ((.0062, -.0011, .0165), (-.0060, .0006, .0140)):
+        for dz, amp, ray in ((.0062, -.0013, .0165), (-.0060, .0021, .0125)):
             k = cloche(np.hypot((q[:, 0] - c[0]) * .85, q[:, 2] - c[2] - dz), ray) * (q[:, 1] < c[1] + .004)
             q[:, 2] += amp * k
+        ext = np.sign(c[0]) * (q[:, 0] - c[0])                              # pli de la paupière haute : il descend sur les cils, surtout au coin externe
+        dx = np.clip((ext + .002) / .016, 0, 1)
+        k = np.exp(-((q[:, 0] - c[0]) / .0165) ** 2) * np.exp(-((q[:, 2] - c[2] - .0118 + .003 * dx) / .0050) ** 2) * (q[:, 1] < c[1] + .004)
+        q[:, 2] -= (.0042 + .0008 * dx) * k
+        q[:, 1] -= .0019 * k
     return q
 
 
@@ -158,8 +163,20 @@ def nez(q):
     x, z = planche_vers_m(523, 482)
     y = q[(abs(q[:, 0] - x) < .004) & (abs(q[:, 2] - z) < .004), 1].min()
     k = cloche(np.linalg.norm(q - (x, y + .006, z), axis=1), .018)
-    q[:, 2] -= .0022 * k
-    q[:, 0] += (q[:, 0] - x) * .17 * k
+    q[:, 2] -= .0010 * k
+    return affine_nez(q)
+
+
+def affine_nez(q):
+    """Largeur mesurée sur la face 07 : ailes 122 px, contre 133 avant ; bout plus étroit, joues intactes."""
+    x0 = planche_vers_m(520, 400)[0]
+    u, v = (q[:, 0] - x0) / PXF, (YEUX_Z - q[:, 2]) / PXF + VF
+    f = np.interp(v, (395, 430, 455, 495, 512, 530), (0, .10, .13, .12, .07, 0))
+    k = 1 - np.clip((np.abs(u) - 62) / 45, 0, 1)
+    q[:, 0] -= (q[:, 0] - x0) * f * k * k * (3 - 2 * k) * (q[:, 1] < .02)
+    for s in (-1, 1):                                                       # ailes un peu plus basses, narines ouvertes
+        k = np.exp(-((u - s * 46) / 17) ** 2 - ((v - 482) / 17) ** 2) * (q[:, 1] < .02)
+        q[:, 2] -= .0004 * k
     return q
 
 
@@ -265,6 +282,8 @@ def relief(q, N, oeil_y, z_dec=0.0):
         peau *= np.clip((np.hypot((u - eu) / 90, (v - 326) / 24) - .8) / .4, 0, 1)
     peau *= np.clip((np.hypot((u - 521) / 75, (v - 500) / 22) - .85) / .3, 0, 1)
     peau *= 1 - .60 * np.clip(1.6 - np.hypot((u - 521) / 62, (v - 440) / 70), 0, 1)          # nez : pores et taches, pas des bosses
+    peau *= 1 - .75 * np.clip(1.7 - np.hypot((np.abs(u - 520) - 78) / 34, (v - 478) / 48), 0, 1)        # sillon à l'aile du nez : déjà dans la photo
+    peau *= 1 - .85 * np.clip(1.6 - np.hypot((u - 519) / 38, (v - 340) / 24), 0, 1)                     # racine du nez : pas de marche
     peau *= 1 - .40 * np.clip((v - 440) / 40, 0, 1)
     return .0021 * np.tanh(h * peau * .0135 / .0021)                                       # pas de crevasse aux ailes du nez
 

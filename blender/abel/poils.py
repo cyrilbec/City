@@ -244,7 +244,7 @@ def calotte(nom, P, T, cuir):
     p, n = np.array([v.co for v in me.vertices]), np.array([v.normal for v in me.vertices])
     ok = cuir(p, n) > 0
     ar = np.array([e.vertices[:] for e in me.edges])
-    for _ in range(3):                                           # recul de trois rangs sous la lisière
+    for _ in range(6):                                           # recul de six rangs sous la lisière
         k = ok[ar].all(1)
         mord = np.zeros(len(p), bool)
         mord[ar[~k].ravel()] = True
@@ -451,8 +451,8 @@ def construit(P):
     t = np.clip((np.abs(u - 518) - 30) / 150, 0, 1)
     prior = np.stack([s * (.35 + .8 * t), -.25 * np.ones(len(p)), .75 - 1.15 * t], 1) + rng.normal(0, .15, (len(p), 3))
     G, N = pousse(T, p, n, prior, rng.uniform(.007, .013, len(p)), 4, np.full(len(p), .0003), np.full(len(p), .0022), np.full(len(p), .05), .35, np.full(len(p), .0002), .01, rng)
-    c = lineaire(np.clip(T.couleur(p, n) * .75 + np.array((.50, .46, .41)) * .25, 0, 1))
-    P["brins"].append(brins("abel_brins_sourcils", G, N, 2, .0005, .0004, .000045, c, rng, mb, .0004))
+    c = lineaire(np.clip(T.couleur(p, n) * .72 + np.array((.56, .51, .45)) * .28, 0, 1)) * rng.choice((.38, .65, 1.0, 2.1), (len(p), 1), p=(.3, .3, .2, .2))
+    P["brins"].append(brins("abel_brins_sourcils", G, N, 2, .0010, .0013, .000065, c, rng, mb, .0008))
     sel = rng.permutation(len(G))[:260]
     cart.append(cartes("abel_cartes_sourcils", G[sel], N[sel], .0050, c[sel], rng, ms, 2))
     for o in cart:

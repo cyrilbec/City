@@ -179,7 +179,7 @@ def tete(P, refait=True):
         px = px.reshape(-1, 3).copy()
         px[idx] = col
         C.ecrit_png(base, px.reshape(t, t, 3))
-        ht = visage.relief(Pt, Nt, oy) * 700
+        ht = visage.relief(Pt, Nt, oy) * 480
         import os
         f = t_corps.normale_ridee(src / "T_Face_Normal.png", idx, ht.astype(np.float32), t)
         os.replace(f, norm)
@@ -193,7 +193,7 @@ def tete(P, refait=True):
     for _ in range(1):                                         # sans pincement entre rangées de points
         som = np.bincount(ar[:, 0], dep[ar[:, 1]], len(q)) + np.bincount(ar[:, 1], dep[ar[:, 0]], len(q))
         dep = (dep + som / np.maximum(nb, 1)) / 2
-    q = q + N * (dep * 1.7)[:, None]
+    q = q + N * (dep * 1.15)[:, None]
     me.vertices.foreach_set("co", q.astype(np.float32).ravel())
     M = Matrix.Translation((0, 0, dz)) @ Matrix.Diagonal((s, s, s, 1))
     me.transform(M)
@@ -237,10 +237,10 @@ def texture_oeil(dst, n=1024):
     j = np.clip(((y / R * .5 + .5) * m).astype(int), 0, m - 1)
     iris = ir[j, i] ** 1.0
     g = iris.mean(-1, keepdims=True)
-    iris = (g + (iris - g) * .13) * np.array((.98, 1.0, .99)) * (.50 + .32 * visage_doux(-y / R, -.6, .9))[..., None]
-    iris *= (1 - .55 * visage_doux(r / R, .80, 1.0))[..., None]
+    iris = (g + (iris - g) * .09) * np.array((1.02, 1.03, .99)) * (.44 + .28 * visage_doux(-y / R, -.6, .9))[..., None]
+    iris *= (1 - .12 * visage_doux(r / R, .78, 1.0))[..., None]
     k = sc.shape[0]
-    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.82, .765, .725))
+    blanc = sc[(y * n + n / 2).astype(int) * k // n, (x * n + n / 2).astype(int) * k // n] * np.array((.73, .675, .64))
     bord = visage_doux(r, .20, .42)[..., None]
     blanc = blanc * (1 - bord * np.array((.22, .42, .44)))
     veine = np.clip(np.sin(a * 9 + 5 * np.sin(r * 23) + 3 * np.sin(a * 4 + r * 31)) - .97, 0, 1) * 33 * visage_doux(r, .22, .36)
@@ -292,6 +292,7 @@ def yeux(P):
     p, f, _, _ = T["eyelashes"]
     mc = tetes_mh.matiere("M_Abel_Cils", tetes_mh.cils(d / "T_Abel_Cils.png"), alpha=True, teinte=(.09, .07, .055), rug=.6)
     o = tetes_mh.objet("abel_cils", p, f, tetes_mh.uv_cils(p, f), mc, "head")
+    o.visible_glossy = o.visible_transmission = False              # pas de points blancs de cils dans la cornée
     C.arme(o, rig)
     return res + [o]
 

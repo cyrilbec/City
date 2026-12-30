@@ -155,6 +155,8 @@ def matieres():
                 if f.get(k) and (p == "Couleur" or g in ("tissu", "tex") or (p == "Normale" and g == "peau")):
                     MEL.set_material_instance_texture_parameter_value(i, p, unreal.load_asset(f"{R}/Textures/{Path(f[k]).stem}"))
             t = f.get("teinte") or ([1, 1, 1] if f.get("T_couleur") else f["couleur"])
+            if g == "cartes" and "Cartes" in n:                                  # poils gris et non blancs sous le soleil d'Unreal
+                t = [x * (.60 if n.endswith("Cartes") else .78) for x in t]
             MEL.set_material_instance_vector_parameter_value(i, "Teinte", unreal.LinearColor(*t, 1))
             MEL.set_material_instance_scalar_parameter_value(i, "Rugosite", f["rugosite"])
             MEL.set_material_instance_scalar_parameter_value(i, "Metal", f["metal"])
